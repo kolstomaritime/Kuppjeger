@@ -1,9 +1,9 @@
-sweep: 4096 of 4096 listings, complete true, err <nil>, 1m35s
+sweep: 4097 of 4098 listings, complete true, err <nil>, 1m40s
   Sorting MC by type: Adventure (first time, reading all 717)
   Sorting MC by type: ATV (first time, reading all 2)
   Sorting MC by type: Chopper (first time, reading all 11)
   Sorting MC by type: Classic/Nakne (first time, reading all 1071)
-  Sorting MC by type: Cross/Enduro/Trial (first time, reading all 343)
+  Sorting MC by type: Cross/Enduro/Trial (first time, reading all 345)
   Sorting MC by type: Cruiser (first time, reading all 332)
   Sorting MC by type: Custom (first time, reading all 78)
   Sorting MC by type: Lett MC (first time, reading all 197)
@@ -15,14 +15,14 @@ sweep: 4096 of 4096 listings, complete true, err <nil>, 1m35s
   Sorting MC by type: Snøscooter (first time, reading all 1)
   Sorting MC by type: Sport (first time, reading all 342)
   Sorting MC by type: Supermoto (first time, reading all 84)
-  Sorting MC by type: Touring (first time, reading all 558)
+  Sorting MC by type: Touring (first time, reading all 559)
   Sorting MC by type: Trehjuling (first time, reading all 14)
   Sorting MC by type: Trike (first time, reading all 3)
-  Sorting MC by type: Veteran (first time, reading all 31)
-  Sorting MC by type: Andre (first time, reading all 57)
-  Sorting new MC: Ny MC (first time, reading all 1695)
-sorted 5789, err <nil>, done map[mc_condition:2539 type:2539], 2m3s
-types map[(none):1 ATV:2 Adventure:717 Andre:57 Chopper:11 Classic/Nakne:1071 Cross/Enduro/Trial:343 Cruiser:332 Custom:78 Lett MC:197 MC Scooter:90 Moped:1 Offroad/Motard:144 Scooter:18 Sidevogn:1 Snøscooter:1 Sport:342 Supermoto:84 Touring:558 Trehjuling:14 Trike:3 Veteran:30]
-new/used map[new:1695 used:2400]
-second pass sorted 0, err <nil>, 8s
-used for sale 2377 median 103645, left out map[far below similar (deposit, monthly price or parts?):4 toy or children's vehicle:1], types 21
+  Sorting MC by type: Veteran (first time, reading all 30)
+  Sorting MC by type: Andre (first time, reading all 58)
+  Sorting new MC: Ny MC (first time, reading all 1696)
+sorted 5791, err <nil>, done map[mc_condition:2539 type:2539], 2m14s
+types map[(none):1 ATV:2 Adventure:717 Andre:58 Chopper:11 Classic/Nakne:1071 Cross/Enduro/Trial:345 Cruiser:332 Custom:78 Lett MC:196 MC Scooter:90 Moped:1 Offroad/Motard:144 Scooter:18 Sidevogn:1 Snøscooter:1 Sport:342 Supermoto:84 Touring:558 Trehjuling:14 Trike:3 Veteran:29]
+new/used map[new:1696 used:2400]
+second pass sorted 0, err <nil>, 9s
+used for sale 2376 median 103822, left out map[far below similar (deposit, monthly price or parts?):4 price too low to be real:1 toy or children's vehicle:1], types 21

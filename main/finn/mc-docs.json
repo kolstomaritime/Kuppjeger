@@ -1,136 +1,136 @@
 [
   {
-    "ad_id": 482888252,
+    "ad_id": 481629361,
     "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/482888252",
+    "canonical_url": "https://www.finn.no/mobility/item/481629361",
+    "chassis_number": "SMTTJ9147GE640565",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.27027,
-      "lon": 11.15036
+      "lat": 58.5531,
+      "lon": 7.77161
     },
-    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "CFMOTO 1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
-    "flags": [],
+    "facade_title": "Triumph Thruxton 865",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
     "fuel": "Bensin",
-    "heading": "CFMOTO 1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
-    "id": "482888252",
+    "heading": "Triumph Thruxton 865",
+    "id": "481629361",
     "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
-      "url": "https://images.finncdn.no/dynamic/default/item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
-      "width": -1
+      "aspect_ratio": 0.75,
+      "height": 4080,
+      "path": "item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "url": "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "width": 3060
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
-      "https://images.finncdn.no/dynamic/default/item/482888252/e8275eb3-e8c2-4377-b949-db41edcf2ea4",
-      "https://images.finncdn.no/dynamic/default/item/482888252/773bc4c4-ab32-45fb-a2fe-c3aa672f5269",
-      "https://images.finncdn.no/dynamic/default/item/482888252/41c42f66-2cc5-4cb6-acd7-5cc5ad215a5a",
-      "https://images.finncdn.no/dynamic/default/item/482888252/0ff8f008-0c4e-4aab-bb18-90c014d14d49",
-      "https://images.finncdn.no/dynamic/default/item/482888252/c3a91d1e-8319-4b50-8ab6-d1affc8d9118",
-      "https://images.finncdn.no/dynamic/default/item/482888252/dc9360c1-6df2-4217-b49b-0a2f8fcde56c",
-      "https://images.finncdn.no/dynamic/default/item/482888252/78b24fac-a2d0-4729-abea-773240a20cf2",
-      "https://images.finncdn.no/dynamic/default/item/482888252/9cf2f52c-8191-4a9f-a8fe-a9d38ef775c3"
+      "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "https://images.finncdn.no/dynamic/default/item/481629361/f50becd2-261f-439c-9f90-0b1bc2dd3f74",
+      "https://images.finncdn.no/dynamic/default/item/481629361/c80e9a30-6249-4e63-82b9-917c34a99051",
+      "https://images.finncdn.no/dynamic/default/item/481629361/997f3abb-85b9-434c-a4df-c742789b5f53",
+      "https://images.finncdn.no/dynamic/default/item/481629361/4dde739d-e60a-42df-9b58-1afe1b38bc45",
+      "https://images.finncdn.no/dynamic/default/item/481629361/936e77c6-ae2a-4fe7-a1f7-7967c103abb9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/11a6b699-e4e2-41da-9270-c88c380fb9b9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/2f876b1b-d08e-4e45-aaa5-96ee8db977c8",
+      "https://images.finncdn.no/dynamic/default/item/481629361/42d31bde-7758-4590-9203-f3a7d53dec32",
+      "https://images.finncdn.no/dynamic/default/item/481629361/9179e262-a927-4c62-a99c-13e7f2206029",
+      "https://images.finncdn.no/dynamic/default/item/481629361/d64c62a6-1a75-4169-b33d-5155fdda3a14",
+      "https://images.finncdn.no/dynamic/default/item/481629361/6251dfa1-6cbe-40fc-b797-6d7dae7a37a9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/46155b4b-9c70-4e67-b11c-67ceca850f74",
+      "https://images.finncdn.no/dynamic/default/item/481629361/4e275953-636c-41a4-960f-15b0fd1cef15",
+      "https://images.finncdn.no/dynamic/default/item/481629361/391457e6-3973-4969-9914-dd42cce555f9"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Hornnes",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Triumph",
+    "mileage": 27100,
+    "mileage_unit": "KILOMETER",
+    "model": "Thruxton 865",
+    "org_id": "118137308",
+    "price": {
+      "amount": 90000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "LD1003",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797272076000,
+    "type": "motor",
+    "volume": 865,
+    "year": 2015
+  },
+  {
+    "ad_id": 482886196,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482886196",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.1975,
+      "lon": 10.71696
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
+    "id": "482886196",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 5712,
+      "path": "item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "url": "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "width": 4284
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "https://images.finncdn.no/dynamic/default/item/482886196/3cb47245-4a72-4fb6-a28b-64c3df49c118",
+      "https://images.finncdn.no/dynamic/default/item/482886196/990299fb-0dca-4480-baac-5d95e2800dbc",
+      "https://images.finncdn.no/dynamic/default/item/482886196/59c4ae85-a305-409f-a184-b370d1a20824",
+      "https://images.finncdn.no/dynamic/default/item/482886196/a982fe44-8543-4dc2-980d-b54b87809eb3",
+      "https://images.finncdn.no/dynamic/default/item/482886196/660a5884-50cb-4cb8-a226-2b4f085dfcd0",
+      "https://images.finncdn.no/dynamic/default/item/482886196/2df35261-299e-4bac-9ce3-a00c29e58196",
+      "https://images.finncdn.no/dynamic/default/item/482886196/236cb0e4-2555-46ac-964f-c422c5b5c5ca",
+      "https://images.finncdn.no/dynamic/default/item/482886196/de4fa0b3-275f-46c5-903d-39debbc36a0d",
+      "https://images.finncdn.no/dynamic/default/item/482886196/8cf8eb94-d9b8-4d2d-8469-2b08b4acb241",
+      "https://images.finncdn.no/dynamic/default/item/482886196/97ef2c8e-53ba-4ad0-904e-3dd9c6a442b6",
+      "https://images.finncdn.no/dynamic/default/item/482886196/66aa3d77-c6f4-4c74-8874-03f95a2c27e7",
+      "https://images.finncdn.no/dynamic/default/item/482886196/19547a98-30e9-4297-93e2-137650d7167b"
     ],
     "labels": [],
-    "location": "Borgenhaugen",
+    "location": "Harestua",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "CFMOTO",
+    "make": "Husqvarna",
+    "mileage": 14,
     "mileage_unit": "KILOMETER",
-    "model": "1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
-    "org_id": "1025650339",
-    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
+    "model": "TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
+    "org_id": "559316161",
     "price": {
-      "amount": 179990,
+      "amount": 85000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797268863000,
+    "timestamp": 1797272010000,
     "type": "motor",
-    "volume": 946,
-    "year": 2027
-  },
-  {
-    "ad_id": 478635093,
-    "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/478635093",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.27027,
-      "lon": 11.15036
-    },
-    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
-    "id": "478635093",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "url": "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "https://images.finncdn.no/dynamic/default/item/478635093/e6ff1541-7a63-4d20-9dbd-891ab071d77e",
-      "https://images.finncdn.no/dynamic/default/item/478635093/0cf63667-3387-4d15-877c-d894a3055e39",
-      "https://images.finncdn.no/dynamic/default/item/478635093/433c1372-8dd9-43af-9d0b-3749b4fb9b48",
-      "https://images.finncdn.no/dynamic/default/item/478635093/56b14c13-5f69-43d9-b41b-0c4937852f0f",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d084a674-8847-459e-b713-7cc3f03111e1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/9285cbcc-dca3-4da1-bd8c-21181d7afdcd",
-      "https://images.finncdn.no/dynamic/default/item/478635093/4f01811f-7303-440a-9dc0-6089786ffef1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d74a80ff-6a48-4c98-a1b5-aa053304240c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/8e611c8c-6270-453f-a848-9ef5468b700f",
-      "https://images.finncdn.no/dynamic/default/item/478635093/cce552b9-39d1-4888-970a-181b08cd1c3e",
-      "https://images.finncdn.no/dynamic/default/item/478635093/321c9384-81c1-44be-89d3-69ce67fd3cc7",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d17ffbf1-aa59-450c-b7f7-a778f2a3cb1b",
-      "https://images.finncdn.no/dynamic/default/item/478635093/7ce26692-218c-40dd-86f2-2e702b8f37b1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/65f1ea30-6805-41da-83e1-1ef1a44f22e9",
-      "https://images.finncdn.no/dynamic/default/item/478635093/ce783484-49e2-420b-83c1-80408a3c83fd",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d259b015-a5cd-4a9e-9142-28537410d51c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/49046d65-1d22-49a1-a05c-e24a8ee20aee",
-      "https://images.finncdn.no/dynamic/default/item/478635093/5b797078-d46e-4968-9b66-6c791485ec0c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/078b6df7-6d52-41fc-88ba-dee4e6faf256",
-      "https://images.finncdn.no/dynamic/default/item/478635093/63c098f1-bbfb-422a-8234-e8af7991fd30",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d6d3a40e-d124-431e-98ba-831a5db6fb48"
-    ],
-    "labels": [],
-    "location": "Borgenhaugen",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage": 6000,
-    "mileage_unit": "KILOMETER",
-    "model": "CB1000GT - // Pent eksemplar av årets nyhet",
-    "org_id": "1025650339",
-    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
-    "price": {
-      "amount": 229990,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "YD9635",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797267993000,
-    "type": "motor",
-    "volume": 1000,
-    "warranty_duration": 56,
+    "volume": 250,
     "year": 2026
   }
 ]
