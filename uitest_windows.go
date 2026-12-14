@@ -537,7 +537,8 @@ func (a *App) uiSteps() []uiStep {
 						after[g.Key] = g.Count
 					}
 					uiNote("combine V70 into XC60: before %d+%d, after xc60 %d, v70 %d", before["f:xc60"], before["f:v70"], after["f:xc60"], after["f:v70"])
-					if after["f:v70"] != 0 || after["f:xc60"] != before["f:xc60"]+before["f:v70"] {
+					// a listing or two may change between "odd price" and normal when its model group changes
+					if sum := before["f:xc60"] + before["f:v70"]; after["f:v70"] != 0 || abs(after["f:xc60"]-sum) > sum/50+1 {
 						uiNote("ERROR: combining models did not add up")
 						caughtErrors.Add(1)
 					}

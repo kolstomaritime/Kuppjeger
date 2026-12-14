@@ -201,7 +201,6 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 		extra := 0
 		if ds.Insight != "" { // the chart's conclusion in words
 			d.text("→ "+ds.Insight, x+px(14), noteY+px(19), cw-px(28), px(18), t.Accent, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
-			d.hover(x+px(14), noteY+px(19), cw-px(28), px(18), ds.Insight, nil)
 			extra = px(18)
 		}
 		plotX, plotY := x+px(74), y+px(58)+extra
@@ -230,8 +229,12 @@ func (c *StatsCanvas) drawTip(d *drawCtx, W, H int) {
 	a := c.a
 	lines := strings.Split(c.tip, "\n")
 	w := 0
-	for _, l := range lines {
-		w = max(w, a.textW(l, a.font))
+	for i, l := range lines {
+		f := a.font
+		if i == 0 {
+			f = a.bold // the first line is drawn bold
+		}
+		w = max(w, a.textW(l, f))
 	}
 	lh := a.px(19)
 	w += a.px(20)
