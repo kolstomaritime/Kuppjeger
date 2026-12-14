@@ -102,3 +102,32 @@ func TestModelMerges(t *testing.T) {
 		t.Fatalf("merged family: %d %q", v.ActiveNow, v.ModelName)
 	}
 }
+
+func TestCareStats(t *testing.T) {
+	now := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	today := dayNum(now)
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	var docs []Doc
+	for i := 0; i < 40; i++ {
+		docs = append(docs, Doc{ID: fmt.Sprint(i), Heading: "Yamaha MT-07", Make: "Yamaha", Model: "MT-07", Year: 2018 + i%2, Mileage: 20000 + i*137, Price: 80000, DealerSegment: "Privat"})
+	}
+	db.merge(docs, len(docs), true, now, 1)
+	for i := 0; i < 40; i++ {
+		r := db.Recs[fmt.Sprint(i)]
+		r.DetDay = today
+		if i < 20 { // one owner: 10 % dearer than the rest
+			r.Owners, r.Price = 1, 88000
+		} else {
+			r.Owners = 4
+		}
+		r.EUNext = today + 30 + 400*(i%2)
+	}
+	v := db.View("", "", StatFilter{Segment: "all"}, 30, now)
+	o := v.Care["owners"]
+	if o == nil || o.N[0] != 20 || o.N[3] != 20 || !(o.Rel[0] > 3 && o.Rel[3] < -3) {
+		t.Fatalf("owners: %+v", o)
+	}
+	if v.Care["eu"] == nil || v.Care["service"] != nil {
+		t.Fatalf("eu should compare (two groups), service shouldn't (all 'not stated'): %+v", v.Care)
+	}
+}

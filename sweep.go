@@ -503,8 +503,9 @@ type SweepView struct {
 	ModelName  string
 	LastRun    string
 	Vehicle    bool
-	Types      []GroupCount // types for sale (MC type, boat class, car class › body type)
-	Heat       [][]float64  // median price per model year (rows, as HeatYears) × km band (columns, as KmLabels); 0 = too few
+	Types      []GroupCount         // types for sale (MC type, boat class, car class › body type)
+	Care       map[string]*CareStat // care and maintenance comparisons (see careStats)
+	Heat       [][]float64          // median price per model year (rows, as HeatYears) × km band (columns, as KmLabels); 0 = too few
 	HeatYears  []int
 	Excluded   map[string]int // left out of the statistics, by reason (for the current selection)
 	Dups       int            // ads counted once because the same vehicle was in several
@@ -620,6 +621,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		return model == "f:"+fk || model == "v:"+vk
 	}
 
+	var act []*MarketRec
 	years := map[int][]float64{}
 	ages := map[int][]float64{}
 	var dom, sold []float64
@@ -701,6 +703,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 			continue
 		}
 		// for sale now
+		act = append(act, r)
 		v.ActiveNow++
 		v.Prices = append(v.Prices, r.Price)
 		if r.Year > 1900 {
@@ -750,6 +753,9 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 				v.Median[i] = median(prices[i])
 			}
 		}
+	}
+	if vehicle {
+		v.Care = careStats(act, ma, today)
 	}
 	v.DaysOnMkt = dom
 	if len(dom) > 0 {

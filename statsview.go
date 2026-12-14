@@ -163,6 +163,12 @@ var marketCharts = []marketChart{
 	{"top", "Most listed", false},
 	{"cheapest", "Cheapest for sale now", false},
 	{"dom", "Time on FINN", false},
+	{"owners", "Price by number of owners", true},
+	{"service", "Service documented", true},
+	{"condrep", "Condition report", true},
+	{"eu", "Next EU-kontroll", true},
+	{"import", "Imported or Norwegian from new", true},
+	{"ownedfor", "How long the seller has owned it", true},
 	{"weekday", "New listings by weekday", false},
 }
 

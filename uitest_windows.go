@@ -224,6 +224,18 @@ func seedKDB(k *KDB) {
 				switch sh.Market {
 				case "car":
 					r.Body = bodies[i%len(bodies)]
+					if r.DetDay == 0 && r.Sale != "new" { // what ad pages and the register would add
+						today := dayNum(now)
+						r.DetDay, r.Owners, r.CondRep = today, 1+i%6, i%5 == 0
+						r.Price *= 1 + 0.03*float64(3-r.Owners)
+						if i%3 == 0 {
+							r.Service = "Service"
+							r.Price *= 1.04
+						}
+						r.EUNext = today + (i*37)%800 - 60
+						r.FirstRegNO = dayNum(time.Date(r.Year+map[bool]int{true: 4, false: 0}[i%9 == 0], 6, 1, 0, 0, 0, 0, time.Local))
+						r.OwnerSince = today - (i*53)%3000
+					}
 				case "mc":
 					r.Cls = bikes[i%len(bikes)].typ
 					r.Sale = "used"
@@ -557,6 +569,21 @@ func (a *App) uiSteps() []uiStep {
 					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
 					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
 					a.refreshBuilderStats(true)
+				})
+				add("care charts", 3, func(a *App) {
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.setCharts(true, []string{"owners", "service", "condrep", "eu", "import", "ownedfor"})
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+					if len(a.canvas.series) > 0 && len(a.canvas.series[0].V.Care) < 5 {
+						uiNote("ERROR: care comparisons missing: %d", len(a.canvas.series[0].V.Care))
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-care", prefix, theme, p))
+					a.setCharts(true, nil)
 				})
 				add("private sellers", 3, func(a *App) {
 					sendMsg(a.b.sc.seg, CB_SETCURSEL, 1, 0)

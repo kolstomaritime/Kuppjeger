@@ -524,3 +524,135 @@ func currentMergeVersion() int {
 	defer mergeMu.RUnlock()
 	return mergeVersion
 }
+
+// ---------------------------------------------------------------- care and maintenance
+
+// CareStat compares groups of listings (e.g. 1 owner vs 5+) by how their
+// asking price sits against similar listings: same model family and model
+// year, so age and model don't skew the comparison.
+type CareStat struct {
+	Labels []string
+	Rel    []float64 // median % above (+) / below (−) similar listings; NaN = too few
+	N      []int     // listings in each group that could be compared
+}
+
+// careStats works out the care and maintenance groups for listings for sale.
+func careStats(act []*MarketRec, ma *marketAnalysis, today int) map[string]*CareStat {
+	// what similar listings cost: same make, family and model year (3 or more)
+	peers := map[string][]float64{}
+	key := func(r *MarketRec) string {
+		in := ma.info[r]
+		return fmt.Sprintf("%s|%s|%d", in.MakeKey, in.Family, r.Year)
+	}
+	for _, r := range act {
+		if r.Year > 0 {
+			peers[key(r)] = append(peers[key(r)], r.Price)
+		}
+	}
+	meds := map[string]float64{}
+	for k, ps := range peers {
+		if len(ps) >= 3 {
+			meds[k] = median(ps)
+		}
+	}
+	type grouping struct {
+		id     string
+		labels []string
+		of     func(r *MarketRec) int // group index, −1 = not known
+	}
+	groupings := []grouping{
+		{"owners", []string{"1 owner", "2", "3", "4", "5 or more"}, func(r *MarketRec) int {
+			if r.Owners <= 0 {
+				return -1
+			}
+			return min(r.Owners, 5) - 1
+		}},
+		{"service", []string{"Service documented", "Not stated"}, func(r *MarketRec) int {
+			if r.Service != "" {
+				return 0
+			}
+			return 1
+		}},
+		{"condrep", []string{"With condition report", "Without"}, func(r *MarketRec) int {
+			if r.DetDay == 0 {
+				return -1 // ad page not read: unknown
+			}
+			if r.CondRep {
+				return 0
+			}
+			return 1
+		}},
+		{"eu", []string{"Overdue", "Due within 3 months", "In 3–12 months", "In over a year"}, func(r *MarketRec) int {
+			if r.EUNext == 0 {
+				return -1
+			}
+			switch d := r.EUNext - today; {
+			case d < 0:
+				return 0
+			case d < 91:
+				return 1
+			case d < 365:
+				return 2
+			default:
+				return 3
+			}
+		}},
+		{"import", []string{"Norwegian from new", "Imported used"}, func(r *MarketRec) int {
+			fr := r.FirstRegNO
+			if fr == 0 {
+				fr = r.FirstReg
+			}
+			if fr == 0 || r.Year == 0 {
+				return -1
+			}
+			if dayTime(fr).Year()-r.Year >= 2 {
+				return 1
+			}
+			return 0
+		}},
+		{"ownedfor", []string{"Under 1 year", "1–2 years", "2–4 years", "4–7 years", "7 years or more"}, func(r *MarketRec) int {
+			if r.OwnerSince == 0 || r.OwnerSince > today {
+				return -1
+			}
+			y := float64(today-r.OwnerSince) / 365.25
+			switch {
+			case y < 1:
+				return 0
+			case y < 2:
+				return 1
+			case y < 4:
+				return 2
+			case y < 7:
+				return 3
+			}
+			return 4
+		}},
+	}
+	out := map[string]*CareStat{}
+	for _, g := range groupings {
+		rels := make([][]float64, len(g.labels))
+		for _, r := range act {
+			m := meds[key(r)]
+			if m == 0 {
+				continue
+			}
+			if i := g.of(r); i >= 0 {
+				rels[i] = append(rels[i], (r.Price/m-1)*100)
+			}
+		}
+		cs := &CareStat{Labels: g.labels, Rel: make([]float64, len(g.labels)), N: make([]int, len(g.labels))}
+		groups := 0
+		for i, rs := range rels {
+			cs.N[i] = len(rs)
+			cs.Rel[i] = math.NaN()
+			if len(rs) >= 3 {
+				cs.Rel[i] = median(rs)
+				groups++
+			}
+		}
+		if groups >= 2 { // a comparison needs two groups
+			out[g.id] = cs
+		}
+	}
+	return out
+}

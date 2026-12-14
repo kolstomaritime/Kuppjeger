@@ -252,6 +252,47 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 		}
 		ds.Heat = v0.Heat
 		ds.Series = []dsSeries{{ss[0].Label, col(0, t.Accent), nil}}
+	case "owners", "service", "condrep", "eu", "import", "ownedfor":
+		titles := map[string][2]string{
+			"owners":   {"Price by number of owners", "% above / below similar (same model and year)"},
+			"service":  {"Service documented", "% above / below similar · cars only"},
+			"condrep":  {"Condition report", "% above / below similar"},
+			"eu":       {"Next EU-kontroll", "% above / below similar"},
+			"import":   {"Imported or Norwegian from new", "% above / below similar"},
+			"ownedfor": {"How long the seller has owned it", "% above / below similar"},
+		}
+		ds.Title, ds.Note = titles[id][0], titles[id][1]
+		ds.Fmt = func(f float64) string { return fmt.Sprintf("%+.0f%%", f) }
+		ds.Forms, ds.Empty = []string{fBars, fTable, fLine}, "Not enough data yet – it comes with ad pages and register lookups."
+		var cs0 *CareStat
+		for i := range ss {
+			if c := ss[i].V.Care[id]; c != nil {
+				cs0 = c
+				break
+			}
+		}
+		if cs0 == nil {
+			break
+		}
+		for j, l := range cs0.Labels {
+			n := 0
+			for i := range ss {
+				if c := ss[i].V.Care[id]; c != nil {
+					n += c.N[j]
+				}
+			}
+			ds.Labels = append(ds.Labels, fmt.Sprintf("%s (%d)", l, n))
+		}
+		for i := range ss {
+			vals := make([]float64, len(cs0.Labels))
+			for j := range vals {
+				vals[j] = nan
+			}
+			if c := ss[i].V.Care[id]; c != nil {
+				copy(vals, c.Rel)
+			}
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals})
+		}
 	case "km":
 		ds.Title, ds.Note, ds.Forms = "Price and kilometres", "each dot is a listing for sale", []string{fDots}
 		ds.Empty = "Not enough listings with km yet."
@@ -390,6 +431,19 @@ func insight(id string, ss []seriesView) string {
 				p := append([]float64(nil), v.Prices...)
 				sort.Float64s(p)
 				parts = append(parts, fmt.Sprintf("%shalf ask %s–%s", name, shortKr(quantile(p, 0.25)), shortKr(quantile(p, 0.75))))
+			}
+		case "owners", "service", "condrep", "eu", "import", "ownedfor":
+			if c := v.Care[id]; c != nil {
+				var bits []string
+				for j, l := range c.Labels {
+					if !math.IsNaN(c.Rel[j]) {
+						bits = append(bits, fmt.Sprintf("%s %+.0f%%", strings.ToLower(l[:1])+l[1:], c.Rel[j]))
+					}
+				}
+				if len(bits) > 3 {
+					bits = []string{bits[0], bits[len(bits)-1]}
+				}
+				parts = append(parts, name+strings.Join(bits, ", "))
 			}
 		case "mix":
 			if tot := v.Mix[0] + v.Mix[1] + v.Mix[2]; tot > 0 {
@@ -739,11 +793,22 @@ func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	lo, hi, _ := rawRange(ds)
 	ax := d.axis(lo, hi, true)
+	if lo < 0 { // values below zero (e.g. % below similar): bars grow up and down from zero
+		m := math.Max(math.Abs(lo), math.Abs(hi)) * 1.15
+		ax = yAxis{lo: -m, hi: m}
+		if hi <= 0 {
+			ax.hi = m * 0.25
+		}
+	}
 	n := max(1, len(ds.Labels))
 	if len(ds.Labels) == 0 { // series without labels (shouldn't happen)
 		n = len(ds.Series[0].Vals)
 	}
 	d.gridAxis(x, y, w, h, ax, ds.Fmt)
+	if ax.lo < 0 {
+		zy := ax.yOf(0, y, h)
+		fillRect(d.hdc, RECT{int32(x), int32(zy), int32(x + w), int32(zy + max(1, d.px(1)))}, d.t.Muted)
+	}
 	d.xLabels(ds, x, y, w, h)
 	d.slotHovers(ds, x, y, w, h, true)
 	k := len(ds.Series)
@@ -754,7 +819,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	numW := 0
 	for _, s := range ds.Series {
 		for _, v := range s.Vals {
-			if !math.IsNaN(v) && v > 0 {
+			if !math.IsNaN(v) && v != 0 {
 				numW = max(numW, d.a.textW(ds.Fmt(v), d.a.font))
 			}
 		}
@@ -762,14 +827,25 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	showNums := !ds.Time && float64(numW+d.px(2)) <= bw+float64(d.px(6))
 	for si, s := range ds.Series {
 		for i, v := range s.Vals {
-			if math.IsNaN(v) || v <= 0 || i >= n {
+			if math.IsNaN(v) || v == 0 || i >= n || v < 0 && ax.lo >= 0 {
 				continue
 			}
-			bh := y + h - ax.yOf(v, y, h)
+			base := y + h
+			if ax.lo < 0 {
+				base = ax.yOf(0, y, h)
+			}
+			top := ax.yOf(v, y, h)
 			bx := x + int(float64(i)*slotW+slotW*0.1+float64(si)*bw)
-			d.p.rect(bx, y+h-bh, max(1, int(bw)-1), bh, s.Color, 230)
-			if showNums {
-				d.later(ds.Fmt(v), bx-d.px(20), y+h-bh-d.px(18), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
+			if v > 0 {
+				d.p.rect(bx, top, max(1, int(bw)-1), base-top, s.Color, 230)
+				if showNums {
+					d.later(ds.Fmt(v), bx-d.px(20), top-d.px(18), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
+				}
+			} else {
+				d.p.rect(bx, base, max(1, int(bw)-1), top-base, s.Color, 170)
+				if showNums {
+					d.later(ds.Fmt(v), bx-d.px(20), top+d.px(1), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
+				}
 			}
 		}
 	}
