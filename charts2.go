@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 	"unsafe"
 )
@@ -132,9 +133,8 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 		}
 	}
 	numOrder := func(a, b string) bool {
-		var x, y int
-		fmt.Sscan(strings.TrimPrefix(a, "'"), &x)
-		fmt.Sscan(strings.TrimPrefix(b, "'"), &y)
+		x, _ := strconv.Atoi(strings.TrimPrefix(a, "'"))
+		y, _ := strconv.Atoi(strings.TrimPrefix(b, "'"))
 		return x < y
 	}
 	switch id {
@@ -173,6 +173,9 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 	case "year":
 		ds.Title, ds.Note, ds.Money, ds.Fmt = "Median price by model year", "for sale, 3 or more per year", true, shortKr
 		ds.Forms, ds.Empty = []string{fBars, fLine, fTable}, "No model years in this data."
+		if !one {
+			ds.Forms = []string{fLine, fBars, fTable}
+		}
 		union(func(v *SweepView) map[string]float64 {
 			m := map[string]float64{}
 			for _, y := range v.ByYear {
@@ -293,8 +296,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 }
 
 func yearOf(l string) int {
-	var y int
-	fmt.Sscan(strings.TrimPrefix(l, "'"), &y)
+	y, _ := strconv.Atoi(strings.TrimPrefix(l, "'")) // not Sscan: it reads "08" as octal
 	if y < 50 {
 		return 2000 + y
 	}
