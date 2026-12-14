@@ -1,138 +1,128 @@
 [
   {
-    "ad_id": 482082787,
+    "ad_id": 482900814,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482082787",
-    "chassis_number": "ZAPM8620000003568",
+    "canonical_url": "https://www.finn.no/mobility/item/482900814",
     "coordinates": {
-      "accuracy": 5,
-      "lat": 59.463,
-      "lon": 10.6937
+      "accuracy": 8,
+      "lat": 61.57494,
+      "lon": 9.73138
     },
-    "dealer_segment": "Privat",
+    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Piaggio MP3 300 LT",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "Piaggio MP3 300 LT",
-    "id": "482082787",
+    "facade_title": "Andre DKW R.T175",
+    "flags": [],
+    "heading": "Andre DKW R.T175",
+    "id": "482900814",
     "image": {
       "aspect_ratio": 1.3333333333333333,
-      "height": 3000,
-      "path": "item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
-      "url": "https://images.finncdn.no/dynamic/default/item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
-      "width": 4000
+      "height": 900,
+      "path": "item/482900814/053e3663-76b3-4710-90a9-322374e06738",
+      "url": "https://images.finncdn.no/dynamic/default/item/482900814/053e3663-76b3-4710-90a9-322374e06738",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
-      "https://images.finncdn.no/dynamic/default/item/482082787/1d059913-b629-4581-a955-b5147687971e",
-      "https://images.finncdn.no/dynamic/default/item/482082787/7a0bedeb-140f-4305-82b1-ebfd48b2dad8",
-      "https://images.finncdn.no/dynamic/default/item/482082787/aa57c06f-96e5-4cb0-b8db-51cf5795b265"
+      "https://images.finncdn.no/dynamic/default/item/482900814/053e3663-76b3-4710-90a9-322374e06738",
+      "https://images.finncdn.no/dynamic/default/item/482900814/e1a85454-82e4-41eb-a1d8-fe476fdf3bb0",
+      "https://images.finncdn.no/dynamic/default/item/482900814/37412edd-cc99-46ec-8ce4-4b7db2df6a4f",
+      "https://images.finncdn.no/dynamic/default/item/482900814/90912b7e-bd7e-46cf-a63b-72a0c10de282",
+      "https://images.finncdn.no/dynamic/default/item/482900814/55d33098-c470-43ea-8271-ff07cd17540c",
+      "https://images.finncdn.no/dynamic/default/item/482900814/001206ed-ea83-48bf-86e3-881f823d33d2",
+      "https://images.finncdn.no/dynamic/default/item/482900814/2e1ade76-37e4-4d35-8fd8-d7741ff8c9c0"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Moss",
+    "labels": [],
+    "location": "Vinstra",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Piaggio",
-    "mileage": 20000,
+    "make": "Andre",
+    "mileage": 1000,
     "mileage_unit": "KILOMETER",
-    "model": "MP3 300 LT",
-    "org_id": "1731200147",
+    "model": "DKW R.T175",
+    "org_id": "376400426",
+    "organisation_name": "Auksjonen",
     "price": {
-      "amount": 49645,
+      "amount": 99,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "TE4796",
+    "regno": "E-72087",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797277922000,
+    "timestamp": 1797280993000,
     "type": "motor",
-    "volume": 278,
-    "year": 2015
+    "year": 1959
   },
   {
-    "ad_id": 476307667,
+    "ad_id": 482779056,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/476307667",
-    "chassis_number": "JS1AJ111200104164",
+    "canonical_url": "https://www.finn.no/mobility/item/482779056",
+    "chassis_number": "SMTTRC82D8SCA1594",
     "coordinates": {
       "accuracy": 5,
-      "lat": 58.4216,
-      "lon": 6.02822
+      "lat": 58.0961,
+      "lon": 7.52221
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Suzuki GSX 600 F",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
+    "facade_title": "Triumph Tiger 900 GT Pro",
+    "flags": [],
     "fuel": "Bensin",
-    "heading": "Suzuki GSX 600 F",
-    "id": "476307667",
+    "heading": "Triumph Tiger 900 GT Pro",
+    "id": "482779056",
     "image": {
       "aspect_ratio": 1.3333333333333333,
-      "height": 3000,
-      "path": "item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
-      "url": "https://images.finncdn.no/dynamic/default/item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
-      "width": 4000
+      "height": 4284,
+      "path": "item/482779056/4c1bd17e-9d20-4ffe-9e77-33bc358a0e3b",
+      "url": "https://images.finncdn.no/dynamic/default/item/482779056/4c1bd17e-9d20-4ffe-9e77-33bc358a0e3b",
+      "width": 5712
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
-      "https://images.finncdn.no/dynamic/default/item/476307667/59bf257f-503d-4486-86d7-7d18e53e2502",
-      "https://images.finncdn.no/dynamic/default/item/476307667/9e636a72-63f1-4aea-8d1c-75de6019d83e",
-      "https://images.finncdn.no/dynamic/default/item/476307667/289e2e2a-be02-4869-a7c1-140b5d7cb0c8",
-      "https://images.finncdn.no/dynamic/default/item/476307667/e86afe3d-6995-414a-8c35-659b6c26ecdd",
-      "https://images.finncdn.no/dynamic/default/item/476307667/3f339de5-61d3-4275-847a-ecb1a260d382",
-      "https://images.finncdn.no/dynamic/default/item/476307667/2148a885-698b-45d9-8293-3da55da7bf5f",
-      "https://images.finncdn.no/dynamic/default/item/476307667/cb5d0104-7565-4fa2-ac87-0e11169c0e03"
+      "https://images.finncdn.no/dynamic/default/item/482779056/4c1bd17e-9d20-4ffe-9e77-33bc358a0e3b",
+      "https://images.finncdn.no/dynamic/default/item/482779056/59ac9106-57c4-4b56-9796-31109b670410",
+      "https://images.finncdn.no/dynamic/default/item/482779056/b5755880-7d5c-4f74-beed-e9b17debafb1",
+      "https://images.finncdn.no/dynamic/default/item/482779056/29c2fabc-4c9b-4b7e-8022-4b0431c43a78",
+      "https://images.finncdn.no/dynamic/default/item/482779056/97961331-0acd-453a-b2b0-dec7475ebcf1",
+      "https://images.finncdn.no/dynamic/default/item/482779056/30e6682a-17d5-4dd4-8c50-65ea06be26cf",
+      "https://images.finncdn.no/dynamic/default/item/482779056/31b48278-a21c-4d4d-9628-5b7ff90172eb",
+      "https://images.finncdn.no/dynamic/default/item/482779056/88b76da6-f2ff-484b-8ba8-34a5bc8030f0",
+      "https://images.finncdn.no/dynamic/default/item/482779056/9ee3d9b0-cc1c-43f5-a3bd-b6d3fbb30ac3",
+      "https://images.finncdn.no/dynamic/default/item/482779056/30dda716-ce38-46b2-9b9c-4950e1e4f256",
+      "https://images.finncdn.no/dynamic/default/item/482779056/1066a395-57b1-4c05-93f7-452595f47a64",
+      "https://images.finncdn.no/dynamic/default/item/482779056/d1798388-58bc-42ce-ba11-cf182d7e617d",
+      "https://images.finncdn.no/dynamic/default/item/482779056/e98792a8-7196-4e34-afa1-f991694240b0",
+      "https://images.finncdn.no/dynamic/default/item/482779056/f2d74e40-9b69-4a6a-baf3-67e21ed3818b",
+      "https://images.finncdn.no/dynamic/default/item/482779056/35bab851-58c8-45cd-a572-c90ecbf6d541",
+      "https://images.finncdn.no/dynamic/default/item/482779056/23ab08f7-fa36-4e41-8855-0c15f512e198",
+      "https://images.finncdn.no/dynamic/default/item/482779056/af72481c-200e-4efd-ab0b-af27cb4195c2",
+      "https://images.finncdn.no/dynamic/default/item/482779056/cae1180a-2a49-4543-9e4d-6c9df5ec0fd1",
+      "https://images.finncdn.no/dynamic/default/item/482779056/935be9ac-8306-4915-acba-ed52895f7cbf",
+      "https://images.finncdn.no/dynamic/default/item/482779056/0abf57fd-673c-4ecd-bf65-8e4adae4ad90",
+      "https://images.finncdn.no/dynamic/default/item/482779056/89f50a21-6443-4ff6-b638-3cb5402330e4",
+      "https://images.finncdn.no/dynamic/default/item/482779056/9a390502-6832-41c5-8954-beeef27a9d2e",
+      "https://images.finncdn.no/dynamic/default/item/482779056/af21f73f-24ff-4d66-9991-b0d1e985d0fb"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Egersund",
+    "labels": [],
+    "location": "Holum",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 29000,
+    "make": "Triumph",
+    "mileage": 15000,
     "mileage_unit": "KILOMETER",
-    "model": "GSX 600 F",
-    "org_id": "229052604",
+    "model": "Tiger 900 GT Pro",
+    "org_id": "148617531",
     "price": {
-      "amount": 25645,
+      "amount": 165645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "RR3292",
+    "regno": "Ud4726",
     "sales_form": 1,
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797275276000,
+    "timestamp": 1797279573000,
     "type": "motor",
-    "volume": 600,
-    "year": 2001
+    "volume": 888,
+    "warranty_duration": 36,
+    "year": 2024
   }
 ]

@@ -1,5 +1,69 @@
 [
   {
+    "ad_id": 482511317,
+    "ad_type": 120,
+    "boat_class": "Yrkesbåt/Sjark/Skøyte",
+    "canonical_url": "https://www.finn.no/mobility/item/482511317",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.09491,
+      "lon": 5.22702
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "flags": [],
+    "heading": "Tobias Admiral 25",
+    "id": "482511317",
+    "image": {
+      "aspect_ratio": 1.7419354838709677,
+      "height": 620,
+      "path": "item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
+      "url": "https://images.finncdn.no/dynamic/default/item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
+      "width": 1080
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
+      "https://images.finncdn.no/dynamic/default/item/482511317/f5fbf57e-1b99-4803-aec0-92ee126dd2b2",
+      "https://images.finncdn.no/dynamic/default/item/482511317/2f17f81c-2281-4c77-ae47-82a69ca8b649",
+      "https://images.finncdn.no/dynamic/default/item/482511317/0002aac6-2085-4851-b1ba-50b39f709df6",
+      "https://images.finncdn.no/dynamic/default/item/482511317/4534b04a-caad-4852-9588-ce589428775d",
+      "https://images.finncdn.no/dynamic/default/item/482511317/1dd2b004-d418-4d91-830b-abffe9e0018f",
+      "https://images.finncdn.no/dynamic/default/item/482511317/5862c2ca-5a2b-4763-b93e-e70055ef135f",
+      "https://images.finncdn.no/dynamic/default/item/482511317/f3c6adb0-2a70-4dc8-ac82-b897d68c02d1",
+      "https://images.finncdn.no/dynamic/default/item/482511317/7f75b660-e848-44e3-8c53-33279d46b338",
+      "https://images.finncdn.no/dynamic/default/item/482511317/712c3f3c-1d96-41c9-ab05-e35c1d625ca1",
+      "https://images.finncdn.no/dynamic/default/item/482511317/d73d804b-d55b-4e15-988f-3651c28019b0",
+      "https://images.finncdn.no/dynamic/default/item/482511317/420df785-f005-4e36-b638-bed385c16173",
+      "https://images.finncdn.no/dynamic/default/item/482511317/01773a30-dcc2-4fbf-a5bd-f8c0458dfb9d",
+      "https://images.finncdn.no/dynamic/default/item/482511317/f263e702-c5c7-45bc-bb7f-7848618bc9aa",
+      "https://images.finncdn.no/dynamic/default/item/482511317/1342e4ed-6073-4781-b9c3-555c8206cba1",
+      "https://images.finncdn.no/dynamic/default/item/482511317/a56bc1bb-391b-4940-bc2d-d1aa52a99627",
+      "https://images.finncdn.no/dynamic/default/item/482511317/3b0905fa-f830-4fdb-b8ae-9e55b67168ff",
+      "https://images.finncdn.no/dynamic/default/item/482511317/da388836-5033-43e6-844f-942d0a62a2d4",
+      "https://images.finncdn.no/dynamic/default/item/482511317/707a6d1a-a143-4297-9a87-e2c8c84c469d",
+      "https://images.finncdn.no/dynamic/default/item/482511317/eb9b24ad-41a5-4727-8afa-3eb4a3ebdf92",
+      "https://images.finncdn.no/dynamic/default/item/482511317/73f18478-d681-43aa-ac00-864958df79b1"
+    ],
+    "labels": [],
+    "length": 25,
+    "location": "Storebø",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Tobias",
+    "max_speed": 25,
+    "motor_fuel": "Diesel",
+    "motor_size": 370,
+    "motor_type": "Innenbords",
+    "price": {
+      "amount": 1500000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797282042000,
+    "type": "boat",
+    "width": 280,
+    "year": 2018
+  },
+  {
     "ad_id": 482894844,
     "ad_type": 120,
     "boat_class": "Skjærgårdsjeep/Landstedsbåt",
@@ -48,49 +112,5 @@
     "type": "boat",
     "width": 0,
     "year": 1995
-  },
-  {
-    "ad_id": 482895414,
-    "ad_type": 121,
-    "boat_class": "Cabincruiser",
-    "canonical_url": "https://www.finn.no/mobility/item/482895414",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 62.42378,
-      "lon": 6.28024
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "flags": [],
-    "heading": "Sting PRO 725 Cabin Mercury R150XL  DS 2025",
-    "id": "482895414",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 2160,
-      "path": "item/482895414/2f100a3c-e430-452b-bb8b-0bb78b6f45b2",
-      "url": "https://images.finncdn.no/dynamic/default/item/482895414/2f100a3c-e430-452b-bb8b-0bb78b6f45b2",
-      "width": 2880
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482895414/2f100a3c-e430-452b-bb8b-0bb78b6f45b2"
-    ],
-    "labels": [],
-    "length": 24,
-    "location": "Mauseidvåg",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Sting",
-    "motor_fuel": "Bensin",
-    "motor_size": 150,
-    "motor_type": "Utenbords",
-    "organisation_name": "Mauseidvåg Bil og Båt AS",
-    "price": {
-      "amount": 849999,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797275829000,
-    "type": "boat",
-    "width": 255,
-    "year": 2025
   }
 ]
