@@ -1,128 +1,136 @@
 [
   {
-    "ad_id": 482882814,
+    "ad_id": 482888252,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482882814",
-    "chassis_number": "VBKTS6409PM871968",
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482888252",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.2551,
-      "lon": 5.10162
+      "lat": 59.27027,
+      "lon": 11.15036
     },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "KTM 890 SMT",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "KTM 890 SMT",
-    "id": "482882814",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 4000,
-      "path": "item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
-      "url": "https://images.finncdn.no/dynamic/default/item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
-      "width": 3000
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
-      "https://images.finncdn.no/dynamic/default/item/482882814/998d0a5a-2fd1-426f-b224-e9495b3597f0",
-      "https://images.finncdn.no/dynamic/default/item/482882814/3ddc7346-22f5-42ca-9ab7-48d267156a2d",
-      "https://images.finncdn.no/dynamic/default/item/482882814/2019b0e4-5add-457a-9af4-c32d3c4cdaa4",
-      "https://images.finncdn.no/dynamic/default/item/482882814/727a66f4-e1cc-47dd-80e2-7ed210814865",
-      "https://images.finncdn.no/dynamic/default/item/482882814/52524cec-1c8a-446f-979c-09f4465bd9cd",
-      "https://images.finncdn.no/dynamic/default/item/482882814/646bead7-52cd-4797-9589-79ff611a80ee",
-      "https://images.finncdn.no/dynamic/default/item/482882814/e21213df-89b1-4d68-9b83-7ac4f8532b91",
-      "https://images.finncdn.no/dynamic/default/item/482882814/0a3fec47-a7cf-47db-b22d-f21f0e9b75fa",
-      "https://images.finncdn.no/dynamic/default/item/482882814/c919b5c8-db3a-4a80-86df-977387f3a3df",
-      "https://images.finncdn.no/dynamic/default/item/482882814/3d3937d8-9ae2-47f6-9234-4cc6b02fca9b",
-      "https://images.finncdn.no/dynamic/default/item/482882814/343097e8-8675-43f1-a3ac-7cc2194102bd",
-      "https://images.finncdn.no/dynamic/default/item/482882814/2297dc07-1f4e-4e3a-857a-6e114b776fd5",
-      "https://images.finncdn.no/dynamic/default/item/482882814/21e31d9e-58af-454c-9dcd-25dd1a503468",
-      "https://images.finncdn.no/dynamic/default/item/482882814/52bf92c1-3afc-4719-80e1-f948c6d5fbf9"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Skogsvåg",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "KTM",
-    "mileage": 8000,
-    "mileage_unit": "KILOMETER",
-    "model": "890 SMT",
-    "org_id": "1317067418",
-    "price": {
-      "amount": 156545,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "UL2977",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797264814000,
-    "type": "motor",
-    "volume": 889,
-    "warranty_duration": 24,
-    "year": 2025
-  },
-  {
-    "ad_id": 482884098,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482884098",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 59.17372,
-      "lon": 9.60139
-    },
+    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Andre Arctic Leopard XE Pro R L3e | Elektrisk lett MC | 26.5",
+    "facade_title": "CFMOTO 1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
     "flags": [],
-    "fuel": "El",
-    "heading": "Andre Arctic Leopard XE Pro R L3e | Elektrisk lett MC | 26.5",
-    "id": "482884098",
+    "fuel": "Bensin",
+    "heading": "CFMOTO 1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
+    "id": "482888252",
     "image": {
       "aspect_ratio": 1,
-      "height": 1142,
-      "path": "item/482884098/857917aa-20a0-413b-b1fe-4d0558f1d797",
-      "url": "https://images.finncdn.no/dynamic/default/item/482884098/857917aa-20a0-413b-b1fe-4d0558f1d797",
-      "width": 1142
+      "height": -1,
+      "path": "item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
+      "url": "https://images.finncdn.no/dynamic/default/item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482884098/857917aa-20a0-413b-b1fe-4d0558f1d797",
-      "https://images.finncdn.no/dynamic/default/item/482884098/ce39007d-f38e-48f8-ab4e-47f9d723643d"
+      "https://images.finncdn.no/dynamic/default/item/482888252/a8f531e5-2ab7-4f80-a963-11ec7ee3f43f",
+      "https://images.finncdn.no/dynamic/default/item/482888252/e8275eb3-e8c2-4377-b949-db41edcf2ea4",
+      "https://images.finncdn.no/dynamic/default/item/482888252/773bc4c4-ab32-45fb-a2fe-c3aa672f5269",
+      "https://images.finncdn.no/dynamic/default/item/482888252/41c42f66-2cc5-4cb6-acd7-5cc5ad215a5a",
+      "https://images.finncdn.no/dynamic/default/item/482888252/0ff8f008-0c4e-4aab-bb18-90c014d14d49",
+      "https://images.finncdn.no/dynamic/default/item/482888252/c3a91d1e-8319-4b50-8ab6-d1affc8d9118",
+      "https://images.finncdn.no/dynamic/default/item/482888252/dc9360c1-6df2-4217-b49b-0a2f8fcde56c",
+      "https://images.finncdn.no/dynamic/default/item/482888252/78b24fac-a2d0-4729-abea-773240a20cf2",
+      "https://images.finncdn.no/dynamic/default/item/482888252/9cf2f52c-8191-4a9f-a8fe-a9d38ef775c3"
     ],
     "labels": [],
-    "location": "Skien",
+    "location": "Borgenhaugen",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Andre",
+    "make": "CFMOTO",
     "mileage_unit": "KILOMETER",
-    "model": "Arctic Leopard XE Pro R L3e | Elektrisk lett MC | 26.5",
-    "org_id": "1749152008",
-    "organisation_name": "Skien Motorsenter er Importør og Forhandler av el-mopeder og MC. Stort utvalg i butikk, sterke merker, finansiering og levering i hele Norge.",
+    "model": "1000 MTX // Nye farger for 2027- Forhåndsbestill din i dag! //",
+    "org_id": "1025650339",
+    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
     "price": {
-      "amount": 74900,
+      "amount": 179990,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797264394000,
+    "timestamp": 1797268863000,
     "type": "motor",
-    "warranty_duration": 24,
+    "volume": 946,
     "year": 2027
+  },
+  {
+    "ad_id": 478635093,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/478635093",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.27027,
+      "lon": 11.15036
+    },
+    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
+    "id": "478635093",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
+      "url": "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
+      "https://images.finncdn.no/dynamic/default/item/478635093/e6ff1541-7a63-4d20-9dbd-891ab071d77e",
+      "https://images.finncdn.no/dynamic/default/item/478635093/0cf63667-3387-4d15-877c-d894a3055e39",
+      "https://images.finncdn.no/dynamic/default/item/478635093/433c1372-8dd9-43af-9d0b-3749b4fb9b48",
+      "https://images.finncdn.no/dynamic/default/item/478635093/56b14c13-5f69-43d9-b41b-0c4937852f0f",
+      "https://images.finncdn.no/dynamic/default/item/478635093/d084a674-8847-459e-b713-7cc3f03111e1",
+      "https://images.finncdn.no/dynamic/default/item/478635093/9285cbcc-dca3-4da1-bd8c-21181d7afdcd",
+      "https://images.finncdn.no/dynamic/default/item/478635093/4f01811f-7303-440a-9dc0-6089786ffef1",
+      "https://images.finncdn.no/dynamic/default/item/478635093/d74a80ff-6a48-4c98-a1b5-aa053304240c",
+      "https://images.finncdn.no/dynamic/default/item/478635093/8e611c8c-6270-453f-a848-9ef5468b700f",
+      "https://images.finncdn.no/dynamic/default/item/478635093/cce552b9-39d1-4888-970a-181b08cd1c3e",
+      "https://images.finncdn.no/dynamic/default/item/478635093/321c9384-81c1-44be-89d3-69ce67fd3cc7",
+      "https://images.finncdn.no/dynamic/default/item/478635093/d17ffbf1-aa59-450c-b7f7-a778f2a3cb1b",
+      "https://images.finncdn.no/dynamic/default/item/478635093/7ce26692-218c-40dd-86f2-2e702b8f37b1",
+      "https://images.finncdn.no/dynamic/default/item/478635093/65f1ea30-6805-41da-83e1-1ef1a44f22e9",
+      "https://images.finncdn.no/dynamic/default/item/478635093/ce783484-49e2-420b-83c1-80408a3c83fd",
+      "https://images.finncdn.no/dynamic/default/item/478635093/d259b015-a5cd-4a9e-9142-28537410d51c",
+      "https://images.finncdn.no/dynamic/default/item/478635093/49046d65-1d22-49a1-a05c-e24a8ee20aee",
+      "https://images.finncdn.no/dynamic/default/item/478635093/5b797078-d46e-4968-9b66-6c791485ec0c",
+      "https://images.finncdn.no/dynamic/default/item/478635093/078b6df7-6d52-41fc-88ba-dee4e6faf256",
+      "https://images.finncdn.no/dynamic/default/item/478635093/63c098f1-bbfb-422a-8234-e8af7991fd30",
+      "https://images.finncdn.no/dynamic/default/item/478635093/d6d3a40e-d124-431e-98ba-831a5db6fb48"
+    ],
+    "labels": [],
+    "location": "Borgenhaugen",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Honda",
+    "mileage": 6000,
+    "mileage_unit": "KILOMETER",
+    "model": "CB1000GT - // Pent eksemplar av årets nyhet",
+    "org_id": "1025650339",
+    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
+    "price": {
+      "amount": 229990,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "YD9635",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797267993000,
+    "type": "motor",
+    "volume": 1000,
+    "warranty_duration": 56,
+    "year": 2026
   }
 ]
