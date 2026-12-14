@@ -1031,7 +1031,15 @@ func sliceColors(t *Theme, n int) []uint32 {
 
 func (d *drawCtx) pieForm(ds *dataset, x, y, w, h int) {
 	k := len(ds.Series)
-	legendH := d.px(20) * ((len(ds.Labels) + 2) / 3)
+	per := 3 // legend columns: fewer when the names are long
+	maxW := 0
+	for _, l := range ds.Labels {
+		maxW = max(maxW, d.a.textW(l, d.a.font))
+	}
+	for per > 2 && maxW+d.px(20) > w/per {
+		per--
+	}
+	legendH := d.px(20) * ((len(ds.Labels) + per - 1) / per)
 	nameH := 0
 	if k > 1 {
 		nameH = d.px(18)
@@ -1085,9 +1093,9 @@ func (d *drawCtx) pieForm(ds *dataset, x, y, w, h int) {
 	}
 	// legend: one colour per category
 	ly := y + 2*r + nameH + d.px(10)
-	lw := w / 3
+	lw := w / per
 	for i, l := range ds.Labels {
-		lx, lyy := x+(i%3)*lw, ly+(i/3)*d.px(20)
+		lx, lyy := x+(i%per)*lw, ly+(i/per)*d.px(20)
 		fillRect(d.hdc, RECT{int32(lx), int32(lyy + d.px(5)), int32(lx + d.px(10)), int32(lyy + d.px(15))}, cols[i])
 		d.later(l, lx+d.px(14), lyy, lw-d.px(16), d.px(20), d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
 		if ds.Click != nil {

@@ -244,7 +244,7 @@ func seedKDB(k *KDB) {
 					}
 				}
 				// what the register check would have reached so far
-				if (sh.Market == "car" || sh.Market == "mc") && r.Sale != "new" && r.VVDay == 0 {
+				if (sh.Market == "car" || sh.Market == "mc") && r.Sale != "new" && r.VVDay == 0 && day == 0 { // sample ids change model from day to day
 					today := dayNum(now)
 					switch m := i % 10; {
 					case m < 6:
