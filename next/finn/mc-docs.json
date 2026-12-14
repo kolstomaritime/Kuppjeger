@@ -1,0 +1,132 @@
+[
+  {
+    "ad_id": 482883536,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482883536",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.9425,
+      "lon": 10.8996
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "QJ Motor COV 125 Supermoto *Ny farge 2027*",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "QJ Motor COV 125 Supermoto *Ny farge 2027*",
+    "id": "482883536",
+    "image": {
+      "aspect_ratio": 1.5,
+      "height": 800,
+      "path": "item/482883536/d40e8a90-381b-49a8-acd3-da1f7185878c",
+      "url": "https://images.finncdn.no/dynamic/default/item/482883536/d40e8a90-381b-49a8-acd3-da1f7185878c",
+      "width": 1200
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482883536/d40e8a90-381b-49a8-acd3-da1f7185878c",
+      "https://images.finncdn.no/dynamic/default/item/482883536/5c9175b3-f5ab-4d6d-8ce2-efc382c5c4d2",
+      "https://images.finncdn.no/dynamic/default/item/482883536/6e1989ba-3786-4839-868a-47cc974f11fe",
+      "https://images.finncdn.no/dynamic/default/item/482883536/53c4e3df-cf6b-4037-a73a-d9043e5b1aec",
+      "https://images.finncdn.no/dynamic/default/item/482883536/32e31cde-0a30-4e02-ac1b-61bcebd078ad",
+      "https://images.finncdn.no/dynamic/default/item/482883536/91474a81-3519-4d13-96f1-6fa3e7b64c3a",
+      "https://images.finncdn.no/dynamic/default/item/482883536/1ad8b823-54c4-4ecb-abdc-e8634588f297",
+      "https://images.finncdn.no/dynamic/default/item/482883536/3ef3d6af-7915-4d66-b2db-b67490098894",
+      "https://images.finncdn.no/dynamic/default/item/482883536/c3bfd539-8c7b-4c08-84a2-b8a12fa1829b",
+      "https://images.finncdn.no/dynamic/default/item/482883536/1bd812f1-2930-408f-be5a-1856903c186b",
+      "https://images.finncdn.no/dynamic/default/item/482883536/e2ea4db8-0539-483f-8ce4-cf43e6815ff8",
+      "https://images.finncdn.no/dynamic/default/item/482883536/e5a6d375-b7db-4712-a175-411ed48c1fd6",
+      "https://images.finncdn.no/dynamic/default/item/482883536/73fcabd2-7bd2-4f39-9e53-57fead70ae20",
+      "https://images.finncdn.no/dynamic/default/item/482883536/6b2d6166-bada-413a-8d84-a4c32a579bea",
+      "https://images.finncdn.no/dynamic/default/item/482883536/e8727ebe-1cf8-4807-867f-4894d676dba6",
+      "https://images.finncdn.no/dynamic/default/item/482883536/5c600050-18e7-4f97-8d82-0bdbfbef62ff",
+      "https://images.finncdn.no/dynamic/default/item/482883536/fa3784eb-8453-4e8b-bfed-62500b61ddae",
+      "https://images.finncdn.no/dynamic/default/item/482883536/cafb8f36-19a7-4623-ab6b-54409f903733",
+      "https://images.finncdn.no/dynamic/default/item/482883536/e43baab0-3737-4700-bdc8-9ae342d7b289",
+      "https://images.finncdn.no/dynamic/default/item/482883536/31d6b909-9274-48b6-aa3a-a03bd39df427",
+      "https://images.finncdn.no/dynamic/default/item/482883536/b68e2c47-fbf0-4caa-b86f-81e430126132"
+    ],
+    "labels": [],
+    "location": "Oslo",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "QJ Motor",
+    "mileage_unit": "KILOMETER",
+    "model": "COV 125 Supermoto *Ny farge 2027*",
+    "org_id": "1775110474",
+    "organisation_name": "Cross Centeret Snellingen AS",
+    "price": {
+      "amount": 42900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797263741000,
+    "type": "motor",
+    "volume": 125,
+    "warranty_duration": 60,
+    "year": 2027
+  },
+  {
+    "ad_id": 482883422,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482883422",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.27027,
+      "lon": 11.15036
+    },
+    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Honda CB 750 Hornet E-clutch // Nye farger for 2027 sesongen!",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Honda CB 750 Hornet E-clutch // Nye farger for 2027 sesongen!",
+    "id": "482883422",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/482883422/7b0f0d4f-074e-4bc9-8c74-4fab9aeb3576",
+      "url": "https://images.finncdn.no/dynamic/default/item/482883422/7b0f0d4f-074e-4bc9-8c74-4fab9aeb3576",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482883422/7b0f0d4f-074e-4bc9-8c74-4fab9aeb3576",
+      "https://images.finncdn.no/dynamic/default/item/482883422/4c035e79-65d9-4360-9c42-fc4540dbc5c4",
+      "https://images.finncdn.no/dynamic/default/item/482883422/a093962f-26b2-45e1-a2d6-008a893c7d64",
+      "https://images.finncdn.no/dynamic/default/item/482883422/fa8e91e6-f060-4a53-b7e0-dd44cddbb955",
+      "https://images.finncdn.no/dynamic/default/item/482883422/956fa9bb-8a49-41b0-a5dd-a983e4e1b0b5",
+      "https://images.finncdn.no/dynamic/default/item/482883422/8b630ff0-d9cd-422e-90f7-254685129b58",
+      "https://images.finncdn.no/dynamic/default/item/482883422/fd928293-e31e-4a64-a8ef-995ccafa327d",
+      "https://images.finncdn.no/dynamic/default/item/482883422/62a5e5b1-6e9a-4376-9741-15aa55c48c30",
+      "https://images.finncdn.no/dynamic/default/item/482883422/36237081-de12-4959-a779-6b666d9a4347",
+      "https://images.finncdn.no/dynamic/default/item/482883422/113c55f4-002e-463a-a537-f1bcc9a5658a",
+      "https://images.finncdn.no/dynamic/default/item/482883422/d3fc8124-f8dc-42c5-9d0b-8d0c3335c072",
+      "https://images.finncdn.no/dynamic/default/item/482883422/bfecae6e-7501-46bb-9e7c-9042c2e6c296",
+      "https://images.finncdn.no/dynamic/default/item/482883422/b9440ca9-e7d6-450f-83d6-ef1862fb6375"
+    ],
+    "labels": [],
+    "location": "Borgenhaugen",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Honda",
+    "mileage_unit": "KILOMETER",
+    "model": "CB 750 Hornet E-clutch // Nye farger for 2027 sesongen!",
+    "org_id": "1025650339",
+    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
+    "price": {
+      "amount": 144990,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797263625000,
+    "type": "motor",
+    "volume": 755,
+    "warranty_duration": 60,
+    "year": 2027
+  }
+]
