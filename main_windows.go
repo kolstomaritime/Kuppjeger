@@ -242,6 +242,10 @@ func runBuilder(background bool, afterUpdate string) {
 		}
 		if autostartEnabled() {
 			setAutostart(true) // the Kuppjeger add-on now starts with --kuppjeger
+			if compareVersions(afterUpdate, "1.5.0") < 0 {
+				// Kuppjeger installed this update and handed over: start it again as the add-on
+				exec.Command(currentExe(), "--kuppjeger", "--background").Start()
+			}
 		}
 		if !builderAutostartEnabled() && compareVersions(afterUpdate, "1.5.0") < 0 {
 			setBuilderAutostart(true) // Markedsloggen is the main program from 1.5.0
