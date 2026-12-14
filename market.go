@@ -549,11 +549,23 @@ func careStats(act []*MarketRec, ma *marketAnalysis, today int) map[string]*Care
 			peers[key(r)] = append(peers[key(r)], r.Price)
 		}
 	}
-	meds := map[string]float64{}
-	for k, ps := range peers {
-		if len(ps) >= 3 {
-			meds[k] = median(ps)
+	// the listing is compared with the OTHERS like it (leave itself out), so a
+	// small group does not pull every listing towards ±0
+	peerMedian := func(r *MarketRec) float64 {
+		ps := peers[key(r)]
+		if len(ps) < 4 {
+			return 0
 		}
+		others := make([]float64, 0, len(ps)-1)
+		skipped := false
+		for _, p := range ps {
+			if !skipped && p == r.Price {
+				skipped = true
+				continue
+			}
+			others = append(others, p)
+		}
+		return median(others)
 	}
 	type grouping struct {
 		id     string
@@ -628,11 +640,17 @@ func careStats(act []*MarketRec, ma *marketAnalysis, today int) map[string]*Care
 			return 4
 		}},
 	}
+	pm := make(map[*MarketRec]float64, len(act))
+	for _, r := range act {
+		if r.Year > 0 {
+			pm[r] = peerMedian(r)
+		}
+	}
 	out := map[string]*CareStat{}
 	for _, g := range groupings {
 		rels := make([][]float64, len(g.labels))
 		for _, r := range act {
-			m := meds[key(r)]
+			m := pm[r]
 			if m == 0 {
 				continue
 			}

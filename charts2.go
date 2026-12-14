@@ -69,6 +69,7 @@ type dataset struct {
 	Keys        []string                 // what clicking a label filters on (parallel to Labels)
 	Click       func(label int, row int) // set by the page: what a click on a bar/slice/cell does
 	Insight     string                   // a plain-text conclusion, shown under the title
+	Diverge     bool                     // values are ± around zero: bars go up and down, zero is a value
 }
 
 func countFmt(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
@@ -262,7 +263,13 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			"ownedfor": {"How long the seller has owned it", "% above / below similar"},
 		}
 		ds.Title, ds.Note = titles[id][0], titles[id][1]
-		ds.Fmt = func(f float64) string { return fmt.Sprintf("%+.0f%%", f) }
+		ds.Fmt = func(f float64) string {
+			if math.Abs(f) < 9.95 {
+				return strings.Replace(fmt.Sprintf("%+.1f%%", f), ".", ",", 1)
+			}
+			return fmt.Sprintf("%+.0f%%", f)
+		}
+		ds.Diverge = true
 		ds.Forms, ds.Empty = []string{fBars, fTable, fLine}, "Not enough data yet – it comes with ad pages and register lookups."
 		var cs0 *CareStat
 		for i := range ss {
@@ -437,7 +444,7 @@ func insight(id string, ss []seriesView) string {
 				var bits []string
 				for j, l := range c.Labels {
 					if !math.IsNaN(c.Rel[j]) {
-						bits = append(bits, fmt.Sprintf("%s %+.0f%%", strings.ToLower(l[:1])+l[1:], c.Rel[j]))
+						bits = append(bits, strings.ToLower(l[:1])+l[1:]+" "+strings.Replace(fmt.Sprintf("%+.1f%%", c.Rel[j]), ".", ",", 1))
 					}
 				}
 				if len(bits) > 3 {
@@ -484,7 +491,7 @@ func (ds *dataset) hasData() bool {
 	}
 	for _, s := range ds.Series {
 		for _, v := range s.Vals {
-			if !math.IsNaN(v) && v != 0 {
+			if !math.IsNaN(v) && (v != 0 || ds.Diverge) {
 				return true
 			}
 		}
@@ -793,12 +800,9 @@ func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	lo, hi, _ := rawRange(ds)
 	ax := d.axis(lo, hi, true)
-	if lo < 0 { // values below zero (e.g. % below similar): bars grow up and down from zero
-		m := math.Max(math.Abs(lo), math.Abs(hi)) * 1.15
+	if lo < 0 || ds.Diverge { // values around zero (e.g. % below similar): bars grow up and down from zero
+		m := math.Max(math.Max(math.Abs(lo), math.Abs(hi))*1.15, 2)
 		ax = yAxis{lo: -m, hi: m}
-		if hi <= 0 {
-			ax.hi = m * 0.25
-		}
 	}
 	n := max(1, len(ds.Labels))
 	if len(ds.Labels) == 0 { // series without labels (shouldn't happen)
@@ -819,7 +823,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	numW := 0
 	for _, s := range ds.Series {
 		for _, v := range s.Vals {
-			if !math.IsNaN(v) && v != 0 {
+			if !math.IsNaN(v) && (v != 0 || ds.Diverge) {
 				numW = max(numW, d.a.textW(ds.Fmt(v), d.a.font))
 			}
 		}
@@ -827,7 +831,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	showNums := !ds.Time && float64(numW+d.px(2)) <= bw+float64(d.px(6))
 	for si, s := range ds.Series {
 		for i, v := range s.Vals {
-			if math.IsNaN(v) || v == 0 || i >= n || v < 0 && ax.lo >= 0 {
+			if math.IsNaN(v) || v == 0 && !ds.Diverge || i >= n || v < 0 && ax.lo >= 0 {
 				continue
 			}
 			base := y + h
@@ -836,8 +840,8 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 			}
 			top := ax.yOf(v, y, h)
 			bx := x + int(float64(i)*slotW+slotW*0.1+float64(si)*bw)
-			if v > 0 {
-				d.p.rect(bx, top, max(1, int(bw)-1), base-top, s.Color, 230)
+			if v >= 0 {
+				d.p.rect(bx, top-1, max(1, int(bw)-1), max(2, base-top+1), s.Color, 230)
 				if showNums {
 					d.later(ds.Fmt(v), bx-d.px(20), top-d.px(18), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
 				}
