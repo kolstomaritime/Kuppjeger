@@ -3,6 +3,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"runtime"
 	"sync/atomic"
@@ -77,7 +78,13 @@ var (
 	hInstance  uintptr
 )
 
-func wndProc(h uintptr, msg uint32, w, l uintptr) uintptr {
+func wndProc(h uintptr, msg uint32, w, l uintptr) (ret uintptr) {
+	defer func() {
+		if r := recover(); r != nil {
+			reportPanic(fmt.Sprintf("window message 0x%X", msg), r)
+			ret = 0
+		}
+	}()
 	hd := handlers[h]
 	if hd == nil && creating != nil {
 		hd = creating
@@ -776,6 +783,9 @@ func (a *App) applyVisibility() {
 }
 
 func (a *App) showPage(p int) {
+	if p >= 0 && p < len(pageNames) {
+		trace("open tab %s", pageNames[p])
+	}
 	a.cur = p
 	a.applyVisibility()
 	a.layout()
@@ -892,6 +902,7 @@ func (a *App) eraseBackground(hdc uintptr) {
 // applyLook rebuilds fonts, colours and sizes after an appearance change.
 func (a *App) applyLook() {
 	look := a.look()
+	trace("appearance: theme=%s accent=%06X text=%d%% density=%s", look.Theme, look.Accent, look.TextSize, look.Density)
 	old := a.theme
 	a.theme = makeTheme(look)
 	curTheme = a.theme
@@ -972,6 +983,7 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		id := uint16(w & 0xffff)
 		code := uint16(w >> 16)
 		if fn := a.cmds[id]; fn != nil && (code == BN_CLICKED || code == CBN_SELCHANGE) {
+			trace("click %q", getText(l))
 			fn()
 			return 0, true
 		}
@@ -1028,7 +1040,7 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		pSetTextColor.Call(w, uintptr(a.theme.Text))
 		return a.theme.inputBrush, true
 	case WM_SETTINGCHANGE:
-		if l != 0 && utf16PtrToString((*uint16)(unsafe.Pointer(l))) == "ImmersiveColorSet" && a.look().Theme == "system" {
+		if l != 0 && boundedString(l, 32) == "ImmersiveColorSet" && a.look().Theme == "system" {
 			a.applyLook()
 		}
 	case WM_TIMER:
@@ -1184,4 +1196,17 @@ func (a *App) columnsMenu(lv *ListView) {
 	a.st.Save()
 	a.st.mu.Unlock()
 	a.styleList(lv)
+}
+
+// boundedString reads at most n UTF-16 characters from p.
+func boundedString(p uintptr, n int) string {
+	var s []uint16
+	for i := 0; i < n; i++ {
+		c := *(*uint16)(unsafe.Pointer(p + uintptr(2*i)))
+		if c == 0 {
+			break
+		}
+		s = append(s, c)
+	}
+	return syscall.UTF16ToString(s)
 }

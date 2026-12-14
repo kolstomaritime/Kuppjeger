@@ -47,9 +47,9 @@ func (e *Engine) CheckUpdatesNow() {
 }
 
 func (e *Engine) Start() {
-	go e.searchLoop()
+	safeGo("automatic searching", e.searchLoop)
 	if !e.NoUpdates {
-		go e.updateLoop()
+		safeGo("update checks", e.updateLoop)
 	}
 }
 
@@ -81,7 +81,17 @@ func (e *Engine) searchLoop() {
 		paused := st.Config.Paused
 		st.mu.Unlock()
 		if !paused || forced {
-			e.checkAll()
+			func() {
+				defer func() {
+					if r := recover(); r != nil {
+						reportPanic("checking FINN", r)
+						st.mu.Lock()
+						st.Running, st.Progress = false, ""
+						st.mu.Unlock()
+					}
+				}()
+				e.checkAll()
+			}()
 		}
 		st.mu.Lock()
 		st.NextCheck = time.Now().Add(time.Duration(st.Config.IntervalMin) * time.Minute)
@@ -130,7 +140,15 @@ func (e *Engine) checkAll() {
 		} else {
 			cur.LastError = ""
 			cur.LastCount, cur.LastTotal = len(res.Docs), res.TotalCount
-			ev := st.applyResults(cur, res.Docs, res.TotalCount, now)
+			var ev []Event
+			func() {
+				defer func() {
+					if r := recover(); r != nil {
+						reportPanic("judging listings for "+s.Name, r)
+					}
+				}()
+				ev = st.applyResults(cur, res.Docs, res.TotalCount, now)
+			}()
 			all = append(all, ev...)
 			st.Save()
 			st.mu.Unlock()

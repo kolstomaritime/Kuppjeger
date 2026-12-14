@@ -393,23 +393,25 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	}
 	deals := make([]float64, nDays)
 	drops := make([]float64, nDays)
-	a.st.mu.Lock()
-	for _, sr := range a.st.Searches {
-		if v.OneSearch && (len(a.statIDs) == 0 || sr.ID != c.searchID()) {
-			continue
-		}
-		idx := map[string]int{}
-		for i, d := range v.Days {
-			idx[d] = i
-		}
-		for _, d := range a.st.Stats[sr.ID] {
-			if i, ok := idx[d.Day]; ok {
-				deals[i] += float64(d.Deals)
-				drops[i] += float64(d.Drops)
+	func() {
+		a.st.mu.Lock()
+		defer a.st.mu.Unlock()
+		for _, sr := range a.st.Searches {
+			if v.OneSearch && (len(a.statIDs) == 0 || sr.ID != c.searchID()) {
+				continue
+			}
+			idx := map[string]int{}
+			for i, d := range v.Days {
+				idx[d] = i
+			}
+			for _, d := range a.st.Stats[sr.ID] {
+				if i, ok := idx[d.Day]; ok {
+					deals[i] += float64(d.Deals)
+					drops[i] += float64(d.Drops)
+				}
 			}
 		}
-	}
-	a.st.mu.Unlock()
+	}()
 	charts[5].draw = barChart(deals, drops, mix(t.Accent, rgb(34, 160, 90), 0.8), mix(t.Accent, rgb(230, 160, 30), 0.85))
 
 	p := newPainter(hdc)
@@ -489,6 +491,7 @@ func (c *StatsCanvas) searchID() string {
 // refreshStats rebuilds the search list and the chart data.
 func (a *App) refreshStats() {
 	a.st.mu.Lock()
+	defer a.st.mu.Unlock()
 	var ids []string
 	for _, s := range a.st.Searches {
 		ids = append(ids, s.ID)
@@ -509,7 +512,6 @@ func (a *App) refreshStats() {
 	}
 	days := []int{7, 30, 90, 365}[max(0, min(3, cbSel(a.statPeriod)))]
 	a.canvas.view = a.st.buildStats(a.canvas.searchID(), days, time.Now())
-	a.st.mu.Unlock()
 	pInvalidateRect.Call(a.canvas.h, 0, 0)
 }
 

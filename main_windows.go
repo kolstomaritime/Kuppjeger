@@ -86,9 +86,22 @@ func main() {
 	defer releaseInstance()
 
 	dir := dataDirWin()
-	importOldData(filepath.Dir(currentExe()), dir)
+	exeDir := filepath.Dir(currentExe())
+	prevCrash := setupCrashLog(exeDir, dir)
+	os.WriteFile(filepath.Join(exeDir, "datadir.txt"), []byte(dir+"\r\n"), 0o644)
+	defer func() {
+		if r := recover(); r != nil {
+			reportPanic("main", r)
+		}
+	}()
+	trace("start %s (args %v)", appVersion, os.Args[1:])
+	importOldData(exeDir, dir)
 	st := newStore(dir)
 	st.Load()
+	crashLogger = func(s string) { st.logf("%s", s) }
+	if prevCrash != "" {
+		st.logf("Kuppjeger stopped unexpectedly last time: %s (full report in crash.log)", prevCrash)
+	}
 	st.mu.Lock()
 	st.Save()
 	st.mu.Unlock()

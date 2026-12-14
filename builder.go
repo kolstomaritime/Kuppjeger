@@ -46,6 +46,7 @@ type Builder struct {
 const timerFetch = 7
 
 func (a *App) openBuilder(id string) {
+	trace("open search builder (search %q)", id)
 	if activeBuilder != nil {
 		pSetForegroundWindow.Call(activeBuilder.h)
 		return
@@ -272,7 +273,8 @@ func (b *Builder) fetch() {
 	u := b.q.URL()
 	setText(b.count, "Asking FINN…")
 	setText(b.addr, u)
-	go func() {
+	trace("builder: ask FINN %s", u)
+	safeGo("reading FINN filters", func() {
 		info, err := FetchSearchInfo(u)
 		postResult(b.a.hwnd, func() {
 			if activeBuilder != b || gen != b.gen {
@@ -289,7 +291,7 @@ func (b *Builder) fetch() {
 				b.showEditor(b.cur)
 			}
 		})
-	}()
+	})
 }
 
 // later schedules a fetch after the user stops typing or clicking for a moment.
@@ -331,6 +333,7 @@ func (b *Builder) isRangeCur() bool {
 // ---------------------------------------------------------------- editor
 
 func (b *Builder) showEditor(name string) {
+	trace("builder: show filter %q", name)
 	b.cur = name
 	f, ok := b.filterByName(name)
 	listCtl := []uintptr{b.findBox, b.tree, b.clear}
@@ -578,7 +581,7 @@ func (b *Builder) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		}
 	case WM_NOTIFY:
 		hdr := (*NMHDR)(unsafe.Pointer(l))
-		if hdr.HwndFrom == b.filters.h {
+		if b.filters != nil && hdr.HwndFrom == b.filters.h {
 			switch hdr.Code {
 			case NM_CUSTOMDRAW:
 				return b.filters.customDraw((*NMLVCUSTOMDRAW)(unsafe.Pointer(l))), true

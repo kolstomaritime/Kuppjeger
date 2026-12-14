@@ -736,7 +736,7 @@ func (a *App) testEmail() {
 	c := a.st.Config.Email
 	a.st.mu.Unlock()
 	setText(a.set["savemsg"], "Sending test email…")
-	go func() {
+	safeGo("test email", func() {
 		err := sendEmail(c, "Kuppjeger test email", `<p style="font-family:Segoe UI,Arial">This is a test from Kuppjeger. Email alerts are working.</p>`)
 		if err != nil {
 			a.st.logf("Test email failed: %v", err)
@@ -748,7 +748,7 @@ func (a *App) testEmail() {
 			a.st.logf("Test email sent to %s", c.To)
 			postResult(a.hwnd, func() { setText(a.set["savemsg"], "Test email sent to "+c.To+".") })
 		}
-	}()
+	})
 }
 
 // postResult runs fn on the window thread.

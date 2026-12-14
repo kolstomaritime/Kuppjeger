@@ -53,7 +53,13 @@ var (
 )
 
 // listSubclass colours the column header text of list views.
-func listSubclass(h uintptr, msg uint32, w, l, id, ref uintptr) uintptr {
+func listSubclass(h uintptr, msg uint32, w, l, id, ref uintptr) (ret uintptr) {
+	defer func() {
+		if r := recover(); r != nil {
+			reportPanic("list header drawing", r)
+			ret, _, _ = pDefSubclassProc.Call(h, uintptr(msg), w, l)
+		}
+	}()
 	if msg == WM_NOTIFY && curTheme != nil && curTheme.Dark {
 		hdr := (*NMHDR)(unsafe.Pointer(l))
 		if hdr.Code == NM_CUSTOMDRAW && hdr.HwndFrom == sendMsg(h, LVM_GETHEADER, 0, 0) {
