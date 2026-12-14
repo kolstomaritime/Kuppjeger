@@ -1,5 +1,84 @@
 [
   {
+    "ad_id": 482882814,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482882814",
+    "chassis_number": "VBKTS6409PM871968",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.2551,
+      "lon": 5.10162
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "KTM 890 SMT",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Bensin",
+    "heading": "KTM 890 SMT",
+    "id": "482882814",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 4000,
+      "path": "item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
+      "url": "https://images.finncdn.no/dynamic/default/item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
+      "width": 3000
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482882814/69d28ea6-ac1e-4134-855a-724b3eedfb33",
+      "https://images.finncdn.no/dynamic/default/item/482882814/998d0a5a-2fd1-426f-b224-e9495b3597f0",
+      "https://images.finncdn.no/dynamic/default/item/482882814/3ddc7346-22f5-42ca-9ab7-48d267156a2d",
+      "https://images.finncdn.no/dynamic/default/item/482882814/6f024f84-144c-45a9-b719-adfcdc959aa7",
+      "https://images.finncdn.no/dynamic/default/item/482882814/2019b0e4-5add-457a-9af4-c32d3c4cdaa4",
+      "https://images.finncdn.no/dynamic/default/item/482882814/727a66f4-e1cc-47dd-80e2-7ed210814865",
+      "https://images.finncdn.no/dynamic/default/item/482882814/52524cec-1c8a-446f-979c-09f4465bd9cd",
+      "https://images.finncdn.no/dynamic/default/item/482882814/646bead7-52cd-4797-9589-79ff611a80ee",
+      "https://images.finncdn.no/dynamic/default/item/482882814/e21213df-89b1-4d68-9b83-7ac4f8532b91",
+      "https://images.finncdn.no/dynamic/default/item/482882814/0a3fec47-a7cf-47db-b22d-f21f0e9b75fa",
+      "https://images.finncdn.no/dynamic/default/item/482882814/c919b5c8-db3a-4a80-86df-977387f3a3df",
+      "https://images.finncdn.no/dynamic/default/item/482882814/3d3937d8-9ae2-47f6-9234-4cc6b02fca9b",
+      "https://images.finncdn.no/dynamic/default/item/482882814/f5c956f1-df3c-49bf-967d-ed94c696efd4",
+      "https://images.finncdn.no/dynamic/default/item/482882814/343097e8-8675-43f1-a3ac-7cc2194102bd",
+      "https://images.finncdn.no/dynamic/default/item/482882814/2297dc07-1f4e-4e3a-857a-6e114b776fd5"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Skogsvåg",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "KTM",
+    "mileage": 8000,
+    "mileage_unit": "KILOMETER",
+    "model": "890 SMT",
+    "org_id": "1317067418",
+    "price": {
+      "amount": 156545,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "UL2977",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797264814000,
+    "type": "motor",
+    "volume": 889,
+    "warranty_duration": 24,
+    "year": 2025
+  },
+  {
     "ad_id": 482884098,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/482884098",
@@ -42,52 +121,6 @@
     "sales_form": 1,
     "service_documents": [],
     "timestamp": 1797264394000,
-    "type": "motor",
-    "warranty_duration": 24,
-    "year": 2027
-  },
-  {
-    "ad_id": 482883961,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482883961",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 59.17372,
-      "lon": 9.60139
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Sur Ron Ultra Bee HP T L3e | Terrain - terrengdekk",
-    "flags": [],
-    "fuel": "El",
-    "heading": "Sur Ron Ultra Bee HP T L3e | Terrain - terrengdekk",
-    "id": "482883961",
-    "image": {
-      "aspect_ratio": 1,
-      "height": 768,
-      "path": "item/482883961/ec808ed9-6ffc-4935-a4cc-ae0f64194d06",
-      "url": "https://images.finncdn.no/dynamic/default/item/482883961/ec808ed9-6ffc-4935-a4cc-ae0f64194d06",
-      "width": 768
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482883961/ec808ed9-6ffc-4935-a4cc-ae0f64194d06"
-    ],
-    "labels": [],
-    "location": "Skien",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Sur Ron",
-    "mileage_unit": "KILOMETER",
-    "model": "Ultra Bee HP T L3e | Terrain - terrengdekk",
-    "org_id": "1749152008",
-    "organisation_name": "Skien Motorsenter er Importør og Forhandler av el-mopeder og MC. Stort utvalg i butikk, sterke merker, finansiering og levering i hele Norge.",
-    "price": {
-      "amount": 84900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797264248000,
     "type": "motor",
     "warranty_duration": 24,
     "year": 2027

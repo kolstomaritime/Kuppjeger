@@ -14,8 +14,8 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Telemark  name=location value=0.20009 hits=207
   - Troms  name=location value=0.20019 hits=41
   - Trøndelag  name=location value=0.20016 hits=305
-  - Vestfold  name=location value=0.20008 hits=184
-  - Vestland  name=location value=0.22046 hits=468
+  - Vestfold  name=location value=0.20008 hits=183
+  - Vestland  name=location value=0.22046 hits=469
   - Østfold  name=location value=0.20002 hits=484
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -43,7 +43,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=20
   - Harley-Davidson  name=make value=1486 hits=367
-  - Honda  name=make value=1487 hits=644
+  - Honda  name=make value=1487 hits=643
   - Husaberg  name=make value=7356 hits=2
   - Husqvarna  name=make value=7357 hits=108
   - Hyosung  name=make value=6725 hits=1
@@ -52,7 +52,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Kawasaki  name=make value=1489 hits=153
   - Kaxa Motos  name=make value=3573 hits=1
   - Keeway  name=make value=8136 hits=1
-  - KTM  name=make value=7771 hits=409
+  - KTM  name=make value=7771 hits=410
   - Kymco  name=make value=7363 hits=4
   - Lifan  name=make value=8357 hits=1
   - Linktour  name=make value=3695 hits=13
@@ -108,7 +108,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
   - Classic/Nakne  name=type value=2 hits=1074
-  - Cross/Enduro/Trial  name=type value=3 hits=345
+  - Cross/Enduro/Trial  name=type value=3 hits=344
   - Cruiser  name=type value=16 hits=333
   - Custom  name=type value=4 hits=78
   - Lett MC  name=type value=5 hits=198
@@ -120,7 +120,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Snøscooter  name=type value=10 hits=1
   - Sport  name=type value=11 hits=342
   - Supermoto  name=type value=1547 hits=84
-  - Touring  name=type value=12 hits=557
+  - Touring  name=type value=12 hits=558
   - Trehjuling  name=type value=1549 hits=14
   - Trike  name=type value=13 hits=3
   - Veteran  name=type value=14 hits=31
@@ -137,14 +137,14 @@ FILTER "Hestekrefter" name="engine_effect" type=RANGE_FILTER
 FILTER "Kilometerstand" name="mileage" type=RANGE_FILTER
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig MC-handel  name=smooth_trade value=true hits=400
+  - Smidig MC-handel  name=smooth_trade value=true hits=401
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
   - Forhandler  name=dealer_segment value=0 hits=3180
   - Privat  name=dealer_segment value=1 hits=926
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=73
+  - Nye i dag  name=published value=1 hits=74
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2390
