@@ -1,4 +1,4 @@
-mc: 4096 hits
+mc: 4098 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=311
@@ -9,7 +9,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Møre og Romsdal  name=location value=0.20015 hits=151
   - Nordland  name=location value=0.20018 hits=94
   - Oslo  name=location value=0.20061 hits=521
-  - Rogaland  name=location value=0.20012 hits=408
+  - Rogaland  name=location value=0.20012 hits=410
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=207
   - Troms  name=location value=0.20019 hits=41
@@ -28,7 +28,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Bentu Auto  name=make value=3381 hits=1
   - Beta  name=make value=8254 hits=22
   - Big Dog  name=make value=8335 hits=1
-  - BMW  name=make value=1481 hits=440
+  - BMW  name=make value=1481 hits=441
   - Boss Hoss  name=make value=8008 hits=1
   - BSA  name=make value=8114 hits=30
   - Buell  name=make value=7333 hits=5
@@ -82,7 +82,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Stark  name=make value=1192 hits=44
   - Super Soco  name=make value=8388 hits=3
   - Sur Ron  name=make value=8379 hits=11
-  - Suzuki  name=make value=1497 hits=210
+  - Suzuki  name=make value=1497 hits=211
   - Swipp  name=make value=3178 hits=9
   - SYM  name=make value=7915 hits=2
   - Talaria  name=make value=8519 hits=1
@@ -104,7 +104,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Andre  name=make value=2045 hits=19
 
 FILTER "Type" name="type" type=STANDARD_FILTER
-  - Adventure  name=type value=20 hits=717
+  - Adventure  name=type value=20 hits=718
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
   - Classic/Nakne  name=type value=2 hits=1070
@@ -120,7 +120,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Snøscooter  name=type value=10 hits=1
   - Sport  name=type value=11 hits=342
   - Supermoto  name=type value=1547 hits=84
-  - Touring  name=type value=12 hits=558
+  - Touring  name=type value=12 hits=559
   - Trehjuling  name=type value=1549 hits=14
   - Trike  name=type value=13 hits=3
   - Veteran  name=type value=14 hits=30
@@ -137,20 +137,20 @@ FILTER "Hestekrefter" name="engine_effect" type=RANGE_FILTER
 FILTER "Kilometerstand" name="mileage" type=RANGE_FILTER
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig MC-handel  name=smooth_trade value=true hits=398
+  - Smidig MC-handel  name=smooth_trade value=true hits=399
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
   - Forhandler  name=dealer_segment value=0 hits=3175
-  - Privat  name=dealer_segment value=1 hits=921
+  - Privat  name=dealer_segment value=1 hits=923
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=79
+  - Nye i dag  name=published value=1 hits=81
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
-  - Brukt MC  name=mc_condition value=2 hits=2380
+  - Brukt MC  name=mc_condition value=2 hits=2382
   - Ny MC  name=mc_condition value=1 hits=1696
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
-  - Bensin  name=engine_fuel value=1 hits=3687
+  - Bensin  name=engine_fuel value=1 hits=3689
   - Diesel  name=engine_fuel value=2 hits=1
   - El  name=engine_fuel value=4 hits=170

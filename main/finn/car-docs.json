@@ -1,146 +1,70 @@
 [
   {
-    "ad_id": 482893741,
+    "ad_id": 479668841,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482893741",
-    "chassis_number": "WBAXX1108F0L91595",
-    "coordinates": {
-      "accuracy": 9,
-      "lat": 62.47059,
-      "lon": 6.38039
-    },
-    "dealer_segment": "Merkeforhandler",
-    "extras": [],
-    "facade_title": "BMW X4",
-    "flags": [],
-    "fuel": "Diesel",
-    "heading": "BMW X4",
-    "id": "482893741",
-    "image": {
-      "aspect_ratio": 1.362048894062864,
-      "height": 859,
-      "path": "item/482893741/237a9188-3339-4e64-9444-3585eea9e739",
-      "url": "https://images.finncdn.no/dynamic/default/item/482893741/237a9188-3339-4e64-9444-3585eea9e739",
-      "width": 1170
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482893741/237a9188-3339-4e64-9444-3585eea9e739",
-      "https://images.finncdn.no/dynamic/default/item/482893741/223e0f5c-1b62-4100-a01d-cf6d54d2ec12",
-      "https://images.finncdn.no/dynamic/default/item/482893741/3b30b12b-402a-40c2-8acd-27c17bc50e67",
-      "https://images.finncdn.no/dynamic/default/item/482893741/e80cdf1b-c13e-4b86-9c7c-954b986e93b8",
-      "https://images.finncdn.no/dynamic/default/item/482893741/c20ffa70-1ced-4e6d-9c21-560be7fa3ef4",
-      "https://images.finncdn.no/dynamic/default/item/482893741/2d19dc90-3877-490d-9a6f-a9bd58503524",
-      "https://images.finncdn.no/dynamic/default/item/482893741/05839441-d52e-488d-853d-53ddc055d86d",
-      "https://images.finncdn.no/dynamic/default/item/482893741/262a0572-9134-408e-819b-a7adb15044a8",
-      "https://images.finncdn.no/dynamic/default/item/482893741/8968798a-579c-411b-ae16-be9c81ce4b64",
-      "https://images.finncdn.no/dynamic/default/item/482893741/b5cf3858-68bc-4d43-a042-2a6c2434903c",
-      "https://images.finncdn.no/dynamic/default/item/482893741/89d355ec-ff09-42bb-9029-5b25ec82b966",
-      "https://images.finncdn.no/dynamic/default/item/482893741/4659fee9-b564-423b-8d46-c82d19b6e7a2",
-      "https://images.finncdn.no/dynamic/default/item/482893741/b1c3b874-ef96-4d2a-ac4c-ae8bbf7e1fe5",
-      "https://images.finncdn.no/dynamic/default/item/482893741/bd0e4b67-14d2-4392-82ef-f622441261b0",
-      "https://images.finncdn.no/dynamic/default/item/482893741/c3e51e3c-44c7-4dc3-8b31-4e63ac05be3e",
-      "https://images.finncdn.no/dynamic/default/item/482893741/688f9bbc-2693-4296-ab57-5b2f62111b5d",
-      "https://images.finncdn.no/dynamic/default/item/482893741/f5fa246b-d645-4c30-9fb6-483d7653ef17",
-      "https://images.finncdn.no/dynamic/default/item/482893741/f606c078-bffd-4eb9-b948-cc6d8e746410",
-      "https://images.finncdn.no/dynamic/default/item/482893741/d9bb2443-0241-45f5-9811-afc18b1ce39e",
-      "https://images.finncdn.no/dynamic/default/item/482893741/8d0e1333-94e2-43a8-8e06-0886a29fade1",
-      "https://images.finncdn.no/dynamic/default/item/482893741/8fea8aa3-a12f-4480-ad87-8bb0dc31fec7",
-      "https://images.finncdn.no/dynamic/default/item/482893741/9be76478-78ff-4810-ab24-3e2ad2209dc2",
-      "https://images.finncdn.no/dynamic/default/item/482893741/805dbcec-a04e-4b3e-8bff-3a51d7be6576",
-      "https://images.finncdn.no/dynamic/default/item/482893741/29c8f517-0a2e-4b31-bd65-2c23a4563ece",
-      "https://images.finncdn.no/dynamic/default/item/482893741/2c813361-7e0a-4079-b9cb-897b85793c2b",
-      "https://images.finncdn.no/dynamic/default/item/482893741/c10fc791-5d7d-4b3f-a23e-d2f032eaafde",
-      "https://images.finncdn.no/dynamic/default/item/482893741/96b6c7ec-207f-47dd-9b30-752b8e275c42",
-      "https://images.finncdn.no/dynamic/default/item/482893741/432ab952-da79-423e-aba7-48b81aa0ceaa",
-      "https://images.finncdn.no/dynamic/default/item/482893741/fe2cf1a9-3bd7-4a29-bb9f-20affb0a4bba",
-      "https://images.finncdn.no/dynamic/default/item/482893741/f209d8e2-6eff-48e4-9d36-b486dfb2c276"
-    ],
-    "labels": [],
-    "location": "Ålesund",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "BMW",
-    "mileage": 205000,
-    "mileage_unit": "KILOMETER",
-    "model": "X4",
-    "model_specification": "xDrive 20d krok//M-sport//skinn//henger-feste",
-    "org_id": "727650547",
-    "organisation_name": "Per Aaland AS",
-    "price": {
-      "amount": 214900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "JD72406",
-    "sales_form": 1,
-    "series": "X-Serie",
-    "service_documents": [],
-    "timestamp": 1797274260000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "warranty_duration": 6,
-    "year": 2015
-  },
-  {
-    "ad_id": 479071880,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/479071880",
-    "chassis_number": "XP7YGCEK0RB322256",
+    "canonical_url": "https://www.finn.no/mobility/item/479668841",
+    "chassis_number": "JTMDEREV50D037632",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.3908,
-      "lon": 5.31652
+      "lat": 59.93577,
+      "lon": 10.59195
     },
-    "dealer_segment": "Forhandler",
-    "driving_range": 533,
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Tesla Model Y",
-    "flags": [],
-    "fuel": "El",
-    "heading": "Tesla Model Y",
-    "id": "479071880",
+    "facade_title": "Toyota RAV4",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Bensin",
+    "heading": "Toyota RAV4",
+    "id": "479668841",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/479071880/6805bfe0-3452-44e5-963b-fa85f3dc301e",
-      "url": "https://images.finncdn.no/dynamic/default/item/479071880/6805bfe0-3452-44e5-963b-fa85f3dc301e",
-      "width": 1600
+      "aspect_ratio": 0.7497789566755084,
+      "height": 1131,
+      "path": "item/479668841/294940b0-4771-4669-8ecb-e68b4d50a777",
+      "url": "https://images.finncdn.no/dynamic/default/item/479668841/294940b0-4771-4669-8ecb-e68b4d50a777",
+      "width": 848
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/479071880/6805bfe0-3452-44e5-963b-fa85f3dc301e",
-      "https://images.finncdn.no/dynamic/default/item/479071880/93de41b8-7098-414e-a198-038b702e92ac",
-      "https://images.finncdn.no/dynamic/default/item/479071880/111d601f-821a-4e1c-acc1-3225f3476e93",
-      "https://images.finncdn.no/dynamic/default/item/479071880/093c7447-3c22-4b92-8f23-f290193aeeb6",
-      "https://images.finncdn.no/dynamic/default/item/479071880/224ddbec-8296-44f5-b9d0-dd67877c1094",
-      "https://images.finncdn.no/dynamic/default/item/479071880/c022702f-afbd-44eb-8d0a-19d91f951e87",
-      "https://images.finncdn.no/dynamic/default/item/479071880/9358453c-fa89-4203-b4c0-6a518a16bb57",
-      "https://images.finncdn.no/dynamic/default/item/479071880/eb00b51b-3ca1-4979-99a7-6b599ad0c9ea",
-      "https://images.finncdn.no/dynamic/default/item/479071880/2cf1e24b-f7c4-44b3-90ec-81fb2ba1cf68",
-      "https://images.finncdn.no/dynamic/default/item/479071880/bd27ccac-74c2-429c-82a6-2232e62fcb65",
-      "https://images.finncdn.no/dynamic/default/item/479071880/e76503d5-a471-47d6-8c18-2fca315c7e46",
-      "https://images.finncdn.no/dynamic/default/item/479071880/e3f10a63-8237-4e3f-ba1c-185fd8bae5b4",
-      "https://images.finncdn.no/dynamic/default/item/479071880/5a0aaf39-c6d6-45ee-8dcd-ae0752ff97c6",
-      "https://images.finncdn.no/dynamic/default/item/479071880/da6e4d06-db36-4a7d-b311-ff5bc024d7bd",
-      "https://images.finncdn.no/dynamic/default/item/479071880/e5a63217-2849-4f6b-bd0e-05ba7f3898ab",
-      "https://images.finncdn.no/dynamic/default/item/479071880/f7e9c50b-f2ca-4b29-aca7-c2021ff2a853",
-      "https://images.finncdn.no/dynamic/default/item/479071880/9951ab8d-2974-472f-a57b-cccc2db9c6d0"
+      "https://images.finncdn.no/dynamic/default/item/479668841/294940b0-4771-4669-8ecb-e68b4d50a777",
+      "https://images.finncdn.no/dynamic/default/item/479668841/9a98aaa1-836e-452d-b99f-b30d0605663e",
+      "https://images.finncdn.no/dynamic/default/item/479668841/0d2deb29-ab66-4ee3-bcc7-a4cafbc8408e",
+      "https://images.finncdn.no/dynamic/default/item/479668841/f99a066c-c185-4650-9a80-b3489cab44bb",
+      "https://images.finncdn.no/dynamic/default/item/479668841/c10f49a0-0b1b-4b9e-86fe-41a1579426f7",
+      "https://images.finncdn.no/dynamic/default/item/479668841/b39f3908-2b4b-433b-be38-df3e2ae95d22",
+      "https://images.finncdn.no/dynamic/default/item/479668841/8059ea82-326f-4f31-a2cc-6f2ef448fa45",
+      "https://images.finncdn.no/dynamic/default/item/479668841/5837c509-e16a-4db2-9b77-8cbca10922c4",
+      "https://images.finncdn.no/dynamic/default/item/479668841/f4a7cbe4-7b27-4b4f-8f27-6b42635bc94e",
+      "https://images.finncdn.no/dynamic/default/item/479668841/99ccae3a-d8ce-4b53-9c02-536dbbc26cb4",
+      "https://images.finncdn.no/dynamic/default/item/479668841/e11d9565-73c0-4b1a-8557-582deaa3b7ce",
+      "https://images.finncdn.no/dynamic/default/item/479668841/d3079ebe-6a3b-456f-a4d3-5cdbbc786d42",
+      "https://images.finncdn.no/dynamic/default/item/479668841/06514417-2220-4dcf-977e-50f946a18375",
+      "https://images.finncdn.no/dynamic/default/item/479668841/7b7576a0-0021-4210-bc12-0810b23fca39",
+      "https://images.finncdn.no/dynamic/default/item/479668841/3873b34f-6617-4a99-90d9-1d0f01f54a6c"
     ],
-    "labels": [],
-    "location": "Bergen",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Hosle",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Tesla",
-    "mileage": 129000,
+    "make": "Toyota",
+    "mileage": 199000,
     "mileage_unit": "KILOMETER",
-    "model": "Model Y",
-    "model_specification": "LONG-RANGE/533KM-WLTP/AWD/KROK/SKINN/HIFI/NORSK/S+V",
-    "org_id": "7112198",
-    "organisation_name": "B.B.E Invest AS",
+    "model": "RAV4",
+    "model_specification": "2,0 4WD Executive CVT",
+    "org_id": "1761170879",
     "price": {
-      "amount": 319000,
+      "amount": 124900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -148,15 +72,76 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "EH67152",
+    "regno": "BS94867",
     "sales_form": 1,
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797274241000,
+    "timestamp": 1797275613000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2024
+    "year": 2014
+  },
+  {
+    "ad_id": 482895164,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/482895164",
+    "chassis_number": "LSJW74099NZ170631",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 59.57105,
+      "lon": 5.80907
+    },
+    "dealer_segment": "Forhandler",
+    "driving_range": 440,
+    "extras": [],
+    "facade_title": "MG ZS EV",
+    "flags": [],
+    "fuel": "El",
+    "heading": "MG ZS EV",
+    "id": "482895164",
+    "image": {
+      "aspect_ratio": 1.1636363636363636,
+      "height": 1375,
+      "path": "item/482895164/b7734850-339a-45d9-b52d-3ccbeb806d88",
+      "url": "https://images.finncdn.no/dynamic/default/item/482895164/b7734850-339a-45d9-b52d-3ccbeb806d88",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482895164/b7734850-339a-45d9-b52d-3ccbeb806d88",
+      "https://images.finncdn.no/dynamic/default/item/482895164/1193df5f-2919-451e-aa74-fef1494cd608",
+      "https://images.finncdn.no/dynamic/default/item/482895164/05ef9dcd-250a-45ee-8ae9-223f346924f7"
+    ],
+    "labels": [],
+    "location": "Sandeid",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "MG",
+    "mileage": 51000,
+    "mileage_unit": "KILOMETER",
+    "model": "ZS EV",
+    "model_specification": "1 Eier / Ny Eu / Norsk solgt/ Luxury / 440km / hfeste",
+    "org_id": "7851344",
+    "organisation_name": "Haugaland Bil AS",
+    "price": {
+      "amount": 189000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "EE38539",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797275604000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "warranty_duration": 84,
+    "year": 2022
   }
 ]

@@ -1,4 +1,4 @@
-boat: 4235 hits
+boat: 4234 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=799
@@ -15,7 +15,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Troms  name=location value=0.20019 hits=118
   - Trøndelag  name=location value=0.20016 hits=184
   - Vestfold  name=location value=0.20008 hits=233
-  - Vestland  name=location value=0.22046 hits=616
+  - Vestland  name=location value=0.22046 hits=615
   - Østfold  name=location value=0.20002 hits=398
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
@@ -26,7 +26,7 @@ FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Gummibåt/Jolle  name=class value=2186 hits=95
   - Pilothouse  name=class value=7962 hits=194
   - RIB  name=class value=7343 hits=419
-  - Seilbåt/Motorseiler  name=class value=2188 hits=198
+  - Seilbåt/Motorseiler  name=class value=2188 hits=197
   - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1275
   - Speedbåt  name=class value=7960 hits=20
   - Trebåt/Snekke  name=class value=6922 hits=48
@@ -391,7 +391,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Windy  name=make value=2527 hits=53
   - Winrace  name=make value=2920 hits=1
   - With  name=make value=3839 hits=3
-  - X-Yachts  name=make value=2611 hits=3
+  - X-Yachts  name=make value=2611 hits=2
   - XO  name=make value=1000415 hits=12
   - XShore  name=make value=2000550 hits=2
   - Yam  name=make value=3894 hits=2
@@ -406,7 +406,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
   - Brukt båt  name=sales_form value=120 hits=1888
-  - Båt til leie  name=sales_form value=122 hits=31
+  - Båt til leie  name=sales_form value=122 hits=30
   - Båt ønskes  name=sales_form value=77 hits=134
   - Ny båt  name=sales_form value=121 hits=2182
 
@@ -429,20 +429,20 @@ FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
   - Forhandler  name=dealer_segment value=0 hits=3582
-  - Privat  name=dealer_segment value=1 hits=653
+  - Privat  name=dealer_segment value=1 hits=652
 
 FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_FILTER
   - Norge  name=motor_ad_location value=1 hits=3939
   - Utlandet  name=motor_ad_location value=2 hits=131
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=36
+  - Nye i dag  name=published value=1 hits=35
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
   - Bensin  name=fuel value=1 hits=2538
   - Diesel  name=fuel value=2 hits=973
   - El  name=fuel value=4 hits=20
-  - Gass  name=fuel value=3 hits=2
+  - Gass  name=fuel value=3 hits=1
   - Gass+bensin  name=fuel value=5 hits=1
 
 FILTER "Knop" name="speed" type=RANGE_FILTER
@@ -450,7 +450,7 @@ FILTER "Knop" name="speed" type=RANGE_FILTER
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
   - 1 - 2  name=no_of_sleepers value=1-2 hits=450
   - 3 - 4  name=no_of_sleepers value=3-4 hits=469
-  - 5 - 6  name=no_of_sleepers value=5-6 hits=368
+  - 5 - 6  name=no_of_sleepers value=5-6 hits=367
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=108
 
 FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
