@@ -1,0 +1,14 @@
+{
+  "paceMs": 2000,
+  "anyTime": true,
+  "fromHour": 22,
+  "toHour": 7,
+  "refreshHours": 24,
+  "paused": true,
+  "off": {
+    "caravan": true
+  },
+  "statFilter": {
+    "segment": "used"
+  }
+}

@@ -1,112 +1,63 @@
-16:27:25  start: 99 steps, mode data builder, version 0.0.13
-16:27:27  step 1: theme light
-16:27:29  step 2: page Overview
-16:27:31  captured builder-light-0-overview (1044x780)
-16:27:32  step 4: page Collect
-16:27:34  captured builder-light-1-collect (1044x780)
-16:27:35  step 6: page Statistics
-16:27:37  captured builder-light-2-statistics (1044x780)
-16:27:38  step 8: stats shard:car
-16:27:42  step 9: stats wait
-16:27:44  captured builder-light-2-statistics-shard-car (1044x780)
-16:27:45  step 11: pick a type
-16:27:45  types for shard:car: , c:Personbil, c:Personbil|b:SUV/Offroad, c:Personbil|b:Stasjonsvogn, c:Personbil|b:Sedan, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:SUV/Offroad, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:Sedan
-16:27:47  captured builder-light-2-statistics-shard-car-type (1044x780)
-16:27:48  step 13: open type list
-16:27:50  captured builder-light-2-statistics-shard-car-type-list (1024x768)
-16:27:51  step 15: stats shard:mc
-16:27:54  step 16: stats wait
-16:27:57  captured builder-light-2-statistics-shard-mc (1044x780)
-16:27:58  step 18: pick a type
-16:27:58  types for shard:mc: , c:Classic/Nakne, c:Lett MC, c:Adventure, c:Touring
-16:28:00  captured builder-light-2-statistics-shard-mc-type (1044x780)
-16:28:01  step 20: open type list
-16:28:02  captured builder-light-2-statistics-shard-mc-type-list (1024x768)
-16:28:03  step 22: stats shard:boat
-16:28:07  step 23: stats wait
-16:28:09  captured builder-light-2-statistics-shard-boat (1044x780)
-16:28:10  step 25: stats make
-16:28:13  captured builder-light-2-statistics-car-make (1044x780)
-16:28:14  step 27: stats model
-16:28:14  model list: 
-16:28:16  step 28: open model list
-16:28:17  captured builder-light-2-statistics-model-list (1024x768)
-16:28:18  step 30: private sellers
-16:28:18  info line: 1 260 stored, collected just now · 26 left out: odd low prices, leasing/rent · 22 repeat ads merged · 1 reposts linked
-16:28:20  captured builder-light-2-statistics-private (1044x780)
-16:28:21  step 32: nine charts
-16:28:23  captured builder-light-2-statistics-9-charts (1044x780)
-16:28:24  step 34: other charts
-16:28:26  captured builder-light-2-statistics-more-charts (1044x780)
-16:28:27  step 36: type years
-16:28:30  step 37: save view
-16:28:30  saved view: Cars · used – private sellers · 2012–2018
-16:28:31  step 38: reset filter
-16:28:33  step 39: apply saved view
-16:28:36  captured builder-light-2-statistics-saved-view (1044x780)
-16:28:37  step 41: clean up
-16:28:38  step 42: page Settings
-16:28:40  captured builder-light-3-settings (1044x780)
-16:28:41  step 44: section
-16:28:43  captured builder-light-3-settings-1 (1044x780)
-16:28:44  step 46: section 0
-16:28:45  step 47: page Log
-16:28:47  captured builder-light-4-log (1044x780)
-16:28:48  step 49: theme dark
-16:28:49  step 50: page Overview
-16:28:51  captured builder-dark-0-overview (1044x780)
-16:28:52  step 52: page Collect
-16:28:54  captured builder-dark-1-collect (1044x780)
-16:28:55  step 54: page Statistics
-16:28:57  captured builder-dark-2-statistics (1044x780)
-16:28:58  step 56: stats shard:car
-16:29:02  step 57: stats wait
-16:29:04  captured builder-dark-2-statistics-shard-car (1044x780)
-16:29:05  step 59: pick a type
-16:29:05  types for shard:car: , c:Personbil, c:Personbil|b:SUV/Offroad, c:Personbil|b:Stasjonsvogn, c:Personbil|b:Sedan, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:SUV/Offroad, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:Sedan
-16:29:07  captured builder-dark-2-statistics-shard-car-type (1044x780)
-16:29:08  step 61: open type list
-16:29:10  captured builder-dark-2-statistics-shard-car-type-list (1024x768)
-16:29:11  step 63: stats shard:mc
-16:29:14  step 64: stats wait
-16:29:17  captured builder-dark-2-statistics-shard-mc (1044x780)
-16:29:18  step 66: pick a type
-16:29:18  types for shard:mc: , c:Classic/Nakne, c:Lett MC, c:Adventure, c:Touring
-16:29:20  captured builder-dark-2-statistics-shard-mc-type (1044x780)
-16:29:21  step 68: open type list
-16:29:22  captured builder-dark-2-statistics-shard-mc-type-list (1024x768)
-16:29:23  step 70: stats shard:boat
-16:29:27  step 71: stats wait
-16:29:29  captured builder-dark-2-statistics-shard-boat (1044x780)
-16:29:30  step 73: stats make
-16:29:33  captured builder-dark-2-statistics-car-make (1044x780)
-16:29:34  step 75: stats model
-16:29:34  model list: 
-16:29:36  step 76: open model list
-16:29:37  captured builder-dark-2-statistics-model-list (1024x768)
-16:29:38  step 78: private sellers
-16:29:38  info line: 1 260 stored, collected 2 min ago · 26 left out: odd low prices, leasing/rent · 22 repeat ads merged · 1 reposts linked
-16:29:40  captured builder-dark-2-statistics-private (1044x780)
-16:29:41  step 80: nine charts
-16:29:43  captured builder-dark-2-statistics-9-charts (1044x780)
-16:29:44  step 82: other charts
-16:29:46  captured builder-dark-2-statistics-more-charts (1044x780)
-16:29:47  step 84: type years
-16:29:50  step 85: save view
-16:29:50  saved view: Cars · used – private sellers · 2012–2018
-16:29:51  step 86: reset filter
-16:29:53  step 87: apply saved view
-16:29:56  captured builder-dark-2-statistics-saved-view (1044x780)
-16:29:57  step 89: clean up
-16:29:58  step 90: page Settings
-16:30:00  captured builder-dark-3-settings (1044x780)
-16:30:01  step 92: section
-16:30:03  captured builder-dark-3-settings-1 (1044x780)
-16:30:04  step 94: section 0
-16:30:05  step 95: page Log
-16:30:07  captured builder-dark-4-log (1044x780)
-16:30:08  step 97: text size 125%
-16:30:10  captured builder-dark-textsize-125 (1044x780)
-16:30:11  step 99: done
-16:30:11  walkthrough finished; caught errors: 0
-16:30:11  exit code 0
+16:39:19  start: 99 steps, mode data builder, version 0.0.14
+16:39:22  step 1: theme light
+16:39:23  step 2: page Overview
+16:39:25  captured builder-light-0-overview (1044x780)
+16:39:26  step 4: page Collect
+16:39:28  captured builder-light-1-collect (1044x780)
+16:39:29  step 6: page Statistics
+16:39:31  captured builder-light-2-statistics (1044x780)
+16:39:32  step 8: stats shard:car
+16:39:36  step 9: stats wait
+16:39:38  captured builder-light-2-statistics-shard-car (1044x780)
+16:39:39  step 11: pick a type
+16:39:39  types for shard:car: , c:Personbil, c:Personbil|b:SUV/Offroad, c:Personbil|b:Stasjonsvogn, c:Personbil|b:Sedan, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:SUV/Offroad, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:Sedan
+16:39:41  captured builder-light-2-statistics-shard-car-type (1044x780)
+16:39:42  step 13: open type list
+16:39:44  captured builder-light-2-statistics-shard-car-type-list (1024x768)
+16:39:45  step 15: stats shard:mc
+16:39:48  step 16: stats wait
+16:39:51  captured builder-light-2-statistics-shard-mc (1044x780)
+16:39:52  step 18: pick a type
+16:39:52  types for shard:mc: , c:Classic/Nakne, c:Lett MC, c:Adventure, c:Touring
+16:39:54  captured builder-light-2-statistics-shard-mc-type (1044x780)
+16:39:55  step 20: open type list
+16:39:57  captured builder-light-2-statistics-shard-mc-type-list (1024x768)
+16:39:57  step 22: stats shard:boat
+16:40:01  step 23: stats wait
+16:40:04  captured builder-light-2-statistics-shard-boat (1044x780)
+16:40:04  step 25: stats make
+16:40:07  captured builder-light-2-statistics-car-make (1044x780)
+16:40:08  step 27: stats model
+16:40:08  model list: 
+16:40:10  step 28: open model list
+16:40:12  captured builder-light-2-statistics-model-list (1024x768)
+16:40:12  step 30: private sellers
+16:40:12  info line: 1 260 stored, collected just now · 26 left out: odd low prices, leasing/rent · 22 repeat ads merged · 1 reposts linked
+16:40:15  captured builder-light-2-statistics-private (1044x780)
+16:40:15  step 32: nine charts
+16:40:18  captured builder-light-2-statistics-9-charts (1044x780)
+16:40:18  step 34: other charts
+16:40:21  captured builder-light-2-statistics-more-charts (1044x780)
+16:40:22  step 36: type years
+16:40:24  step 37: save view
+16:40:24  saved view: Cars · used – private sellers · 2012–2018
+16:40:26  step 38: reset filter
+16:40:28  step 39: apply saved view
+16:40:30  captured builder-light-2-statistics-saved-view (1044x780)
+16:40:31  step 41: clean up
+16:40:33  step 42: page Settings
+16:40:35  captured builder-light-3-settings (1044x780)
+16:40:36  step 44: section
+16:40:37  captured builder-light-3-settings-1 (1044x780)
+16:40:38  step 46: section 0
+16:40:39  step 47: page Log
+16:40:41  captured builder-light-4-log (1044x780)
+16:40:42  step 49: theme dark
+16:40:44  step 50: page Overview
+16:40:46  captured builder-dark-0-overview (1044x780)
+16:40:47  step 52: page Collect
+16:40:49  captured builder-dark-1-collect (1044x780)
+16:40:50  step 54: page Statistics
+16:40:52  captured builder-dark-2-statistics (1044x780)
+16:40:53  step 56: stats shard:car
+16:40:56  step 57: stats wait

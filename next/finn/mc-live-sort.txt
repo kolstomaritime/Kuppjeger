@@ -1,9 +1,9 @@
-sweep: 4106 of 4106 listings, complete true, err <nil>, 1m41s
-  Sorting MC by type: Adventure (first time, reading all 719)
+sweep: 4104 of 4104 listings, complete true, err <nil>, 1m31s
+  Sorting MC by type: Adventure (first time, reading all 718)
   Sorting MC by type: ATV (first time, reading all 2)
   Sorting MC by type: Chopper (first time, reading all 11)
   Sorting MC by type: Classic/Nakne (first time, reading all 1074)
-  Sorting MC by type: Cross/Enduro/Trial (first time, reading all 344)
+  Sorting MC by type: Cross/Enduro/Trial (first time, reading all 343)
   Sorting MC by type: Cruiser (first time, reading all 333)
   Sorting MC by type: Custom (first time, reading all 78)
   Sorting MC by type: Lett MC (first time, reading all 198)
@@ -20,9 +20,9 @@ sweep: 4106 of 4106 listings, complete true, err <nil>, 1m41s
   Sorting MC by type: Trike (first time, reading all 3)
   Sorting MC by type: Veteran (first time, reading all 31)
   Sorting MC by type: Andre (first time, reading all 57)
-  Sorting new MC: Ny MC (first time, reading all 1695)
-sorted 5799, err <nil>, done map[mc_condition:2539 type:2539], 2m15s
-types map[(none):1 ATV:2 Adventure:719 Andre:57 Chopper:11 Classic/Nakne:1074 Cross/Enduro/Trial:344 Cruiser:333 Custom:78 Lett MC:198 MC Scooter:90 Moped:1 Offroad/Motard:146 Scooter:18 Sidevogn:1 Snøscooter:1 Sport:342 Supermoto:84 Touring:558 Trehjuling:14 Trike:3 Veteran:30]
-new/used map[new:1695 used:2410]
-second pass sorted 0, err <nil>, 11s
-used for sale 2387 median 102000, left out map[far below similar (deposit, monthly price or parts?):4 toy or children's vehicle:1], types 21
+  Sorting new MC: Ny MC (first time, reading all 1694)
+sorted 5796, err <nil>, done map[mc_condition:2539 type:2539], 2m2s
+types map[(none):1 ATV:2 Adventure:718 Andre:57 Chopper:11 Classic/Nakne:1074 Cross/Enduro/Trial:343 Cruiser:333 Custom:78 Lett MC:198 MC Scooter:90 Moped:1 Offroad/Motard:146 Scooter:18 Sidevogn:1 Snøscooter:1 Sport:342 Supermoto:84 Touring:558 Trehjuling:14 Trike:3 Veteran:30]
+new/used map[new:1694 used:2409]
+second pass sorted 0, err <nil>, 7s
+used for sale 2386 median 102000, left out map[far below similar (deposit, monthly price or parts?):4 toy or children's vehicle:1], types 21

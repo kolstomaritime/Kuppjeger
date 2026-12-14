@@ -1,160 +1,69 @@
 [
   {
-    "ad_id": 475093814,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/475093814",
-    "chassis_number": "WDB2110081B064203",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.8333,
-      "lon": 10.8315
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Mercedes-Benz E 220 d",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Diesel",
-    "heading": "Mercedes-Benz E 220 d",
-    "id": "475093814",
-    "image": {
-      "aspect_ratio": 0.5625,
-      "height": 1600,
-      "path": "item/475093814/4bdce1b4-4c12-40e4-bed7-6ae816bda933",
-      "url": "https://images.finncdn.no/dynamic/default/item/475093814/4bdce1b4-4c12-40e4-bed7-6ae816bda933",
-      "width": 900
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/475093814/4bdce1b4-4c12-40e4-bed7-6ae816bda933",
-      "https://images.finncdn.no/dynamic/default/item/475093814/8b9c80fa-c0e6-468f-b5c9-d44efb626afc",
-      "https://images.finncdn.no/dynamic/default/item/475093814/4ec9e07d-4173-463b-923e-e56d0564685f",
-      "https://images.finncdn.no/dynamic/default/item/475093814/1c69b60f-4de1-458c-a880-b025f9ccc143",
-      "https://images.finncdn.no/dynamic/default/item/475093814/ff209741-89be-4339-888b-85475cc026e8",
-      "https://images.finncdn.no/dynamic/default/item/475093814/dc48809a-7d85-4b7f-ac5a-be7a2596709c",
-      "https://images.finncdn.no/dynamic/default/item/475093814/9a972ddb-5f6d-4cdc-b4a6-7540411be862",
-      "https://images.finncdn.no/dynamic/default/item/475093814/4c516958-ca54-4c2c-8742-aeea7b077dc5",
-      "https://images.finncdn.no/dynamic/default/item/475093814/39505bc1-8256-424d-bfb1-8267355f262d",
-      "https://images.finncdn.no/dynamic/default/item/475093814/ce0d2ad5-04db-4833-91ff-283a7e319912",
-      "https://images.finncdn.no/dynamic/default/item/475093814/4da56354-8af0-4db2-8a3b-c471f4eab0ee",
-      "https://images.finncdn.no/dynamic/default/item/475093814/cc0391de-b3d8-4811-805f-bbdce5bf11e5",
-      "https://images.finncdn.no/dynamic/default/item/475093814/702522be-cbd5-418a-9a7b-243f1884116b",
-      "https://images.finncdn.no/dynamic/default/item/475093814/e62c25f3-4e21-46c7-b3ac-6ab8852095c6",
-      "https://images.finncdn.no/dynamic/default/item/475093814/ddc7c746-c0b9-4d45-a686-8c008f886a1c",
-      "https://images.finncdn.no/dynamic/default/item/475093814/11d97968-a037-47b9-ab5f-c8516791c03c",
-      "https://images.finncdn.no/dynamic/default/item/475093814/19f4ca9d-3e2b-40c0-a328-10e92b767a9c",
-      "https://images.finncdn.no/dynamic/default/item/475093814/937997ae-76b3-4346-a870-c75b70d97be6",
-      "https://images.finncdn.no/dynamic/default/item/475093814/037163b2-3db4-4fc8-a4da-e49acbaff8f9",
-      "https://images.finncdn.no/dynamic/default/item/475093814/9580ee05-cc01-45aa-9213-950bfcb831f1",
-      "https://images.finncdn.no/dynamic/default/item/475093814/6ffdf7af-d5b2-485e-89eb-6d7a005ae95c",
-      "https://images.finncdn.no/dynamic/default/item/475093814/188dad9b-656f-4bf0-aa3a-b4f7686d1ec5"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Oslo",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Mercedes-Benz",
-    "mileage": 237000,
-    "mileage_unit": "KILOMETER",
-    "model": "E 220 d",
-    "org_id": "1382102001",
-    "price": {
-      "amount": 66942,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "Br57267",
-    "sales_form": 1,
-    "series": "E-Klasse",
-    "service_documents": [],
-    "timestamp": 1797265242000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2007
-  },
-  {
-    "ad_id": 482884790,
+    "ad_id": 482885488,
     "ad_type": 20,
     "association_memberships": [
       "NBF_CAR"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/482884790",
-    "chassis_number": "VXKUKZKXZPW041470",
+    "canonical_url": "https://www.finn.no/mobility/item/482885488",
+    "chassis_number": "JTMGBRFV60D129675",
     "coordinates": {
-      "accuracy": 8,
-      "lat": 59.17333,
-      "lon": 9.62002
+      "accuracy": 9,
+      "lat": 59.14287,
+      "lon": 9.65588
     },
-    "dealer_group_id": "f37a1643-89cf-3390-a2f7-6d15db36f4a1",
+    "dealer_group_id": "6f566922-52ce-3041-adf4-51b368915f49",
     "dealer_segment": "Merkeforhandler",
-    "driving_range": 341,
+    "driving_range": 75,
     "extras": [],
-    "facade_title": "Opel Mokka-e",
-    "flags": [],
-    "fuel": "El",
-    "heading": "Opel Mokka-e",
-    "id": "482884790",
+    "facade_title": "Toyota RAV4",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "Plug-in Bensin",
+    "heading": "Toyota RAV4",
+    "id": "482885488",
     "image": {
-      "aspect_ratio": 1.499531396438613,
-      "height": 1067,
-      "path": "item/482884790/269ea125-d70d-439b-b7ed-96ee430f55c9",
-      "url": "https://images.finncdn.no/dynamic/default/item/482884790/269ea125-d70d-439b-b7ed-96ee430f55c9",
-      "width": 1600
+      "aspect_ratio": 1.5011727912431587,
+      "height": 1279,
+      "path": "item/482885488/0326da58-9dd4-4fb8-a034-be3218f56e04",
+      "url": "https://images.finncdn.no/dynamic/default/item/482885488/0326da58-9dd4-4fb8-a034-be3218f56e04",
+      "width": 1920
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482884790/269ea125-d70d-439b-b7ed-96ee430f55c9",
-      "https://images.finncdn.no/dynamic/default/item/482884790/df5bbee5-f257-4a61-a7c6-1eac0e3ea264",
-      "https://images.finncdn.no/dynamic/default/item/482884790/eb8b7885-b86c-4dcd-8766-ed27f082e1fc",
-      "https://images.finncdn.no/dynamic/default/item/482884790/825af770-2856-41dc-bf2b-c075b0df551e",
-      "https://images.finncdn.no/dynamic/default/item/482884790/73b0e268-8df0-41cc-b9f4-654927bd3d39",
-      "https://images.finncdn.no/dynamic/default/item/482884790/5433a748-b083-4b4a-ae72-17418faa41fb",
-      "https://images.finncdn.no/dynamic/default/item/482884790/48df3cf0-eec7-4c86-b1a7-302ba2200835",
-      "https://images.finncdn.no/dynamic/default/item/482884790/0c392538-e7b1-435b-a65a-b14e926355b2",
-      "https://images.finncdn.no/dynamic/default/item/482884790/f06f7a88-4e97-4350-b99f-6c8181c95031",
-      "https://images.finncdn.no/dynamic/default/item/482884790/90b9f7d1-0682-4fac-9868-666bbb251a39",
-      "https://images.finncdn.no/dynamic/default/item/482884790/46fa04a5-2beb-410e-8a02-792686bf8da4",
-      "https://images.finncdn.no/dynamic/default/item/482884790/b52aca1a-e2b5-4591-acfa-cfb88f3e7523",
-      "https://images.finncdn.no/dynamic/default/item/482884790/d6dc9f6f-9e0b-465c-9c86-286ac60830c8",
-      "https://images.finncdn.no/dynamic/default/item/482884790/0a88ea04-8aad-476c-8d46-b7c8c27a4622",
-      "https://images.finncdn.no/dynamic/default/item/482884790/a9ff4673-7895-48e3-9944-6de5605f7baa",
-      "https://images.finncdn.no/dynamic/default/item/482884790/d06325bb-4af9-4b6c-80e4-3d58f14ca5d9",
-      "https://images.finncdn.no/dynamic/default/item/482884790/f87a6b0b-86ae-4818-afb9-2b281a3974f4",
-      "https://images.finncdn.no/dynamic/default/item/482884790/12f9ec7c-d59e-4627-9a70-d5901163cf3c",
-      "https://images.finncdn.no/dynamic/default/item/482884790/d404e7ac-0bf4-44d1-b41a-71a14aec4ad0",
-      "https://images.finncdn.no/dynamic/default/item/482884790/f935bf60-d351-4271-a06c-be36f8d30867",
-      "https://images.finncdn.no/dynamic/default/item/482884790/20fe62dd-ff74-448d-9a0b-9360fa11d2ae",
-      "https://images.finncdn.no/dynamic/default/item/482884790/03f3280c-2c83-4d18-a82f-e7dd8536e955",
-      "https://images.finncdn.no/dynamic/default/item/482884790/2ce5953a-f0e6-4c82-8236-a0c84023d641",
-      "https://images.finncdn.no/dynamic/default/item/482884790/8e81347e-039d-4669-a364-7af09913a198"
+      "https://images.finncdn.no/dynamic/default/item/482885488/0326da58-9dd4-4fb8-a034-be3218f56e04",
+      "https://images.finncdn.no/dynamic/default/item/482885488/62c5ae2f-6356-42f0-a86f-39ca75770d99",
+      "https://images.finncdn.no/dynamic/default/item/482885488/baa3aab4-97ea-4814-8f5f-9155b74fea06",
+      "https://images.finncdn.no/dynamic/default/item/482885488/b7db6528-8dce-449f-9ec8-49fabca0b8bb",
+      "https://images.finncdn.no/dynamic/default/item/482885488/3e587401-a75f-42f1-af79-59fa132ceaed",
+      "https://images.finncdn.no/dynamic/default/item/482885488/928b9127-3e85-43f5-85ea-d5be3dbe0096",
+      "https://images.finncdn.no/dynamic/default/item/482885488/ca18162b-5f8c-4d38-900d-dfa900699094",
+      "https://images.finncdn.no/dynamic/default/item/482885488/582e3643-2bef-47df-a8eb-a89582f05ffa",
+      "https://images.finncdn.no/dynamic/default/item/482885488/1aa0e287-c938-489a-8a66-e9287185f2da",
+      "https://images.finncdn.no/dynamic/default/item/482885488/5c55e60a-26cc-41fd-a416-0a1aaef03c2f",
+      "https://images.finncdn.no/dynamic/default/item/482885488/7096bbd0-a692-40c7-9147-9abeda2f24a4",
+      "https://images.finncdn.no/dynamic/default/item/482885488/9399b2bd-d8e7-4a48-877f-31ea2280115d",
+      "https://images.finncdn.no/dynamic/default/item/482885488/f712374d-271b-4cf5-9b8a-5de90a2fdc03",
+      "https://images.finncdn.no/dynamic/default/item/482885488/8c032ad5-6c07-4a85-b4f8-f1a9f77c1fbc",
+      "https://images.finncdn.no/dynamic/default/item/482885488/09e296f8-4dee-4ad7-a219-339ebf15d66d",
+      "https://images.finncdn.no/dynamic/default/item/482885488/689ff3e9-6cc8-4456-9467-7ddeca5d4794",
+      "https://images.finncdn.no/dynamic/default/item/482885488/5922b4ad-9d06-4601-a12d-4941bea1b09f",
+      "https://images.finncdn.no/dynamic/default/item/482885488/2a38be79-281d-4fd4-bd36-f6d2559e76b0",
+      "https://images.finncdn.no/dynamic/default/item/482885488/8670e815-8960-4372-a968-17d2018e6b52"
     ],
     "labels": [],
-    "location": "Skien",
+    "location": "Porsgrunn",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Opel",
-    "mileage": 34195,
+    "make": "Toyota",
+    "mileage": 57518,
     "mileage_unit": "KILOMETER",
-    "model": "Mokka-e",
-    "model_specification": "Elegance/FORVARMING/APPLE CARPLAY",
-    "org_id": "601817740",
-    "organisation_name": "Mobile Skien AS",
+    "model": "RAV4",
+    "model_specification": "PHEV Executive Bi-tone Panorama",
+    "org_id": "1297113982",
+    "organisation_name": "Toyota Porsgrunn",
+    "premium_brand": "Toyota Certified Plus",
     "price": {
-      "amount": 209000,
+      "amount": 499900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -162,18 +71,103 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "EH42745",
+    "regno": "NH16540",
     "sales_form": 1,
-    "series": "Mokka-Serie",
     "service_documents": [
-      "Service",
-      "Tilstandsrapport"
+      "Service"
     ],
-    "timestamp": 1797265181000,
+    "timestamp": 1797265984000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "warranty_duration": 22,
+    "warranty_duration": 24,
     "year": 2023
+  },
+  {
+    "ad_id": 482885455,
+    "ad_type": 20,
+    "association_memberships": [
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482885455",
+    "chassis_number": "YV1XZERR4V2859374",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 64.86262,
+      "lon": 11.23257
+    },
+    "dealer_group_id": "12087bfd-e931-3a42-8094-55be8e6367cc",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 527,
+    "extras": [],
+    "facade_title": "Volvo EX40",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "El",
+    "heading": "Volvo EX40",
+    "id": "482885455",
+    "image": {
+      "aspect_ratio": 1.5,
+      "height": 1280,
+      "path": "item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "url": "https://images.finncdn.no/dynamic/default/item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "width": 1920
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "https://images.finncdn.no/dynamic/default/item/482885455/9aeef661-2bdf-4e91-9bf9-c83e0adcd5fb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6b6f6726-c4fa-4751-b0cf-5308bbcb9c73",
+      "https://images.finncdn.no/dynamic/default/item/482885455/b1e5beb0-4acd-40d1-811a-ee8e0d1e2fbb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/08e18cc6-279e-4cbc-b1ba-94b4e5b05c80",
+      "https://images.finncdn.no/dynamic/default/item/482885455/c600e3d2-1f90-4170-b8fe-b3dc00a4912f",
+      "https://images.finncdn.no/dynamic/default/item/482885455/37987fe4-2277-49a8-9a2b-91e08d25f64e",
+      "https://images.finncdn.no/dynamic/default/item/482885455/7a54b6e3-b3b5-41a8-a46f-ebd34e7b034b",
+      "https://images.finncdn.no/dynamic/default/item/482885455/369c18f4-d7cc-46a5-9959-451ef9c7f63a",
+      "https://images.finncdn.no/dynamic/default/item/482885455/3a3ce16d-fab8-4d19-b7ba-5e9bdec12abb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/355b861c-bf8c-49ca-a082-6bf9599068ba",
+      "https://images.finncdn.no/dynamic/default/item/482885455/063cb01b-8773-4f3b-8787-dd7e1565f904",
+      "https://images.finncdn.no/dynamic/default/item/482885455/8c3a4303-8462-4005-a9bb-fd2a3a10772c",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6a30adbb-bbe1-41f3-9803-abd25d67e5dd",
+      "https://images.finncdn.no/dynamic/default/item/482885455/a25349db-4cce-4301-9572-99a4eceb06b5",
+      "https://images.finncdn.no/dynamic/default/item/482885455/2e1d5d13-bf65-4e74-9ab1-36b3f5f1423a",
+      "https://images.finncdn.no/dynamic/default/item/482885455/ae5a645f-9dd2-4b99-8f38-6ab697e1e6b1",
+      "https://images.finncdn.no/dynamic/default/item/482885455/a8281860-5565-4fb3-9516-1baa8750c1af",
+      "https://images.finncdn.no/dynamic/default/item/482885455/2ce97c2d-e18d-4d1f-9e22-7f4df040a3e6",
+      "https://images.finncdn.no/dynamic/default/item/482885455/1bec9227-91f7-4438-bf25-6e3b011e62fe",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6251acab-44de-4274-9429-17cddd617afa",
+      "https://images.finncdn.no/dynamic/default/item/482885455/18f44319-ee6d-4415-b66a-9ccd3bd0d526",
+      "https://images.finncdn.no/dynamic/default/item/482885455/dcd460f9-50d3-44be-a218-fad645685c16"
+    ],
+    "labels": [],
+    "location": "Rørvik",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Volvo",
+    "mileage": 13000,
+    "mileage_unit": "KILOMETER",
+    "model": "EX40",
+    "model_specification": "Twin Ultra | H\u0026K | ACC | 360 | PANORAMA | KROK",
+    "org_id": "1693755002",
+    "organisation_name": "Otto Moe, Rørvik",
+    "premium_brand": "Volvo Selekt",
+    "price": {
+      "amount": 599900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "ER60437",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797265947000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2027
   }
 ]
