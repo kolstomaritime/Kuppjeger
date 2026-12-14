@@ -139,6 +139,7 @@ type StatsCanvas struct {
 	tipX     int32
 	tipY     int32
 	tracking bool
+	dash     *dashWin // set when this canvas is the dashboard
 }
 
 // marketChart is one chart the user can pick for a collected category.
@@ -211,8 +212,21 @@ func (a *App) newCanvas(page int) *StatsCanvas {
 
 func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	switch msg {
+	case wmLButtonDown:
+		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if c.dashMouseDown(x, y) {
+			return 0, true
+		}
+	case wmMouseWheel:
+		if c.dash != nil {
+			c.dashWheel(int(int16(w >> 16)))
+			return 0, true
+		}
 	case WM_LBUTTONUP:
 		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if c.dashMouseUp() {
+			return 0, true
+		}
 		if hit := c.hitAt(x, y); hit != nil {
 			hit.fn()
 		} else if hv := c.hoverAt(x, y); hv != nil && hv.click != nil {
@@ -222,6 +236,9 @@ func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) 
 		return 0, true
 	case WM_MOUSEMOVE:
 		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if c.dashMouseMove(x, y) {
+			return 0, true
+		}
 		if !c.tracking {
 			tme := struct {
 				Size, Flags uint32
@@ -252,6 +269,11 @@ func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) 
 		var pt POINT
 		pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
 		pScreenToClient.Call(h, uintptr(unsafe.Pointer(&pt)))
+		if cur := c.dashCursor(pt.X, pt.Y); cur != 0 {
+			h, _, _ := pLoadCursorW.Call(0, cur)
+			pSetCursor.Call(h)
+			return 1, true
+		}
 		if hv := c.hoverAt(pt.X, pt.Y); c.hitAt(pt.X, pt.Y) != nil || hv != nil && hv.click != nil {
 			cur, _, _ := pLoadCursorW.Call(0, 32649) // hand
 			pSetCursor.Call(cur)
@@ -301,6 +323,10 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	v := c.view
 	if c.sweep != nil {
 		v = c.sweep.StatsView
+	}
+	if c.dash != nil {
+		c.paintDash(hdc, W, H)
+		return
 	}
 	fillRect(hdc, RECT{0, 0, int32(W), int32(H)}, t.Bg)
 	pSetBkMode.Call(hdc, TRANSPARENT)

@@ -713,6 +713,9 @@ func (a *App) builderRows() []ShardRow {
 
 func (a *App) refreshBuilder() {
 	a.updateStatus()
+	if a.dash != nil && a.cur != bpStats { // the dashboard follows new collections
+		a.refreshBuilderStats(false)
+	}
 	if v, _, _ := pIsWindowVisible.Call(a.hwnd); v == 0 {
 		return
 	}
@@ -906,6 +909,7 @@ func (a *App) builderStatsFor(id string) {
 
 func (a *App) refreshBuilderStats(force bool) {
 	b := a.b
+	defer a.dashFollow()
 	rows := a.builderRows()
 	// choice list: all of FINN, Torget, each Torget group with its categories, vehicles
 	var keys, names []string
@@ -1247,6 +1251,7 @@ func (a *App) builderTrayMenu() {
 	} else {
 		add(3, "Pause collecting")
 	}
+	add(7, "Dashboard")
 	add(4, "Open Kuppjeger add-on")
 	if b.updWait != nil {
 		add(6, "Install update "+b.updWait.Manifest.Version+" now (collecting carries on after)")
@@ -1267,6 +1272,8 @@ func (a *App) builderTrayMenu() {
 		a.togglePause()
 	case 4:
 		openKuppjeger()
+	case 7:
+		a.openDashboard()
 	case 5:
 		a.exit()
 	case 6:

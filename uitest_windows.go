@@ -648,8 +648,67 @@ func (a *App) uiSteps() []uiStep {
 				})
 				add("capture", 1, func(a *App) {
 					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-own", prefix, theme, p))
+					// the dashboard, with one of the own statistics on it
+					a.openDashboard()
+					if a.dash == nil {
+						uiNote("ERROR: dashboard did not open")
+						caughtErrors.Add(1)
+						return
+					}
+					a.addTile("u:t1")
+				})
+				add("capture", 2, func(a *App) {
+					if a.dash == nil {
+						return
+					}
+					captureWindow(a.dash.h, fmt.Sprintf("%s-%s-%d-dashboard", prefix, theme, p))
+					if len(a.dash.canvas.series) == 0 {
+						uiNote("ERROR: dashboard shows nothing")
+						caughtErrors.Add(1)
+					}
+					a.dash.edit = true
+					pInvalidateRect.Call(a.dash.canvas.h, 0, 0)
+				})
+				add("drag a tile", 1, func(a *App) {
+					dw := a.dash
+					if dw == nil || dw.colW == 0 {
+						uiNote("ERROR: dashboard not painted")
+						caughtErrors.Add(1)
+						return
+					}
+					// drag "For sale now" (top left) two columns right, with the mouse messages
+					t0 := a.dashboard().Tiles[0]
+					x := int32(float64(t0.X)*dw.colW + dw.colW/2)
+					y := int32(dw.gridTop + dw.rowH/2)
+					to := x + int32(2*dw.colW)
+					lp := func(x, y int32) uintptr { return uintptr(uint32(uint16(y))<<16 | uint32(uint16(x))) }
+					sendMsg(dw.canvas.h, wmLButtonDown, 1, lp(x, y))
+					sendMsg(dw.canvas.h, WM_MOUSEMOVE, 1, lp((x+to)/2, y))
+					sendMsg(dw.canvas.h, WM_MOUSEMOVE, 1, lp(to, y))
+					sendMsg(dw.canvas.h, WM_LBUTTONUP, 0, lp(to, y))
+					tiles := a.dashboard().Tiles
+					if tiles[0].X != t0.X+2 {
+						uiNote("ERROR: drag did not move the tile: %+v -> %+v", t0, tiles[0])
+						caughtErrors.Add(1)
+					}
+					for i := range tiles {
+						for j := range tiles {
+							if i != j && tiles[i].overlaps(tiles[j]) {
+								uiNote("ERROR: tiles overlap after drag: %+v %+v", tiles[i], tiles[j])
+								caughtErrors.Add(1)
+							}
+						}
+					}
+					uiNote("dragged %s to column %d", t0.ID, tiles[0].X)
+				})
+				add("capture", 1, func(a *App) {
+					if a.dash != nil {
+						captureWindow(a.dash.h, fmt.Sprintf("%s-%s-%d-dashedit", prefix, theme, p))
+						a.dash.edit = false
+						pDestroyWindow.Call(a.dash.h)
+					}
 					a.b.k.mu.Lock()
-					a.b.k.Set.CustomStats = nil
+					a.b.k.Set.CustomStats, a.b.k.Set.Dashboards = nil, nil
 					setUserStats(nil)
 					a.b.k.mu.Unlock()
 					a.setCharts(true, nil)

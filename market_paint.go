@@ -19,11 +19,6 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 	d := &drawCtx{a: a, t: t, hdc: hdc, p: p}
 	c.hits = nil
 	defer func() { c.hovers = d.hovers }()
-	card := func(x, y, w, h int) {
-		fillRect(hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Line)
-		fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, t.Panel)
-	}
-	ss := c.series
 	top := 0
 
 	if c.single == "" {
@@ -49,75 +44,12 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 			top = chipH + px(10)
 		}
 		// number tiles: one value per series
-		type tile struct {
-			label string
-			vals  []string
-			sub   string
-		}
-		multi := len(ss) > 1
-		val := func(f func(v *SweepView) string) []string {
-			var out []string
-			for i := range ss {
-				out = append(out, f(&ss[i].V))
-			}
-			return out
-		}
-		money := func(x float64) string {
-			if x <= 0 || math.IsNaN(x) {
-				return "–"
-			}
-			if multi {
-				return shortKr(x)
-			}
-			return kr(x)
-		}
-		v0 := ss[0].V
-		medianSub := ""
-		if v0.MedianNow > 0 && v0.MedianStart > 0 {
-			ch := (v0.MedianNow - v0.MedianStart) / v0.MedianStart * 100
-			medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
-			if math.Abs(ch) < 0.5 {
-				medianSub = "unchanged in the period"
-			}
-		}
-		soldSub := "needs two or more sweeps"
-		if v0.SoldMedian > 0 {
-			soldSub = fmt.Sprintf("median of %d that went", v0.GoneSum)
-		}
-		tiles := []tile{
-			{"For sale now", val(func(v *SweepView) string { return countFmt(float64(v.ActiveNow)) }), c.title},
-			{"New listings", val(func(v *SweepView) string { return countFmt(float64(v.NewSum)) }), "in the period"},
-			{"Sold or removed", val(func(v *SweepView) string { return countFmt(float64(v.GoneSum)) }), "in the period"},
-			{"Median asking price", val(func(v *SweepView) string { return money(v.MedianNow) }), medianSub},
-			{"Time on FINN", val(func(v *SweepView) string {
-				if v.AvgDays <= 0 {
-					return "–"
-				}
-				if multi {
-					return fmt.Sprintf("%.0f d", v.AvgDays)
-				}
-				return fmt.Sprintf("%.1f days", v.AvgDays)
-			}), "average before gone"},
-			{"Last price before gone", val(func(v *SweepView) string { return money(v.SoldMedian) }), soldSub},
-		}
+		tiles := c.numberTiles(false)
 		gap := px(12)
 		tileW := (W - gap*(len(tiles)-1)) / len(tiles)
 		tileH := px(84)
 		for i, tl := range tiles {
-			x := i * (tileW + gap)
-			card(x, top, tileW, tileH)
-			d.text(tl.label, x+px(14), top+px(10), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
-			if !multi {
-				d.text(tl.vals[0], x+px(14), top+px(30), tileW-px(20), px(30), t.Text, a.big, DT_SINGLELINE|DT_END_ELLIPSIS)
-				d.text(tl.sub, x+px(14), top+px(60), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
-				continue
-			}
-			// one coloured value per series, two per line
-			for j, s := range tl.vals {
-				cw := (tileW - px(24)) / 2
-				vx, vy := x+px(14)+(j%2)*cw, top+px(32)+(j/2)*px(22)
-				d.text(s, vx, vy, cw, px(22), ss[j].Color, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
-			}
+			c.drawNumTile(d, tl, i*(tileW+gap), top, tileW, tileH)
 		}
 		top += tileH + gap
 	}
@@ -132,12 +64,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 		if !containsStr(ids, mc.ID) {
 			continue
 		}
-		ds := marketDataset(mc.ID, ss, t)
-		c.attachClick(mc.ID, &ds)
-		if mc.VehicleOnly && !ss[0].V.Vehicle {
-			ds.Forms, ds.Series, ds.Points, ds.Rows, ds.Empty = []string{fBars}, nil, nil, nil, "Only for vehicles."
-		}
-		dss = append(dss, ds)
+		dss = append(dss, c.chartDataset(mc))
 		dsIDs = append(dsIDs, mc.ID)
 	}
 	gap := px(12)
@@ -155,70 +82,190 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 		ch = px(120)
 	}
 	for i := range dss {
-		ds := &dss[i]
-		id := dsIDs[i]
 		x, y := (i%cols)*(cw+gap), top+(i/cols)*(ch+gap)
-		card(x, y, cw, ch)
-		form := c.formFor(id, ds)
-		// top right: [form ▾] [open ↗]
-		bx := x + cw - px(10)
-		if c.single == "" && c.onOpen != nil {
-			bw := px(24)
-			bx -= bw
-			r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
-			d.text("⧉", bx, y+px(8), bw, px(22), t.Muted, a.bold, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
-			id := id
-			c.hits = append(c.hits, hitArea{r, func() { c.onOpen(id) }})
-			bx -= px(4)
-		}
-		if len(ds.Forms) > 1 || scalable(form) && c.setScale != nil {
-			label := formNames[form] + " ▾"
-			bw := a.textW(label, a.font) + px(14)
-			bx -= bw
-			r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
-			fillRect(hdc, r, mix(t.Panel, t.Line, 0.5))
-			d.text(label, bx, y+px(8), bw, px(22), t.Text, a.font, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
-			id, forms := id, ds.Forms
-			c.hits = append(c.hits, hitArea{r, func() { c.pickForm(id, forms, r) }})
-		}
-		titleW := bx - x - px(20)
-		d.text(ds.Title, x+px(14), y+px(10), titleW, px(20), t.Text, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
-		noteY := y + px(30)
-		if ds.Legend && len(ds.Series) > 1 {
-			lx := x + px(14)
-			for _, s := range ds.Series {
-				w := a.textW(s.Name, a.font) + px(28)
-				if lx+w > x+cw-px(10) {
-					break
-				}
-				fillRect(hdc, RECT{int32(lx), int32(noteY + px(5)), int32(lx + px(10)), int32(noteY + px(15))}, s.Color)
-				d.text(s.Name, lx+px(14), noteY, w, px(20), t.Muted, a.font, DT_SINGLELINE)
-				lx += w
-			}
-		} else if ds.Note != "" {
-			d.text(ds.Note, x+px(14), noteY, cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
-		}
-		extra := 0
-		if ds.Insight != "" { // the chart's conclusion in words
-			d.text("→ "+ds.Insight, x+px(14), noteY+px(19), cw-px(28), px(18), t.Accent, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
-			extra = px(18)
-		}
-		plotX, plotY := x+px(74), y+px(58)+extra
-		plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)-extra
-		if plotH < px(30) {
-			continue
-		}
-		d.scale = ChartScale{}
-		if c.getScale != nil && scalable(form) {
-			d.scale = c.getScale(id)
-		}
-		d.render(ds, form, plotX, plotY, plotW, plotH)
+		c.drawChartCard(d, dsIDs[i], &dss[i], x, y, cw, ch)
 	}
 	p.close()
 	for _, f := range d.texts {
 		f()
 	}
 	c.drawTip(d, W, H)
+}
+
+// numTile is one number tile: a label, one value per series, a note.
+type numTile struct {
+	id, label string
+	vals      []string
+	sub       string
+}
+
+// numberTiles are the key numbers of what is shown (all = also the extra
+// ones only the dashboard offers).
+func (c *StatsCanvas) numberTiles(all bool) []numTile {
+	ss := c.series
+	multi := len(ss) > 1
+	val := func(f func(v *SweepView) string) []string {
+		var out []string
+		for i := range ss {
+			out = append(out, f(&ss[i].V))
+		}
+		return out
+	}
+	money := func(x float64) string {
+		if x <= 0 || math.IsNaN(x) {
+			return "–"
+		}
+		if multi {
+			return shortKr(x)
+		}
+		return kr(x)
+	}
+	v0 := ss[0].V
+	medianSub := ""
+	if v0.MedianNow > 0 && v0.MedianStart > 0 {
+		ch := (v0.MedianNow - v0.MedianStart) / v0.MedianStart * 100
+		medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
+		if math.Abs(ch) < 0.5 {
+			medianSub = "unchanged in the period"
+		}
+	}
+	soldSub := "needs two or more sweeps"
+	if v0.SoldMedian > 0 {
+		soldSub = fmt.Sprintf("median of %d that went", v0.GoneSum)
+	}
+	tiles := []numTile{
+		{"n:forsale", "For sale now", val(func(v *SweepView) string { return countFmt(float64(v.ActiveNow)) }), c.title},
+		{"n:new", "New listings", val(func(v *SweepView) string { return countFmt(float64(v.NewSum)) }), "in the period"},
+		{"n:gone", "Sold or removed", val(func(v *SweepView) string { return countFmt(float64(v.GoneSum)) }), "in the period"},
+		{"n:median", "Median asking price", val(func(v *SweepView) string { return money(v.MedianNow) }), medianSub},
+		{"n:days", "Time on FINN", val(func(v *SweepView) string {
+			if v.AvgDays <= 0 {
+				return "–"
+			}
+			if multi {
+				return fmt.Sprintf("%.0f d", v.AvgDays)
+			}
+			return fmt.Sprintf("%.1f days", v.AvgDays)
+		}), "average before gone"},
+		{"n:sold", "Last price before gone", val(func(v *SweepView) string { return money(v.SoldMedian) }), soldSub},
+	}
+	if !all {
+		return tiles
+	}
+	pct := func(n, of int) string {
+		if of <= 0 {
+			return "–"
+		}
+		return fmt.Sprintf("%.0f %%", 100*float64(n)/float64(of))
+	}
+	return append(tiles,
+		numTile{"n:register", "Checked against the register", val(func(v *SweepView) string { return pct(v.Reg.Checked(), v.Reg.Checkable()) }), "Statens vegvesen"},
+		numTile{"n:private", "Sold by private sellers", val(func(v *SweepView) string {
+			return pct(int(v.Mix[2]), int(v.Mix[0]+v.Mix[1]+v.Mix[2]))
+		}), "of those for sale now"},
+		numTile{"n:cheapest", "Cheapest for sale", val(func(v *SweepView) string {
+			if len(v.Cheapest) == 0 {
+				return "–"
+			}
+			return money(v.Cheapest[0].Price)
+		}), "after the filters"},
+	)
+}
+
+// drawNumTile draws one number tile.
+func (c *StatsCanvas) drawNumTile(d *drawCtx, tl numTile, x, y, w, h int) {
+	a, t, px := c.a, c.a.theme, c.a.px
+	fillRect(d.hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Line)
+	fillRect(d.hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, t.Panel)
+	d.text(tl.label, x+px(14), y+px(10), w-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+	if len(tl.vals) == 1 {
+		vy := y + px(30)
+		if h > px(110) { // a tall tile: the number in the middle
+			vy = y + (h-px(30))/2
+		}
+		d.text(tl.vals[0], x+px(14), vy, w-px(20), px(30), t.Text, a.big, DT_SINGLELINE|DT_END_ELLIPSIS)
+		if vy+px(50) <= y+h {
+			d.text(tl.sub, x+px(14), vy+px(30), w-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+		}
+		return
+	}
+	// one coloured value per series, two per line
+	for j, s := range tl.vals {
+		cw := (w - px(24)) / 2
+		vx, vy := x+px(14)+(j%2)*cw, y+px(32)+(j/2)*px(22)
+		d.text(s, vx, vy, cw, px(22), c.series[j].Color, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
+	}
+}
+
+// chartDataset works out one chart of what is shown.
+func (c *StatsCanvas) chartDataset(mc marketChart) dataset {
+	ds := marketDataset(mc.ID, c.series, c.a.theme)
+	c.attachClick(mc.ID, &ds)
+	if mc.VehicleOnly && !c.series[0].V.Vehicle {
+		ds.Forms, ds.Series, ds.Points, ds.Rows, ds.Empty = []string{fBars}, nil, nil, nil, "Only for vehicles."
+	}
+	return ds
+}
+
+// drawChartCard draws one chart in a card: title, note, conclusion, buttons.
+func (c *StatsCanvas) drawChartCard(d *drawCtx, id string, ds *dataset, x, y, cw, ch int) {
+	a, t, px, hdc := c.a, c.a.theme, c.a.px, d.hdc
+	fillRect(hdc, RECT{int32(x), int32(y), int32(x + cw), int32(y + ch)}, t.Line)
+	fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + cw - 1), int32(y + ch - 1)}, t.Panel)
+	form := c.formFor(id, ds)
+	// top right: [form ▾] [open ↗]
+	bx := x + cw - px(10)
+	if c.single == "" && c.onOpen != nil {
+		bw := px(24)
+		bx -= bw
+		r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
+		d.text("⧉", bx, y+px(8), bw, px(22), t.Muted, a.bold, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
+		id := id
+		c.hits = append(c.hits, hitArea{r, func() { c.onOpen(id) }})
+		bx -= px(4)
+	}
+	if len(ds.Forms) > 1 || scalable(form) && c.setScale != nil {
+		label := formNames[form] + " ▾"
+		bw := a.textW(label, a.font) + px(14)
+		bx -= bw
+		r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
+		fillRect(hdc, r, mix(t.Panel, t.Line, 0.5))
+		d.text(label, bx, y+px(8), bw, px(22), t.Text, a.font, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
+		id, forms := id, ds.Forms
+		c.hits = append(c.hits, hitArea{r, func() { c.pickForm(id, forms, r) }})
+	}
+	titleW := bx - x - px(20)
+	d.text(ds.Title, x+px(14), y+px(10), titleW, px(20), t.Text, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
+	noteY := y + px(30)
+	if ds.Legend && len(ds.Series) > 1 {
+		lx := x + px(14)
+		for _, s := range ds.Series {
+			w := a.textW(s.Name, a.font) + px(28)
+			if lx+w > x+cw-px(10) {
+				break
+			}
+			fillRect(hdc, RECT{int32(lx), int32(noteY + px(5)), int32(lx + px(10)), int32(noteY + px(15))}, s.Color)
+			d.text(s.Name, lx+px(14), noteY, w, px(20), t.Muted, a.font, DT_SINGLELINE)
+			lx += w
+		}
+	} else if ds.Note != "" {
+		d.text(ds.Note, x+px(14), noteY, cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+	}
+	extra := 0
+	if ds.Insight != "" { // the chart's conclusion in words
+		d.text("→ "+ds.Insight, x+px(14), noteY+px(19), cw-px(28), px(18), t.Accent, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+		extra = px(18)
+	}
+	plotX, plotY := x+px(74), y+px(58)+extra
+	plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)-extra
+	if plotH < px(30) {
+		return
+	}
+	d.scale = ChartScale{}
+	if c.getScale != nil && scalable(form) {
+		d.scale = c.getScale(id)
+	}
+	d.render(ds, form, plotX, plotY, plotW, plotH)
 }
 
 // drawTip draws the hover tip near the mouse, kept inside the canvas.
@@ -519,6 +566,9 @@ func (cw *chartWin) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 
 // closeChartWindows closes all chart windows (on exit).
 func (a *App) closeChartWindows() {
+	if a.dash != nil {
+		pDestroyWindow.Call(a.dash.h) // not a close by the user: it opens again next start
+	}
 	for _, cw := range append([]*chartWin(nil), a.chartWins...) {
 		pDestroyWindow.Call(cw.h)
 	}

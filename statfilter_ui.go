@@ -30,6 +30,7 @@ type statControls struct {
 	lYear, lDash, lKm   uintptr
 	lPrice, lDash2, lKr uintptr
 	charts              uintptr
+	dashBtn             uintptr // opens the dashboard window
 	views               uintptr
 	saveView, delView   uintptr
 	filling             bool   // setting the boxes from code: ignore change notices
@@ -75,6 +76,7 @@ func (a *App) buildStatControls() {
 	}
 	c.excl, c.exclLbl = a.checkbox(bpStats, -1, "Include left-out ads", func() { a.statFilterChanged() })
 	c.charts = a.button(bpStats, "Charts…", func() { a.chartsMenu() })
+	c.dashBtn = a.button(bpStats, "Dashboard", func() { a.openDashboard() })
 	c.combine = a.button(bpStats, "Combine…", func() { a.combineMenu() })
 	c.views = a.combo(bpStats, -1, []string{"Saved views"}, func() { a.applySavedView() })
 	sendMsg(c.views, CB_SETDROPPEDWIDTH, uintptr(a.px(380)), 0)
@@ -125,6 +127,7 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 	put(c.saveView, px(92), px(28))
 	put(c.views, px(220), px(400))
 	put(c.charts, px(86), px(28))
+	put(c.dashBtn, px(100), px(28))
 	return rx - px(14) - px(8)
 }
 
@@ -800,7 +803,7 @@ func (a *App) splitModel(mk, from, name string) {
 // ---------------------------------------------------------------- your own statistics
 
 // editUserStat makes a new statistic (chartID "") or changes one ("u:…").
-func (a *App) editUserStat(chartID string) {
+func (a *App) editUserStat(chartID string, owner ...uintptr) {
 	sp, old := userStat(chartID)
 	if !old {
 		sp = CustomStat{Measure: "perkm", Split: "year"}
@@ -828,7 +831,11 @@ func (a *App) editUserStat(chartID string) {
 	if old {
 		title = "Change statistic"
 	}
-	vals, ok := a.askFields(a.hwnd, title, help([]string{strconv.Itoa(mi)}), []askField{
+	own := a.hwnd
+	if len(owner) > 0 && owner[0] != 0 {
+		own = owner[0]
+	}
+	vals, ok := a.askFields(own, title, help([]string{strconv.Itoa(mi)}), []askField{
 		{Label: "Measure", Options: mNames, Value: strconv.Itoa(mi)},
 		{Label: "Split by", Options: sNames, Value: strconv.Itoa(si)},
 		{Label: "Name (optional)", Value: map[bool]string{true: sp.Name, false: ""}[old && sp.Name != defaultStatName(sp.Measure, sp.Split)]},

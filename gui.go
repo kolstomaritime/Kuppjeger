@@ -203,6 +203,7 @@ type App struct {
 	b         *builderUI  // set in Markedsloggen mode
 	uiTick    func()      // window test mode
 	chartWins []*chartWin // charts opened in their own windows
+	dash      *dashWin    // the dashboard window, when open
 }
 
 func (a *App) px(v int) int { return int(math.Round(float64(v) * a.scale)) }
@@ -462,6 +463,14 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 		showWin(a.hwnd, SW_SHOWNORMAL)
 	}
 	a.showPage(a.cur)
+	if appMode == modeBuilder && uiTestDir == "" && (!startHidden || afterUpdateFrom != "") {
+		kdb.mu.Lock()
+		reopen := kdb.Set.DashOpen
+		kdb.mu.Unlock()
+		if reopen { // it was open when the program last closed
+			a.openDashboard()
+		}
+	}
 	pSetTimer.Call(a.hwnd, timerStatus, 20000, 0)
 	pSetTimer.Call(a.hwnd, timerBeat, 2000, 0)
 	startWatchdog()
@@ -1016,6 +1025,11 @@ func (a *App) eraseBackground(hdc uintptr) {
 // applyLook rebuilds fonts, colours and sizes after an appearance change.
 func (a *App) applyLook() {
 	defer func() { // chart windows follow the theme too
+		if a.dash != nil {
+			setTitleBarDark(a.dash.h, a.theme.Dark)
+			pInvalidateRect.Call(a.dash.h, 0, 1)
+			pInvalidateRect.Call(a.dash.canvas.h, 0, 0)
+		}
 		for _, cw := range a.chartWins {
 			setTitleBarDark(cw.h, a.theme.Dark)
 			pInvalidateRect.Call(cw.h, 0, 1)

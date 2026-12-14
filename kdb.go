@@ -65,6 +65,10 @@ type Catalog struct {
 
 type BuilderSettings struct {
 	CustomStats  []CustomStat    `json:"customStats,omitempty"` // the user's own statistics
+	Dashboards   []Dashboard     `json:"dashboards,omitempty"`
+	DashCur      string          `json:"dashCur,omitempty"`   // the dashboard shown
+	DashPlace    [5]int          `json:"dashPlace,omitempty"` // window x, y, w, h, maximized
+	DashOpen     bool            `json:"dashOpen,omitempty"`  // open it again at the next start
 	PaceMs       int             `json:"paceMs"`
 	AnyTime      bool            `json:"anyTime"`
 	FromHour     int             `json:"fromHour"`
