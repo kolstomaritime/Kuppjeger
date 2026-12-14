@@ -795,6 +795,25 @@ func (a *App) onUpdateReady() {
 	if p == nil {
 		return
 	}
+	if b := a.b; b != nil { // Markedsloggen: don't break off a collection
+		b.k.mu.Lock()
+		running := b.k.Running
+		if running != "" {
+			b.k.Hold = true
+		}
+		name := running
+		if s := b.k.shardByID(running); s != nil {
+			name = shardTitle(*s)
+		}
+		b.k.mu.Unlock()
+		if running != "" {
+			if b.updWait == nil || b.updWait.Manifest.Version != p.Manifest.Version {
+				b.k.logf("Update %s is ready – it installs when %s is collected (or choose “Install update now” in the tray menu)", p.Manifest.Version, name)
+			}
+			b.updWait = p
+			return
+		}
+	}
 	notes := strings.TrimSpace(p.Manifest.Notes)
 	if notes == "" {
 		notes = "(no notes)"

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"math/rand"
 	"net/http"
@@ -135,5 +136,47 @@ func TestSweepStop(t *testing.T) {
 	_, _, complete, err := RunSweep(srv.URL+"/x", time.Millisecond, stop, func(SweepProgress) {})
 	if complete || err == nil {
 		t.Fatal("a stopped sweep must not count as complete")
+	}
+}
+
+func TestSweepResume(t *testing.T) {
+	rng := rand.New(rand.NewSource(2))
+	var all []fakeAd
+	for i := 0; i < 7000; i++ {
+		all = append(all, fakeAd{id: i + 1, price: float64(5000 + rng.Intn(400000)), year: 2010, km: 50000, make_: "Volvo", model: "V70"})
+	}
+	pages := 0
+	srv := fakeFinn(func() []fakeAd { pages++; return all })
+	defer srv.Close()
+	u := srv.URL + "/mobility/search/car?q=x"
+	// stop part-way, as an update restart would
+	stop := make(chan struct{})
+	var saved *SweepCheckpoint
+	stopped := false
+	_, _, complete, err := RunSweepResume(u, 0, stop, func(p SweepProgress) {
+		if p.Pages >= 80 && !stopped {
+			stopped = true
+			close(stop)
+		}
+	}, nil, func(c *SweepCheckpoint) {
+		b, _ := json.Marshal(c) // as it goes to disk
+		saved = &SweepCheckpoint{}
+		json.Unmarshal(b, saved)
+	})
+	if complete || err == nil || saved == nil || len(saved.Done) == 0 {
+		t.Fatalf("stop: complete=%v err=%v saved=%v", complete, err, saved != nil)
+	}
+	firstPages := pages
+	pages = 0
+	docs, total, complete, err := RunSweepResume(u, 0, nil, func(SweepProgress) {}, saved, func(*SweepCheckpoint) {})
+	if err != nil || !complete || len(docs) != 7000 || total != 7000 {
+		t.Fatalf("resume: err=%v complete=%v %d of %d", err, complete, len(docs), total)
+	}
+	resumed := pages
+	pages = 0
+	RunSweep(u, 0, nil, func(SweepProgress) {})
+	t.Logf("first try %d pages, resume %d pages, a whole pass %d pages", firstPages, resumed, pages)
+	if resumed > pages-60 {
+		t.Fatalf("resume read %d pages of %d – it started over", resumed, pages)
 	}
 }

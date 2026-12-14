@@ -1,6 +1,8 @@
 package main
 
 import (
+	"compress/gzip"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -119,6 +121,7 @@ type KDB struct {
 	Set  BuilderSettings
 
 	Running  string // shard being swept
+	Hold     bool   // an update is waiting: start no new category
 	Note     string
 	Progress SweepProgress
 	stop     chan struct{}
@@ -330,6 +333,9 @@ func (k *KDB) next(now time.Time) *Shard {
 		if now.Before(s.SkipUntil) {
 			continue
 		}
+		if _, err := os.Stat(k.partialPath(s.ID)); err == nil {
+			return s // an unfinished pass goes first, before what it read gets old
+		}
 		if best == nil || s.LastSweep.Before(best.LastSweep) || (s.LastSweep.Equal(best.LastSweep) && s.Expected < best.Expected) {
 			best = s
 		}
@@ -372,6 +378,8 @@ func (k *KDB) Loop() {
 				k.mu.Unlock()
 			}
 			continue
+		case k.holding():
+			k.setNote("An update is ready – it installs now that collecting has stopped.")
 		default:
 			k.mu.Lock()
 			sh := k.next(now)
@@ -417,7 +425,16 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	k.changed()
 	started := time.Now()
 	lastPing := time.Time{}
-	docs, total, complete, err := RunSweep(u, pace, stop, func(p SweepProgress) {
+	// carry on from an unfinished pass (an update or a restart stopped it)
+	cpPath := k.partialPath(id)
+	var cp *SweepCheckpoint
+	if c, ok := loadCheckpoint(cpPath); ok && c.URL == u && time.Since(c.Started) < 12*time.Hour {
+		cp = c
+		k.logf("%s: carrying on from where the last pass stopped (%d listings already read)", name, len(c.Docs))
+	} else if ok {
+		os.Remove(cpPath) // too old: listings may have changed, start over
+	}
+	docs, total, complete, err := RunSweepResume(u, pace, stop, func(p SweepProgress) {
 		k.mu.Lock()
 		k.Progress = p
 		k.mu.Unlock()
@@ -425,9 +442,12 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			lastPing = time.Now()
 			k.changed()
 		}
-	})
+	}, cp, func(c *SweepCheckpoint) { saveCheckpoint(cpPath, c) })
 	secs := int(time.Since(started).Seconds())
 	stopped := err != nil && err.Error() == "stopped"
+	if complete && err == nil {
+		os.Remove(cpPath) // the pass is whole
+	}
 	now := time.Now()
 	var added, gone, active, records int
 	var regNow *RegCover
@@ -763,4 +783,54 @@ func KDBRoot(appData string) string {
 		return strings.TrimSpace(string(b))
 	}
 	return defaultKDBRoot
+}
+
+// partialPath is where an unfinished pass of a category is kept.
+func (k *KDB) partialPath(id string) string {
+	return strings.TrimSuffix(k.shardFile(id), ".json.gz") + ".partial.json.gz"
+}
+
+func loadCheckpoint(path string) (*SweepCheckpoint, bool) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, false
+	}
+	defer f.Close()
+	zr, err := gzip.NewReader(f)
+	if err != nil {
+		return nil, false
+	}
+	var c SweepCheckpoint
+	if json.NewDecoder(zr).Decode(&c) != nil {
+		return nil, false
+	}
+	return &c, true
+}
+
+func saveCheckpoint(path string, c *SweepCheckpoint) {
+	tmp := path + ".tmp"
+	f, err := os.Create(tmp)
+	if err != nil {
+		return
+	}
+	zw := gzip.NewWriter(f)
+	err = json.NewEncoder(zw).Encode(c)
+	if cerr := zw.Close(); err == nil {
+		err = cerr
+	}
+	if cerr := f.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		os.Remove(tmp)
+		return
+	}
+	os.Remove(path)
+	os.Rename(tmp, path)
+}
+
+func (k *KDB) holding() bool {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	return k.Hold
 }

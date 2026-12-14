@@ -28,7 +28,8 @@ const (
 var builderPages = []string{"Overview", "Collect", "Statistics", "Settings", "Log"}
 
 type builderUI struct {
-	k *KDB
+	k       *KDB
+	updWait *UpdatePackage // an update waiting for the category being collected
 
 	ov     *ListView
 	ovInfo uintptr
@@ -860,6 +861,7 @@ func shardTitle(s Shard) string {
 
 func (a *App) updateBuilderStatus() {
 	b := a.b
+	defer a.updateWhenIdle()
 	b.k.mu.Lock()
 	note, running, p := b.k.Note, b.k.Running, b.k.Progress
 	name := ""
@@ -875,6 +877,9 @@ func (a *App) updateBuilderStatus() {
 	rec := 0
 	for _, r := range b.rows {
 		rec += r.Records
+	}
+	if b.updWait != nil {
+		left += " · update " + b.updWait.Manifest.Version + " installs when this is done"
 	}
 	c2 := setTextIfChanged(a.statusM, fmt.Sprintf("Database: %s listings", groupDigits(fmt.Sprint(rec), false)))
 	if setTextIfChanged(a.statusR, "Markedsloggen "+appVersion) || c1 || c2 {
@@ -1243,6 +1248,9 @@ func (a *App) builderTrayMenu() {
 		add(3, "Pause collecting")
 	}
 	add(4, "Open Kuppjeger add-on")
+	if b.updWait != nil {
+		add(6, "Install update "+b.updWait.Manifest.Version+" now (collecting carries on after)")
+	}
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
 	add(5, "Exit Markedsloggen")
 	var pt POINT
@@ -1261,7 +1269,34 @@ func (a *App) builderTrayMenu() {
 		openKuppjeger()
 	case 5:
 		a.exit()
+	case 6:
+		a.b.k.logf("Stopping the collection to install the update – it carries on from here after the restart")
+		a.b.k.Stop() // the pass is saved; the update installs when it has stopped
 	}
+}
+
+// updateWhenIdle installs a waiting update once no category is being collected.
+func (a *App) updateWhenIdle() {
+	b := a.b
+	if b == nil || b.updWait == nil {
+		return
+	}
+	b.k.mu.Lock()
+	running := b.k.Running
+	b.k.mu.Unlock()
+	if running != "" {
+		return
+	}
+	p := b.updWait
+	b.updWait = nil
+	a.st.mu.Lock()
+	a.pendingUp = p
+	a.st.mu.Unlock()
+	a.onUpdateReady()
+	b.k.mu.Lock() // still here: the update was declined or failed
+	b.k.Hold = false
+	b.k.mu.Unlock()
+	b.k.Poke()
 }
 
 // fileSize writes a byte count the way Explorer does: KB, MB or GB.

@@ -159,6 +159,24 @@ const sweepMaxPages = 9000 // about 450 000 listings in one category
 // RunSweep reads all listings for a search, splitting by price where FINN's
 // 50-page limit would otherwise cut it short.
 func RunSweep(searchURL string, pause time.Duration, cancel <-chan struct{}, progress func(SweepProgress)) (docs []Doc, total int, complete bool, err error) {
+	return RunSweepResume(searchURL, pause, cancel, progress, nil, nil)
+}
+
+// SweepCheckpoint is how far an unfinished pass got, so a restart (an update,
+// a crash, a PC that went to sleep) carries on instead of starting over.
+type SweepCheckpoint struct {
+	URL        string    `json:"url"`
+	Started    time.Time `json:"started"`
+	Total      int       `json:"total"`
+	Pages      int       `json:"pages"`
+	Done       []string  `json:"done"`       // price ranges ("lo-hi") read in full
+	Incomplete bool      `json:"incomplete"` // a range FINN would not split was cut short
+	Docs       []Doc     `json:"docs"`
+}
+
+// RunSweepResume is RunSweep that carries on from cp (nil = from the start)
+// and hands a checkpoint to save as price ranges are finished.
+func RunSweepResume(searchURL string, pause time.Duration, cancel <-chan struct{}, progress func(SweepProgress), cp *SweepCheckpoint, save func(*SweepCheckpoint)) (docs []Doc, total int, complete bool, err error) {
 	base, err := url.Parse(searchURL)
 	if err != nil {
 		return nil, 0, false, err
@@ -172,6 +190,31 @@ func RunSweep(searchURL string, pause time.Duration, cancel <-chan struct{}, pro
 	seen := map[string]bool{}
 	pages := 0
 	complete = true
+	done := map[string]bool{}
+	if cp == nil {
+		cp = &SweepCheckpoint{URL: searchURL, Started: time.Now()}
+	} else {
+		for _, d := range cp.Docs {
+			if !seen[d.ID] {
+				seen[d.ID] = true
+				docs = append(docs, d)
+			}
+		}
+		for _, k := range cp.Done {
+			done[k] = true
+		}
+		total, pages, complete = cp.Total, cp.Pages, !cp.Incomplete
+	}
+	lastSave := time.Now()
+	finished := func(key string) {
+		done[key] = true
+		cp.Done = append(cp.Done, key)
+		if save != nil && time.Since(lastSave) > 20*time.Second {
+			lastSave = time.Now()
+			cp.Total, cp.Pages, cp.Incomplete, cp.Docs = total, pages, !complete, docs
+			save(cp)
+		}
+	}
 	stopped := func() bool {
 		select {
 		case <-cancel:
@@ -231,6 +274,10 @@ func RunSweep(searchURL string, pause time.Duration, cancel <-chan struct{}, pro
 	}
 	var slice func(lo, hi float64, depth int) error
 	slice = func(lo, hi float64, depth int) error {
+		key := fmt.Sprintf("%.0f-%.0f", lo, hi)
+		if done[key] {
+			return nil // read before a restart
+		}
 		if stopped() {
 			return errors.New("stopped")
 		}
@@ -265,7 +312,11 @@ func RunSweep(searchURL string, pause time.Duration, cancel <-chan struct{}, pro
 			if err := slice(lo, mid, depth+1); err != nil {
 				return err
 			}
-			return slice(mid+1, hi, depth+1)
+			if err := slice(mid+1, hi, depth+1); err != nil {
+				return err
+			}
+			finished(key)
+			return nil
 		}
 		if tooMany {
 			complete = false // can't split further; read what FINN allows
@@ -290,9 +341,14 @@ func RunSweep(searchURL string, pause time.Duration, cancel <-chan struct{}, pro
 			}
 		}
 		progress(SweepProgress{Pages: pages, Listings: len(docs), Total: total})
+		finished(key)
 		return nil
 	}
 	err = slice(lo0, hi0, 0)
+	if err != nil && save != nil { // keep what was read for the next try
+		cp.Total, cp.Pages, cp.Incomplete, cp.Docs = total, pages, !complete, docs
+		save(cp)
+	}
 	if err != nil {
 		complete = false
 	}
