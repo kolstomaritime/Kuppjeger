@@ -124,13 +124,19 @@ type StatsCanvas struct {
 	charts  []string                                           // chart ids to show for a swept category
 
 	// Markedsloggen market charts (see market_paint.go)
-	series  []seriesView           // what is shown: one series, or up to four compared
-	single  string                 // chart id when this canvas is a chart window
-	chips   []chip                 // comparison chips above the number tiles
-	hits    []hitArea              // clickable spots from the last paint
-	getForm func(id string) string // the chosen form per chart
-	setForm func(id, form string)  //
-	onOpen  func(id string)        // open a chart in its own window
+	series   []seriesView             // what is shown: one series, or up to four compared
+	single   string                   // chart id when this canvas is a chart window
+	chips    []chip                   // comparison chips above the number tiles
+	hits     []hitArea                // clickable spots from the last paint
+	getForm  func(id string) string   // the chosen form per chart
+	setForm  func(id, form string)    //
+	onOpen   func(id string)          // open a chart in its own window
+	onFilter func(kind, value string) // a click on a bar/slice/cell: year, seg, make, f:/v: model
+	hovers   []hoverArea              // hover spots from the last paint
+	tip      string                   // the tip shown now, and where
+	tipX     int32
+	tipY     int32
+	tracking bool
 }
 
 // marketChart is one chart the user can pick for a collected category.
@@ -147,7 +153,9 @@ var marketCharts = []marketChart{
 	{"spread", "Price spread", false},
 	{"year", "Median price by model year", true},
 	{"kept", "Value kept by age", true},
+	{"range", "Price range by model year", true},
 	{"km", "Price and kilometres", true},
+	{"heat", "Price map: year × kilometres", true},
 	{"kmband", "Median price by kilometres", true},
 	{"mix", "Who is selling", true},
 	{"top", "Most listed", false},
@@ -189,13 +197,44 @@ func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) 
 		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
 		if hit := c.hitAt(x, y); hit != nil {
 			hit.fn()
+		} else if hv := c.hoverAt(x, y); hv != nil && hv.click != nil {
+			c.tip = ""
+			hv.click()
+		}
+		return 0, true
+	case WM_MOUSEMOVE:
+		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if !c.tracking {
+			tme := struct {
+				Size, Flags uint32
+				Hwnd        uintptr
+				Hover       uint32
+			}{Flags: 2 /*TME_LEAVE*/, Hwnd: h}
+			tme.Size = uint32(unsafe.Sizeof(tme))
+			pTrackMouseEvent.Call(uintptr(unsafe.Pointer(&tme)))
+			c.tracking = true
+		}
+		tip := ""
+		if hv := c.hoverAt(x, y); hv != nil {
+			tip = hv.tip
+		}
+		if tip != c.tip || tip != "" && (abs(int(x-c.tipX)) > 3 || abs(int(y-c.tipY)) > 3) {
+			c.tip, c.tipX, c.tipY = tip, x, y
+			pInvalidateRect.Call(h, 0, 0)
+		}
+		return 0, true
+	case WM_MOUSELEAVE:
+		c.tracking = false
+		if c.tip != "" {
+			c.tip = ""
+			pInvalidateRect.Call(h, 0, 0)
 		}
 		return 0, true
 	case WM_SETCURSOR:
 		var pt POINT
 		pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
 		pScreenToClient.Call(h, uintptr(unsafe.Pointer(&pt)))
-		if c.hitAt(pt.X, pt.Y) != nil {
+		if hv := c.hoverAt(pt.X, pt.Y); c.hitAt(pt.X, pt.Y) != nil || hv != nil && hv.click != nil {
 			cur, _, _ := pLoadCursorW.Call(0, 32649) // hand
 			pSetCursor.Call(cur)
 			return 1, true

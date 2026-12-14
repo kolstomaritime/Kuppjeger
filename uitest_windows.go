@@ -443,6 +443,69 @@ func (a *App) uiSteps() []uiStep {
 					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
 					a.refreshBuilderStats(true)
 				})
+				add("new charts", 3, func(a *App) {
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.setCharts(true, []string{"range", "heat", "kept", "median", "mix", "dom"})
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-new-charts", prefix, theme, p)) })
+				add("hover", 2, func(a *App) {
+					c := a.canvas
+					for _, hv := range c.hovers {
+						if strings.Contains(hv.tip, "middle half") {
+							c.tip, c.tipX, c.tipY = hv.tip, (hv.r.Left+hv.r.Right)/2, (hv.r.Top+hv.r.Bottom)/2
+							pInvalidateRect.Call(c.h, 0, 0)
+							uiNote("tip: %q", hv.tip)
+							return
+						}
+					}
+					uiNote("ERROR: no hover tip on the range chart (%d spots)", len(c.hovers))
+					caughtErrors.Add(1)
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-hover", prefix, theme, p))
+					a.canvas.tip = ""
+				})
+				add("click a year", 3, func(a *App) {
+					for _, hv := range a.canvas.hovers {
+						if hv.click != nil && strings.HasPrefix(hv.tip, "'1") {
+							hv.click()
+							break
+						}
+					}
+					f := a.readStatFilter()
+					uiNote("after clicking a year: %d–%d", f.YearFrom, f.YearTo)
+					if f.YearFrom == 0 || f.YearFrom != f.YearTo {
+						uiNote("ERROR: clicking a model year did not filter")
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-clicked-year", prefix, theme, p)) })
+				add("click private", 3, func(a *App) {
+					for _, hv := range a.canvas.hovers {
+						if hv.click != nil && strings.HasPrefix(hv.tip, "Used, private") {
+							hv.click()
+							break
+						}
+					}
+					if a.readStatFilter().Segment != "private" {
+						uiNote("ERROR: clicking 'Used, private' did not filter")
+						caughtErrors.Add(1)
+					}
+					for _, ch := range a.canvas.chips {
+						if strings.HasPrefix(ch.label, "✕ Clear") {
+							ch.fn()
+						}
+					}
+					f := a.readStatFilter()
+					f.Segment = ""
+					a.setStatFilter(f)
+					a.statFilterChanged()
+					a.setCharts(true, nil)
+					a.refreshBuilderStats(true)
+				})
 				add("private sellers", 3, func(a *App) {
 					sendMsg(a.b.sc.seg, CB_SETCURSEL, 1, 0)
 					a.statFilterChanged()

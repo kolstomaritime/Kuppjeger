@@ -18,6 +18,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 	p := newPainter(hdc)
 	d := &drawCtx{a: a, t: t, hdc: hdc, p: p}
 	c.hits = nil
+	defer func() { c.hovers = d.hovers }()
 	card := func(x, y, w, h int) {
 		fillRect(hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Line)
 		fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, t.Panel)
@@ -132,6 +133,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 			continue
 		}
 		ds := marketDataset(mc.ID, ss, t)
+		c.attachClick(mc.ID, &ds)
 		if mc.VehicleOnly && !ss[0].V.Vehicle {
 			ds.Forms, ds.Series, ds.Points, ds.Rows, ds.Empty = []string{fBars}, nil, nil, nil, "Only for vehicles."
 		}
@@ -196,8 +198,14 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 		} else if ds.Note != "" {
 			d.text(ds.Note, x+px(14), noteY, cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
 		}
-		plotX, plotY := x+px(74), y+px(58)
-		plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)
+		extra := 0
+		if ds.Insight != "" { // the chart's conclusion in words
+			d.text("→ "+ds.Insight, x+px(14), noteY+px(19), cw-px(28), px(18), t.Accent, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+			d.hover(x+px(14), noteY+px(19), cw-px(28), px(18), ds.Insight, nil)
+			extra = px(18)
+		}
+		plotX, plotY := x+px(74), y+px(58)+extra
+		plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)-extra
 		if plotH < px(30) {
 			continue
 		}
@@ -206,6 +214,80 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 	p.close()
 	for _, f := range d.texts {
 		f()
+	}
+	c.drawTip(d, W, H)
+}
+
+// drawTip draws the hover tip near the mouse, kept inside the canvas.
+func (c *StatsCanvas) drawTip(d *drawCtx, W, H int) {
+	if c.tip == "" {
+		return
+	}
+	a := c.a
+	lines := strings.Split(c.tip, "\n")
+	w := 0
+	for _, l := range lines {
+		w = max(w, a.textW(l, a.font))
+	}
+	lh := a.px(19)
+	w += a.px(20)
+	h := len(lines)*lh + a.px(10)
+	x, y := int(c.tipX)+a.px(14), int(c.tipY)+a.px(16)
+	if x+w > W {
+		x = int(c.tipX) - w - a.px(8)
+	}
+	if y+h > H {
+		y = int(c.tipY) - h - a.px(8)
+	}
+	x, y = max(0, x), max(0, y)
+	fillRect(d.hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, a.theme.Line)
+	fillRect(d.hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, mix(a.theme.Panel, a.theme.Bg, 0.3))
+	for i, l := range lines {
+		col, font := a.theme.Text, a.font
+		if i == 0 {
+			font = a.bold
+		}
+		if strings.HasPrefix(l, "(") {
+			col = a.theme.Muted
+		}
+		d.text(l, x+a.px(10), y+a.px(5)+i*lh, w-a.px(14), lh, col, font, DT_SINGLELINE|DT_VCENTER)
+	}
+}
+
+// hoverAt finds the hover spot under a point.
+func (c *StatsCanvas) hoverAt(x, y int32) *hoverArea {
+	for i := len(c.hovers) - 1; i >= 0; i-- { // later spots (inner) win
+		r := c.hovers[i].r
+		if x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom {
+			return &c.hovers[i]
+		}
+	}
+	return nil
+}
+
+// attachClick says what clicking a chart's bars, slices or cells filters on.
+func (c *StatsCanvas) attachClick(id string, ds *dataset) {
+	if c.onFilter == nil {
+		return
+	}
+	switch id {
+	case "year", "range":
+		labels := ds.Labels
+		ds.Click = func(i, _ int) { c.onFilter("year", fmt.Sprint(yearOf(labels[i]))) }
+	case "heat":
+		rows := ds.HeatRows
+		ds.Click = func(r, _ int) { c.onFilter("year", rows[r]) }
+	case "mix", "top":
+		if len(ds.Keys) == len(ds.Labels) && len(ds.Keys) > 0 {
+			keys := ds.Keys
+			ds.Click = func(i, _ int) {
+				kind, val, _ := strings.Cut(keys[i], ":")
+				if kind == "f" || kind == "v" {
+					kind, val = "model", keys[i]
+				}
+				c.onFilter(kind, val)
+			}
+		}
 	}
 }
 
@@ -273,13 +355,23 @@ type chartWin struct {
 	a      *App
 	h      uintptr
 	canvas *StatsCanvas
+	src    chartSource
+}
+
+// chartSource is what a chart window shows, so it can follow new collections.
+type chartSource struct {
+	shard string
+	f     StatFilter
+	days  int
+	specs []SeriesSpec
+	stamp string
 }
 
 var chartWinClass = "MarkedsloggenChart"
 
 // openChartWindow opens a chart in its own window, with the series shown now.
-func (a *App) openChartWindow(id string, series []seriesView, title string) {
-	cw := &chartWin{a: a}
+func (a *App) openChartWindow(id string, series []seriesView, title string, src chartSource) {
+	cw := &chartWin{a: a, src: src}
 	creating = cw
 	name := id
 	for _, mc := range marketCharts {

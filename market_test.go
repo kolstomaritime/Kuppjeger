@@ -59,3 +59,14 @@ func TestMarketCleaning(t *testing.T) {
 		t.Fatal("year/km filter")
 	}
 }
+
+func TestYearlyValueLoss(t *testing.T) {
+	// 10 % a year: 100, 90, 81, 72.9
+	loss, ok := yearlyValueLoss([]float64{100, 90, 81, 72.9, 0}, []string{"1", "2", "3", "4", "5"})
+	if !ok || loss < 9.9 || loss > 10.1 {
+		t.Fatalf("loss %.2f %v", loss, ok)
+	}
+	if _, ok := yearlyValueLoss([]float64{100, 90}, []string{"1", "2"}); ok {
+		t.Fatal("two points are too few")
+	}
+}

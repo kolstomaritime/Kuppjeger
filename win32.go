@@ -48,6 +48,7 @@ var (
 	pClientToScreen        = user32.NewProc("ClientToScreen")
 	pScreenToClient        = user32.NewProc("ScreenToClient")
 	pSetCursor             = user32.NewProc("SetCursor")
+	pTrackMouseEvent       = user32.NewProc("TrackMouseEvent")
 	pSetTimer              = user32.NewProc("SetTimer")
 	pGetDpiForSystem       = user32.NewProc("GetDpiForSystem")
 	pSetProcessDpiAwareCtx = user32.NewProc("SetProcessDpiAwarenessContext")
@@ -146,6 +147,8 @@ const (
 	WM_CTLCOLORSTATIC  = 0x0138
 	WM_LBUTTONUP       = 0x0202
 	WM_SETCURSOR       = 0x0020
+	WM_MOUSEMOVE       = 0x0200
+	WM_MOUSELEAVE      = 0x02A3
 	WM_LBUTTONDBLCLK   = 0x0203
 	WM_RBUTTONUP       = 0x0205
 	WM_USER            = 0x0400

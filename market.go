@@ -11,6 +11,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"regexp"
 	"sort"
 	"strings"
@@ -419,4 +420,47 @@ type SeriesSpec struct {
 	Make  string `json:"make,omitempty"`
 	Model string `json:"model,omitempty"`
 	Label string `json:"label"`
+}
+
+// yearlyValueLoss fits value-kept-by-age to a steady yearly loss: about how
+// many percent a vehicle loses per year. Needs 3 ages or more.
+func yearlyValueLoss(kept []float64, ages []string) (float64, bool) {
+	var xs, ys []float64
+	for i, k := range kept {
+		if k <= 0 || i >= len(ages) {
+			continue
+		}
+		var a float64
+		if _, err := fmt.Sscanf(ages[i], "%g", &a); err != nil {
+			continue
+		}
+		xs, ys = append(xs, a), append(ys, math.Log(k))
+	}
+	if len(xs) < 3 {
+		return 0, false
+	}
+	var mx, my float64
+	for i := range xs {
+		mx += xs[i]
+		my += ys[i]
+	}
+	mx /= float64(len(xs))
+	my /= float64(len(xs))
+	var sxy, sxx float64
+	for i := range xs {
+		sxy += (xs[i] - mx) * (ys[i] - my)
+		sxx += (xs[i] - mx) * (xs[i] - mx)
+	}
+	if sxx == 0 {
+		return 0, false
+	}
+	return (1 - math.Exp(sxy/sxx)) * 100, true
+}
+
+// medianOf is the median of a copy (the input is left as it is).
+func medianOf(vals []float64) float64 {
+	if len(vals) == 0 {
+		return 0
+	}
+	return median(append([]float64(nil), vals...))
 }

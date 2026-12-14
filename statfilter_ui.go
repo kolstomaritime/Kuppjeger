@@ -560,7 +560,29 @@ func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f Sta
 		pInvalidateRect.Call(c.h, 0, 0)
 	}
 	title := c.title
-	c.onOpen = func(id string) { a.openChartWindow(id, append([]seriesView(nil), c.series...), title) }
+	specs := []SeriesSpec{cur}
+	if len(b.compare) > 0 {
+		specs = append([]SeriesSpec(nil), b.compare...)
+	}
+	stamp := dbStamp(db, now)
+	c.onOpen = func(id string) {
+		a.openChartWindow(id, append([]seriesView(nil), c.series...), title, chartSource{shard: shardID, f: f, days: days, specs: specs, stamp: stamp})
+	}
+	c.onFilter = func(kind, val string) { a.chartClicked(kind, val, cur) }
+	// chart windows on this category follow new collections
+	for _, cw := range a.chartWins {
+		if cw.src.shard != shardID || cw.src.stamp == stamp {
+			continue
+		}
+		var out []seriesView
+		for i, sp := range cw.src.specs {
+			f2 := cw.src.f
+			f2.Type = sp.Type
+			out = append(out, seriesView{Spec: sp, Label: sp.Label, Color: cw.canvas.series[min(i, len(cw.canvas.series)-1)].Color, V: db.View(sp.Make, sp.Model, f2, cw.src.days, now)})
+		}
+		cw.canvas.series, cw.src.stamp = out, stamp
+		pInvalidateRect.Call(cw.canvas.h, 0, 0)
+	}
 	// chips: the compared selections (click to remove), then "+ add"
 	c.chips = nil
 	if !vehicle {
@@ -593,5 +615,44 @@ func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f Sta
 			b.compare, b.seriesKey = nil, ""
 			a.refreshBuilderStats(true)
 		}})
+	}
+	if f.YearFrom > 0 || f.YearTo > 0 || f.KmMax > 0 || f.PriceFrom > 0 || f.PriceTo > 0 {
+		c.chips = append(c.chips, chip{label: "✕ Clear year, km and price", fg: a.theme.Muted, bg: a.theme.Bg, fn: func() {
+			g := a.readStatFilter()
+			g.YearFrom, g.YearTo, g.KmMax, g.PriceFrom, g.PriceTo = 0, 0, 0, 0, 0
+			a.setStatFilter(g)
+			a.statFilterChanged()
+		}})
+	}
+}
+
+// dbStamp changes when a category's data changes (a new collection, a new day).
+func dbStamp(db *MarketDB, now time.Time) string {
+	return fmt.Sprintf("%p|%d|%d|%d", db, len(db.Recs), len(db.Runs), dayNum(now))
+}
+
+// chartClicked filters the page on what was clicked in a chart.
+func (a *App) chartClicked(kind, val string, cur SeriesSpec) {
+	b := a.b
+	switch kind {
+	case "year":
+		f := a.readStatFilter()
+		y, _ := strconv.Atoi(val)
+		f.YearFrom, f.YearTo = y, y
+		a.setStatFilter(f)
+		a.statFilterChanged()
+	case "seg":
+		f := a.readStatFilter()
+		f.Segment = val
+		a.setStatFilter(f)
+		a.statFilterChanged()
+	case "make":
+		b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = val, "", true
+		a.svKey = ""
+		a.refreshBuilderStats(true)
+	case "model":
+		b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = cur.Make, val, true
+		a.svKey = ""
+		a.refreshBuilderStats(true)
 	}
 }

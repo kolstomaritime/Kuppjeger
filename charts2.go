@@ -36,9 +36,11 @@ const (
 	fPie   = "pie"
 	fTable = "table"
 	fDots  = "dots"
+	fBox   = "box"
+	fHeat  = "heat"
 )
 
-var formNames = map[string]string{fLine: "Line", fBars: "Bars", fHBars: "Bars across", fPie: "Pie", fTable: "Table", fDots: "Dots"}
+var formNames = map[string]string{fLine: "Line", fBars: "Bars", fHBars: "Bars across", fPie: "Pie", fTable: "Table", fDots: "Dots", fBox: "Range", fHeat: "Map"}
 
 type dsSeries struct {
 	Name  string
@@ -59,8 +61,14 @@ type dataset struct {
 	PointColors []uint32
 	Rows        [][]string // table-only charts
 	RowColors   []uint32
-	Forms       []string // allowed forms, first is the default
-	Legend      bool     // show series names
+	Forms       []string       // allowed forms, first is the default
+	Legend      bool           // show series names
+	Boxes       [][][5]float64 // range charts: per series, per label: p10, p25, median, p75, p90 (NaN = none)
+	Heat        [][]float64    // price map: rows (HeatRows) × columns (Labels); 0 = too few
+	HeatRows    []string
+	Keys        []string                 // what clicking a label filters on (parallel to Labels)
+	Click       func(label int, row int) // set by the page: what a click on a bar/slice/cell does
+	Insight     string                   // a plain-text conclusion, shown under the title
 }
 
 func countFmt(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
@@ -199,6 +207,51 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			}
 			return m
 		}, numOrder)
+	case "range":
+		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price range by model year", "bar = middle half of prices, line = most, mark = median", true, shortKr
+		ds.Forms, ds.Empty = []string{fBox, fLine, fTable}, "No model years in this data."
+		years := map[int]bool{}
+		for i := range ss {
+			for _, y := range ss[i].V.ByYear {
+				years[y.Year] = true
+			}
+		}
+		var ys []int
+		for y := range years {
+			ys = append(ys, y)
+		}
+		sort.Ints(ys)
+		for _, y := range ys {
+			ds.Labels = append(ds.Labels, fmt.Sprintf("'%02d", y%100))
+		}
+		for i := range ss {
+			by := map[int]YearPoint{}
+			for _, y := range ss[i].V.ByYear {
+				by[y.Year] = y
+			}
+			boxes := make([][5]float64, len(ys))
+			med := make([]float64, len(ys))
+			for j, y := range ys {
+				if p, ok := by[y]; ok {
+					boxes[j], med[j] = [5]float64{p.P10, p.P25, p.Median, p.P75, p.P90}, p.Median
+				} else {
+					boxes[j], med[j] = [5]float64{nan, nan, nan, nan, nan}, nan
+				}
+			}
+			ds.Boxes = append(ds.Boxes, boxes)
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, purple), med})
+		}
+	case "heat":
+		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price map: model year × kilometres", "median price, darker = dearer, grey = too few", true, shortKr
+		ds.Forms, ds.Empty, ds.Labels = []string{fHeat, fTable}, "Needs model years and kilometres.", v0.KmLabels
+		if !one {
+			ds.Note = "for " + ss[0].Label + " (the first in the comparison)"
+		}
+		for _, y := range v0.HeatYears {
+			ds.HeatRows = append(ds.HeatRows, fmt.Sprint(y))
+		}
+		ds.Heat = v0.Heat
+		ds.Series = []dsSeries{{ss[0].Label, col(0, t.Accent), nil}}
 	case "km":
 		ds.Title, ds.Note, ds.Forms = "Price and kilometres", "each dot is a listing for sale", []string{fDots}
 		ds.Empty = "Not enough listings with km yet."
@@ -222,6 +275,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 		})
 	case "mix":
 		ds.Title, ds.Note, ds.Labels = "Who is selling", "for sale now, whatever is chosen above", []string{"New", "Used, dealer", "Used, private"}
+		ds.Keys = []string{"seg:new", "seg:dealer", "seg:private"}
 		ds.Forms, ds.Empty = []string{fPie, fBars, fTable}, "Nothing for sale."
 		perSeries(t.Accent, func(v *SweepView) []float64 { return append([]float64(nil), v.Mix[:]...) })
 	case "top":
@@ -232,6 +286,14 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			for _, g := range v0.Top {
 				ds.Labels = append(ds.Labels, g.Name+"  ·  "+shortKr(g.Median))
 				vals = append(vals, float64(g.Count))
+				switch v0.TopWhat {
+				case "models":
+					ds.Keys = append(ds.Keys, "f:"+g.Key)
+				case "variants":
+					ds.Keys = append(ds.Keys, "v:"+g.Key)
+				default:
+					ds.Keys = append(ds.Keys, "make:"+g.Key)
+				}
 			}
 			ds.Series = []dsSeries{{"for sale", t.Accent, vals}}
 		} else {
@@ -292,7 +354,53 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			return append([]float64(nil), v.Weekday[:]...)
 		})
 	}
+	ds.Insight = insight(id, ss)
 	return ds
+}
+
+// insight says in words what a chart shows, where that can be said simply.
+func insight(id string, ss []seriesView) string {
+	var parts []string
+	for _, s := range ss {
+		v := &s.V
+		name := ""
+		if len(ss) > 1 {
+			name = s.Label + ": "
+		}
+		switch id {
+		case "kept":
+			if loss, ok := yearlyValueLoss(v.KeptByAge, v.AgeLabels); ok {
+				parts = append(parts, fmt.Sprintf("%sloses about %.0f%% a year", name, loss))
+			}
+		case "median":
+			if v.MedianStart > 0 && v.MedianNow > 0 {
+				ch := (v.MedianNow - v.MedianStart) / v.MedianStart * 100
+				if math.Abs(ch) < 0.5 {
+					parts = append(parts, name+"no change in the period")
+				} else {
+					parts = append(parts, fmt.Sprintf("%s%+.0f%% in the period", name, ch))
+				}
+			}
+		case "dom":
+			if len(v.DaysOnMkt) >= 5 {
+				parts = append(parts, fmt.Sprintf("%shalf were gone within %.0f days", name, medianOf(v.DaysOnMkt)))
+			}
+		case "spread":
+			if len(v.Prices) >= 10 {
+				p := append([]float64(nil), v.Prices...)
+				sort.Float64s(p)
+				parts = append(parts, fmt.Sprintf("%shalf ask %s–%s", name, shortKr(quantile(p, 0.25)), shortKr(quantile(p, 0.75))))
+			}
+		case "mix":
+			if tot := v.Mix[0] + v.Mix[1] + v.Mix[2]; tot > 0 {
+				parts = append(parts, fmt.Sprintf("%s%.0f%% sold privately", name, 100*v.Mix[2]/tot))
+			}
+		}
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return strings.Join(parts, " · ")
 }
 
 func yearOf(l string) int {
@@ -305,8 +413,15 @@ func yearOf(l string) int {
 
 // hasData says whether any series has a value to draw.
 func (ds *dataset) hasData() bool {
-	if len(ds.Rows) > 0 {
+	if len(ds.Rows) > 0 || len(ds.Heat) > 0 {
 		return true
+	}
+	for _, bs := range ds.Boxes {
+		for _, b := range bs {
+			if !math.IsNaN(b[2]) {
+				return true
+			}
+		}
 	}
 	for _, p := range ds.Points {
 		if len(p) >= 3 {
@@ -327,11 +442,75 @@ func (ds *dataset) hasData() bool {
 
 // drawCtx carries what the renderers need.
 type drawCtx struct {
-	a     *App
-	t     *Theme
-	hdc   uintptr
-	p     *painter
-	texts []func()
+	a      *App
+	t      *Theme
+	hdc    uintptr
+	p      *painter
+	texts  []func()
+	hovers []hoverArea
+}
+
+// hoverArea shows a tip when the mouse is over it, and may filter on click.
+type hoverArea struct {
+	r     RECT
+	tip   string
+	click func()
+}
+
+func (d *drawCtx) hover(x, y, w, h int, tip string, click func()) {
+	d.hovers = append(d.hovers, hoverArea{RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, tip, click})
+}
+
+// slotTip is the tip for one label: its value in every series.
+func slotTip(ds *dataset, i int) string {
+	label := ""
+	if i < len(ds.Labels) {
+		label = ds.Labels[i]
+		if ds.Time {
+			label = dayLabel(label)
+		}
+	}
+	lines := []string{label}
+	for _, s := range ds.Series {
+		if i >= len(s.Vals) || math.IsNaN(s.Vals[i]) {
+			continue
+		}
+		name := s.Name
+		if len(ds.Series) == 1 {
+			name = ""
+		} else {
+			name += ": "
+		}
+		lines = append(lines, name+ds.Fmt(s.Vals[i]))
+	}
+	if ds.Click != nil {
+		lines = append(lines, "(click to show only this)")
+	}
+	return strings.Join(lines, "\n")
+}
+
+// slotHovers makes each label's column a hover spot.
+func (d *drawCtx) slotHovers(ds *dataset, x, y, w, h int, centred bool) {
+	n := len(ds.Labels)
+	if n == 0 {
+		return
+	}
+	for i := 0; i < n; i++ {
+		var sx, sw int
+		if centred || !ds.Time {
+			sw = w / n
+			sx = x + i*sw
+		} else { // points on the edges: columns centred on each point
+			step := float64(w) / float64(max(1, n-1))
+			sx, sw = x+int(float64(i)*step-step/2), int(step)
+		}
+		var click func()
+		if ds.Click != nil {
+			i := i
+			click = func() { ds.Click(i, -1) }
+		}
+		d.hover(sx, y-d.px(10), max(1, sw), h+d.px(28), slotTip(ds, i), click)
+	}
 }
 
 func (d *drawCtx) px(v int) int { return d.a.px(v) }
@@ -433,6 +612,10 @@ func (d *drawCtx) render(ds *dataset, form string, x, y, w, h int) {
 		d.tableForm(ds, x-d.px(60), y, w+d.px(60), h+d.px(16))
 	case fDots:
 		d.dotForm(ds, x, y, w, h)
+	case fBox:
+		d.boxForm(ds, x, y, w, h)
+	case fHeat:
+		d.heatForm(ds, x-d.px(30), y, w+d.px(30), h)
 	default:
 		d.barForm(ds, x, y, w, h)
 	}
@@ -442,6 +625,7 @@ func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 	lo, hi, _ := valueRange(ds, false)
 	d.gridY(x, y, w, h, lo, hi, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
+	d.slotHovers(ds, x, y, w, h, false)
 	n := len(ds.Labels)
 	xOf := func(i int) int {
 		if ds.Time {
@@ -489,6 +673,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 	}
 	d.gridY(x, y, w, h, 0, hi, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
+	d.slotHovers(ds, x, y, w, h, true)
 	k := len(ds.Series)
 	slotW := float64(w) / float64(n)
 	inner := slotW * 0.8
@@ -523,12 +708,13 @@ func (d *drawCtx) hbarForm(ds *dataset, x, y, w, h int) {
 		label string
 		v     float64
 		c     uint32
+		i     int
 	}
 	var rows []row
 	for i, l := range ds.Labels {
 		for _, s := range ds.Series {
 			if i < len(s.Vals) && !math.IsNaN(s.Vals[i]) {
-				rows = append(rows, row{l, s.Vals[i], s.Color})
+				rows = append(rows, row{l, s.Vals[i], s.Color, i})
 			}
 		}
 	}
@@ -550,6 +736,14 @@ func (d *drawCtx) hbarForm(ds *dataset, x, y, w, h int) {
 		d.p.rect(x+nameW, yy+(rowH-bh)/2, bw, bh, r.c, 220)
 		d.later(r.label, x, yy, nameW-d.px(8), rowH, d.t.Text, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
 		d.later(ds.Fmt(r.v), x+nameW+bw+d.px(6), yy, valW+d.px(20), rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER)
+		tip := r.label + "\n" + ds.Fmt(r.v)
+		var click func()
+		if ds.Click != nil {
+			idx := r.i
+			click = func() { ds.Click(idx, -1) }
+			tip += "\n(click to show only this)"
+		}
+		d.hover(x, yy, w, rowH, tip, click)
 	}
 }
 
@@ -606,6 +800,16 @@ func (d *drawCtx) pieForm(ds *dataset, x, y, w, h int) {
 		if k > 1 {
 			d.later(s.Name, x+si*cellW, cy+r+d.px(4), cellW, d.px(18), s.Color, d.a.bold, DT_CENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
 		}
+		lines := []string{}
+		if k > 1 {
+			lines = append(lines, s.Name)
+		}
+		for i, v := range s.Vals {
+			if !math.IsNaN(v) && v > 0 && i < len(ds.Labels) {
+				lines = append(lines, fmt.Sprintf("%s: %s (%.0f%%)", ds.Labels[i], ds.Fmt(v), 100*v/total))
+			}
+		}
+		d.hover(cx-r, cy-r, 2*r, 2*r, strings.Join(lines, "\n"), nil)
 	}
 	// legend: one colour per category
 	ly := y + 2*r + nameH + d.px(10)
@@ -614,6 +818,10 @@ func (d *drawCtx) pieForm(ds *dataset, x, y, w, h int) {
 		lx, lyy := x+(i%3)*lw, ly+(i/3)*d.px(20)
 		fillRect(d.hdc, RECT{int32(lx), int32(lyy + d.px(5)), int32(lx + d.px(10)), int32(lyy + d.px(15))}, cols[i])
 		d.later(l, lx+d.px(14), lyy, lw-d.px(16), d.px(20), d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+		if ds.Click != nil {
+			i := i
+			d.hover(lx, lyy, lw, d.px(20), l+"\n(click to show only this)", func() { ds.Click(i, -1) })
+		}
 	}
 }
 
@@ -734,4 +942,126 @@ func (p *painter) pie(x, y, w, h int, start, sweep float32, color uint32) {
 	pGdipCreateSolidFill.Call(argb(color, 235), uintptr(unsafe.Pointer(&br)))
 	pGdipFillPieI.Call(p.g, br, uintptr(x), uintptr(y), uintptr(w), uintptr(h), uintptr(math.Float32bits(start)), uintptr(math.Float32bits(sweep)))
 	pGdipDeleteBrush.Call(br)
+}
+
+// boxForm draws a price range per label: the bar spans the middle half
+// (25–75 %), the thin line 10–90 %, the mark is the median.
+func (d *drawCtx) boxForm(ds *dataset, x, y, w, h int) {
+	hi := 0.0
+	for _, bs := range ds.Boxes {
+		for _, b := range bs {
+			if !math.IsNaN(b[4]) {
+				hi = math.Max(hi, b[4])
+			}
+		}
+	}
+	if hi == 0 {
+		d.message(ds.Empty, x, y, w, h)
+		return
+	}
+	hi *= 1.08
+	d.gridY(x, y, w, h, 0, hi, ds.Fmt)
+	d.xLabels(ds, x, y, w, h)
+	n := max(1, len(ds.Labels))
+	k := max(1, len(ds.Boxes))
+	slotW := float64(w) / float64(n)
+	bw := math.Max(3, slotW*0.7/float64(k))
+	yOf := func(v float64) int { return y + h - int(float64(h)*v/hi) }
+	for si, bs := range ds.Boxes {
+		col := ds.Series[si].Color
+		for i, b := range bs {
+			if math.IsNaN(b[2]) || i >= n {
+				continue
+			}
+			cx := x + int(float64(i)*slotW+slotW*0.15+float64(si)*bw+bw/2)
+			d.p.rect(cx, yOf(b[4]), max(1, d.px(1)), yOf(b[0])-yOf(b[4]), col, 160)               // 10–90 %
+			d.p.rect(cx-int(bw/2)+1, yOf(b[3]), max(2, int(bw)-2), yOf(b[1])-yOf(b[3]), col, 200) // 25–75 %
+			d.p.rect(cx-int(bw/2), yOf(b[2])-d.px(1), max(3, int(bw)), max(2, d.px(2)), d.t.Text, 255)
+		}
+	}
+	// hover: the whole range for each label
+	for i := 0; i < len(ds.Labels); i++ {
+		lines := []string{ds.Labels[i]}
+		for si, bs := range ds.Boxes {
+			if i < len(bs) && !math.IsNaN(bs[i][2]) {
+				b := bs[i]
+				name := ""
+				if len(ds.Boxes) > 1 {
+					name = ds.Series[si].Name + ": "
+				}
+				lines = append(lines, fmt.Sprintf("%smedian %s · middle half %s–%s · most %s–%s", name, ds.Fmt(b[2]), ds.Fmt(b[1]), ds.Fmt(b[3]), ds.Fmt(b[0]), ds.Fmt(b[4])))
+			}
+		}
+		var click func()
+		if ds.Click != nil {
+			i := i
+			click = func() { ds.Click(i, -1) }
+			lines = append(lines, "(click to show only this)")
+		}
+		d.hover(x+int(float64(i)*slotW), y-d.px(10), max(1, int(slotW)), h+d.px(28), strings.Join(lines, "\n"), click)
+	}
+}
+
+// heatForm draws a price map: rows (model years) × columns (km bands),
+// darker = dearer. Empty cells have too few listings.
+func (d *drawCtx) heatForm(ds *dataset, x, y, w, h int) {
+	rows, cols := len(ds.HeatRows), len(ds.Labels)
+	if rows == 0 || cols == 0 {
+		d.message(ds.Empty, x, y, w, h)
+		return
+	}
+	lo, hi := math.Inf(1), 0.0
+	for _, r := range ds.Heat {
+		for _, v := range r {
+			if v > 0 {
+				lo, hi = math.Min(lo, v), math.Max(hi, v)
+			}
+		}
+	}
+	if hi == 0 {
+		d.message(ds.Empty, x, y, w, h)
+		return
+	}
+	labW := d.px(34)
+	cellW := (w - labW) / cols
+	cellH := max(d.px(6), (h+d.px(14))/rows)
+	if cellH*rows > h+d.px(14) { // too many years: show the newest that fit
+		over := rows - (h+d.px(14))/cellH
+		ds.HeatRows, ds.Heat, rows = ds.HeatRows[over:], ds.Heat[over:], rows-over
+	}
+	base := ds.Series[0].Color
+	for ri := 0; ri < rows; ri++ {
+		yy := y + ri*cellH
+		if cellH >= d.px(14) || ri%2 == 0 {
+			d.later(ds.HeatRows[ri], x, yy, labW-d.px(4), cellH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_RIGHT)
+		}
+		for ci := 0; ci < cols; ci++ {
+			v := ds.Heat[ri][ci]
+			cx := x + labW + ci*cellW
+			if v <= 0 {
+				fillRect(d.hdc, RECT{int32(cx + 1), int32(yy + 1), int32(cx + cellW - 1), int32(yy + cellH - 1)}, mix(d.t.Panel, d.t.Line, 0.35))
+				continue
+			}
+			f := 0.15 + 0.85*(v-lo)/math.Max(1, hi-lo)
+			fillRect(d.hdc, RECT{int32(cx + 1), int32(yy + 1), int32(cx + cellW - 1), int32(yy + cellH - 1)}, mix(d.t.Panel, base, f))
+			if cellH >= d.px(16) && cellW >= d.px(40) {
+				fg := d.t.Text
+				if f > 0.6 {
+					fg = rgb(255, 255, 255)
+				}
+				d.later(ds.Fmt(v), cx, yy, cellW, cellH, fg, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_CENTER)
+			}
+			tip := fmt.Sprintf("%s, %s km\nmedian %s", ds.HeatRows[ri], ds.Labels[ci], ds.Fmt(v))
+			var click func()
+			if ds.Click != nil {
+				ri := ri
+				click = func() { ds.Click(ri, ci) }
+				tip += "\n(click to show only this year)"
+			}
+			d.hover(cx, yy, cellW, cellH, tip, click)
+		}
+	}
+	for ci, l := range ds.Labels {
+		d.later(l, x+labW+ci*cellW, y+rows*cellH+d.px(2), cellW, d.px(18), d.t.Muted, d.a.font, DT_SINGLELINE|DT_CENTER)
+	}
 }

@@ -421,9 +421,24 @@ type GroupCount struct {
 }
 
 type YearPoint struct {
-	Year   int
-	Median float64
-	Count  int
+	Year     int
+	Median   float64
+	Count    int
+	P10, P25 float64 // price range of that model year (for sale now)
+	P75, P90 float64
+}
+
+// quantile reads a sorted slice at q (0–1), interpolating.
+func quantile(sorted []float64, q float64) float64 {
+	if len(sorted) == 0 {
+		return 0
+	}
+	pos := q * float64(len(sorted)-1)
+	i := int(pos)
+	if i >= len(sorted)-1 {
+		return sorted[len(sorted)-1]
+	}
+	return sorted[i] + (sorted[i+1]-sorted[i])*(pos-float64(i))
 }
 
 type ScatterPoint struct{ X, Y float64 }
@@ -441,7 +456,9 @@ type SweepView struct {
 	ModelName  string
 	LastRun    string
 	Vehicle    bool
-	Types      []GroupCount   // types for sale (MC type, boat class, car class › body type)
+	Types      []GroupCount // types for sale (MC type, boat class, car class › body type)
+	Heat       [][]float64  // median price per model year (rows, as HeatYears) × km band (columns, as KmLabels); 0 = too few
+	HeatYears  []int
 	Excluded   map[string]int // left out of the statistics, by reason (for the current selection)
 	Dups       int            // ads counted once because the same vehicle was in several
 	Relists    int            // reposted ads linked to their earlier ad
@@ -568,6 +585,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		bandEdges, v.KmLabels = []int{0, 5000, 10000, 20000, 35000, 60000}, []string{"<5k", "5–10k", "10–20k", "20–35k", "35–60k", "60k+"}
 	}
 	bands := make([][]float64, len(bandEdges))
+	heat := map[[2]int][]float64{}
 	mixP := [3][]float64{}
 	top := map[string]int{}
 	topP := map[string][]float64{}
@@ -650,6 +668,9 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 			for b := len(bandEdges) - 1; b >= 0; b-- {
 				if r.Km >= bandEdges[b] {
 					bands[b] = append(bands[b], r.Price)
+					if r.Year > 1900 {
+						heat[[2]int{r.Year, b}] = append(heat[[2]int{r.Year, b}], r.Price)
+					}
 					break
 				}
 			}
@@ -703,12 +724,27 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 	}
 	for y, ps := range years {
 		if len(ps) >= 3 {
-			v.ByYear = append(v.ByYear, YearPoint{y, median(ps), len(ps)})
+			sort.Float64s(ps)
+			v.ByYear = append(v.ByYear, YearPoint{Year: y, Median: median(ps), Count: len(ps),
+				P10: quantile(ps, 0.1), P25: quantile(ps, 0.25), P75: quantile(ps, 0.75), P90: quantile(ps, 0.9)})
 		}
 	}
 	sort.Slice(v.ByYear, func(i, j int) bool { return v.ByYear[i].Year < v.ByYear[j].Year })
 	if len(v.ByYear) > 20 {
 		v.ByYear = v.ByYear[len(v.ByYear)-20:]
+	}
+	for _, yp := range v.ByYear { // price map rows follow the model years shown
+		if len(bandEdges) == 0 {
+			break
+		}
+		row := make([]float64, len(bandEdges))
+		for b := range row {
+			if ps := heat[[2]int{yp.Year, b}]; len(ps) >= 2 {
+				row[b] = median(ps)
+			}
+		}
+		v.Heat = append(v.Heat, row)
+		v.HeatYears = append(v.HeatYears, yp.Year)
 	}
 	for i := range bands {
 		if len(bands[i]) >= 3 {
