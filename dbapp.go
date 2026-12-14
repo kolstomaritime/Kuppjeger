@@ -43,6 +43,7 @@ type builderUI struct {
 	btnPause    uintptr
 	pace        uintptr
 	anyTime     uintptr
+	details     uintptr
 	fromH, toH  uintptr
 	refreshH    uintptr
 	statKeys    []string
@@ -135,6 +136,8 @@ func (a *App) buildBuilder() {
 	b.pace = a.combo(bpCollect, -1, []string{"1 second (fast)", "2 seconds (normal)", "3 seconds", "4 seconds (gentle)", "6 seconds"}, func() { a.builderSettingsChanged() })
 	var anyLbl uintptr
 	b.anyTime, anyLbl = a.checkbox(bpCollect, -1, "Collect at any time of day", func() { a.builderSettingsChanged() })
+	var detLbl uintptr
+	b.details, detLbl = a.checkbox(bpCollect, -1, "Also read each used listing's ad page once (owners, EU-kontroll, registration number)", func() { a.builderSettingsChanged() })
 	lFrom := a.label(bpCollect, "Otherwise only from", false)
 	var hours []string
 	for h := 0; h < 24; h++ {
@@ -145,7 +148,7 @@ func (a *App) buildBuilder() {
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lRef := a.label(bpCollect, "Read each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
-	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
+	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Reading ad pages adds one page per used listing, once (MC: about an hour the first time; cars: 800 a day, newest first). Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
@@ -174,7 +177,9 @@ func (a *App) buildBuilder() {
 		moveWin(b.toH, x+a.px(350), sy+a.px(76), a.px(100), a.px(300))
 		moveWin(lRef, x, sy+a.px(120), a.px(200), a.px(22))
 		moveWin(b.refreshH, x+a.px(210), sy+a.px(116), a.px(220), a.px(300))
-		moveWin(setHint, x, sy+a.px(160), min(rw, a.px(620)), a.px(66))
+		moveWin(b.details, x, sy+a.px(156), a.px(18), a.px(20))
+		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(560)), a.px(20))
+		moveWin(setHint, x, sy+a.px(192), min(rw, a.px(620)), a.px(80))
 	}
 
 	// Statistics
@@ -352,6 +357,7 @@ func (a *App) loadBuilderControls() {
 	b.k.mu.Unlock()
 	sendMsg(b.pace, CB_SETCURSEL, uintptr(indexOf(paceChoices, set.PaceMs, 1)), 0)
 	setChecked(b.anyTime, set.AnyTime)
+	setChecked(b.details, set.ReadDetails)
 	sendMsg(b.fromH, CB_SETCURSEL, uintptr(set.FromHour), 0)
 	sendMsg(b.toH, CB_SETCURSEL, uintptr(set.ToHour), 0)
 	sendMsg(b.refreshH, CB_SETCURSEL, uintptr(indexOf(refreshChoices, set.RefreshHours, 1)), 0)
@@ -372,6 +378,7 @@ func (a *App) builderSettingsChanged() {
 		s.PaceMs = paceChoices[i]
 	}
 	s.AnyTime = isChecked(b.anyTime)
+	s.ReadDetails = isChecked(b.details)
 	if i := cbSel(b.fromH); i >= 0 {
 		s.FromHour = i
 	}

@@ -51,6 +51,8 @@ type Doc struct {
 	LengthFt  float64 // boat
 	MotorType string  // boat: Innenbords / Utenbords
 	IDHash    string  // a short fingerprint of the registration or chassis number (same vehicle = same hash)
+	Plate     string  // the registration number (or chassis number) itself, when FINN sends it
+	Service   string  // service documents mentioned (cars: "Service", …)
 }
 
 type rawDoc struct {
@@ -89,6 +91,7 @@ type rawDoc struct {
 	MotorSize json.RawMessage `json:"motor_size"`
 	MotorType string          `json:"motor_type"`
 	Volume    json.RawMessage `json:"volume"`
+	SvcDocs   []string        `json:"service_documents"`
 }
 
 // rawNum reads a number FINN may send as a number or a string.
@@ -247,6 +250,11 @@ func parseSearchHTML(html string) (docs []Doc, total, lastPage int, err error) {
 				d.IDHash = h
 			} else if h := fingerprint(r.Regno); h != "" {
 				d.IDHash = h
+			}
+			d.Service = strings.Join(r.SvcDocs, ", ")
+			d.Plate = strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(r.Regno), " ", ""))
+			if d.Plate == "" {
+				d.Plate = strings.ToUpper(strings.TrimSpace(r.Chassis))
 			}
 			if r.Image != nil {
 				d.Image = r.Image.URL
