@@ -1,5 +1,78 @@
 [
   {
+    "ad_id": 474075988,
+    "ad_type": 120,
+    "boat_class": "Daycruiser",
+    "canonical_url": "https://www.finn.no/mobility/item/474075988",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.4786,
+      "lon": 5.87772
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "flags": [],
+    "heading": "Ibiza 20 Touring SE (Special Edition)",
+    "id": "474075988",
+    "image": {
+      "aspect_ratio": 1.4981273408239701,
+      "height": 1068,
+      "path": "item/474075988/d0782e99-0bc3-4e5a-9656-93d861a98232",
+      "url": "https://images.finncdn.no/dynamic/default/item/474075988/d0782e99-0bc3-4e5a-9656-93d861a98232",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/474075988/d0782e99-0bc3-4e5a-9656-93d861a98232",
+      "https://images.finncdn.no/dynamic/default/item/474075988/5fa5b38d-b218-48dc-ad60-687be12a9108",
+      "https://images.finncdn.no/dynamic/default/item/474075988/e751e819-ab74-4263-84cd-0c6ed2d9a2ec",
+      "https://images.finncdn.no/dynamic/default/item/474075988/bfe3fba1-fb74-4c6a-ba08-b312062b8cd3",
+      "https://images.finncdn.no/dynamic/default/item/474075988/c0c45f4b-7f84-42e6-9dcf-24fc007efd71",
+      "https://images.finncdn.no/dynamic/default/item/474075988/436f9621-33af-4327-8352-379966babf04",
+      "https://images.finncdn.no/dynamic/default/item/474075988/e0ad18c0-5c9c-4950-bf6c-22500bc1baa6",
+      "https://images.finncdn.no/dynamic/default/item/474075988/86b92e8f-423c-405f-a83e-41ae288d4b64",
+      "https://images.finncdn.no/dynamic/default/item/474075988/103e1a95-591e-42c4-a437-5d3cb9b4f6be",
+      "https://images.finncdn.no/dynamic/default/item/474075988/2c411d9d-5e0a-481d-82c3-1f84a0d9f2f8",
+      "https://images.finncdn.no/dynamic/default/item/474075988/69767344-e37e-4610-a8c7-6f943ecb9568",
+      "https://images.finncdn.no/dynamic/default/item/474075988/aca990be-5078-4da7-9095-c0a25236e826",
+      "https://images.finncdn.no/dynamic/default/item/474075988/219dd574-93ff-4f85-8836-7c393251a766",
+      "https://images.finncdn.no/dynamic/default/item/474075988/9f4b2865-30ea-49ed-9538-85e104b2361a",
+      "https://images.finncdn.no/dynamic/default/item/474075988/0c4e48b0-ff76-4783-85d7-885cbdde21d5",
+      "https://images.finncdn.no/dynamic/default/item/474075988/e79137a8-ad55-41f8-97e7-3dc1b4490f0d",
+      "https://images.finncdn.no/dynamic/default/item/474075988/03082b90-f707-406b-8391-ad4fd8a7d9ee",
+      "https://images.finncdn.no/dynamic/default/item/474075988/05109b85-c4f3-40a9-8a07-480d45874d10",
+      "https://images.finncdn.no/dynamic/default/item/474075988/8cd7fe36-a6b4-4fae-9387-bc2b1424ba95",
+      "https://images.finncdn.no/dynamic/default/item/474075988/75d6cead-4626-4c31-9a1e-e18e925affd5",
+      "https://images.finncdn.no/dynamic/default/item/474075988/afd548dd-6636-4eab-a32f-7c9177151920",
+      "https://images.finncdn.no/dynamic/default/item/474075988/059c2838-80b6-465c-84f1-4a35c09acd8d",
+      "https://images.finncdn.no/dynamic/default/item/474075988/e145fada-c5c9-4767-9334-539cf3b70755",
+      "https://images.finncdn.no/dynamic/default/item/474075988/9a9adf72-5064-48f1-9ff6-e4189cb2eeef",
+      "https://images.finncdn.no/dynamic/default/item/474075988/9b03a6b2-f431-4984-9a57-57164424ef5f",
+      "https://images.finncdn.no/dynamic/default/item/474075988/366ddaf3-274a-45dd-8782-9f94f56e0520",
+      "https://images.finncdn.no/dynamic/default/item/474075988/452b2f17-bc88-4ccf-b7fd-252d50b9f5de",
+      "https://images.finncdn.no/dynamic/default/item/474075988/55fb3069-58cd-407a-b95b-564cf921f32f",
+      "https://images.finncdn.no/dynamic/default/item/474075988/e89aa311-b6ae-4fac-bd6c-b292a94ed25b",
+      "https://images.finncdn.no/dynamic/default/item/474075988/ac3ad6b9-830b-4211-8d1d-88697fb5b9a4"
+    ],
+    "labels": [],
+    "length": 20,
+    "location": "Hellvik",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Ibiza",
+    "max_speed": 34,
+    "motor_fuel": "Bensin",
+    "motor_size": 115,
+    "motor_type": "Utenbords",
+    "price": {
+      "amount": 149000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797268762000,
+    "type": "boat",
+    "width": 240,
+    "year": 2002
+  },
+  {
     "ad_id": 482886539,
     "ad_type": 120,
     "boat_class": "Yrkesbåt/Sjark/Skøyte",
@@ -59,58 +132,5 @@
     "type": "boat",
     "width": 125,
     "year": 1985
-  },
-  {
-    "ad_id": 469859556,
-    "ad_type": 120,
-    "boat_class": "RIB",
-    "canonical_url": "https://www.finn.no/mobility/item/469859556",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 58.84358,
-      "lon": 5.71187
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "flags": [],
-    "heading": "Brig 380",
-    "id": "469859556",
-    "image": {
-      "aspect_ratio": 1.2937649880095923,
-      "height": 834,
-      "path": "item/469859556/2e918214-0570-414b-8e9b-13f9b9058f29",
-      "url": "https://images.finncdn.no/dynamic/default/item/469859556/2e918214-0570-414b-8e9b-13f9b9058f29",
-      "width": 1079
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/469859556/2e918214-0570-414b-8e9b-13f9b9058f29",
-      "https://images.finncdn.no/dynamic/default/item/469859556/f8483f6f-bcb2-46ec-97ec-e54e25e3a324",
-      "https://images.finncdn.no/dynamic/default/item/469859556/1fa7a4f3-a2c7-4cb2-8ead-de869f3d1ac0",
-      "https://images.finncdn.no/dynamic/default/item/469859556/24d2deec-2c5c-409d-95f5-59d2e7d3fbf6",
-      "https://images.finncdn.no/dynamic/default/item/469859556/4a1834da-36c4-4414-8aba-09ecc1ec9d38",
-      "https://images.finncdn.no/dynamic/default/item/469859556/5a4d1f71-f39e-4174-a37b-00c174a7ebb5",
-      "https://images.finncdn.no/dynamic/default/item/469859556/d492430f-f735-422d-9f3f-a36273268b57",
-      "https://images.finncdn.no/dynamic/default/item/469859556/678ec810-5b4a-4fdf-8b1e-b6abc8f2099c",
-      "https://images.finncdn.no/dynamic/default/item/469859556/4d95a716-ec51-490d-a1ba-127357ff5cba",
-      "https://images.finncdn.no/dynamic/default/item/469859556/45e3d68c-820a-4906-8737-d9fb66b11c3d",
-      "https://images.finncdn.no/dynamic/default/item/469859556/943b6cf8-c61c-4e93-a464-943f1543e613"
-    ],
-    "labels": [],
-    "length": 13,
-    "location": "Sandnes",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "BRIG",
-    "motor_fuel": "Bensin",
-    "motor_size": 40,
-    "motor_type": "Utenbords",
-    "price": {
-      "amount": 85000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797260812000,
-    "type": "boat",
-    "width": 0,
-    "year": 2015
   }
 ]

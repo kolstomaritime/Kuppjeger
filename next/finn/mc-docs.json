@@ -1,141 +1,107 @@
 [
   {
-    "ad_id": 478635093,
+    "ad_id": 268923028,
     "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/478635093",
+    "canonical_url": "https://www.finn.no/mobility/item/268923028",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.27027,
-      "lon": 11.15036
+      "lat": 59.5936,
+      "lon": 11.1923
     },
-    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Honda CB1000GT - // Pent eksemplar av årets nyhet",
-    "id": "478635093",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "url": "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478635093/2d6c405d-2b17-4d07-8268-cb98c8aaedda",
-      "https://images.finncdn.no/dynamic/default/item/478635093/e6ff1541-7a63-4d20-9dbd-891ab071d77e",
-      "https://images.finncdn.no/dynamic/default/item/478635093/0cf63667-3387-4d15-877c-d894a3055e39",
-      "https://images.finncdn.no/dynamic/default/item/478635093/433c1372-8dd9-43af-9d0b-3749b4fb9b48",
-      "https://images.finncdn.no/dynamic/default/item/478635093/56b14c13-5f69-43d9-b41b-0c4937852f0f",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d084a674-8847-459e-b713-7cc3f03111e1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/9285cbcc-dca3-4da1-bd8c-21181d7afdcd",
-      "https://images.finncdn.no/dynamic/default/item/478635093/4f01811f-7303-440a-9dc0-6089786ffef1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d74a80ff-6a48-4c98-a1b5-aa053304240c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/8e611c8c-6270-453f-a848-9ef5468b700f",
-      "https://images.finncdn.no/dynamic/default/item/478635093/cce552b9-39d1-4888-970a-181b08cd1c3e",
-      "https://images.finncdn.no/dynamic/default/item/478635093/321c9384-81c1-44be-89d3-69ce67fd3cc7",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d17ffbf1-aa59-450c-b7f7-a778f2a3cb1b",
-      "https://images.finncdn.no/dynamic/default/item/478635093/7ce26692-218c-40dd-86f2-2e702b8f37b1",
-      "https://images.finncdn.no/dynamic/default/item/478635093/65f1ea30-6805-41da-83e1-1ef1a44f22e9",
-      "https://images.finncdn.no/dynamic/default/item/478635093/ce783484-49e2-420b-83c1-80408a3c83fd",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d259b015-a5cd-4a9e-9142-28537410d51c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/49046d65-1d22-49a1-a05c-e24a8ee20aee",
-      "https://images.finncdn.no/dynamic/default/item/478635093/5b797078-d46e-4968-9b66-6c791485ec0c",
-      "https://images.finncdn.no/dynamic/default/item/478635093/078b6df7-6d52-41fc-88ba-dee4e6faf256",
-      "https://images.finncdn.no/dynamic/default/item/478635093/63c098f1-bbfb-422a-8234-e8af7991fd30",
-      "https://images.finncdn.no/dynamic/default/item/478635093/d6d3a40e-d124-431e-98ba-831a5db6fb48"
+    "facade_title": "Ducati monster+",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
     ],
-    "labels": [],
-    "location": "Borgenhaugen",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage": 6000,
-    "mileage_unit": "KILOMETER",
-    "model": "CB1000GT - // Pent eksemplar av årets nyhet",
-    "org_id": "1025650339",
-    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
-    "price": {
-      "amount": 229990,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "YD9635",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797267993000,
-    "type": "motor",
-    "volume": 1000,
-    "warranty_duration": 56,
-    "year": 2026
-  },
-  {
-    "ad_id": 476369827,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/476369827",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.81982,
-      "lon": 10.33093
-    },
-    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Yamaha YS 125",
-    "flags": [],
     "fuel": "Bensin",
-    "heading": "Yamaha YS 125",
-    "id": "476369827",
+    "heading": "Ducati monster+",
+    "id": "268923028",
     "image": {
       "aspect_ratio": 1.3333333333333333,
-      "height": 900,
-      "path": "item/476369827/90811039-5153-4ac5-ba75-0707de962bd7",
-      "url": "https://images.finncdn.no/dynamic/default/item/476369827/90811039-5153-4ac5-ba75-0707de962bd7",
-      "width": 1200
+      "height": 1200,
+      "path": "item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
+      "url": "https://images.finncdn.no/dynamic/default/item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
+      "width": 1600
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/476369827/90811039-5153-4ac5-ba75-0707de962bd7",
-      "https://images.finncdn.no/dynamic/default/item/476369827/142384b6-b02a-4775-9081-3fb01a07cdfc",
-      "https://images.finncdn.no/dynamic/default/item/476369827/2bd2a065-5fd0-41a2-830f-1073f56764f3",
-      "https://images.finncdn.no/dynamic/default/item/476369827/4ad0b7b8-1640-4d87-9ba0-24b3bd2bd85e",
-      "https://images.finncdn.no/dynamic/default/item/476369827/b7310d19-19a5-4856-9cee-43b18b56e9d4",
-      "https://images.finncdn.no/dynamic/default/item/476369827/c2a14e05-8f3f-4b00-820c-6e527e1f1418",
-      "https://images.finncdn.no/dynamic/default/item/476369827/c937c43b-f84b-4df1-b823-2ced7281542c",
-      "https://images.finncdn.no/dynamic/default/item/476369827/abb90d73-6b71-4eda-a532-e4aae1c13e26",
-      "https://images.finncdn.no/dynamic/default/item/476369827/0710b991-0c64-4cf0-b88c-9b65a7423d86",
-      "https://images.finncdn.no/dynamic/default/item/476369827/6ee77223-0f3c-408c-bc0a-cd87c1d281ed",
-      "https://images.finncdn.no/dynamic/default/item/476369827/be52b58c-9f68-4a08-980b-1dcbb886764e",
-      "https://images.finncdn.no/dynamic/default/item/476369827/703baa93-999f-46e3-8004-24676feb1528",
-      "https://images.finncdn.no/dynamic/default/item/476369827/90308053-4a74-4195-aba3-15312d3cb79e",
-      "https://images.finncdn.no/dynamic/default/item/476369827/4d6868c2-779c-42fc-881b-2d64abe0e7fc",
-      "https://images.finncdn.no/dynamic/default/item/476369827/17cc77fe-6122-4973-9450-132a1ced461b"
+      "https://images.finncdn.no/dynamic/default/item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_380965159.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_790478719.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_2020469998.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1434240386.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1886076939.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_670422521.jpg",
+      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1892169809.jpg"
     ],
-    "labels": [],
-    "location": "Lierskogen",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Askim",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Yamaha",
-    "mileage": 17920,
+    "make": "Ducati",
+    "mileage": 2918,
     "mileage_unit": "KILOMETER",
-    "model": "YS 125",
-    "org_id": "376400426",
-    "organisation_name": "Auksjonen",
+    "model": "monster+",
+    "org_id": "1319523010",
     "price": {
-      "amount": 13631,
+      "amount": 145575,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "bv9858",
+    "regno": "LC4326",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797267875000,
+    "timestamp": 1797271452000,
+    "type": "motor",
+    "volume": 937,
+    "year": 2021
+  },
+  {
+    "ad_id": 482890004,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482890004",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.81964,
+      "lon": 5.77564
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Husqvarna TC125",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Husqvarna TC125",
+    "id": "482890004",
+    "image_urls": [],
+    "labels": [],
+    "location": "Sandnes",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Husqvarna",
+    "mileage": 140,
+    "mileage_unit": "KILOMETER",
+    "model": "TC125",
+    "org_id": "1995317195",
+    "price": {
+      "amount": 45000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797270955000,
     "type": "motor",
     "volume": 125,
-    "year": 2017
+    "year": 2022
   }
 ]
