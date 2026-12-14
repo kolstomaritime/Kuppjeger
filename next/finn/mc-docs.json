@@ -1,5 +1,63 @@
 [
   {
+    "ad_id": 482892582,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482892582",
+    "chassis_number": "WB10B0609JZ932239",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.4126,
+      "lon": 5.32111
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "BMW F 700 GS",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "BMW F 700 GS",
+    "id": "482892582",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 1200,
+      "path": "item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
+      "url": "https://images.finncdn.no/dynamic/default/item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
+      "https://images.finncdn.no/dynamic/default/item/482892582/539d8769-2e3e-4550-b2b7-4ee5fbeab226",
+      "https://images.finncdn.no/dynamic/default/item/482892582/dd74b148-654e-441c-91ab-47a753de5435",
+      "https://images.finncdn.no/dynamic/default/item/482892582/396c7e8b-06de-43cf-8360-d3061e55c731",
+      "https://images.finncdn.no/dynamic/default/item/482892582/34b340f9-a5bd-4ca7-973d-93089297308f",
+      "https://images.finncdn.no/dynamic/default/item/482892582/b41b9c4f-8f0e-4cf3-adf1-19eeb3de2209",
+      "https://images.finncdn.no/dynamic/default/item/482892582/4c1c5036-a475-413e-8d5a-a8fc847ed3db",
+      "https://images.finncdn.no/dynamic/default/item/482892582/4f3eb89a-279f-4568-b851-642cd06ade81",
+      "https://images.finncdn.no/dynamic/default/item/482892582/ad8a4721-05b6-435a-aae3-040ba67774e0",
+      "https://images.finncdn.no/dynamic/default/item/482892582/bfd596f6-0476-45c7-b658-b96d82e6a92f",
+      "https://images.finncdn.no/dynamic/default/item/482892582/86204fe2-aef0-4437-89a3-c8bf0ba4aa17"
+    ],
+    "labels": [],
+    "location": "Haugesund",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "BMW",
+    "mileage": 86750,
+    "mileage_unit": "KILOMETER",
+    "model": "F 700 GS",
+    "org_id": "448674985",
+    "price": {
+      "amount": 69645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "BY2229",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797274347000,
+    "type": "motor",
+    "volume": 798,
+    "year": 2018
+  },
+  {
     "ad_id": 482890994,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/482890994",
@@ -50,81 +108,5 @@
     "type": "motor",
     "volume": 1171,
     "year": 1999
-  },
-  {
-    "ad_id": 481629361,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/481629361",
-    "chassis_number": "SMTTJ9147GE640565",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 58.5531,
-      "lon": 7.77161
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Triumph Thruxton 865",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "Triumph Thruxton 865",
-    "id": "481629361",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 4080,
-      "path": "item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
-      "url": "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
-      "width": 3060
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
-      "https://images.finncdn.no/dynamic/default/item/481629361/f50becd2-261f-439c-9f90-0b1bc2dd3f74",
-      "https://images.finncdn.no/dynamic/default/item/481629361/c80e9a30-6249-4e63-82b9-917c34a99051",
-      "https://images.finncdn.no/dynamic/default/item/481629361/997f3abb-85b9-434c-a4df-c742789b5f53",
-      "https://images.finncdn.no/dynamic/default/item/481629361/4dde739d-e60a-42df-9b58-1afe1b38bc45",
-      "https://images.finncdn.no/dynamic/default/item/481629361/936e77c6-ae2a-4fe7-a1f7-7967c103abb9",
-      "https://images.finncdn.no/dynamic/default/item/481629361/11a6b699-e4e2-41da-9270-c88c380fb9b9",
-      "https://images.finncdn.no/dynamic/default/item/481629361/2f876b1b-d08e-4e45-aaa5-96ee8db977c8",
-      "https://images.finncdn.no/dynamic/default/item/481629361/42d31bde-7758-4590-9203-f3a7d53dec32",
-      "https://images.finncdn.no/dynamic/default/item/481629361/9179e262-a927-4c62-a99c-13e7f2206029",
-      "https://images.finncdn.no/dynamic/default/item/481629361/d64c62a6-1a75-4169-b33d-5155fdda3a14",
-      "https://images.finncdn.no/dynamic/default/item/481629361/6251dfa1-6cbe-40fc-b797-6d7dae7a37a9",
-      "https://images.finncdn.no/dynamic/default/item/481629361/46155b4b-9c70-4e67-b11c-67ceca850f74",
-      "https://images.finncdn.no/dynamic/default/item/481629361/4e275953-636c-41a4-960f-15b0fd1cef15",
-      "https://images.finncdn.no/dynamic/default/item/481629361/391457e6-3973-4969-9914-dd42cce555f9"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Hornnes",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Triumph",
-    "mileage": 27100,
-    "mileage_unit": "KILOMETER",
-    "model": "Thruxton 865",
-    "org_id": "118137308",
-    "price": {
-      "amount": 90000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "LD1003",
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797272076000,
-    "type": "motor",
-    "volume": 865,
-    "year": 2015
   }
 ]

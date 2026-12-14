@@ -100,4 +100,4 @@ FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=19
+  - Nye i dag  name=published value=1 hits=20
