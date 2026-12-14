@@ -1,0 +1,173 @@
+[
+  {
+    "ad_id": 482885455,
+    "ad_type": 20,
+    "association_memberships": [
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482885455",
+    "chassis_number": "YV1XZERR4V2859374",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 64.86262,
+      "lon": 11.23257
+    },
+    "dealer_group_id": "12087bfd-e931-3a42-8094-55be8e6367cc",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 527,
+    "extras": [],
+    "facade_title": "Volvo EX40",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "El",
+    "heading": "Volvo EX40",
+    "id": "482885455",
+    "image": {
+      "aspect_ratio": 1.5,
+      "height": 1280,
+      "path": "item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "url": "https://images.finncdn.no/dynamic/default/item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "width": 1920
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482885455/4837afb8-b9df-42ca-97ea-6d9ba2a7499f",
+      "https://images.finncdn.no/dynamic/default/item/482885455/9aeef661-2bdf-4e91-9bf9-c83e0adcd5fb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6b6f6726-c4fa-4751-b0cf-5308bbcb9c73",
+      "https://images.finncdn.no/dynamic/default/item/482885455/b1e5beb0-4acd-40d1-811a-ee8e0d1e2fbb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/08e18cc6-279e-4cbc-b1ba-94b4e5b05c80",
+      "https://images.finncdn.no/dynamic/default/item/482885455/c600e3d2-1f90-4170-b8fe-b3dc00a4912f",
+      "https://images.finncdn.no/dynamic/default/item/482885455/37987fe4-2277-49a8-9a2b-91e08d25f64e",
+      "https://images.finncdn.no/dynamic/default/item/482885455/7a54b6e3-b3b5-41a8-a46f-ebd34e7b034b",
+      "https://images.finncdn.no/dynamic/default/item/482885455/369c18f4-d7cc-46a5-9959-451ef9c7f63a",
+      "https://images.finncdn.no/dynamic/default/item/482885455/3a3ce16d-fab8-4d19-b7ba-5e9bdec12abb",
+      "https://images.finncdn.no/dynamic/default/item/482885455/355b861c-bf8c-49ca-a082-6bf9599068ba",
+      "https://images.finncdn.no/dynamic/default/item/482885455/063cb01b-8773-4f3b-8787-dd7e1565f904",
+      "https://images.finncdn.no/dynamic/default/item/482885455/8c3a4303-8462-4005-a9bb-fd2a3a10772c",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6a30adbb-bbe1-41f3-9803-abd25d67e5dd",
+      "https://images.finncdn.no/dynamic/default/item/482885455/a25349db-4cce-4301-9572-99a4eceb06b5",
+      "https://images.finncdn.no/dynamic/default/item/482885455/2e1d5d13-bf65-4e74-9ab1-36b3f5f1423a",
+      "https://images.finncdn.no/dynamic/default/item/482885455/ae5a645f-9dd2-4b99-8f38-6ab697e1e6b1",
+      "https://images.finncdn.no/dynamic/default/item/482885455/a8281860-5565-4fb3-9516-1baa8750c1af",
+      "https://images.finncdn.no/dynamic/default/item/482885455/2ce97c2d-e18d-4d1f-9e22-7f4df040a3e6",
+      "https://images.finncdn.no/dynamic/default/item/482885455/1bec9227-91f7-4438-bf25-6e3b011e62fe",
+      "https://images.finncdn.no/dynamic/default/item/482885455/6251acab-44de-4274-9429-17cddd617afa",
+      "https://images.finncdn.no/dynamic/default/item/482885455/18f44319-ee6d-4415-b66a-9ccd3bd0d526",
+      "https://images.finncdn.no/dynamic/default/item/482885455/dcd460f9-50d3-44be-a218-fad645685c16"
+    ],
+    "labels": [],
+    "location": "Rørvik",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Volvo",
+    "mileage": 13000,
+    "mileage_unit": "KILOMETER",
+    "model": "EX40",
+    "model_specification": "Twin Ultra | H\u0026K | ACC | 360 | PANORAMA | KROK",
+    "org_id": "1693755002",
+    "organisation_name": "Otto Moe, Rørvik",
+    "premium_brand": "Volvo Selekt",
+    "price": {
+      "amount": 599900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "ER60437",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797265947000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2027
+  },
+  {
+    "ad_id": 482885395,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/482885395",
+    "chassis_number": "KNAC481CPN5036995",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 58.17053,
+      "lon": 8.11848
+    },
+    "dealer_segment": "Forhandler",
+    "driving_range": 484,
+    "extras": [],
+    "facade_title": "Kia EV6",
+    "flags": [],
+    "fuel": "El",
+    "heading": "Kia EV6",
+    "id": "482885395",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 1200,
+      "path": "item/482885395/8bd7876c-cf37-4f00-95c6-7320847e1f8f",
+      "url": "https://images.finncdn.no/dynamic/default/item/482885395/8bd7876c-cf37-4f00-95c6-7320847e1f8f",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482885395/8bd7876c-cf37-4f00-95c6-7320847e1f8f",
+      "https://images.finncdn.no/dynamic/default/item/482885395/ab063f33-bb09-449a-bbf8-9319c608c761",
+      "https://images.finncdn.no/dynamic/default/item/482885395/839b5bdd-023c-4aa4-8676-ab4daa77133f",
+      "https://images.finncdn.no/dynamic/default/item/482885395/148cd007-ed89-46a8-9697-7c54c1aba81d",
+      "https://images.finncdn.no/dynamic/default/item/482885395/facab075-484d-491f-82cf-3da6cda64c7a",
+      "https://images.finncdn.no/dynamic/default/item/482885395/6183c581-4cb7-4568-a215-c934208f4b18",
+      "https://images.finncdn.no/dynamic/default/item/482885395/32ac7189-0efc-449f-ae7f-e3a46ca3f960",
+      "https://images.finncdn.no/dynamic/default/item/482885395/4e594f0e-1916-443f-a436-65dec9ee9e9e",
+      "https://images.finncdn.no/dynamic/default/item/482885395/b7a7bb85-a51c-4476-a330-be0142a7a3c3",
+      "https://images.finncdn.no/dynamic/default/item/482885395/bcc2f6b2-c0c2-4f06-a53a-8f353777615c",
+      "https://images.finncdn.no/dynamic/default/item/482885395/ece4ca67-1e9f-4a79-a8c7-acf47b82c3f5",
+      "https://images.finncdn.no/dynamic/default/item/482885395/24a05fb5-0cb4-44ad-9b08-b6c507235802",
+      "https://images.finncdn.no/dynamic/default/item/482885395/55e5f7f4-84ae-4a77-8591-1c9b938a8857",
+      "https://images.finncdn.no/dynamic/default/item/482885395/3432e8fb-4f89-4ba6-97dc-f25105c94042",
+      "https://images.finncdn.no/dynamic/default/item/482885395/da2a587b-b012-4547-a103-8762bad6f891",
+      "https://images.finncdn.no/dynamic/default/item/482885395/5e765290-e37d-4860-83d7-fd11a64ba0a7",
+      "https://images.finncdn.no/dynamic/default/item/482885395/1c4840ab-4c8c-48cd-8db9-f60b309da484",
+      "https://images.finncdn.no/dynamic/default/item/482885395/f92bad05-42c0-47c7-865a-542f5c38212f",
+      "https://images.finncdn.no/dynamic/default/item/482885395/70790611-9771-4514-a42a-a5f1591239ef",
+      "https://images.finncdn.no/dynamic/default/item/482885395/09b34af4-d7d8-4bf9-b82b-735873eab9dc",
+      "https://images.finncdn.no/dynamic/default/item/482885395/552c5804-254a-43a6-8ef9-921d9bf54aa1",
+      "https://images.finncdn.no/dynamic/default/item/482885395/7607a007-693e-4278-88fc-993822d14ce5",
+      "https://images.finncdn.no/dynamic/default/item/482885395/473f43a9-0018-4844-82bf-d9632f0ec057",
+      "https://images.finncdn.no/dynamic/default/item/482885395/501bd9b7-abff-4883-b43d-4201ebbdcfb7",
+      "https://images.finncdn.no/dynamic/default/item/482885395/ee91e9f6-893c-4005-9e21-0012bb61ee0c",
+      "https://images.finncdn.no/dynamic/default/item/482885395/462357f1-42af-4816-bfd9-bd9fcf2f7961"
+    ],
+    "labels": [],
+    "location": "Kristiansand S",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Kia",
+    "mileage": 47200,
+    "mileage_unit": "KILOMETER",
+    "model": "EV6",
+    "model_specification": "GT-Line AWD 484KM WLTP LAVKM Skinn HUD Krok EU04/28",
+    "org_id": "520092",
+    "organisation_name": "SP BIL AS",
+    "price": {
+      "amount": 328900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "ED94475",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797265889000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "warranty_duration": 84,
+    "year": 2022
+  }
+]
