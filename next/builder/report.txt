@@ -1,58 +1,86 @@
-14:33:52  start: 53 steps, mode data builder, version 0.0.5
-14:33:54  step 1: theme light
-14:33:56  step 2: page Overview
-14:33:58  captured builder-light-0-overview (1044x780)
-14:33:59  step 4: page Collect
-14:34:01  captured builder-light-1-collect (1044x780)
-14:34:02  step 6: page Statistics
-14:34:04  captured builder-light-2-statistics (1044x780)
-14:34:05  step 8: stats shard:car
-14:34:08  step 9: stats wait
-14:34:11  captured builder-light-2-statistics-shard-car (1044x780)
-14:34:12  step 11: stats shard:torget-1.93.3217
-14:34:15  step 12: stats wait
-14:34:18  captured builder-light-2-statistics-shard-torget-1.93.3217 (1044x780)
-14:34:19  step 14: stats make
-14:34:21  captured builder-light-2-statistics-car-make (1044x780)
-14:34:22  step 16: stats model
-14:34:22  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|, v:v70|crosscountry
-14:34:24  step 17: open model list
-14:34:26  captured builder-light-2-statistics-model-list (1024x768)
-14:34:27  step 19: page Settings
-14:34:29  captured builder-light-3-settings (1044x780)
-14:34:30  step 21: section
-14:34:31  captured builder-light-3-settings-1 (1044x780)
-14:34:32  step 23: section 0
-14:34:33  step 24: page Log
-14:34:35  captured builder-light-4-log (1044x780)
-14:34:36  step 26: theme dark
-14:34:38  step 27: page Overview
-14:34:40  captured builder-dark-0-overview (1044x780)
-14:34:41  step 29: page Collect
-14:34:43  captured builder-dark-1-collect (1044x780)
-14:34:44  step 31: page Statistics
-14:34:46  captured builder-dark-2-statistics (1044x780)
-14:34:47  step 33: stats shard:car
-14:34:50  step 34: stats wait
-14:34:53  captured builder-dark-2-statistics-shard-car (1044x780)
-14:34:54  step 36: stats shard:torget-1.93.3217
-14:34:57  step 37: stats wait
-14:35:00  captured builder-dark-2-statistics-shard-torget-1.93.3217 (1044x780)
-14:35:01  step 39: stats make
-14:35:04  captured builder-dark-2-statistics-car-make (1044x780)
-14:35:04  step 41: stats model
-14:35:04  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|, v:v70|crosscountry
-14:35:06  step 42: open model list
-14:35:08  captured builder-dark-2-statistics-model-list (1024x768)
-14:35:09  step 44: page Settings
-14:35:11  captured builder-dark-3-settings (1044x780)
-14:35:12  step 46: section
-14:35:14  captured builder-dark-3-settings-1 (1044x780)
-14:35:15  step 48: section 0
-14:35:16  step 49: page Log
-14:35:18  captured builder-dark-4-log (1044x780)
-14:35:19  step 51: text size 125%
-14:35:21  captured builder-dark-textsize-125 (1044x780)
-14:35:22  step 53: done
-14:35:22  walkthrough finished; caught errors: 0
-14:35:22  exit code 0
+15:18:23  start: 77 steps, mode data builder, version 0.0.7
+15:18:25  step 1: theme light
+15:18:27  step 2: page Overview
+15:18:29  captured builder-light-0-overview (1044x780)
+15:18:30  step 4: page Collect
+15:18:32  captured builder-light-1-collect (1044x780)
+15:18:33  step 6: page Statistics
+15:18:35  captured builder-light-2-statistics (1044x780)
+15:18:36  step 8: stats shard:car
+15:18:39  step 9: stats wait
+15:18:42  captured builder-light-2-statistics-shard-car (1044x780)
+15:18:43  step 11: stats shard:torget-1.93.3217
+15:18:46  step 12: stats wait
+15:18:49  captured builder-light-2-statistics-shard-torget-1.93.3217 (1044x780)
+15:18:50  step 14: stats make
+15:18:52  captured builder-light-2-statistics-car-make (1044x780)
+15:18:53  step 16: stats model
+15:18:53  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|crosscountry, v:v70|
+15:18:55  step 17: open model list
+15:18:57  captured builder-light-2-statistics-model-list (1024x768)
+15:18:58  step 19: private sellers
+15:18:58  info line: Cars – 1 260 stored, collected just now · 4 left out (odd low prices, leasing/rent) · 5 repeat ads counted once
+15:19:00  captured builder-light-2-statistics-private (1044x780)
+15:19:01  step 21: nine charts
+15:19:03  captured builder-light-2-statistics-9-charts (1044x780)
+15:19:04  step 23: other charts
+15:19:06  captured builder-light-2-statistics-more-charts (1044x780)
+15:19:07  step 25: type years
+15:19:09  step 26: save view
+15:19:09  saved view: Cars · Volvo · used – private sellers · 2012–2018
+15:19:11  step 27: reset filter
+15:19:13  step 28: apply saved view
+15:19:15  captured builder-light-2-statistics-saved-view (1044x780)
+15:19:16  step 30: clean up
+15:19:18  step 31: page Settings
+15:19:20  captured builder-light-3-settings (1044x780)
+15:19:21  step 33: section
+15:19:22  captured builder-light-3-settings-1 (1044x780)
+15:19:23  step 35: section 0
+15:19:24  step 36: page Log
+15:19:26  captured builder-light-4-log (1044x780)
+15:19:27  step 38: theme dark
+15:19:29  step 39: page Overview
+15:19:31  captured builder-dark-0-overview (1044x780)
+15:19:32  step 41: page Collect
+15:19:34  captured builder-dark-1-collect (1044x780)
+15:19:35  step 43: page Statistics
+15:19:37  captured builder-dark-2-statistics (1044x780)
+15:19:38  step 45: stats shard:car
+15:19:41  step 46: stats wait
+15:19:44  captured builder-dark-2-statistics-shard-car (1044x780)
+15:19:45  step 48: stats shard:torget-1.93.3217
+15:19:48  step 49: stats wait
+15:19:51  captured builder-dark-2-statistics-shard-torget-1.93.3217 (1044x780)
+15:19:52  step 51: stats make
+15:19:54  captured builder-dark-2-statistics-car-make (1044x780)
+15:19:55  step 53: stats model
+15:19:55  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|crosscountry, v:v70|
+15:19:57  step 54: open model list
+15:19:59  captured builder-dark-2-statistics-model-list (1024x768)
+15:20:00  step 56: private sellers
+15:20:00  info line: Cars – 1 260 stored, collected 1 min ago · 4 left out (odd low prices, leasing/rent) · 5 repeat ads counted once
+15:20:02  captured builder-dark-2-statistics-private (1044x780)
+15:20:03  step 58: nine charts
+15:20:05  captured builder-dark-2-statistics-9-charts (1044x780)
+15:20:06  step 60: other charts
+15:20:08  captured builder-dark-2-statistics-more-charts (1044x780)
+15:20:09  step 62: type years
+15:20:11  step 63: save view
+15:20:11  saved view: Cars · Volvo · used – private sellers · 2012–2018
+15:20:13  step 64: reset filter
+15:20:15  step 65: apply saved view
+15:20:17  captured builder-dark-2-statistics-saved-view (1044x780)
+15:20:18  step 67: clean up
+15:20:20  step 68: page Settings
+15:20:22  captured builder-dark-3-settings (1044x780)
+15:20:23  step 70: section
+15:20:24  captured builder-dark-3-settings-1 (1044x780)
+15:20:25  step 72: section 0
+15:20:26  step 73: page Log
+15:20:28  captured builder-dark-4-log (1044x780)
+15:20:29  step 75: text size 125%
+15:20:31  captured builder-dark-textsize-125 (1044x780)
+15:20:32  step 77: done
+15:20:32  walkthrough finished; caught errors: 0
+15:20:32  exit code 0
