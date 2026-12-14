@@ -1,0 +1,2 @@
+Kuppjeger window test exit code: 0
+Data Builder window test exit code: 0

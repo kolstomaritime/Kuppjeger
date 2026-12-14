@@ -1,0 +1,50 @@
+13:53:25  start: 47 steps, mode data builder, version 0.0.4
+13:53:27  step 1: theme light
+13:53:29  step 2: page Overview
+13:53:31  captured builder-light-0-overview (1044x780)
+13:53:32  step 4: page Collect
+13:53:34  captured builder-light-1-collect (1044x780)
+13:53:35  step 6: page Statistics
+13:53:37  captured builder-light-2-statistics (1044x780)
+13:53:38  step 8: stats shard:car
+13:53:41  step 9: stats wait
+13:53:44  captured builder-light-2-statistics-shard-car (1044x780)
+13:53:45  step 11: stats shard:torget-1.93.3217
+13:53:48  step 12: stats wait
+13:53:51  captured builder-light-2-statistics-shard-torget-1.93.3217 (1044x780)
+13:53:52  step 14: stats make
+13:53:54  captured builder-light-2-statistics-car-make (1044x780)
+13:53:55  step 16: page Settings
+13:53:57  captured builder-light-3-settings (1044x780)
+13:53:58  step 18: section
+13:54:00  captured builder-light-3-settings-1 (1044x780)
+13:54:01  step 20: section 0
+13:54:02  step 21: page Log
+13:54:04  captured builder-light-4-log (1044x780)
+13:54:05  step 23: theme dark
+13:54:06  step 24: page Overview
+13:54:08  captured builder-dark-0-overview (1044x780)
+13:54:09  step 26: page Collect
+13:54:11  captured builder-dark-1-collect (1044x780)
+13:54:12  step 28: page Statistics
+13:54:14  captured builder-dark-2-statistics (1044x780)
+13:54:15  step 30: stats shard:car
+13:54:19  step 31: stats wait
+13:54:21  captured builder-dark-2-statistics-shard-car (1044x780)
+13:54:22  step 33: stats shard:torget-1.93.3217
+13:54:26  step 34: stats wait
+13:54:28  captured builder-dark-2-statistics-shard-torget-1.93.3217 (1044x780)
+13:54:29  step 36: stats make
+13:54:32  captured builder-dark-2-statistics-car-make (1044x780)
+13:54:33  step 38: page Settings
+13:54:35  captured builder-dark-3-settings (1044x780)
+13:54:36  step 40: section
+13:54:37  captured builder-dark-3-settings-1 (1044x780)
+13:54:38  step 42: section 0
+13:54:39  step 43: page Log
+13:54:41  captured builder-dark-4-log (1044x780)
+13:54:42  step 45: text size 125%
+13:54:44  captured builder-dark-textsize-125 (1044x780)
+13:54:45  step 47: done
+13:54:45  walkthrough finished; caught errors: 0
+13:54:45  exit code 0
