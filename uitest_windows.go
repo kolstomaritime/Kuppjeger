@@ -147,19 +147,21 @@ func seedKDB(k *KDB) {
 	k.Cat.Discovered = now
 	k.Set.Paused = true
 	k.Cat.Shards = []*Shard{
-		{ID: "torget-1.93.3217", Market: "torget", Group: "Elektronikk og hvitevarer", Name: "Telefoner og tilbehør", URL: "https://www.finn.no/recommerce/forsale/search?sub_category=1.93.3217&trade_type=1", Expected: 900},
-		{ID: "torget-1.93.3218", Market: "torget", Group: "Elektronikk og hvitevarer", Name: "Data", URL: "https://www.finn.no/recommerce/forsale/search?sub_category=1.93.3218&trade_type=1", Expected: 600},
-		{ID: "torget-1.76.8", Market: "torget", Group: "Antikviteter og kunst", Name: "Malerier", URL: "https://www.finn.no/recommerce/forsale/search?sub_category=1.76.8&trade_type=1", Expected: 300},
 		{ID: "car", Market: "car", Group: "Vehicles", Name: "Cars", URL: "https://www.finn.no/mobility/search/car", Expected: 1200},
-		{ID: "boat", Market: "boat", Group: "Vehicles", Name: "Boats", URL: "https://www.finn.no/mobility/search/boat", Expected: 400},
+		{ID: "mc", Market: "mc", Group: "Vehicles", Name: "MC", URL: "https://www.finn.no/mobility/search/mc", Expected: 900},
+		{ID: "boat", Market: "boat", Group: "Vehicles", Name: "Boats", URL: "https://www.finn.no/mobility/search/boat", Expected: 600},
+		{ID: "caravan", Market: "caravan", Group: "Vehicles", Name: "Caravans", URL: "https://www.finn.no/mobility/search/caravan", Expected: 300},
 	}
-	k.Set.Off["boat"] = true
+	k.Set.Off["caravan"] = true
 	// messy, seller-typed names like the real MC and boat data
 	makes := []struct{ mk, md string }{{"Volvo", "V70"}, {"Volvo", "XC60"}, {"VOLVO", "XC 60 D4 *** NY SERVICE ***"}, {"Volvo", "V70 2.4 D5"},
 		{"Volvo", "V70 Cross Country"}, {"Volvo", "XC60 - Kampanje!"}, {"Toyota", "RAV4"}, {"Tesla", "Model 3"}, {"Volkswagen", "Golf"}, {"Volkswagen", "Golf GTI"}}
-	for si, sh := range k.Cat.Shards[:4] {
+	bikes := []struct{ mk, md, typ string }{{"Yamaha", "MT-07", "Classic/Nakne"}, {"Yamaha", "MT-09 SP", "Classic/Nakne"}, {"Yamaha", "Tenere 700", "Adventure"},
+		{"Honda", "CB 125 R", "Lett MC"}, {"Honda", "CB125R - KAMPANJE!", "Lett MC"}, {"BMW", "R 1250 GS", "Adventure"}, {"Harley-Davidson", "FLHXS Street Glide Special", "Touring"}}
+	bodies := []string{"SUV/Offroad", "Stasjonsvogn", "Kombi 5-dørs", "Sedan"}
+	for si, sh := range k.Cat.Shards {
 		db := &MarketDB{SweepID: sh.ID, Path: searchPath(sh.URL), Recs: map[string]*MarketRec{}}
-		n := []int{900, 600, 300, 1200}[si]
+		n := []int{1200, 900, 600, 300}[si]
 		for day := 20; day >= 0; day-- {
 			t := now.AddDate(0, 0, -day)
 			var docs []Doc
@@ -168,9 +170,12 @@ func seedKDB(k *KDB) {
 					continue
 				}
 				id := fmt.Sprintf("%d%05d", si+1, i+(20-day)*3)
-				base := []float64{3500, 6000, 2500, 180000}[si]
-				d := Doc{ID: id, Heading: fmt.Sprintf("Sample %d", i), Price: base * (0.4 + float64((i*7919)%100)/80), PriceUnit: "kr", Location: "Bergen"}
-				if sh.Market == "car" {
+				d := Doc{ID: id, PriceUnit: "kr", Location: []string{"Bergen", "Oslo", "Trondheim", "Stavanger", "Tromsø"}[i%5], DealerSegment: "Privat"}
+				if i%3 == 0 {
+					d.DealerSegment = "Forhandler"
+				}
+				switch sh.Market {
+				case "car":
 					m := makes[i%len(makes)]
 					d.Make, d.Model, d.Year, d.Mileage = m.mk, m.md, 2006+i%18, 10000+(i*3571)%250000
 					d.Price = 380000 - float64(2024-d.Year)*16000 - float64(d.Mileage)*0.4 + float64(i%13)*3000
@@ -178,22 +183,55 @@ func seedKDB(k *KDB) {
 						d.Price = 15000
 					}
 					d.Heading = m.mk + " " + m.md
-					d.Location = []string{"Bergen", "Oslo", "Trondheim", "Stavanger", "Tromsø"}[i%5]
-					d.DealerSegment = "Privat"
-					if i%3 == 0 {
-						d.DealerSegment = "Forhandler"
+					d.Class, d.SalesForm, d.Fuel = "Personbil", 1, []string{"Diesel", "El", "Bensin"}[i%3]
+					if i%7 == 0 {
+						d.Class = "Varebil"
 					}
 					if i%11 == 0 { // new from a dealer
-						d.Year, d.Mileage, d.DealerSegment, d.Price = now.Year(), 0, "Forhandler", 520000+float64(i%7)*10000
+						d.Year, d.Mileage, d.DealerSegment, d.Price, d.SalesForm = now.Year(), 0, "Forhandler", 520000+float64(i%7)*10000, 2
 					}
 					if i%97 == 0 { // a leasing price that must be left out
-						d.Heading, d.Price = m.mk+" "+m.md+" *LEASING*", 2990
+						d.Heading, d.Price, d.SalesForm = m.mk+" "+m.md+" *LEASING*", 2990, 5
 					}
+				case "mc":
+					b := bikes[i%len(bikes)]
+					d.Make, d.Model, d.Year, d.Mileage = b.mk, b.md, 2008+i%17, 2000+(i*1931)%60000
+					d.Price = 160000 - float64(2025-d.Year)*7000 - float64(d.Mileage)*0.6 + float64(i%9)*2000
+					if d.Price < 9000 {
+						d.Price = 9000
+					}
+					d.Heading = b.mk + " " + b.md
+				case "boat":
+					d.Make, d.Model, d.Year = []string{"Buster", "Yamarin", "Askeladden"}[i%3], "", 1995+i%30
+					d.Heading = d.Make + fmt.Sprintf(" %d", 15+i%10)
+					d.Class, d.AdType = []string{"Skjærgårdsjeep/Landstedsbåt", "Daycruiser", "RIB"}[i%3], 120
+					d.Price = 60000 + float64(d.Year-1995)*9000 + float64(i%11)*5000
+					if i%13 == 0 {
+						d.AdType = 121
+					}
+				default:
+					d.Make, d.Model, d.Year, d.Heading = "Adria", "Altea", 2000+i%25, "Adria Altea"
+					d.Price = 50000 + float64(d.Year-2000)*12000
 				}
 				docs = append(docs, d)
 			}
 			first := len(db.Runs) == 0
 			db.merge(docs, len(docs), true, t, 60)
+			// what FINN's filters would have sorted out
+			for _, r := range db.Recs {
+				var i int
+				fmt.Sscan(r.ID[1:], &i)
+				switch sh.Market {
+				case "car":
+					r.Body = bodies[i%len(bodies)]
+				case "mc":
+					r.Cls = bikes[i%len(bikes)].typ
+					r.Sale = "used"
+					if r.Year >= now.Year() {
+						r.Sale = "new"
+					}
+				}
+			}
 			k.addSummary(sh.ID, db, t, first)
 		}
 		db.saveFile(k.shardFile(sh.ID))
@@ -210,6 +248,7 @@ func seedKDB(k *KDB) {
 		}
 	}
 	k.Cat.Shards[2].Error = "sample problem: FINN answered 429 Too Many Requests"
+	k.Cat.Shards = append(k.Cat.Shards, &Shard{ID: "torget-1.93.3217", Market: "torget", Name: "Telefoner", Group: "Elektronikk"}) // switched off: must not show
 	k.Save()
 }
 
@@ -256,7 +295,7 @@ func (a *App) uiSteps() []uiStep {
 				add("section 0", 1, func(a *App) { a.showSection(0) })
 			}
 			if a.b != nil && p == bpStats {
-				for _, key := range []string{"shard:car", "shard:torget-1.93.3217"} {
+				for _, key := range []string{"shard:car", "shard:mc", "shard:boat"} {
 					key := key
 					add("stats "+key, 6, func(a *App) {
 						for i, k := range a.b.statKeys {
@@ -270,6 +309,23 @@ func (a *App) uiSteps() []uiStep {
 					add("capture", 1, func(a *App) {
 						captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-%s", prefix, theme, p, strings.ReplaceAll(key, ":", "-")))
 					})
+					if key == "shard:mc" || key == "shard:car" {
+						add("pick a type", 3, func(a *App) {
+							sendMsg(a.b.sc.typ, CB_SETCURSEL, 2, 0)
+							a.statFilterChanged()
+							uiNote("types for %s: %s", key, strings.Join(a.comboKeys[a.b.sc.typ], ", "))
+						})
+						add("capture", 1, func(a *App) {
+							captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-%s-type", prefix, theme, p, strings.ReplaceAll(key, ":", "-")))
+						})
+						add("open type list", 2, func(a *App) { sendMsg(a.b.sc.typ, CB_SHOWDROPDOWN, 1, 0) })
+						add("capture", 1, func(a *App) {
+							captureScreen(fmt.Sprintf("%s-%s-%d-statistics-%s-type-list", prefix, theme, p, strings.ReplaceAll(key, ":", "-")))
+							sendMsg(a.b.sc.typ, CB_SHOWDROPDOWN, 0, 0)
+							sendMsg(a.b.sc.typ, CB_SETCURSEL, 0, 0)
+							a.statFilterChanged()
+						})
+					}
 				}
 				add("stats make", 4, func(a *App) {
 					sendMsg(a.statSearch, CB_SETCURSEL, 0, 0)

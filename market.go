@@ -20,6 +20,7 @@ import (
 // StatFilter is what the user has chosen on the statistics page.
 type StatFilter struct {
 	Segment        string  `json:"segment,omitempty"` // used (default), private, dealer, new, all
+	Type           string  `json:"type,omitempty"`    // "c:<class>" or "c:<class>|b:<body>" ("" = all types)
 	YearFrom       int     `json:"yearFrom,omitempty"`
 	YearTo         int     `json:"yearTo,omitempty"`
 	KmMax          int     `json:"kmMax,omitempty"`
@@ -111,13 +112,26 @@ func analyse(db *MarketDB) *marketAnalysis {
 			in.Family, in.Variant = mi.Family, mi.Variant
 		}
 		if vehicle {
-			fy := dayTime(r.First).Year()
-			in.New = (r.Year >= fy && r.Km <= 500) || (in.Dealer && r.Year >= fy-1 && r.Km <= 100)
+			switch r.Sale {
+			case "new":
+				in.New = true
+			case "used", "leasing", "auction", "rent", "wanted":
+				in.New = false
+			default: // FINN didn't say: model year and kilometres decide
+				fy := dayTime(r.First).Year()
+				in.New = (r.Year >= fy && r.Km <= 500) || (in.Dealer && r.Year >= fy-1 && r.Km <= 100)
+			}
 		}
 		text := r.Title + " " + r.Model
 		switch {
 		case r.Price <= 0:
 			in.Excl = "no price"
+		case r.Sale == "leasing" || r.Sale == "rent":
+			in.Excl = "leasing, rent or monthly price"
+		case r.Sale == "auction":
+			in.Excl = "auction (starting bid, not a price)"
+		case r.Sale == "wanted":
+			in.Excl = "wanted ad, not for sale"
 		case reWanted.MatchString(r.Title):
 			in.Excl = "wanted ad, not for sale"
 		case reLeasing.MatchString(text):
@@ -172,10 +186,13 @@ func analyse(db *MarketDB) *marketAnalysis {
 		groups := map[string][]*MarketRec{}
 		for _, r := range recs {
 			in := ma.info[r]
-			if in.Excl != "" || in.MakeKey == "" || in.New {
+			if in.Excl != "" || in.MakeKey == "" || in.New && r.IDH == "" {
 				continue
 			}
 			k := fmt.Sprintf("%s|%s|%d|%d|%.0f", in.MakeKey, in.Variant, r.Year, r.Km, r.Price/100)
+			if r.IDH != "" { // the registration/chassis number says for sure
+				k = "id:" + r.IDH
+			}
 			groups[k] = append(groups[k], r)
 		}
 		for _, g := range groups {
@@ -202,6 +219,9 @@ func analyse(db *MarketDB) *marketAnalysis {
 				continue
 			}
 			k := fmt.Sprintf("%s|%s|%d|%v|%s", in.MakeKey, in.Variant, r.Year, in.Dealer, strings.ToLower(r.Loc))
+			if r.IDH != "" {
+				k = "id:" + r.IDH
+			}
 			groups[k] = append(groups[k], r)
 		}
 		for _, g := range groups {
@@ -220,7 +240,8 @@ func analyse(db *MarketDB) *marketAnalysis {
 					if nw.First < old.Last-7 || nw.First > old.Gone+30 {
 						continue
 					}
-					if !similarKm(old.Km, nw.Km) || nw.Price > old.Price*1.3 || nw.Price < old.Price*0.7 {
+					sure := old.IDH != "" && old.IDH == nw.IDH // same registration number: same vehicle
+					if !sure && (!similarKm(old.Km, nw.Km) || nw.Price > old.Price*1.3 || nw.Price < old.Price*0.7) {
 						continue
 					}
 					ma.info[old].RelistedAs, ni.RelistOf = nw, old
@@ -295,7 +316,7 @@ func (f StatFilter) passes(r *MarketRec, in *recInfo, vehicle bool) bool {
 		return false
 	}
 	if vehicle {
-		if !in.segmentOK(f.Segment) {
+		if !in.segmentOK(f.Segment) || !f.typeOK(r) {
 			return false
 		}
 		if f.YearFrom > 0 && r.Year < f.YearFrom || f.YearTo > 0 && (r.Year == 0 || r.Year > f.YearTo) {
@@ -337,4 +358,57 @@ func (f StatFilter) describe(vehicle bool) string {
 		parts = append(parts, "up to "+shortKr(f.PriceTo)+" kr")
 	}
 	return strings.Join(parts, " · ")
+}
+
+// typeOK says whether a listing has the chosen type ("c:Personbil",
+// "c:Personbil|b:SUV/Offroad", "c:Adventure").
+func (f StatFilter) typeOK(r *MarketRec) bool {
+	if f.Type == "" {
+		return true
+	}
+	cls, body, _ := strings.Cut(f.Type, "|b:")
+	if strings.TrimPrefix(cls, "c:") != orStr(r.Cls, "Not sorted yet") {
+		return false
+	}
+	return body == "" || body == orStr(r.Body, "Not sorted yet")
+}
+
+// typeGroups counts listings by type (and body type under it, for cars).
+func typeGroups(cls map[string]map[string]int) []GroupCount {
+	var out []GroupCount
+	var names []string
+	tot := map[string]int{}
+	for c, bs := range cls {
+		names = append(names, c)
+		for _, n := range bs {
+			tot[c] += n
+		}
+	}
+	sort.Slice(names, func(i, j int) bool {
+		if tot[names[i]] != tot[names[j]] {
+			return tot[names[i]] > tot[names[j]]
+		}
+		return names[i] < names[j]
+	})
+	for _, c := range names {
+		out = append(out, GroupCount{Name: c, Count: tot[c], Key: "c:" + c})
+		bs := cls[c]
+		if len(bs) < 2 {
+			continue
+		}
+		var bn []string
+		for b := range bs {
+			bn = append(bn, b)
+		}
+		sort.Slice(bn, func(i, j int) bool {
+			if bs[bn[i]] != bs[bn[j]] {
+				return bs[bn[i]] > bs[bn[j]]
+			}
+			return bn[i] < bn[j]
+		})
+		for _, b := range bn {
+			out = append(out, GroupCount{Name: b, Count: bs[b], Key: "c:" + c + "|b:" + b, Level: 1})
+		}
+	}
+	return out
 }

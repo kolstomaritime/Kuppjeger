@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// KDB is the market database built by Kuppjeger Data Builder:
+// KDB is the market database built by Markedsloggen:
 //
 //   <root>/catalog.json            categories ("shards") and when each was swept
 //   <root>/builder.json            data builder settings
@@ -43,9 +43,17 @@ type Shard struct {
 	Bytes     int64     `json:"bytes"`
 	Complete  bool      `json:"complete"`
 	Error     string    `json:"error"`
-	Rush      bool      `json:"rush"`      // "collect now" was pressed
-	SkipUntil time.Time `json:"skipUntil"` // skipped by hand
+	Rush      bool      `json:"rush"`           // "collect now" was pressed
+	SkipUntil time.Time `json:"skipUntil"`      // skipped by hand
+	Tags      tagState  `json:"tags,omitempty"` // FINN filters read in full once (see tags.go)
 }
+
+// torgetEnabled: Torget (everything that isn't a vehicle) is switched off for
+// now. The code stays so it can come back; stored Torget data is left alone.
+const torgetEnabled = false
+
+// hidden says whether a category is switched off by the program.
+func (s *Shard) hidden() bool { return s.Market == "torget" && !torgetEnabled }
 
 type Catalog struct {
 	Discovered time.Time `json:"discovered"`
@@ -188,9 +196,15 @@ var vehicleShards = []struct{ id, name, path string }{
 // Discover asks FINN for its current categories and adds any new ones to the catalog.
 func (k *KDB) Discover() error {
 	var found []*Shard
-	info, err := FetchSearchInfo(finnBase + "/recommerce/forsale/search?trade_type=1")
-	if err != nil {
-		return fmt.Errorf("reading Torget's categories: %v", err)
+	var info *SearchInfo
+	if torgetEnabled {
+		var err error
+		info, err = FetchSearchInfo(finnBase + "/recommerce/forsale/search?trade_type=1")
+		if err != nil {
+			return fmt.Errorf("reading Torget's categories: %v", err)
+		}
+	} else {
+		info = &SearchInfo{}
 	}
 	for _, f := range info.Filters {
 		if f.Name != "category" {
@@ -212,7 +226,7 @@ func (k *KDB) Discover() error {
 			}
 		}
 	}
-	if len(found) == 0 {
+	if len(found) == 0 && torgetEnabled {
 		return errors.New("FINN did not list any Torget categories")
 	}
 	for _, v := range vehicleShards {
@@ -290,12 +304,12 @@ func (k *KDB) allowedNow(now time.Time) bool {
 func (k *KDB) next(now time.Time) *Shard {
 	var best *Shard
 	for _, s := range k.Cat.Shards {
-		if s.Rush && !k.Set.Off[s.ID] {
+		if s.Rush && !k.Set.Off[s.ID] && !s.hidden() {
 			return s
 		}
 	}
 	for _, s := range k.Cat.Shards {
-		if k.Set.Off[s.ID] {
+		if k.Set.Off[s.ID] || s.hidden() {
 			continue
 		}
 		if now.Sub(s.LastSweep) < time.Duration(k.Set.RefreshHours)*time.Hour {
@@ -380,7 +394,7 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		k.mu.Unlock()
 		return
 	}
-	name, u, pace := sh.Group+" › "+sh.Name, sh.URL, time.Duration(k.Set.PaceMs)*time.Millisecond
+	name, u, pace, market := sh.Group+" › "+sh.Name, sh.URL, time.Duration(k.Set.PaceMs)*time.Millisecond, sh.Market
 	if sh.Group == sh.Name || sh.Group == "Vehicles" {
 		name = sh.Name
 	}
@@ -418,6 +432,32 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		}
 		firstSweep := len(db.Runs) == 0
 		added, gone = db.merge(docs, total, complete && err == nil, now, secs)
+		if complete && err == nil && len(tagDims[market]) > 0 {
+			k.mu.Lock()
+			done := tagState{}
+			if sh := k.shardByID(id); sh != nil {
+				for p, d := range sh.Tags {
+					done[p] = d
+				}
+			}
+			k.mu.Unlock()
+			n, terr := tagMarket(market, u, db, done, pace, stop, func(s string) {
+				k.mu.Lock()
+				k.Note = s
+				k.mu.Unlock()
+				k.changed()
+			})
+			if terr != nil && terr.Error() != "stopped" {
+				k.logf("%s: sorting by FINN's filters went wrong: %v", name, terr)
+			} else if n > 0 {
+				k.logf("%s: sorted %d listings by type / new-used", name, n)
+			}
+			k.mu.Lock()
+			if sh := k.shardByID(id); sh != nil {
+				sh.Tags = done
+			}
+			k.mu.Unlock()
+		}
 		if serr := db.saveFile(k.shardFile(id)); serr != nil {
 			k.logf("Could not save %s: %v", name, serr)
 		}
@@ -529,10 +569,13 @@ type ShardRow struct {
 // Rows gives one line per category for the overview table.
 func (k *KDB) Rows() []ShardRow {
 	k.mu.Lock()
-	shards := make([]Shard, len(k.Cat.Shards))
+	var shards []Shard
 	off := map[string]bool{}
-	for i, s := range k.Cat.Shards {
-		shards[i] = *s
+	for _, s := range k.Cat.Shards {
+		if s.hidden() {
+			continue
+		}
+		shards = append(shards, *s)
 		off[s.ID] = k.Set.Off[s.ID]
 	}
 	k.mu.Unlock()

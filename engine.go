@@ -18,7 +18,7 @@ type Engine struct {
 	OnUpdateReady  func(*UpdatePackage)
 	downloadsDir   string
 	lastUpdateSeen string
-	KDBRoot        string // where Kuppjeger Data Builder keeps its database
+	KDBRoot        string // where Markedsloggen keeps its database
 	NoUpdates      bool   // preview copies never update
 	NoEmail        bool
 }
@@ -193,6 +193,13 @@ func (e *Engine) updatesDir() string {
 	return d
 }
 
+// StartUpdates runs only the update checks (used by Markedsloggen).
+func (e *Engine) StartUpdates() {
+	if !e.NoUpdates {
+		safeGo("update checks", e.updateLoop)
+	}
+}
+
 func (e *Engine) updateLoop() {
 	time.Sleep(10 * time.Second)
 	logged := map[string]bool{}
@@ -243,7 +250,7 @@ func (e *Engine) updateLoop() {
 	}
 }
 
-// indexLoop keeps the vehicle price index up to date with the Data Builder's database.
+// indexLoop keeps the vehicle price index up to date with Markedsloggen's database.
 func (e *Engine) indexLoop() {
 	stamp := ""
 	for {

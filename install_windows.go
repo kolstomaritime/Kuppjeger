@@ -103,15 +103,18 @@ $s.TargetPath = ` + psQuote(target) + `
 $s.Arguments = ` + psQuote(args) + `
 $s.WorkingDirectory = ` + psQuote(filepath.Dir(target)) + `
 $s.IconLocation = ` + psQuote(icon) + `
-$s.Description = 'Kuppjeger - FINN bargain tracker'
+$s.Description = 'Markedsloggen - the vehicle market on FINN'
 $s.Save()`
 	return runPowerShell(script)
 }
 
-func startMenuShortcut() string { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
-func desktopShortcut() string   { return filepath.Join(knownFolder(folderDesktop), "Kuppjeger.lnk") }
-func builderShortcut() string {
-	return filepath.Join(knownFolder(folderPrograms), "Kuppjeger Data Builder.lnk")
+func startMenuShortcut() string { return filepath.Join(knownFolder(folderPrograms), "Markedsloggen.lnk") }
+func desktopShortcut() string   { return filepath.Join(knownFolder(folderDesktop), "Markedsloggen.lnk") }
+func addonShortcut() string     { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
+
+// shortcuts from before the rename (Kuppjeger was the main program then)
+func oldShortcuts() (desktop, builder string) {
+	return filepath.Join(knownFolder(folderDesktop), "Kuppjeger.lnk"), filepath.Join(knownFolder(folderPrograms), "Kuppjeger Data Builder.lnk")
 }
 
 func copyFile(src, dst string) error {
@@ -146,14 +149,20 @@ func writeIconFile() string {
 func registerApp(desktop bool) {
 	exe := installedExe()
 	ico := writeIconFile()
+	oldDesk, oldBuilder := oldShortcuts()
+	if fileExists(oldDesk) { // the old desktop shortcut becomes a Markedsloggen one
+		os.Remove(oldDesk)
+		desktop = true
+	}
+	os.Remove(oldBuilder)
 	makeShortcut(startMenuShortcut(), exe, "", ico)
-	makeShortcut(builderShortcut(), exe, "--databuilder", ico)
-	if desktop {
+	makeShortcut(addonShortcut(), exe, "--kuppjeger", ico)
+	if desktop || fileExists(desktopShortcut()) {
 		makeShortcut(desktopShortcut(), exe, "", ico)
 	}
-	regSetString(uninstallKey, "DisplayName", "Kuppjeger – FINN bargain tracker")
+	regSetString(uninstallKey, "DisplayName", "Markedsloggen – the vehicle market on FINN")
 	regSetString(uninstallKey, "DisplayVersion", appVersion)
-	regSetString(uninstallKey, "Publisher", "Kuppjeger")
+	regSetString(uninstallKey, "Publisher", "Markedsloggen")
 	regSetString(uninstallKey, "DisplayIcon", ico)
 	regSetString(uninstallKey, "InstallLocation", installDir())
 	regSetString(uninstallKey, "UninstallString", `"`+exe+`" --uninstall`)
@@ -174,7 +183,7 @@ func install(desktop, autostart bool) error {
 		return fmt.Errorf("could not copy the program: %v", err)
 	}
 	registerApp(desktop)
-	setAutostart(autostart)
+	setBuilderAutostart(autostart)
 	return nil
 }
 
@@ -192,7 +201,7 @@ func setAutostart(on bool) error {
 	if fileExists(installedExe()) {
 		exe = installedExe()
 	}
-	return regSetString(runKey, "Kuppjeger", `"`+exe+`" --background`)
+	return regSetString(runKey, "Kuppjeger", `"`+exe+`" --kuppjeger --background`)
 }
 
 func fileExists(p string) bool {
@@ -208,7 +217,10 @@ func uninstall(removeData bool, dataDir string) {
 	}
 	regDeleteValue(runKey, "Kuppjeger")
 	regDeleteValue(runKey, "KuppjegerDataBuilder")
-	os.Remove(builderShortcut())
+	oldDesk, oldBuilder := oldShortcuts()
+	os.Remove(oldDesk)
+	os.Remove(oldBuilder)
+	os.Remove(addonShortcut())
 	regDeleteKey(uninstallKey)
 	regDeleteKey(appKey)
 	os.Remove(startMenuShortcut())
@@ -236,7 +248,7 @@ func applyUpdate(p *UpdatePackage) error {
 		return fmt.Errorf("could not write the new version: %v", err)
 	}
 	if err := os.Remove(prev); err != nil && fileExists(prev) {
-		// still in use (e.g. the Data Builder runs it): move it out of the way
+		// still in use (e.g. Markedsloggen runs it): move it out of the way
 		os.Rename(prev, filepath.Join(dir, fmt.Sprintf("Kuppjeger.old-%d.exe", time.Now().Unix())))
 	}
 	if olds, _ := filepath.Glob(filepath.Join(dir, "Kuppjeger.old-*.exe")); len(olds) > 0 {

@@ -14,7 +14,7 @@ import (
 	"unsafe"
 )
 
-// Kuppjeger Data Builder: the same program started with --databuilder.
+// Markedsloggen: the same program started with --databuilder.
 
 const (
 	bpOverview = iota
@@ -141,7 +141,7 @@ func (a *App) buildBuilder() {
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lRef := a.label(bpCollect, "Read each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
-	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page all of Torget takes roughly 15 hours, cars about 50 minutes. Kuppjeger backs off for 30 minutes if FINN pushes back.", true)
+	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
@@ -177,7 +177,9 @@ func (a *App) buildBuilder() {
 	a.statSearch = a.combo(bpStats, -1, nil, func() {
 		sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
 		sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
-		a.refreshBuilderStats(true)
+		sendMsg(b.sc.typ, CB_SETCURSEL, 0, 0)
+		b.sc.typWanted = ""
+		a.statFilterChanged()
 	})
 	a.statPeriod = a.combo(bpStats, -1, []string{"Last 7 days", "Last 30 days", "Last 90 days", "Last 12 months"}, func() { a.refreshBuilderStats(true) })
 	sendMsg(a.statPeriod, CB_SETCURSEL, 1, 0)
@@ -194,10 +196,11 @@ func (a *App) buildBuilder() {
 	a.buildStatControls()
 	a.layouts[bpStats] = func(w, h int) {
 		y := a.top()
-		moveWin(a.statSearch, a.px(14), y+a.px(2), a.px(330), a.px(500))
-		moveWin(a.statPeriod, a.px(356), y+a.px(2), a.px(160), a.px(200))
-		moveWin(a.statMake, a.px(528), y+a.px(2), a.px(210), a.px(400))
-		moveWin(a.statModel, a.px(750), y+a.px(2), a.px(240), a.px(400))
+		moveWin(a.statSearch, a.px(14), y+a.px(2), a.px(210), a.px(400))
+		moveWin(a.statPeriod, a.px(232), y+a.px(2), a.px(140), a.px(200))
+		moveWin(b.sc.typ, a.px(380), y+a.px(2), a.px(200), a.px(500))
+		moveWin(a.statMake, a.px(588), y+a.px(2), a.px(196), a.px(400))
+		moveWin(a.statModel, a.px(792), y+a.px(2), a.px(210), a.px(400))
 		iy := y + a.px(76)
 		infoW := a.layoutStatControls(y+a.px(38), iy, w)
 		moveWin(a.sweepInfo, a.px(14), iy+a.px(5), infoW, a.px(22))
@@ -291,16 +294,24 @@ func (a *App) buildBuilderSettings() {
 
 	sec = 1
 	head("Program", 0)
-	chk("bautostart", "Start the Data Builder with Windows (in the tray), so it keeps collecting", 0, 50, 620, func() {
+	chk("bautostart", "Start Markedsloggen with Windows (in the tray), so it keeps collecting", 0, 50, 620, func() {
 		if err := setBuilderAutostart(isChecked(s["bautostart"])); err != nil {
-			msgBox(a.hwnd, "Could not change this: "+err.Error(), "Kuppjeger Data Builder", MB_ICONWARNING)
+			msgBox(a.hwnd, "Could not change this: "+err.Error(), "Markedsloggen", MB_ICONWARNING)
 		}
 	})
 	hint("dbroot", "", 0, 92, 620, 44)
 	btn("Open data folder", 0, 142, 170, func() { shellOpen(a.b.k.Root) })
-	btn("Open Kuppjeger", 180, 142, 170, func() { exec.Command(currentExe()).Start() })
-	hint("bversion", "", 0, 192, 600, 20)
-	btn("Exit Data Builder", 0, 224, 170, func() { a.exit() })
+	btn("Open Kuppjeger add-on", 180, 142, 190, func() { openKuppjeger() })
+	hint("kjhint", "Kuppjeger watches your own FINN searches and alerts you to good buys, judged against the prices collected here.", 0, 180, 620, 40)
+	hint("bversion", "", 0, 230, 600, 20)
+	btn("Check for updates now", 0, 262, 190, func() {
+		if a.eng != nil {
+			a.eng.CheckUpdatesNow()
+			a.balloon("Checking for updates", "Markedsloggen will tell you if a new version is found.", "")
+		}
+	})
+	btn("Install update file…", 200, 262, 170, func() { a.installFromFile() })
+	btn("Exit Markedsloggen", 0, 310, 190, func() { a.exit() })
 
 	saveMsg := a.label(P, "", true)
 	a.set["savemsg"] = saveMsg
@@ -326,7 +337,7 @@ func (a *App) loadBuilderSettingsPage() {
 	if previewMode {
 		extra = " (preview copy)"
 	}
-	setText(s["bversion"], "Kuppjeger Data Builder version "+appVersion+extra)
+	setText(s["bversion"], "Markedsloggen version "+appVersion+extra)
 	a.loadLook()
 }
 
@@ -455,9 +466,11 @@ func (a *App) exportShard(id string) {
 func (a *App) fillTree() {
 	b := a.b
 	b.k.mu.Lock()
-	shards := make([]Shard, len(b.k.Cat.Shards))
-	for i, s := range b.k.Cat.Shards {
-		shards[i] = *s
+	var shards []Shard
+	for _, s := range b.k.Cat.Shards {
+		if !s.hidden() {
+			shards = append(shards, *s)
+		}
 	}
 	off := map[string]bool{}
 	for k, v := range b.k.Set.Off {
@@ -736,8 +749,12 @@ func (a *App) refreshBuilder() {
 			c := *s
 			nxt = &c
 		}
-		cats, on := len(b.k.Cat.Shards), 0
+		cats, on := 0, 0
 		for _, s := range b.k.Cat.Shards {
+			if s.hidden() {
+				continue
+			}
+			cats++
 			if !b.k.Set.Off[s.ID] {
 				on++
 			}
@@ -801,10 +818,10 @@ func (a *App) updateBuilderStatus() {
 		rec += r.Records
 	}
 	c2 := setTextIfChanged(a.statusM, fmt.Sprintf("Database: %s listings", groupDigits(fmt.Sprint(rec), false)))
-	if setTextIfChanged(a.statusR, "Data Builder "+appVersion) || c1 || c2 {
+	if setTextIfChanged(a.statusR, "Markedsloggen "+appVersion) || c1 || c2 {
 		a.layoutStatus()
 	}
-	tip := "Kuppjeger Data Builder – " + left
+	tip := "Markedsloggen – " + left
 	a.setTrayTip(tip)
 }
 
@@ -828,8 +845,10 @@ func (a *App) refreshBuilderStats(force bool) {
 	rows := a.builderRows()
 	// choice list: all of FINN, Torget, each Torget group with its categories, vehicles
 	var keys, names []string
-	keys, names = append(keys, "all"), append(names, "All of FINN")
-	keys, names = append(keys, "market:torget"), append(names, "Torget – all categories")
+	keys, names = append(keys, "all"), append(names, "All vehicles")
+	if torgetEnabled {
+		keys, names = append(keys, "market:torget"), append(names, "Torget – all categories")
+	}
 	groups := map[string][]ShardRow{}
 	var gnames []string
 	for _, r := range rows {
@@ -938,6 +957,16 @@ func (a *App) refreshBuilderStats(force bool) {
 		}
 		f := a.readStatFilter()
 		charts := a.currentCharts(vehicle)
+		if f.Type != "" { // a type this category doesn't have (left from another category or view)
+			probe := db.View("", "", StatFilter{Segment: f.Segment, ShowExcluded: f.ShowExcluded, KeepDuplicates: f.KeepDuplicates}, days, now)
+			found := false
+			for _, g := range probe.Types {
+				found = found || g.Key == f.Type
+			}
+			if !found {
+				f.Type, b.sc.typWanted = "", ""
+			}
+		}
 		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d|%+v", id, mk, md, days, len(db.Recs), dayNum(now), f)
 		var sv SweepView
 		if ck == a.svKey && a.canvas.sweep != nil {
@@ -948,12 +977,20 @@ func (a *App) refreshBuilderStats(force bool) {
 		}
 		a.canvas.charts = charts
 		if vehicle {
+			a.fillKeyCombo(b.sc.typ, "All types", sv.Types, f.Type)
+			a.setHidden(b.sc.typ, len(sv.Types) == 0)
+			if f.Type != "" && a.comboKey(b.sc.typ) == f.Type {
+				b.sc.typWanted = ""
+			}
 			a.fillKeyCombo(a.statMake, "All makes", sv.Makes, mk)
 			a.fillKeyCombo(a.statModel, "All models", sv.Models, md)
 		}
 		title := ""
 		if row != nil {
 			title = row.Name
+		}
+		if f.Type != "" {
+			title = strings.TrimSpace(stripCount(a.comboText(b.sc.typ)))
 		}
 		if mk != "" {
 			title = strings.TrimSpace(sv.MakeName + " " + sv.ModelName)
@@ -1062,31 +1099,50 @@ func (a *App) refreshBuilderStats(force bool) {
 // ---------------------------------------------------------------- updates and autostart
 
 // checkForNewVersion restarts the builder when Kuppjeger has installed a new version.
+// checkForNewVersion restarts this window when the other program (or an
+// update file) has replaced the program file. Used by both programs.
 func (a *App) checkForNewVersion() {
-	b := a.b
-	if previewMode || b.exeStamp.IsZero() {
+	if previewMode || exeStampAtStart.IsZero() || uiTestDir != "" {
 		return
 	}
 	st, err := os.Stat(currentExe())
-	if err != nil || st.ModTime().Equal(b.exeStamp) {
+	if err != nil || st.ModTime().Equal(exeStampAtStart) {
 		return
 	}
-	b.k.mu.Lock()
-	running := b.k.Running
-	b.k.mu.Unlock()
-	if running != "" {
-		if !b.restartWait {
-			b.restartWait = true
-			b.k.logf("A new version is installed – finishing up so the Data Builder can restart")
-			b.k.Stop()
+	if b := a.b; b != nil {
+		b.k.mu.Lock()
+		running := b.k.Running
+		b.k.mu.Unlock()
+		if running != "" {
+			if !b.restartWait {
+				b.restartWait = true
+				b.k.logf("A new version is installed – finishing up so Markedsloggen can restart")
+				b.k.Stop()
+			}
+			return
 		}
+		b.k.logf("Restarting to use the new version")
+		releaseInstance()
+		exec.Command(currentExe(), "--background", "--after-update", appVersion).Start()
+		a.exit()
 		return
 	}
-	b.k.logf("Restarting to use the new version")
+	a.st.logf("A new version is installed – restarting Kuppjeger")
+	a.st.mu.Lock()
+	a.st.Save()
+	a.st.mu.Unlock()
 	releaseInstance()
-	exec.Command(currentExe(), "--databuilder", "--background", "--after-update", appVersion).Start()
+	exec.Command(currentExe(), "--kuppjeger", "--background", "--after-update", appVersion).Start()
 	a.exit()
 }
+
+// exeStampAtStart is the program file's time when this process started.
+var exeStampAtStart = func() time.Time {
+	if st, err := os.Stat(currentExe()); err == nil {
+		return st.ModTime()
+	}
+	return time.Time{}
+}()
 
 const builderRunName = "KuppjegerDataBuilder"
 
@@ -1101,7 +1157,7 @@ func setBuilderAutostart(on bool) error {
 	if !previewMode && fileExists(installedExe()) {
 		exe = installedExe()
 	}
-	return regSetString(runKey, builderRunName, `"`+exe+`" --databuilder --background`)
+	return regSetString(runKey, builderRunName, `"`+exe+`" --background`)
 }
 
 func (a *App) builderTrayMenu() {
@@ -1114,16 +1170,16 @@ func (a *App) builderTrayMenu() {
 	b.k.mu.Lock()
 	paused := b.k.Set.Paused
 	b.k.mu.Unlock()
-	add(1, "Open Data Builder")
+	add(1, "Open Markedsloggen")
 	add(2, "Statistics")
 	if paused {
 		add(3, "Resume collecting")
 	} else {
 		add(3, "Pause collecting")
 	}
-	add(4, "Open Kuppjeger")
+	add(4, "Open Kuppjeger add-on")
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
-	add(5, "Exit Data Builder")
+	add(5, "Exit Markedsloggen")
 	var pt POINT
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
 	pSetForegroundWindow.Call(a.hwnd)
@@ -1137,7 +1193,7 @@ func (a *App) builderTrayMenu() {
 	case 3:
 		a.togglePause()
 	case 4:
-		exec.Command(currentExe()).Start()
+		openKuppjeger()
 	case 5:
 		a.exit()
 	}

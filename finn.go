@@ -11,6 +11,10 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"crypto/sha256"
+	"encoding/hex"
+	"unicode"
 )
 
 const userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -34,6 +38,19 @@ type Doc struct {
 	Model         string
 	DealerSegment string
 	Flags         []string
+
+	// vehicle details (empty when FINN doesn't send them)
+	Class     string  // car: registration class (Personbil, Varebil …); boat: boat class
+	SalesForm int     // car/caravan: FINN's sales form code
+	AdType    int     // boats: 120 used, 121 new, 122 for rent, 77 wanted
+	Fuel      string  // car, boat
+	Gear      string  // car
+	Spec      string  // car: engine/trim text
+	CC        int     // MC: engine size
+	HP        int     // boat: engine power
+	LengthFt  float64 // boat
+	MotorType string  // boat: Innenbords / Utenbords
+	IDHash    string  // a short fingerprint of the registration or chassis number (same vehicle = same hash)
 }
 
 type rawDoc struct {
@@ -57,6 +74,50 @@ type rawDoc struct {
 	Model         string   `json:"model"`
 	DealerSegment string   `json:"dealer_segment"`
 	Flags         []string `json:"flags"`
+
+	RegClass  json.RawMessage `json:"registration_class"`
+	SalesForm json.RawMessage `json:"sales_form"`
+	AdType    json.RawMessage `json:"ad_type"`
+	Fuel      string          `json:"fuel"`
+	MotorFuel string          `json:"motor_fuel"`
+	Gear      string          `json:"transmission"`
+	Spec      string          `json:"model_specification"`
+	Regno     string          `json:"regno"`
+	Chassis   string          `json:"chassis_number"`
+	BoatClass string          `json:"boat_class"`
+	Length    json.RawMessage `json:"length"`
+	MotorSize json.RawMessage `json:"motor_size"`
+	MotorType string          `json:"motor_type"`
+	Volume    json.RawMessage `json:"volume"`
+}
+
+// rawNum reads a number FINN may send as a number or a string.
+func rawNum(r json.RawMessage) float64 {
+	var f float64
+	if json.Unmarshal(r, &f) == nil {
+		return f
+	}
+	var s string
+	if json.Unmarshal(r, &s) == nil {
+		fmt.Sscan(strings.ReplaceAll(s, ",", "."), &f)
+	}
+	return f
+}
+
+// fingerprint turns a registration or chassis number into a short hash, so the
+// same vehicle can be recognised across ads without storing the number itself.
+func fingerprint(s string) string {
+	s = strings.ToUpper(strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			return r
+		}
+		return -1
+	}, s))
+	if len(s) < 5 {
+		return ""
+	}
+	h := sha256.Sum256([]byte("kj:" + s))
+	return hex.EncodeToString(h[:6])
 }
 
 type SearchResult struct {
@@ -164,6 +225,28 @@ func parseSearchHTML(html string) (docs []Doc, total, lastPage int, err error) {
 			}
 			if d.ID == "" {
 				d.ID = rawToString(r.AdID)
+			}
+			d.Fuel, d.Gear, d.Spec, d.MotorType = orStr(r.Fuel, r.MotorFuel), r.Gear, r.Spec, r.MotorType
+			d.SalesForm, d.AdType = int(rawNum(r.SalesForm)), int(rawNum(r.AdType))
+			d.CC, d.HP, d.LengthFt = int(rawNum(r.Volume)), int(rawNum(r.MotorSize)), rawNum(r.Length)
+			d.Class = r.BoatClass
+			if len(r.RegClass) > 0 {
+				var rc struct {
+					Value string `json:"value"`
+				}
+				if json.Unmarshal(r.RegClass, &rc) == nil && rc.Value != "" {
+					d.Class = rc.Value
+				} else {
+					var s string
+					if json.Unmarshal(r.RegClass, &s) == nil {
+						d.Class = s
+					}
+				}
+			}
+			if h := fingerprint(r.Chassis); h != "" {
+				d.IDHash = h
+			} else if h := fingerprint(r.Regno); h != "" {
+				d.IDHash = h
 			}
 			if r.Image != nil {
 				d.Image = r.Image.URL
@@ -308,4 +391,12 @@ func RunSearch(searchURL string, maxPages int, pause time.Duration) (*SearchResu
 		time.Sleep(pause)
 	}
 	return res, nil
+}
+
+// orStr gives s, or d when s is empty.
+func orStr(s, d string) string {
+	if s == "" {
+		return d
+	}
+	return s
 }

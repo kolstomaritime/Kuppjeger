@@ -58,18 +58,18 @@ jobs:
         shell: pwsh
         run: |
           $out = "$PWD\ci-out\kuppjeger"
-          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--ui-test", "`"$out`"") -PassThru
+          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--kuppjeger", "--ui-test", "`"$out`"") -PassThru
           if (-not $p.WaitForExit(480000)) { "KILLED after 8 minutes" | Out-File "$out\report.txt" -Append; $p.Kill() }
           "Kuppjeger window test exit code: $($p.ExitCode)" | Tee-Object -FilePath ci-out\summary.txt -Append
           Remove-Item -Recurse -Force "$out\data" -ErrorAction SilentlyContinue
 
-      - name: Window test – Data Builder
+      - name: Window test – Markedsloggen
         shell: pwsh
         run: |
           $out = "$PWD\ci-out\builder"
-          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--databuilder", "--ui-test", "`"$out`"") -PassThru
+          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--ui-test", "`"$out`"") -PassThru
           if (-not $p.WaitForExit(480000)) { "KILLED after 8 minutes" | Out-File "$out\report.txt" -Append; $p.Kill() }
-          "Data Builder window test exit code: $($p.ExitCode)" | Tee-Object -FilePath ci-out\summary.txt -Append
+          "Markedsloggen window test exit code: $($p.ExitCode)" | Tee-Object -FilePath ci-out\summary.txt -Append
           Remove-Item -Recurse -Force "$out\kdb", "$out\data" -ErrorAction SilentlyContinue
 
       - name: Save results to the ci-results branch
@@ -97,4 +97,4 @@ jobs:
         shell: pwsh
         run: |
           $s = Get-Content -Raw -ErrorAction SilentlyContinue ci-out\summary.txt
-          if ($s -notmatch "Kuppjeger window test exit code: 0" -or $s -notmatch "Data Builder window test exit code: 0") { Write-Error "Window test failed:`n$s"; exit 1 }
+          if ($s -notmatch "Kuppjeger window test exit code: 0" -or $s -notmatch "Markedsloggen window test exit code: 0") { Write-Error "Window test failed:`n$s"; exit 1 }

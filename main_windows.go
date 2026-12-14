@@ -35,8 +35,11 @@ func main() {
 	}
 	exeName := strings.ToLower(filepath.Base(currentExe()))
 	previewMode = has("--preview") || strings.Contains(exeName, "preview") || uiTestDir != ""
-	if has("--databuilder") || strings.Contains(exeName, "databuilder") || strings.Contains(exeName, "data builder") || strings.Contains(exeName, "data-builder") {
-		appMode = modeBuilder
+	// Markedsloggen is the program; Kuppjeger (bargain alerts) is an add-on
+	// started with --kuppjeger. (--databuilder is still accepted from old shortcuts.)
+	appMode = modeBuilder
+	if has("--kuppjeger") {
+		appMode = modeMain
 	}
 	if previewMode {
 		mainClass, dlgClass, canvasClass = "KuppjegerPreviewMain", "KuppjegerPreviewDialog", "KuppjegerPreviewCanvas"
@@ -45,46 +48,54 @@ func main() {
 		mainClass, dlgClass, canvasClass = "KuppjegerBuilderMain", "KuppjegerBuilderDialog", "KuppjegerBuilderCanvas"
 	}
 	initUI()
-	if appMode == modeBuilder {
-		runBuilder(has("--background"), afterUpdate)
-		return
-	}
 
 	if has("--uninstall") {
 		dir := dataDirWin()
-		if msgBox(0, "Remove Kuppjeger from this PC?\n\nYour searches and price history in "+dir+" are kept.", "Uninstall Kuppjeger", MB_YESNO|MB_ICONQUESTION) != IDYES {
+		if msgBox(0, "Remove Markedsloggen (and the Kuppjeger add-on) from this PC?\n\nThe collected data in "+KDBRoot(dir)+" and your searches in "+dir+" are kept.", "Uninstall Markedsloggen", MB_YESNO|MB_ICONQUESTION) != IDYES {
 			return
 		}
 		askRunningToQuit()
-		msgBox(0, "Kuppjeger will now be removed. Your data folder is kept.", "Kuppjeger", MB_ICONINFO)
+		msgBox(0, "Markedsloggen will now be removed. Your data folders are kept.", "Markedsloggen", MB_ICONINFO)
+		setBuilderAutostart(false)
 		uninstall(false, dir)
 		return
 	}
 
 	// First run from a download: offer to install.
 	if !previewMode && !isInstalledCopy() && !has("--background") && !has("--portable") && afterUpdate == "" {
-		msg := "Install Kuppjeger on this PC?\n\n" +
+		msg := "Install Markedsloggen on this PC?\n\n" +
+			"• Collects cars, MC, boats and caravans from FINN every day, for statistics\n" +
 			"• Installed just for you (no admin rights needed)\n" +
 			"• Start menu and desktop shortcuts, listed in Settings → Apps\n" +
-			"• Starts with Windows and sits in the tray, so it keeps watching FINN\n" +
+			"• Starts with Windows and sits in the tray, so the log keeps growing\n" +
+			"• Includes Kuppjeger, the bargain-alert add-on (Start menu)\n" +
 			"• Updates install themselves from then on\n\n" +
 			"Yes = install (recommended)    No = just run it from here this time"
 		if fileExists(installedExe()) {
-			msg = "Kuppjeger is already installed on this PC.\n\nReplace the installed copy with this one (" + appVersion + ")?\n\nYes = replace and start it    No = just run this copy"
+			msg = "Markedsloggen is already installed on this PC.\n\nReplace the installed copy with this one (" + appVersion + ")?\n\nYes = replace and start it    No = just run this copy"
 		}
-		switch msgBox(0, msg, "Kuppjeger "+appVersion, 0x3 /*MB_YESNOCANCEL*/ |MB_ICONQUESTION) {
+		switch msgBox(0, msg, "Markedsloggen "+appVersion, 0x3 /*MB_YESNOCANCEL*/ |MB_ICONQUESTION) {
 		case IDYES:
 			askRunningToQuit()
 			if err := install(true, true); err != nil {
-				msgBox(0, "Installation failed:\n"+err.Error()+"\n\nKuppjeger will run from here instead.", "Kuppjeger", MB_ICONWARNING)
+				msgBox(0, "Installation failed:\n"+err.Error()+"\n\nMarkedsloggen will run from here instead.", "Markedsloggen", MB_ICONWARNING)
 				break
 			}
 			importOldData(filepath.Dir(currentExe()), dataDirWin())
-			exec.Command(installedExe()).Start()
+			args := []string{}
+			if appMode == modeMain {
+				args = append(args, "--kuppjeger")
+			}
+			exec.Command(installedExe(), args...).Start()
 			return
 		case 2: // Cancel
 			return
 		}
+	}
+
+	if appMode == modeBuilder {
+		runBuilder(has("--background"), afterUpdate)
+		return
 	}
 
 	wait := time.Duration(0)
@@ -142,6 +153,7 @@ func main() {
 	os.Remove(filepath.Join(filepath.Dir(currentExe()), "Kuppjeger.rolledback.exe"))
 	eng := newEngine(st, knownFolder(folderDownloads))
 	eng.KDBRoot = KDBRoot(dir)
+	eng.NoUpdates = true // Markedsloggen installs updates; this window restarts when the program file changes
 	if previewMode {
 		eng.NoUpdates, eng.NoEmail = true, true
 		st.logf("Running as a PREVIEW copy on %s (no updates, no emails, no changes to the real Kuppjeger)", dir)
@@ -158,7 +170,7 @@ func main() {
 	}
 }
 
-// runBuilder starts Kuppjeger Data Builder.
+// runBuilder starts Markedsloggen.
 func runBuilder(background bool, afterUpdate string) {
 	wait := time.Duration(0)
 	if afterUpdate != "" {
@@ -202,11 +214,11 @@ func runBuilder(background bool, afterUpdate string) {
 	st.Load()
 	crashLogger = func(s string) { st.logf("%s", s) }
 	if prevCrash != "" {
-		st.logf("The Data Builder stopped unexpectedly last time: %s (full report in crash.log)", prevCrash)
+		st.logf("Markedsloggen stopped unexpectedly last time: %s (full report in crash.log)", prevCrash)
 	}
 	k, err := OpenKDB(root, st.logf)
 	if err != nil {
-		msgBox(0, "The Data Builder can't use its database folder "+root+":\n\n"+err.Error(), "Kuppjeger Data Builder", MB_ICONERROR)
+		msgBox(0, "Markedsloggen can't use its database folder "+root+":\n\n"+err.Error(), "Markedsloggen", MB_ICONERROR)
 		return
 	}
 	st.mu.Lock()
@@ -219,13 +231,32 @@ func runBuilder(background bool, afterUpdate string) {
 		k.Save()
 		k.mu.Unlock()
 		if err := setBuilderAutostart(true); err == nil {
-			st.logf("The Data Builder will start with Windows (change this under Settings → Program)")
+			st.logf("Markedsloggen will start with Windows (change this under Settings → Program)")
 		}
 	} else if builderAutostartEnabled() {
 		setBuilderAutostart(true) // keep it pointing at the right program file
 	}
-	st.logf("Kuppjeger Data Builder %s started – database in %s", appVersion, root)
-	runApp(st, nil, k, background, afterUpdate)
+	if afterUpdate != "" && uiTestDir == "" && !previewMode {
+		if isInstalledCopy() {
+			registerApp(false) // shortcuts and the Apps entry carry the new name
+		}
+		if autostartEnabled() {
+			setAutostart(true) // the Kuppjeger add-on now starts with --kuppjeger
+		}
+		if !builderAutostartEnabled() && compareVersions(afterUpdate, "1.5.0") < 0 {
+			setBuilderAutostart(true) // Markedsloggen is the main program from 1.5.0
+		}
+	}
+	// updates for both programs are checked and installed from here
+	var eng *Engine
+	if uiTestDir == "" {
+		eng = newEngine(st, knownFolder(folderDownloads))
+		eng.KDBRoot = root
+		eng.NoEmail = true
+		eng.NoUpdates = previewMode
+	}
+	st.logf("Markedsloggen %s started – database in %s", appVersion, root)
+	runApp(st, eng, k, background, afterUpdate)
 	if uiTestDir != "" {
 		finishUITest()
 	}

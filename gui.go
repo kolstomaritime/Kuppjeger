@@ -48,7 +48,7 @@ const (
 	modeBuilder
 )
 
-// appMode says whether this process is Kuppjeger or Kuppjeger Data Builder.
+// appMode says whether this process is Kuppjeger or Markedsloggen.
 var appMode = modeMain
 
 const (
@@ -200,7 +200,7 @@ type App struct {
 	logSig                                            int
 
 	layouts [pageCount]func(w, h int)
-	b       *builderUI // set in Data Builder mode
+	b       *builderUI // set in Markedsloggen mode
 	uiTick  func()     // window test mode
 }
 
@@ -412,14 +412,14 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 
 	creating = a
 	w, h := int(1180*a.dpi), int(780*a.dpi)
-	title := "Kuppjeger – FINN bargain tracker"
+	title := "Kuppjeger – bargain alerts (Markedsloggen add-on)"
 	if previewMode {
 		title = "Kuppjeger " + appVersion + " PREVIEW – test copy, changes here don't affect your real Kuppjeger"
 	}
 	if appMode == modeBuilder {
-		title = "Kuppjeger Data Builder – collecting FINN into " + kdb.Root
+		title = "Markedsloggen – the vehicle market on FINN, logged every day"
 		if previewMode {
-			title = "Kuppjeger Data Builder " + appVersion + " (preview) – collecting FINN into " + kdb.Root
+			title = "Markedsloggen " + appVersion + " (preview) – collecting FINN into " + kdb.Root
 		}
 	}
 	pCreateWindowExW.Call(WS_EX_CONTROLPARENT, uintptr(unsafe.Pointer(u16(mainClass))), uintptr(unsafe.Pointer(u16(title))),
@@ -446,6 +446,10 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 	if appMode == modeBuilder {
 		kdb.OnChange = func() { a.requestRefresh() }
 		safeGo("collecting", kdb.Loop)
+		if eng != nil { // Markedsloggen looks after updates for both programs
+			a.hookEngine(eng, afterUpdateFrom)
+			eng.StartUpdates()
+		}
 	} else {
 		a.hookEngine(eng, afterUpdateFrom)
 	}
@@ -462,7 +466,7 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 	if afterUpdateFrom != "" {
 		name := "Kuppjeger"
 		if appMode == modeBuilder {
-			name = "Kuppjeger Data Builder"
+			name = "Markedsloggen"
 		}
 		a.balloon(name+" updated to "+appVersion, "Everything you collected is kept.", "")
 	}
@@ -769,7 +773,7 @@ func (a *App) buildSettings() {
 	chk("watchdl", "Look for update files in my Downloads folder", 0, 82, 460, nil)
 	lbl("GitHub repository", 0, 122, 150)
 	txt("repo", 160, 120, 300, 0, "owner/name")
-	hint("Kuppjeger checks the repository every hour. Only updates signed with Kuppjeger's key are installed, so other files are never installed automatically.", 0, 156, 620, 40)
+	hint("Markedsloggen checks the repository every hour and installs updates for both programs. Only updates signed with Kuppjeger's key are installed, so other files are never installed automatically.", 0, 156, 620, 40)
 	btn("Check for updates now", 0, 206, 200, func() {
 		a.eng.CheckUpdatesNow()
 		a.balloon("Checking for updates", "Kuppjeger will tell you if a new version is found.", "")
@@ -787,8 +791,8 @@ func (a *App) buildSettings() {
 	add("datadir", a.role(a.ctl(P, sec, kStatic, "STATIC", "", SS_LEFT, 0, 0), roleHint), 0, 186, 620, 44)
 	btn("Open data folder", 0, 236, 170, func() { shellOpen(a.st.dir) })
 	btn("Exit Kuppjeger", 180, 236, 160, func() { a.exit() })
-	hint("Kuppjeger Data Builder collects FINN into a database (all of Torget plus vehicles) for statistics. Kuppjeger uses that database to judge typical prices for cars, MC, boats and caravans.", 0, 290, 620, 44)
-	btn("Open Data Builder", 0, 340, 200, func() { openDataBuilder() })
+	hint("Kuppjeger is an add-on to Markedsloggen, which collects cars, MC, boats and caravans from FINN every day. Kuppjeger uses that database to judge typical prices. Updates are installed by Markedsloggen.", 0, 290, 620, 44)
+	btn("Open Markedsloggen", 0, 340, 200, func() { openDataBuilder() })
 
 	a.layouts[pgSettings] = func(w, h int) {
 		y0 := a.top() + a.px(4)
@@ -1186,8 +1190,8 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 			return 0, true
 		}
 		a.updateStatus()
+		a.checkForNewVersion()
 		if a.b != nil {
-			a.checkForNewVersion()
 			if a.cur == bpOverview || a.cur == bpCollect {
 				a.refresh()
 			}
@@ -1204,7 +1208,7 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		if !a.hiddenTip {
 			a.hiddenTip = true
 			if a.b != nil {
-				a.balloon("The Data Builder keeps collecting", "It runs in the tray. Right-click the icon to pause or exit.", "")
+				a.balloon("Markedsloggen keeps collecting", "It runs in the tray. Right-click the icon to pause or exit.", "")
 			} else {
 				a.balloon("Kuppjeger is still watching FINN", "It keeps running in the tray. Right-click the icon to exit.", "")
 			}

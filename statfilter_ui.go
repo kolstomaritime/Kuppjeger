@@ -2,7 +2,7 @@
 
 package main
 
-// The Data Builder's statistics controls: a filter row (new/used, year, km,
+// Markedsloggen's statistics controls: a filter row (new/used, year, km,
 // price, include left-out ads), a chart picker and saved views. Everything is
 // kept in builder.json in the database folder.
 
@@ -14,6 +14,8 @@ import (
 )
 
 type statControls struct {
+	typ                 uintptr // MC type, boat class, car class › body type
+	typWanted           string  // type from a saved filter, kept until the list holds it
 	seg                 uintptr
 	yFrom, yTo, km      uintptr
 	pFrom, pTo          uintptr
@@ -34,6 +36,12 @@ type statControls struct {
 func (a *App) buildStatControls() {
 	b := a.b
 	c := &b.sc
+	c.typ = a.combo(bpStats, -1, []string{"All types"}, func() {
+		sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+		sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+		a.statFilterChanged()
+	})
+	sendMsg(c.typ, CB_SETDROPPEDWIDTH, uintptr(a.px(260)), 0)
 	c.seg = a.combo(bpStats, -1, segmentNames, func() { a.statFilterChanged() })
 	sendMsg(c.seg, CB_SETDROPPEDWIDTH, uintptr(a.px(200)), 0)
 	c.lYear = a.label(bpStats, "Year", true)
@@ -116,7 +124,7 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 func (a *App) showStatControls(shard, vehicle bool) {
 	c := &a.b.sc
 	c.shard, c.vehicle = shard, vehicle
-	for _, h := range []uintptr{c.seg, c.lYear, c.yFrom, c.lDash, c.yTo, c.lKm, c.km} {
+	for _, h := range []uintptr{c.typ, c.seg, c.lYear, c.yFrom, c.lDash, c.yTo, c.lKm, c.km} {
 		a.setHidden(h, !(shard && vehicle))
 	}
 	for _, h := range []uintptr{c.lPrice, c.pFrom, c.lDash2, c.pTo, c.lKr, c.excl, c.exclLbl} {
@@ -155,6 +163,10 @@ func (a *App) readStatFilter() StatFilter {
 	if i := cbSel(c.seg); i >= 0 && i < len(segmentKeys) {
 		f.Segment = segmentKeys[i]
 	}
+	f.Type = a.comboKey(c.typ)
+	if f.Type == "" && c.typWanted != "" {
+		f.Type = c.typWanted // from a saved filter, before the list is filled
+	}
 	if f.YearFrom > 0 && f.YearFrom < 1900 || f.YearTo > 0 && f.YearTo < 1900 { // still typing
 		f.YearFrom, f.YearTo = 0, 0
 	}
@@ -173,6 +185,7 @@ func (a *App) setStatFilter(f StatFilter) {
 		}
 	}
 	sendMsg(c.seg, CB_SETCURSEL, uintptr(seg), 0)
+	c.typWanted = f.Type
 	setNum(c.yFrom, f.YearFrom)
 	setNum(c.yTo, f.YearTo)
 	setNum(c.km, f.KmMax)
@@ -359,6 +372,9 @@ func (a *App) currentStatView() StatView {
 	}
 	// a name that says what it is: "MC · Yamaha MT-07 · used – private sellers · 2018–2022"
 	parts := []string{strings.TrimSpace(a.comboText(a.statSearch))}
+	if v.Filter.Type != "" {
+		parts = append(parts, strings.TrimSpace(stripCount(a.comboText(b.sc.typ))))
+	}
 	if v.Make != "" {
 		parts = append(parts, strings.TrimSpace(stripCount(a.comboText(a.statMake))+" "+strings.TrimSuffix(strings.TrimSpace(stripCount(a.comboText(a.statModel))), " (plain)")))
 		parts[len(parts)-1] = strings.TrimSpace(strings.TrimSuffix(parts[len(parts)-1], "All models"))

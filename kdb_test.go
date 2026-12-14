@@ -87,8 +87,12 @@ func TestDataBuilder(t *testing.T) {
 	if err := k.Discover(); err != nil {
 		t.Fatal(err)
 	}
-	if len(k.Cat.Shards) != 6 { // 2 Torget subcategories + 4 vehicle markets
-		t.Fatalf("expected 6 categories, got %d", len(k.Cat.Shards))
+	if len(k.Cat.Shards) != 4 { // the 4 vehicle markets (Torget is switched off)
+		t.Fatalf("expected 4 categories, got %d", len(k.Cat.Shards))
+	}
+	// Torget sweeping still works when a Torget category is in the catalog
+	for _, sub := range []string{"1.93.3217", "1.93.3218"} {
+		k.Cat.Shards = append(k.Cat.Shards, &Shard{ID: "torget-" + sub, Market: "torget", Group: "Elektronikk", Name: sub, URL: torgetURL("sub_category", sub)})
 	}
 	k.Set.Off["mc"], k.Set.Off["boat"], k.Set.Off["caravan"] = true, true, true
 	for _, id := range []string{"torget-1.93.3217", "torget-1.93.3218", "car"} {
@@ -124,7 +128,7 @@ func TestDataBuilder(t *testing.T) {
 		t.Fatalf("aggregate: active %v gone %d recs %v", v.Active[last], v.GoneSum, recs[last])
 	}
 	rows := k.Rows()
-	if len(rows) != 6 {
+	if len(rows) != 4 { // Torget is left out of the lists
 		t.Fatal("rows")
 	}
 	if n := LoadVehicleIndex(root); n != 80 {

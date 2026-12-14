@@ -47,6 +47,51 @@ type MarketRec struct {
 	First  int        `json:"f"`  // day first seen
 	Last   int        `json:"ls"` // day last seen
 	Gone   int        `json:"g"`  // day it was found gone; 0 = still for sale
+
+	Cls   string  `json:"cl,omitempty"` // sub-category: registration class, MC type, boat class
+	Sale  string  `json:"sa,omitempty"` // used, new, leasing, auction, rent, wanted ("" = not known)
+	Fuel  string  `json:"fu,omitempty"`
+	Gear  string  `json:"ge,omitempty"`
+	Spec  string  `json:"sp,omitempty"`
+	Body  string  `json:"bo,omitempty"` // car body type (from FINN's filter)
+	CC    int     `json:"cc,omitempty"`
+	HP    int     `json:"hp,omitempty"`
+	Len   float64 `json:"ln,omitempty"` // feet
+	Motor string  `json:"mt,omitempty"`
+	IDH   string  `json:"ih,omitempty"` // fingerprint of the registration/chassis number
+}
+
+// saleOf reads FINN's sales form for a listing ("" when FINN doesn't say).
+func saleOf(path string, d Doc) string {
+	switch {
+	case strings.Contains(path, "/car"):
+		switch d.SalesForm {
+		case 1:
+			return "used"
+		case 2:
+			return "new"
+		case 5:
+			return "leasing"
+		case 7:
+			return "auction"
+		}
+	case strings.Contains(path, "/boat"):
+		switch d.AdType {
+		case 120:
+			return "used"
+		case 121:
+			return "new"
+		case 122:
+			return "rent"
+		case 77:
+			return "wanted"
+		}
+	case strings.Contains(path, "/caravan"):
+		if d.SalesForm == 2 {
+			return "rent"
+		}
+	}
+	return ""
 }
 
 type SweepRun struct {
@@ -306,6 +351,25 @@ func (db *MarketDB) merge(docs []Doc, total int, complete bool, now time.Time, s
 			added++
 		}
 		r.Title, r.Make, r.Model, r.Year, r.Km, r.Loc, r.Seller = d.Heading, d.Make, d.Model, d.Year, d.Mileage, d.Location, d.DealerSegment
+		if d.Class != "" {
+			r.Cls = d.Class
+		}
+		if s := saleOf(db.Path, d); s != "" {
+			r.Sale = s
+		}
+		r.Fuel, r.Gear, r.Spec, r.Motor = orStr(d.Fuel, r.Fuel), orStr(d.Gear, r.Gear), orStr(d.Spec, r.Spec), orStr(d.MotorType, r.Motor)
+		if d.CC > 0 {
+			r.CC = d.CC
+		}
+		if d.HP > 0 {
+			r.HP = d.HP
+		}
+		if d.LengthFt > 0 {
+			r.Len = d.LengthFt
+		}
+		if d.IDHash != "" {
+			r.IDH = d.IDHash
+		}
 		if n := len(r.Hist); n == 0 || r.Hist[n-1][1] != int64(d.Price) {
 			if n > 0 && r.Hist[n-1][0] == int64(today) {
 				r.Hist[n-1][1] = int64(d.Price)
@@ -377,6 +441,7 @@ type SweepView struct {
 	ModelName  string
 	LastRun    string
 	Vehicle    bool
+	Types      []GroupCount   // types for sale (MC type, boat class, car class › body type)
 	Excluded   map[string]int // left out of the statistics, by reason (for the current selection)
 	Dups       int            // ads counted once because the same vehicle was in several
 	Relists    int            // reposted ads linked to their earlier ad
@@ -445,9 +510,21 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 	countsAny := func(r *MarketRec, in *recInfo) bool {
 		return (in.Excl == "" || f.ShowExcluded) && (in.DupOf == nil || f.KeepDuplicates)
 	}
+	typeCls := map[string]map[string]int{}
 	for _, r := range db.Recs {
 		in := ma.info[r]
-		if r.Make == "" {
+		if vehicle && r.Gone == 0 && countsAny(r, in) && in.segmentOK(f.Segment) {
+			c := orStr(r.Cls, "Not sorted yet")
+			if typeCls[c] == nil {
+				typeCls[c] = map[string]int{}
+			}
+			b := ""
+			if strings.Contains(db.Path, "/car") {
+				b = orStr(r.Body, "Not sorted yet")
+			}
+			typeCls[c][b]++
+		}
+		if r.Make == "" || vehicle && !f.typeOK(r) {
 			continue
 		}
 		if r.Gone == 0 && countsAny(r, in) {
@@ -713,6 +790,9 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 				v.ModelName = strings.TrimSuffix(g.Name, " (plain)")
 			}
 		}
+	}
+	if len(typeCls) > 1 || len(typeCls) == 1 && typeCls["Not sorted yet"] == nil {
+		v.Types = typeGroups(typeCls)
 	}
 	if n := len(db.Runs); n > 0 {
 		r := db.Runs[n-1]

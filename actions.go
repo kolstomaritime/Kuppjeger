@@ -106,7 +106,7 @@ func (a *App) trayMenu() {
 	} else {
 		add(4, "Pause automatic checks", 0)
 	}
-	add(6, "Open Data Builder", 0)
+	add(6, "Open Markedsloggen", 0)
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
 	add(5, "Exit Kuppjeger", 0)
 	var pt POINT
@@ -134,9 +134,14 @@ func (a *App) trayMenu() {
 	}
 }
 
-// openDataBuilder starts (or shows) Kuppjeger Data Builder.
+// openDataBuilder starts (or shows) Markedsloggen.
 func openDataBuilder() {
-	exec.Command(currentExe(), "--databuilder").Start()
+	exec.Command(currentExe()).Start()
+}
+
+// openKuppjeger starts (or shows) the Kuppjeger add-on.
+func openKuppjeger() {
+	exec.Command(currentExe(), "--kuppjeger").Start()
 }
 
 func (a *App) notifyEvents(ev []Event) {
@@ -448,13 +453,6 @@ func (a *App) updateStatus() {
 		a.layoutStatus()
 	}
 	a.setTrayTip(fmt.Sprintf("Kuppjeger – %d good %s", nDeals, plural(nDeals, "buy", "buys")))
-}
-
-func orStr(s, d string) string {
-	if s == "" {
-		return d
-	}
-	return s
 }
 
 func (a *App) updatePauseLabel() {
