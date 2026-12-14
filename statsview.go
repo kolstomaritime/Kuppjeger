@@ -368,7 +368,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 					if showLbl {
 						text(lbl, bxx-px(30), y+h+px(4), sw+px(60), px(18), t.Muted, a.font, DT_CENTER|DT_SINGLELINE)
 					}
-					if cnt > 0 && sw >= px(26) {
+					if cnt > 0 && (sw >= px(26) || sw >= px(19) && a.textW(num, a.font) <= sw+px(4)) {
 						text(num, bxx-px(10), top-px(18), sw+px(20), px(18), t.Text, a.font, DT_CENTER|DT_SINGLELINE)
 					}
 				})
@@ -400,7 +400,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			x0, W := x-px(60), w+px(60)
 			h += px(14)
 			n := min(len(items), max(1, h/px(18)))
-			rowH := h / n
+			rowH := min(h/n, px(26))
 			hi := 1
 			for _, it := range items[:n] {
 				hi = max(hi, it.Count)
@@ -410,7 +410,8 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			for i, it := range items[:n] {
 				yy := y + i*rowH
 				bw := max(1, (W-nameW-valW)*it.Count/hi)
-				p.rect(x0+nameW, yy+rowH/5, bw, rowH*3/5, color, 220)
+				bh := min(rowH*3/5, px(14))
+				p.rect(x0+nameW, yy+(rowH-bh)/2, bw, bh, color, 220)
 				it, bx := it, x0+nameW+bw+px(6)
 				out = append(out, func() {
 					text(it.Name, x0, yy, nameW-px(8), rowH, t.Text, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
@@ -430,7 +431,13 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			h += px(14)
 			rowH := px(19)
 			n := min(len(recs), max(1, h/rowH))
-			cPrice, cYear, cKm, cPlace := px(74), px(40), px(62), W*22/100
+			cPrice, cYear, cKm, cPlace := px(46), px(40), px(62), W*22/100
+			if W < px(420) { // narrow card: the title matters more than the place
+				cPlace = 0
+			}
+			if W < px(320) {
+				cKm = 0
+			}
 			cTitle := W - cPrice - cYear - cKm - cPlace - px(24)
 			var out []func()
 			for i, r := range recs[:n] {
@@ -446,11 +453,13 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 						text(fmt.Sprint(r.Year), xx, yy, cYear, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
 					}
 					xx += cYear + px(4)
-					if r.Km > 0 {
+					if r.Km > 0 && cKm > 0 {
 						text(shortKr(float64(r.Km))+" km", xx, yy, cKm, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
 					}
 					xx += cKm + px(6)
-					text(r.Loc, xx, yy, cPlace, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+					if cPlace > 0 {
+						text(r.Loc, xx, yy, cPlace, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+					}
 				})
 			}
 			return out
@@ -553,8 +562,8 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			"newgone": {title: "New and sold", draw: barChart(v.New, v.Gone, t.Accent, orange), legend: [][2]any{{"new", t.Accent}, {"sold/removed", orange}}},
 			"spread":  {title: "Price spread now", note: "% under / over the median", draw: histogram(v.Prices, pEdges, pLabels, purple, "No prices yet.")},
 			"year":    {title: "Median price by model year", note: "for sale, 3 or more per year", draw: labelledBars(yv, yl, green, shortKr, "No model years in this data.")},
-			"kept": {title: "Value kept by age", note: "used, years old · 100% = youngest with data",
-				draw: labelledBars(sv.KeptByAge, sv.AgeLabels, green, func(f float64) string { return fmt.Sprintf("%.0f%%", f) }, "Needs 3 or more used listings per age.")},
+			"kept": {title: "Value kept by age, %", note: "used · age in years · 100 = youngest with data",
+				draw: labelledBars(sv.KeptByAge, sv.AgeLabels, green, func(f float64) string { return fmt.Sprintf("%.0f", f) }, "Needs 3 or more used listings per age.")},
 			"km":     {title: "Price and kilometres", note: "each dot is a listing for sale", draw: scatter(sv.Scatter, purple)},
 			"kmband": {title: "Median price by kilometres", note: "for sale, 3 or more per band", draw: labelledBars(sv.KmBands, sv.KmLabels, purple, shortKr, "No kilometres given in these listings.")},
 			"mix": {title: "Who is selling", note: mixNote,

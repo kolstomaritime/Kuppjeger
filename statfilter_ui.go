@@ -96,7 +96,7 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 	place(c.lKr, px(18), px(6), px(20))
 	x += px(8)
 	place(c.excl, px(18), px(6), px(20))
-	place(c.exclLbl, a.textW("Include left-out ads", a.font)+px(4), px(7), px(20))
+	place(c.exclLbl, a.textW("Include 9 999 left-out ads", a.font)+px(4), px(7), px(20))
 
 	// right side of the info line: Charts… | views | Save view | Delete
 	rx := w - px(14)
@@ -442,22 +442,35 @@ func (a *App) applySavedView() {
 func statInfo(row *ShardRow, sv *SweepView, f StatFilter) string {
 	var parts []string
 	if row != nil {
-		parts = append(parts, fmt.Sprintf("%s – %s stored, collected %s", shardTitle(row.Shard), groupDigits(fmt.Sprint(row.Records), false), orStr(short(row.LastSweep), "not completely yet")))
+		parts = append(parts, fmt.Sprintf("%s stored, collected %s", groupDigits(fmt.Sprint(row.Records), false), orStr(short(row.LastSweep), "not completely yet")))
 	}
 	out := 0
 	for _, n := range sv.Excluded {
 		out += n
 	}
 	if out > 0 {
-		parts = append(parts, fmt.Sprintf("%d left out (%s)", out, topReasons(sv.Excluded)))
+		parts = append(parts, fmt.Sprintf("%d left out: %s", out, topReasons(sv.Excluded)))
 	}
 	if sv.Dups > 0 {
-		parts = append(parts, fmt.Sprintf("%d repeat ads counted once", sv.Dups))
+		parts = append(parts, fmt.Sprintf("%d repeat ads merged", sv.Dups))
 	}
 	if sv.Relists > 0 {
 		parts = append(parts, fmt.Sprintf("%d reposts linked", sv.Relists))
 	}
 	return strings.Join(parts, " · ")
+}
+
+// setExclLabel shows how many ads the "include left-out ads" box would bring back.
+func (a *App) setExclLabel(sv *SweepView) {
+	out := 0
+	for _, n := range sv.Excluded {
+		out += n
+	}
+	txt := "Include left-out ads"
+	if out > 0 {
+		txt = fmt.Sprintf("Include %s left-out ads", groupDigits(fmt.Sprint(out), false))
+	}
+	setTextIfChanged(a.b.sc.exclLbl, txt)
 }
 
 func topReasons(m map[string]int) string {

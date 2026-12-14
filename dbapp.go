@@ -189,7 +189,7 @@ func (a *App) buildBuilder() {
 	sendMsg(a.statModel, CB_SETDROPPEDWIDTH, uintptr(a.px(360)), 0) // variant names are long
 	a.setHidden(a.statMake, true)
 	a.setHidden(a.statModel, true)
-	a.sweepInfo = a.label(bpStats, "", true)
+	a.sweepInfo = a.role(a.ctl(bpStats, -1, kStatic, "STATIC", "", SS_LEFT|SS_ENDELLIPSIS|SS_NOTIFY, 0, 0), roleHint)
 	a.canvas = a.newCanvas(bpStats)
 	a.buildStatControls()
 	a.layouts[bpStats] = func(w, h int) {
@@ -962,6 +962,7 @@ func (a *App) refreshBuilderStats(force bool) {
 		a.canvas.sweep = &sv
 		a.canvas.content = nil
 		setTextIfChanged(a.sweepInfo, statInfo(row, &sv, f))
+		a.setExclLabel(&sv)
 		pInvalidateRect.Call(a.canvas.h, 0, 0)
 		return
 	}
