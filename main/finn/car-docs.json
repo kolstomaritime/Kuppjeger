@@ -1,73 +1,65 @@
 [
   {
-    "ad_id": 482086781,
+    "ad_id": 482903751,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482086781",
-    "chassis_number": "TMBLK9NE1L0152406",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.81116,
-      "lon": 10.79439
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Skoda Octavia",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
+    "association_memberships": [
+      "NBF_CAR"
     ],
-    "fuel": "Diesel",
-    "heading": "Skoda Octavia",
-    "id": "482086781",
+    "canonical_url": "https://www.finn.no/mobility/item/482903751",
+    "chassis_number": "WBY21CF07RCS36332",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 60.15066,
+      "lon": 11.18697
+    },
+    "dealer_group_id": "aa4e1ce1-474c-3ca9-9081-c7cc00960ad3",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 595,
+    "extras": [],
+    "facade_title": "BMW iX",
+    "flags": [],
+    "fuel": "El",
+    "heading": "BMW iX",
+    "id": "482903751",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 4284,
-      "path": "item/482086781/edd2e681-e434-4316-90cb-9681ec15c3d8",
-      "url": "https://images.finncdn.no/dynamic/default/item/482086781/edd2e681-e434-4316-90cb-9681ec15c3d8",
-      "width": 5712
+      "aspect_ratio": 1.5,
+      "height": 1280,
+      "path": "item/482903751/87c4e6fb-6090-4c23-96ca-ec6f9425dc14",
+      "url": "https://images.finncdn.no/dynamic/default/item/482903751/87c4e6fb-6090-4c23-96ca-ec6f9425dc14",
+      "width": 1920
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482086781/edd2e681-e434-4316-90cb-9681ec15c3d8",
-      "https://images.finncdn.no/dynamic/default/item/482086781/120bbf55-9038-48f6-932c-d6e0781dd7e8",
-      "https://images.finncdn.no/dynamic/default/item/482086781/f87f8c98-2cae-44a4-b625-bf404b55f46d",
-      "https://images.finncdn.no/dynamic/default/item/482086781/ef589885-3d3f-4bcf-aa67-b88f26e63488",
-      "https://images.finncdn.no/dynamic/default/item/482086781/1734e672-0670-48a1-b1ba-d65e63b7921a",
-      "https://images.finncdn.no/dynamic/default/item/482086781/8cce9902-ffa0-4016-b565-0c2dc08b647a",
-      "https://images.finncdn.no/dynamic/default/item/482086781/5ce70fb1-3c2c-4018-a5eb-14c85c13244b",
-      "https://images.finncdn.no/dynamic/default/item/482086781/c53bb21a-6f66-4160-9ccf-6ec139ffca82",
-      "https://images.finncdn.no/dynamic/default/item/482086781/6393715a-3389-4e2e-b9ce-075cc80698a4",
-      "https://images.finncdn.no/dynamic/default/item/482086781/e5776697-167e-42d8-b60e-fd28b08a01bc",
-      "https://images.finncdn.no/dynamic/default/item/482086781/82a3611e-9777-4967-b8b6-543d9de92a14",
-      "https://images.finncdn.no/dynamic/default/item/482086781/8b828d82-53c4-4274-958f-1d9125ce856e",
-      "https://images.finncdn.no/dynamic/default/item/482086781/b68195e5-8555-4caf-a595-ba5fac00c65d",
-      "https://images.finncdn.no/dynamic/default/item/482086781/67bf1659-3f9f-4495-aa7a-adc089690ee5",
-      "https://images.finncdn.no/dynamic/default/item/482086781/a83844c7-d9c3-4237-8eca-a286a3b5afb0",
-      "https://images.finncdn.no/dynamic/default/item/482086781/b920394a-07c5-4ba4-a163-1b2ee63276e2",
-      "https://images.finncdn.no/dynamic/default/item/482086781/054c0549-171f-4643-9d32-73e0d7a7ca9f",
-      "https://images.finncdn.no/dynamic/default/item/482086781/0bfd813b-6ef6-4965-9260-fa6dd7f136f9"
+      "https://images.finncdn.no/dynamic/default/item/482903751/87c4e6fb-6090-4c23-96ca-ec6f9425dc14",
+      "https://images.finncdn.no/dynamic/default/item/482903751/380974f5-4a8c-42f2-b992-0ad930832b3b",
+      "https://images.finncdn.no/dynamic/default/item/482903751/11df58ea-1130-4679-a953-291f1daad23b",
+      "https://images.finncdn.no/dynamic/default/item/482903751/ff9d8e0c-f7b3-4e07-a758-d683e9585b85",
+      "https://images.finncdn.no/dynamic/default/item/482903751/98dee28d-bf62-421e-b64f-559e295cf7d4",
+      "https://images.finncdn.no/dynamic/default/item/482903751/7505e53c-2936-42b8-99d2-094ba6d4b1e6",
+      "https://images.finncdn.no/dynamic/default/item/482903751/015900ef-70d2-4db8-b566-bb888ad9b590",
+      "https://images.finncdn.no/dynamic/default/item/482903751/11fef2f3-91b9-469e-98d7-8a6611a77075",
+      "https://images.finncdn.no/dynamic/default/item/482903751/5a3a9bfa-bab6-4ace-89a4-7d10f16c085c",
+      "https://images.finncdn.no/dynamic/default/item/482903751/83ba40b1-30b6-4624-b578-44bd745a83f7",
+      "https://images.finncdn.no/dynamic/default/item/482903751/4a97042d-a62d-4fb9-83c8-2daff7e8dd6a",
+      "https://images.finncdn.no/dynamic/default/item/482903751/0d4d2d3f-d268-4e36-8a83-eb6418af068c",
+      "https://images.finncdn.no/dynamic/default/item/482903751/aa282897-0c06-42f0-aa0a-4d220f8f1ea5",
+      "https://images.finncdn.no/dynamic/default/item/482903751/5820f530-0512-47f7-aea5-cbc1d3053a5b",
+      "https://images.finncdn.no/dynamic/default/item/482903751/889eb730-0826-4ff9-9cd2-3f004a0ebe8e",
+      "https://images.finncdn.no/dynamic/default/item/482903751/19d8f2da-7674-488f-9db1-2e436c337a72",
+      "https://images.finncdn.no/dynamic/default/item/482903751/04cf500d-0240-40d8-9e31-4f15f379ce79",
+      "https://images.finncdn.no/dynamic/default/item/482903751/58d9547c-4cb6-458e-b4c6-04c12da7cd25"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Kolbotn",
+    "labels": [],
+    "location": "Jessheim",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Skoda",
-    "mileage": 87564,
+    "make": "BMW",
+    "mileage": 43464,
     "mileage_unit": "KILOMETER",
-    "model": "Octavia",
-    "model_specification": "2,0 TDI 184hk Style 4x4 aut",
-    "org_id": "1300131744",
+    "model": "iX",
+    "model_specification": "xDrive50 Fully Charged,595 km,Godt utstyrt!",
+    "org_id": "1786442081",
+    "organisation_name": "Bertel O. Steen Jessheim",
     "price": {
-      "amount": 189000,
+      "amount": 669900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -75,63 +67,66 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "YF17059",
+    "regno": "EH90700",
     "sales_form": 1,
-    "series": "Octavia-Serie",
+    "series": "iX-Serie",
     "service_documents": [
-      "Service"
+      "Service",
+      "Tilstandsrapport"
     ],
-    "timestamp": 1797283787000,
+    "timestamp": 1797284763000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2020
+    "warranty_duration": 28,
+    "year": 2024
   },
   {
-    "ad_id": 482902743,
+    "ad_id": 482901468,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482902743",
-    "chassis_number": "WVWZZZ1JZ1D444415",
+    "canonical_url": "https://www.finn.no/mobility/item/482901468",
+    "chassis_number": "WBAPN31050VH08117",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.4352,
-      "lon": 11.0671
+      "lat": 59.4088,
+      "lon": 5.29982
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Volkswagen Golf IV",
+    "facade_title": "BMW 320d",
     "flags": [],
     "fuel": "Diesel",
-    "heading": "Volkswagen Golf IV",
-    "id": "482902743",
+    "heading": "BMW 320d",
+    "id": "482901468",
     "image": {
-      "aspect_ratio": 1.7761989342806395,
-      "height": 2252,
-      "path": "item/482902743/a96675b3-adab-4411-bfd7-a6204a0f84ba",
-      "url": "https://images.finncdn.no/dynamic/default/item/482902743/a96675b3-adab-4411-bfd7-a6204a0f84ba",
-      "width": 4000
+      "aspect_ratio": 0.46125,
+      "height": 1600,
+      "path": "item/482901468/3524ae06-dd94-421c-ae82-28a4337d41fb",
+      "url": "https://images.finncdn.no/dynamic/default/item/482901468/3524ae06-dd94-421c-ae82-28a4337d41fb",
+      "width": 738
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482902743/a96675b3-adab-4411-bfd7-a6204a0f84ba",
-      "https://images.finncdn.no/dynamic/default/item/482902743/a1c6b2d7-8c74-4421-9024-33549f6c64e4",
-      "https://images.finncdn.no/dynamic/default/item/482902743/d6e1b6af-0cb9-4814-b49a-0b5d82e840ec",
-      "https://images.finncdn.no/dynamic/default/item/482902743/1a78e8fa-7e38-48e5-8f7a-28fa1712ddc6",
-      "https://images.finncdn.no/dynamic/default/item/482902743/319144a0-1adc-4331-966c-dae8a7139e68",
-      "https://images.finncdn.no/dynamic/default/item/482902743/585592f0-a0cc-4bb1-9152-aa3529193034",
-      "https://images.finncdn.no/dynamic/default/item/482902743/068263a4-f9b5-4abf-baae-c637b34198e4",
-      "https://images.finncdn.no/dynamic/default/item/482902743/c207f0aa-a951-4c93-9478-57bd707a5ff3"
+      "https://images.finncdn.no/dynamic/default/item/482901468/3524ae06-dd94-421c-ae82-28a4337d41fb",
+      "https://images.finncdn.no/dynamic/default/item/482901468/0c561139-4ea3-4720-a52a-3836fdabd319",
+      "https://images.finncdn.no/dynamic/default/item/482901468/2570df54-a0c1-4edd-930f-96ca945f6771",
+      "https://images.finncdn.no/dynamic/default/item/482901468/4c34511a-2926-4022-bc29-ee62c508961e",
+      "https://images.finncdn.no/dynamic/default/item/482901468/270069b6-6c65-4229-a980-ffff12ab67e0",
+      "https://images.finncdn.no/dynamic/default/item/482901468/8ecdbd9f-7b79-4fc3-a444-9998de1524a8",
+      "https://images.finncdn.no/dynamic/default/item/482901468/45dcc15c-475f-49a7-827a-dc5814946e74",
+      "https://images.finncdn.no/dynamic/default/item/482901468/50f50a2f-fef0-42e2-8501-44c43f67846c",
+      "https://images.finncdn.no/dynamic/default/item/482901468/c1fe9245-c62c-4334-96c5-bfc0d80af6ab"
     ],
     "labels": [],
-    "location": "Hurdal",
+    "location": "Haugesund",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volkswagen",
-    "mileage": 284362,
+    "make": "BMW",
+    "mileage": 168568,
     "mileage_unit": "KILOMETER",
-    "model": "Golf IV",
-    "model_specification": "1,9 TDI Comfortline 4Motion",
-    "org_id": "1263037033",
+    "model": "320d",
+    "model_specification": "Coupe Automat",
+    "org_id": "1409091280",
     "price": {
-      "amount": 12000,
+      "amount": 91842,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -139,14 +134,14 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "UA22183",
+    "regno": "RK47493",
     "sales_form": 1,
-    "series": "Golf-Serie",
+    "series": "3-Serie",
     "service_documents": [],
-    "timestamp": 1797283692000,
-    "transmission": "Manuell",
+    "timestamp": 1797284720000,
+    "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2001
+    "year": 2008
   }
 ]
