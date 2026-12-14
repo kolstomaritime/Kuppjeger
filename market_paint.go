@@ -1,0 +1,385 @@
+//go:build windows
+
+package main
+
+import (
+	"fmt"
+	"math"
+	"strings"
+	"unsafe"
+)
+
+// paintMarket draws a collected category: comparison chips, number tiles and
+// the chosen charts – or, in a chart window, one chart filling the window.
+func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
+	a := c.a
+	t := a.theme
+	px := a.px
+	p := newPainter(hdc)
+	d := &drawCtx{a: a, t: t, hdc: hdc, p: p}
+	c.hits = nil
+	card := func(x, y, w, h int) {
+		fillRect(hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Line)
+		fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, t.Panel)
+	}
+	ss := c.series
+	top := 0
+
+	if c.single == "" {
+		// comparison chips
+		if c.chips != nil {
+			cx, cy := 0, 0
+			chipH := px(26)
+			d.text("Compare:", cx, cy, px(70), chipH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
+			cx += px(72)
+			chip := func(label string, fg, bg uint32, fn func()) {
+				w := a.textW(label, a.font) + px(20)
+				if cx+w > W {
+					return
+				}
+				fillRect(hdc, RECT{int32(cx), int32(cy), int32(cx + w), int32(cy + chipH)}, bg)
+				d.text(label, cx, cy, w, chipH, fg, a.font, DT_SINGLELINE|DT_VCENTER|DT_CENTER)
+				c.hits = append(c.hits, hitArea{RECT{int32(cx), int32(cy), int32(cx + w), int32(cy + chipH)}, fn})
+				cx += w + px(8)
+			}
+			for _, ch := range c.chips {
+				chip(ch.label, ch.fg, ch.bg, ch.fn)
+			}
+			top = chipH + px(10)
+		}
+		// number tiles: one value per series
+		type tile struct {
+			label string
+			vals  []string
+			sub   string
+		}
+		multi := len(ss) > 1
+		val := func(f func(v *SweepView) string) []string {
+			var out []string
+			for i := range ss {
+				out = append(out, f(&ss[i].V))
+			}
+			return out
+		}
+		money := func(x float64) string {
+			if x <= 0 || math.IsNaN(x) {
+				return "–"
+			}
+			if multi {
+				return shortKr(x)
+			}
+			return kr(x)
+		}
+		v0 := ss[0].V
+		medianSub := ""
+		if v0.MedianNow > 0 && v0.MedianStart > 0 {
+			ch := (v0.MedianNow - v0.MedianStart) / v0.MedianStart * 100
+			medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
+			if math.Abs(ch) < 0.5 {
+				medianSub = "unchanged in the period"
+			}
+		}
+		soldSub := "needs two or more sweeps"
+		if v0.SoldMedian > 0 {
+			soldSub = fmt.Sprintf("median of %d that went", v0.GoneSum)
+		}
+		tiles := []tile{
+			{"For sale now", val(func(v *SweepView) string { return countFmt(float64(v.ActiveNow)) }), c.title},
+			{"New listings", val(func(v *SweepView) string { return countFmt(float64(v.NewSum)) }), "in the period"},
+			{"Sold or removed", val(func(v *SweepView) string { return countFmt(float64(v.GoneSum)) }), "in the period"},
+			{"Median asking price", val(func(v *SweepView) string { return money(v.MedianNow) }), medianSub},
+			{"Time on FINN", val(func(v *SweepView) string {
+				if v.AvgDays <= 0 {
+					return "–"
+				}
+				if multi {
+					return fmt.Sprintf("%.0f d", v.AvgDays)
+				}
+				return fmt.Sprintf("%.1f days", v.AvgDays)
+			}), "average before gone"},
+			{"Last price before gone", val(func(v *SweepView) string { return money(v.SoldMedian) }), soldSub},
+		}
+		gap := px(12)
+		tileW := (W - gap*(len(tiles)-1)) / len(tiles)
+		tileH := px(84)
+		for i, tl := range tiles {
+			x := i * (tileW + gap)
+			card(x, top, tileW, tileH)
+			d.text(tl.label, x+px(14), top+px(10), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+			if !multi {
+				d.text(tl.vals[0], x+px(14), top+px(30), tileW-px(20), px(30), t.Text, a.big, DT_SINGLELINE|DT_END_ELLIPSIS)
+				d.text(tl.sub, x+px(14), top+px(60), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+				continue
+			}
+			// one coloured value per series, two per line
+			for j, s := range tl.vals {
+				cw := (tileW - px(24)) / 2
+				vx, vy := x+px(14)+(j%2)*cw, top+px(32)+(j/2)*px(22)
+				d.text(s, vx, vy, cw, px(22), ss[j].Color, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
+			}
+		}
+		top += tileH + gap
+	}
+
+	ids := c.charts
+	if c.single != "" {
+		ids = []string{c.single}
+	}
+	var dss []dataset
+	var dsIDs []string
+	for _, mc := range marketCharts {
+		if !containsStr(ids, mc.ID) {
+			continue
+		}
+		ds := marketDataset(mc.ID, ss, t)
+		if mc.VehicleOnly && !ss[0].V.Vehicle {
+			ds.Forms, ds.Series, ds.Points, ds.Rows, ds.Empty = []string{fBars}, nil, nil, nil, "Only for vehicles."
+		}
+		dss = append(dss, ds)
+		dsIDs = append(dsIDs, mc.ID)
+	}
+	gap := px(12)
+	cols := 3
+	if len(dss) <= 4 && len(dss) != 3 {
+		cols = 2
+	}
+	if len(dss) == 1 {
+		cols = 1
+	}
+	rows := (len(dss) + cols - 1) / max(1, cols)
+	cw := (W - (cols-1)*gap) / cols
+	ch := (H - top - (rows-1)*gap) / max(1, rows)
+	if ch < px(120) {
+		ch = px(120)
+	}
+	for i := range dss {
+		ds := &dss[i]
+		id := dsIDs[i]
+		x, y := (i%cols)*(cw+gap), top+(i/cols)*(ch+gap)
+		card(x, y, cw, ch)
+		form := c.formFor(id, ds)
+		// top right: [form ▾] [open ↗]
+		bx := x + cw - px(10)
+		if c.single == "" && c.onOpen != nil {
+			bw := px(24)
+			bx -= bw
+			r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
+			d.text("⧉", bx, y+px(8), bw, px(22), t.Muted, a.bold, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
+			id := id
+			c.hits = append(c.hits, hitArea{r, func() { c.onOpen(id) }})
+			bx -= px(4)
+		}
+		if len(ds.Forms) > 1 {
+			label := formNames[form] + " ▾"
+			bw := a.textW(label, a.font) + px(14)
+			bx -= bw
+			r := RECT{int32(bx), int32(y + px(8)), int32(bx + bw), int32(y + px(30))}
+			fillRect(hdc, r, mix(t.Panel, t.Line, 0.5))
+			d.text(label, bx, y+px(8), bw, px(22), t.Text, a.font, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
+			id, forms := id, ds.Forms
+			c.hits = append(c.hits, hitArea{r, func() { c.pickForm(id, forms, r) }})
+		}
+		titleW := bx - x - px(20)
+		d.text(ds.Title, x+px(14), y+px(10), titleW, px(20), t.Text, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
+		noteY := y + px(30)
+		if ds.Legend && len(ds.Series) > 1 {
+			lx := x + px(14)
+			for _, s := range ds.Series {
+				w := a.textW(s.Name, a.font) + px(28)
+				if lx+w > x+cw-px(10) {
+					break
+				}
+				fillRect(hdc, RECT{int32(lx), int32(noteY + px(5)), int32(lx + px(10)), int32(noteY + px(15))}, s.Color)
+				d.text(s.Name, lx+px(14), noteY, w, px(20), t.Muted, a.font, DT_SINGLELINE)
+				lx += w
+			}
+		} else if ds.Note != "" {
+			d.text(ds.Note, x+px(14), noteY, cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+		}
+		plotX, plotY := x+px(74), y+px(58)
+		plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)
+		if plotH < px(30) {
+			continue
+		}
+		d.render(ds, form, plotX, plotY, plotW, plotH)
+	}
+	p.close()
+	for _, f := range d.texts {
+		f()
+	}
+}
+
+// formFor gives the form a chart is drawn in (the user's choice if allowed).
+func (c *StatsCanvas) formFor(id string, ds *dataset) string {
+	f := ""
+	if c.getForm != nil {
+		f = c.getForm(id)
+	}
+	if f != "" && containsStr(ds.Forms, f) {
+		return f
+	}
+	if len(ds.Forms) > 0 {
+		return ds.Forms[0]
+	}
+	return fBars
+}
+
+// pickForm shows the form menu under the chart's form button.
+func (c *StatsCanvas) pickForm(id string, forms []string, r RECT) {
+	m, _, _ := pCreatePopupMenu.Call()
+	defer pDestroyMenu.Call(m)
+	cur := c.formFor(id, &dataset{Forms: forms})
+	for i, f := range forms {
+		flags := uintptr(MF_STRING)
+		if f == cur {
+			flags |= MF_CHECKED
+		}
+		pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(formNames[f]))))
+	}
+	pt := POINT{r.Left, r.Bottom}
+	pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
+	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(pt.X), uintptr(pt.Y), 0, c.h, 0)
+	if cmd == 0 || int(cmd) > len(forms) {
+		return
+	}
+	if c.setForm != nil {
+		c.setForm(id, forms[cmd-1])
+	}
+	pInvalidateRect.Call(c.h, 0, 0)
+}
+
+// hitAt finds the clickable spot under a point (canvas coordinates).
+func (c *StatsCanvas) hitAt(x, y int32) *hitArea {
+	for i := range c.hits {
+		r := c.hits[i].r
+		if x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom {
+			return &c.hits[i]
+		}
+	}
+	return nil
+}
+
+// chip is one comparison chip (or the "add" chip).
+type chip struct {
+	label  string
+	fg, bg uint32
+	fn     func()
+}
+
+// ---------------------------------------------------------------- chart windows
+
+// chartWin is one chart in its own window.
+type chartWin struct {
+	a      *App
+	h      uintptr
+	canvas *StatsCanvas
+}
+
+var chartWinClass = "MarkedsloggenChart"
+
+// openChartWindow opens a chart in its own window, with the series shown now.
+func (a *App) openChartWindow(id string, series []seriesView, title string) {
+	cw := &chartWin{a: a}
+	creating = cw
+	name := id
+	for _, mc := range marketCharts {
+		if mc.ID == id {
+			name = mc.Title
+		}
+	}
+	var labels []string
+	for _, s := range series {
+		labels = append(labels, s.Label)
+	}
+	wt := "Markedsloggen – " + name + " – " + strings.Join(labels, " vs ")
+	if title != "" && len(series) == 1 {
+		wt = "Markedsloggen – " + name + " – " + title
+	}
+	n := len(a.chartWins)
+	h, _, _ := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(u16(chartWinClass))), uintptr(unsafe.Pointer(u16(wt))),
+		WS_OVERLAPPEDWINDOW, uintptr(a.px(80+30*(n%8))), uintptr(a.px(80+30*(n%8))), uintptr(a.px(760)), uintptr(a.px(500)), 0, 0, hInstance, 0)
+	creating = nil
+	if h == 0 {
+		return
+	}
+	cw.h = h
+	setTitleBarDark(h, a.theme.Dark)
+	cv := &StatsCanvas{a: a}
+	creating = cv
+	ch, _, _ := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(u16(canvasClass))), 0, WS_CHILD|WS_VISIBLE, 0, 0, 10, 10, h, 0, hInstance, 0)
+	creating = nil
+	cv.h = ch
+	cv.single, cv.series, cv.title = id, series, title
+	cv.getForm, cv.setForm = a.chartFormGet, func(id, f string) {
+		a.chartFormSet(id, f)
+		if a.canvas != nil {
+			pInvalidateRect.Call(a.canvas.h, 0, 0)
+		}
+	}
+	cw.canvas = cv
+	a.chartWins = append(a.chartWins, cw)
+	showWin(h, SW_SHOWNORMAL)
+	cw.layout()
+}
+
+func (cw *chartWin) layout() {
+	r := clientRect(cw.h)
+	m := cw.a.px(12)
+	moveWin(cw.canvas.h, m, m, int(r.Right)-2*m, int(r.Bottom)-2*m)
+	pInvalidateRect.Call(cw.canvas.h, 0, 0)
+}
+
+func (cw *chartWin) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
+	switch msg {
+	case WM_SIZE:
+		if cw.canvas != nil {
+			cw.layout()
+		}
+		return 0, true
+	case WM_ERASEBKGND:
+		var r RECT
+		pGetClientRect.Call(h, uintptr(unsafe.Pointer(&r)))
+		fillRect(w, r, cw.a.theme.Bg)
+		return 1, true
+	case WM_DESTROY:
+		for i, x := range cw.a.chartWins {
+			if x == cw {
+				cw.a.chartWins = append(cw.a.chartWins[:i], cw.a.chartWins[i+1:]...)
+				break
+			}
+		}
+		delete(handlers, h)
+		return 0, true
+	}
+	return 0, false
+}
+
+// closeChartWindows closes all chart windows (on exit).
+func (a *App) closeChartWindows() {
+	for _, cw := range append([]*chartWin(nil), a.chartWins...) {
+		pDestroyWindow.Call(cw.h)
+	}
+}
+
+// chartFormGet / chartFormSet keep the chosen form per chart in builder.json.
+func (a *App) chartFormGet(id string) string {
+	if a.b == nil {
+		return ""
+	}
+	a.b.k.mu.Lock()
+	defer a.b.k.mu.Unlock()
+	return a.b.k.Set.Forms[id]
+}
+
+func (a *App) chartFormSet(id, f string) {
+	if a.b == nil {
+		return
+	}
+	a.b.k.mu.Lock()
+	if a.b.k.Set.Forms == nil {
+		a.b.k.Set.Forms = map[string]string{}
+	}
+	a.b.k.Set.Forms[id] = f
+	a.b.k.Save()
+	a.b.k.mu.Unlock()
+}

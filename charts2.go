@@ -1,0 +1,735 @@
+//go:build windows
+
+package main
+
+// Markedsloggen's chart engine. Each chart is a data set (one or more
+// series, up to four when comparing) drawn in a form the user picks: line,
+// bars, horizontal bars, pie, table or dots. Charts can open in their own
+// windows. Click targets (form switch, open-in-window, comparison chips) are
+// remembered at paint time and handled on mouse clicks.
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+	"unsafe"
+)
+
+// seriesView is one line in a comparison: what was asked for, and its numbers.
+type seriesView struct {
+	Spec  SeriesSpec
+	Label string
+	Color uint32
+	V     SweepView
+}
+
+// compareColors are the comparison colours (blue, coral, teal, purple).
+var compareColors = []uint32{rgb(55, 138, 221), rgb(216, 90, 48), rgb(29, 158, 117), rgb(127, 119, 221)}
+
+// chart forms
+const (
+	fLine  = "line"
+	fBars  = "bars"
+	fHBars = "hbars"
+	fPie   = "pie"
+	fTable = "table"
+	fDots  = "dots"
+)
+
+var formNames = map[string]string{fLine: "Line", fBars: "Bars", fHBars: "Bars across", fPie: "Pie", fTable: "Table", fDots: "Dots"}
+
+type dsSeries struct {
+	Name  string
+	Color uint32
+	Vals  []float64 // NaN = no data
+}
+
+// dataset is what one chart shows, independent of how it's drawn.
+type dataset struct {
+	Title, Note string
+	Time        bool     // labels are days (line charts get a date axis)
+	Labels      []string // x categories or days
+	Series      []dsSeries
+	Fmt         func(float64) string
+	Money       bool
+	Empty       string
+	Points      [][]ScatterPoint // dots, per series
+	PointColors []uint32
+	Rows        [][]string // table-only charts
+	RowColors   []uint32
+	Forms       []string // allowed forms, first is the default
+	Legend      bool     // show series names
+}
+
+func countFmt(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
+
+// hitArea is a clickable spot on the canvas.
+type hitArea struct {
+	r  RECT
+	fn func()
+}
+
+// ---------------------------------------------------------------- data sets
+
+func histCounts(vals, edges []float64, n int) []float64 {
+	out := make([]float64, n)
+	for _, v := range vals {
+		for b := len(edges) - 1; b >= 0; b-- {
+			if v >= edges[b] {
+				out[b]++
+				break
+			}
+		}
+	}
+	return out
+}
+
+// marketDataset builds the data for one chart from the (compared) series.
+func marketDataset(id string, ss []seriesView, t *Theme) dataset {
+	one := len(ss) == 1
+	green := mix(t.Accent, rgb(34, 160, 90), 0.75)
+	orange := mix(t.Accent, rgb(230, 120, 40), 0.85)
+	purple := mix(t.Accent, rgb(140, 90, 200), 0.6)
+	col := func(i int, single uint32) uint32 {
+		if one {
+			return single
+		}
+		return ss[i].Color
+	}
+	nan := math.NaN()
+	ds := dataset{Legend: !one, Fmt: countFmt}
+	v0 := ss[0].V
+	perSeries := func(single uint32, get func(v *SweepView) []float64) {
+		for i := range ss {
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, single), get(&ss[i].V)})
+		}
+	}
+	// union of categorical keys (years, ages) across series
+	union := func(get func(v *SweepView) map[string]float64, order func(a, b string) bool) {
+		keys := map[string]bool{}
+		maps := make([]map[string]float64, len(ss))
+		for i := range ss {
+			maps[i] = get(&ss[i].V)
+			for k := range maps[i] {
+				keys[k] = true
+			}
+		}
+		for k := range keys {
+			ds.Labels = append(ds.Labels, k)
+		}
+		sort.Slice(ds.Labels, func(i, j int) bool { return order(ds.Labels[i], ds.Labels[j]) })
+		for i := range ss {
+			vals := make([]float64, len(ds.Labels))
+			for j, k := range ds.Labels {
+				if x, ok := maps[i][k]; ok {
+					vals[j] = x
+				} else {
+					vals[j] = nan
+				}
+			}
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), vals})
+		}
+	}
+	numOrder := func(a, b string) bool {
+		var x, y int
+		fmt.Sscan(strings.TrimPrefix(a, "'"), &x)
+		fmt.Sscan(strings.TrimPrefix(b, "'"), &y)
+		return x < y
+	}
+	switch id {
+	case "active":
+		ds.Title, ds.Note, ds.Time, ds.Labels = "Listings for sale", "from each sweep", true, v0.Days
+		ds.Forms, ds.Empty = []string{fLine, fBars, fTable}, "No data yet – it builds up over time."
+		perSeries(t.Accent, func(v *SweepView) []float64 { return v.Active })
+	case "median":
+		ds.Title, ds.Note, ds.Time, ds.Labels, ds.Money, ds.Fmt = "Median asking price", "of listings for sale", true, v0.Days, true, shortKr
+		ds.Forms, ds.Empty = []string{fLine, fBars, fTable}, "No data yet – it builds up over time."
+		perSeries(green, func(v *SweepView) []float64 { return v.Median })
+	case "newgone":
+		ds.Time, ds.Labels, ds.Forms, ds.Empty = true, v0.Days, []string{fBars, fLine, fTable}, "No data yet."
+		if one {
+			ds.Title, ds.Legend = "New and sold", true
+			ds.Series = []dsSeries{{"new", t.Accent, v0.New}, {"sold/removed", orange, v0.Gone}}
+		} else {
+			ds.Title, ds.Note = "New listings", "per day"
+			perSeries(t.Accent, func(v *SweepView) []float64 { return v.New })
+		}
+	case "spread":
+		ds.Title, ds.Note = "Price spread now", "% under / over the median"
+		ds.Labels = []string{"−50", "−25", "−10", "±10", "+10", "+25", "+50"}
+		ds.Forms, ds.Empty = []string{fBars, fPie, fLine, fTable}, "No prices yet."
+		perSeries(purple, func(v *SweepView) []float64 {
+			if len(v.Prices) == 0 {
+				return nil
+			}
+			m := median(v.Prices)
+			var edges []float64
+			for _, f := range []float64{0, 0.5, 0.75, 0.9, 1.1, 1.25, 1.5} {
+				edges = append(edges, m*f)
+			}
+			return histCounts(v.Prices, edges, 7)
+		})
+	case "year":
+		ds.Title, ds.Note, ds.Money, ds.Fmt = "Median price by model year", "for sale, 3 or more per year", true, shortKr
+		ds.Forms, ds.Empty = []string{fBars, fLine, fTable}, "No model years in this data."
+		union(func(v *SweepView) map[string]float64 {
+			m := map[string]float64{}
+			for _, y := range v.ByYear {
+				m[fmt.Sprintf("'%02d", y.Year%100)] = y.Median
+			}
+			return m
+		}, func(a, b string) bool { return yearOf(a) < yearOf(b) })
+	case "kept":
+		ds.Title, ds.Note = "Value kept by age, %", "used · age in years · 100 = youngest with data"
+		ds.Fmt = func(f float64) string { return fmt.Sprintf("%.0f", f) }
+		ds.Forms, ds.Empty = []string{fBars, fLine, fTable}, "Needs 3 or more used listings per age."
+		if !one {
+			ds.Forms = []string{fLine, fBars, fTable}
+		}
+		union(func(v *SweepView) map[string]float64 {
+			m := map[string]float64{}
+			for i, l := range v.AgeLabels {
+				if v.KeptByAge[i] > 0 {
+					m[l] = v.KeptByAge[i]
+				}
+			}
+			return m
+		}, numOrder)
+	case "km":
+		ds.Title, ds.Note, ds.Forms = "Price and kilometres", "each dot is a listing for sale", []string{fDots}
+		ds.Empty = "Not enough listings with km yet."
+		for i := range ss {
+			ds.Points = append(ds.Points, ss[i].V.Scatter)
+			ds.PointColors = append(ds.PointColors, col(i, purple))
+			ds.Series = append(ds.Series, dsSeries{Name: ss[i].Label, Color: col(i, purple)})
+		}
+	case "kmband":
+		ds.Title, ds.Note, ds.Labels, ds.Money, ds.Fmt = "Median price by kilometres", "for sale, 3 or more per band", v0.KmLabels, true, shortKr
+		ds.Forms, ds.Empty = []string{fBars, fLine, fTable}, "No kilometres given in these listings."
+		perSeries(purple, func(v *SweepView) []float64 {
+			out := make([]float64, len(v.KmBands))
+			for i, x := range v.KmBands {
+				out[i] = x
+				if x == 0 {
+					out[i] = nan
+				}
+			}
+			return out
+		})
+	case "mix":
+		ds.Title, ds.Note, ds.Labels = "Who is selling", "for sale now, whatever is chosen above", []string{"New", "Used, dealer", "Used, private"}
+		ds.Forms, ds.Empty = []string{fPie, fBars, fTable}, "Nothing for sale."
+		perSeries(t.Accent, func(v *SweepView) []float64 { return append([]float64(nil), v.Mix[:]...) })
+	case "top":
+		ds.Forms, ds.Empty = []string{fHBars, fPie, fTable}, "Nothing for sale."
+		if one {
+			ds.Title, ds.Note = "Most listed "+orStr(v0.TopWhat, "makes"), "for sale now · count · median price"
+			var vals []float64
+			for _, g := range v0.Top {
+				ds.Labels = append(ds.Labels, g.Name+"  ·  "+shortKr(g.Median))
+				vals = append(vals, float64(g.Count))
+			}
+			ds.Series = []dsSeries{{"for sale", t.Accent, vals}}
+		} else {
+			ds.Title, ds.Note = "For sale now", "count · median price"
+			ds.Forms = []string{fHBars, fPie, fTable}
+			for i := range ss {
+				ds.Labels = append(ds.Labels, ss[i].Label+"  ·  "+shortKr(ss[i].V.MedianNow))
+			}
+			for i := range ss {
+				vals := make([]float64, len(ss))
+				for j := range vals {
+					vals[j] = nan
+				}
+				vals[i] = float64(ss[i].V.ActiveNow)
+				ds.Series = append(ds.Series, dsSeries{ss[i].Label, ss[i].Color, vals})
+			}
+		}
+	case "cheapest":
+		ds.Title, ds.Note, ds.Forms, ds.Empty = "Cheapest for sale now", "price · listing · year · km · place", []string{fTable}, "Nothing for sale."
+		type row struct {
+			r MarketRec
+			c uint32
+		}
+		var rows []row
+		for i := range ss {
+			for _, r := range ss[i].V.Cheapest {
+				rows = append(rows, row{r, col(i, t.Text)})
+			}
+		}
+		sort.Slice(rows, func(i, j int) bool { return rows[i].r.Price < rows[j].r.Price })
+		for _, r := range rows {
+			yr, km := "", ""
+			if r.r.Year > 0 {
+				yr = fmt.Sprint(r.r.Year)
+			}
+			if r.r.Km > 0 {
+				km = shortKr(float64(r.r.Km)) + " km"
+			}
+			ds.Rows = append(ds.Rows, []string{shortKr(r.r.Price), r.r.Title, yr, km, r.r.Loc})
+			ds.RowColors = append(ds.RowColors, r.c)
+		}
+	case "dom":
+		ds.Title, ds.Note, ds.Labels = "Time on FINN", "for listings that went in the period", []string{"<1 d", "1–3", "3–7", "1–2 w", "2–4 w", ">4 w"}
+		ds.Forms, ds.Empty = []string{fBars, fPie, fTable}, "Nothing has gone yet – needs two or more sweeps."
+		perSeries(t.Accent, func(v *SweepView) []float64 {
+			if len(v.DaysOnMkt) == 0 {
+				return nil
+			}
+			return histCounts(v.DaysOnMkt, []float64{0, 1, 3, 7, 14, 30}, 6)
+		})
+	case "weekday":
+		ds.Title, ds.Note, ds.Labels = "New listings by weekday", "which days sellers post", []string{"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
+		ds.Forms, ds.Empty = []string{fBars, fPie, fLine, fTable}, "No new listings in the period yet."
+		perSeries(green, func(v *SweepView) []float64 {
+			if v.NewSum == 0 {
+				return nil
+			}
+			return append([]float64(nil), v.Weekday[:]...)
+		})
+	}
+	return ds
+}
+
+func yearOf(l string) int {
+	var y int
+	fmt.Sscan(strings.TrimPrefix(l, "'"), &y)
+	if y < 50 {
+		return 2000 + y
+	}
+	return 1900 + y
+}
+
+// hasData says whether any series has a value to draw.
+func (ds *dataset) hasData() bool {
+	if len(ds.Rows) > 0 {
+		return true
+	}
+	for _, p := range ds.Points {
+		if len(p) >= 3 {
+			return true
+		}
+	}
+	for _, s := range ds.Series {
+		for _, v := range s.Vals {
+			if !math.IsNaN(v) && v != 0 {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// ---------------------------------------------------------------- drawing
+
+// drawCtx carries what the renderers need.
+type drawCtx struct {
+	a     *App
+	t     *Theme
+	hdc   uintptr
+	p     *painter
+	texts []func()
+}
+
+func (d *drawCtx) px(v int) int { return d.a.px(v) }
+
+func (d *drawCtx) text(s string, x, y, w, h int, color uint32, font uintptr, flags uint32) {
+	old, _, _ := pSelectObject.Call(d.hdc, font)
+	pSetTextColor.Call(d.hdc, uintptr(color))
+	drawText(d.hdc, s, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, flags)
+	pSelectObject.Call(d.hdc, old)
+}
+
+// later queues text to draw after the GDI+ shapes.
+func (d *drawCtx) later(s string, x, y, w, h int, color uint32, font uintptr, flags uint32) {
+	d.texts = append(d.texts, func() { d.text(s, x, y, w, h, color, font, flags) })
+}
+
+func (d *drawCtx) message(msg string, x, y, w, h int) {
+	d.later(msg, x, y+h/2-d.px(10), w, d.px(20), d.t.Muted, d.a.font, DT_CENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
+}
+
+func (d *drawCtx) gridY(x, y, w, h int, lo, hi float64, fv func(float64) string) {
+	for k := 0; k <= 2; k++ {
+		yy := y + h - k*h/2
+		fillRect(d.hdc, RECT{int32(x), int32(yy), int32(x + w), int32(yy + 1)}, mix(d.t.Panel, d.t.Line, 0.7))
+		d.later(fv(lo+(hi-lo)*float64(k)/2), x-d.px(64), yy-d.px(9), d.px(58), d.px(18), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+	}
+}
+
+// xLabels writes category labels under a chart, skipping some if they don't fit.
+func (d *drawCtx) xLabels(ds *dataset, x, y, w, h int) {
+	n := len(ds.Labels)
+	if n == 0 {
+		return
+	}
+	if ds.Time {
+		d.later(dayLabel(ds.Labels[0]), x, y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_LEFT|DT_SINGLELINE)
+		d.later(dayLabel(ds.Labels[n-1]), x+w-d.px(90), y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+		return
+	}
+	slotW := w / n
+	widest := 0
+	for _, l := range ds.Labels {
+		widest = max(widest, d.a.textW(l, d.a.font))
+	}
+	step := 1
+	for step < n && widest+d.px(6) > slotW*step {
+		step++
+	}
+	for i, l := range ds.Labels {
+		if i%step != 0 && !(i == n-1 && (i%step)*slotW >= widest+d.px(6)) {
+			continue
+		}
+		d.later(l, x+i*slotW-d.px(30), y+h+d.px(4), slotW+d.px(60), d.px(18), d.t.Muted, d.a.font, DT_CENTER|DT_SINGLELINE)
+	}
+}
+
+func valueRange(ds *dataset, fromZero bool) (lo, hi float64, ok bool) {
+	lo, hi = math.Inf(1), math.Inf(-1)
+	for _, s := range ds.Series {
+		for _, v := range s.Vals {
+			if !math.IsNaN(v) {
+				lo, hi = math.Min(lo, v), math.Max(hi, v)
+			}
+		}
+	}
+	if math.IsInf(lo, 1) {
+		return 0, 0, false
+	}
+	if fromZero {
+		lo = 0
+	}
+	if hi == lo {
+		lo, hi = lo*0.9, hi*1.1+1
+	}
+	if !fromZero {
+		pad := (hi - lo) * 0.1
+		lo, hi = math.Max(0, lo-pad), hi+pad
+	} else {
+		hi *= 1.12
+	}
+	return lo, hi, true
+}
+
+// render draws a data set in a form inside the plot area x,y,w,h. The
+// plot area has room to the left for axis numbers (64 px) and below for labels.
+func (d *drawCtx) render(ds *dataset, form string, x, y, w, h int) {
+	if !ds.hasData() {
+		d.message(ds.Empty, x-d.px(60), y, w+d.px(60), h)
+		return
+	}
+	switch form {
+	case fLine:
+		d.lineForm(ds, x, y, w, h)
+	case fHBars:
+		d.hbarForm(ds, x-d.px(60), y, w+d.px(60), h+d.px(14))
+	case fPie:
+		d.pieForm(ds, x-d.px(60), y, w+d.px(60), h+d.px(14))
+	case fTable:
+		d.tableForm(ds, x-d.px(60), y, w+d.px(60), h+d.px(16))
+	case fDots:
+		d.dotForm(ds, x, y, w, h)
+	default:
+		d.barForm(ds, x, y, w, h)
+	}
+}
+
+func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
+	lo, hi, _ := valueRange(ds, false)
+	d.gridY(x, y, w, h, lo, hi, ds.Fmt)
+	d.xLabels(ds, x, y, w, h)
+	n := len(ds.Labels)
+	xOf := func(i int) int {
+		if ds.Time {
+			if n <= 1 {
+				return x + w/2
+			}
+			return x + i*w/(n-1)
+		}
+		slot := w / max(1, n)
+		return x + i*slot + slot/2
+	}
+	for _, s := range ds.Series {
+		var seg []POINT
+		flush := func() {
+			if len(seg) == 1 {
+				d.p.dot(int(seg[0].X), int(seg[0].Y), d.px(3), s.Color)
+			}
+			if len(ds.Series) == 1 {
+				d.p.area(seg, y+h, s.Color, 40)
+			}
+			d.p.lines(seg, s.Color, float32(2*d.a.scale))
+			if !ds.Time && n <= 20 {
+				for _, q := range seg {
+					d.p.dot(int(q.X), int(q.Y), d.px(3), s.Color)
+				}
+			}
+			seg = nil
+		}
+		for i, v := range s.Vals {
+			if math.IsNaN(v) {
+				flush()
+				continue
+			}
+			seg = append(seg, POINT{int32(xOf(i)), int32(y + h - int(float64(h)*(v-lo)/(hi-lo)))})
+		}
+		flush()
+	}
+}
+
+func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
+	_, hi, _ := valueRange(ds, true)
+	n := max(1, len(ds.Labels))
+	if len(ds.Labels) == 0 { // series without labels (shouldn't happen)
+		n = len(ds.Series[0].Vals)
+	}
+	d.gridY(x, y, w, h, 0, hi, ds.Fmt)
+	d.xLabels(ds, x, y, w, h)
+	k := len(ds.Series)
+	slotW := float64(w) / float64(n)
+	inner := slotW * 0.8
+	bw := math.Max(1, inner/float64(k))
+	// numbers on bars: only when they fit
+	numW := 0
+	for _, s := range ds.Series {
+		for _, v := range s.Vals {
+			if !math.IsNaN(v) && v > 0 {
+				numW = max(numW, d.a.textW(ds.Fmt(v), d.a.font))
+			}
+		}
+	}
+	showNums := !ds.Time && float64(numW+d.px(2)) <= bw+float64(d.px(6))
+	for si, s := range ds.Series {
+		for i, v := range s.Vals {
+			if math.IsNaN(v) || v <= 0 || i >= n {
+				continue
+			}
+			bh := int(float64(h) * v / hi)
+			bx := x + int(float64(i)*slotW+slotW*0.1+float64(si)*bw)
+			d.p.rect(bx, y+h-bh, max(1, int(bw)-1), bh, s.Color, 230)
+			if showNums {
+				d.later(ds.Fmt(v), bx-d.px(20), y+h-bh-d.px(18), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
+			}
+		}
+	}
+}
+
+func (d *drawCtx) hbarForm(ds *dataset, x, y, w, h int) {
+	type row struct {
+		label string
+		v     float64
+		c     uint32
+	}
+	var rows []row
+	for i, l := range ds.Labels {
+		for _, s := range ds.Series {
+			if i < len(s.Vals) && !math.IsNaN(s.Vals[i]) {
+				rows = append(rows, row{l, s.Vals[i], s.Color})
+			}
+		}
+	}
+	if len(rows) == 0 {
+		d.message(ds.Empty, x, y, w, h)
+		return
+	}
+	n := min(len(rows), max(1, h/d.px(18)))
+	rowH := min(h/n, d.px(26))
+	hi := 1.0
+	for _, r := range rows[:n] {
+		hi = math.Max(hi, r.v)
+	}
+	nameW, valW := w*42/100, d.px(60)
+	for i, r := range rows[:n] {
+		yy := y + i*rowH
+		bw := max(1, int(float64(w-nameW-valW)*r.v/hi))
+		bh := min(rowH*3/5, d.px(14))
+		d.p.rect(x+nameW, yy+(rowH-bh)/2, bw, bh, r.c, 220)
+		d.later(r.label, x, yy, nameW-d.px(8), rowH, d.t.Text, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+		d.later(ds.Fmt(r.v), x+nameW+bw+d.px(6), yy, valW+d.px(20), rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER)
+	}
+}
+
+// pie colours for slices (categories), the same in every pie so they compare
+func sliceColors(t *Theme, n int) []uint32 {
+	base := []uint32{rgb(55, 138, 221), rgb(216, 90, 48), rgb(29, 158, 117), rgb(127, 119, 221), rgb(186, 117, 23), rgb(212, 83, 126), rgb(99, 153, 34), rgb(135, 135, 135)}
+	out := make([]uint32, n)
+	for i := range out {
+		out[i] = base[i%len(base)]
+	}
+	return out
+}
+
+func (d *drawCtx) pieForm(ds *dataset, x, y, w, h int) {
+	k := len(ds.Series)
+	legendH := d.px(20) * ((len(ds.Labels) + 2) / 3)
+	nameH := 0
+	if k > 1 {
+		nameH = d.px(18)
+	}
+	cols := sliceColors(d.t, len(ds.Labels))
+	cellW := w / max(1, k)
+	r := min(cellW-d.px(16), h-legendH-nameH-d.px(8)) / 2
+	if r < d.px(12) {
+		d.message("Too small for a pie – open the chart in its own window.", x, y, w, h)
+		return
+	}
+	for si, s := range ds.Series {
+		total := 0.0
+		for _, v := range s.Vals {
+			if !math.IsNaN(v) && v > 0 {
+				total += v
+			}
+		}
+		cx, cy := x+si*cellW+cellW/2, y+r+d.px(2)
+		if total == 0 {
+			d.message("–", x+si*cellW, cy-r, cellW, 2*r)
+			continue
+		}
+		start := float32(-90)
+		for i, v := range s.Vals {
+			if math.IsNaN(v) || v <= 0 {
+				continue
+			}
+			sweep := float32(360 * v / total)
+			d.p.pie(cx-r, cy-r, 2*r, 2*r, start, sweep, cols[i])
+			if sweep >= 28 { // percentage inside big enough slices
+				mid := float64(start+sweep/2) * math.Pi / 180
+				tx, ty := cx+int(math.Cos(mid)*float64(r)*0.62), cy+int(math.Sin(mid)*float64(r)*0.62)
+				d.later(fmt.Sprintf("%.0f%%", 100*v/total), tx-d.px(24), ty-d.px(9), d.px(48), d.px(18), rgb(255, 255, 255), d.a.bold, DT_CENTER|DT_SINGLELINE)
+			}
+			start += sweep
+		}
+		if k > 1 {
+			d.later(s.Name, x+si*cellW, cy+r+d.px(4), cellW, d.px(18), s.Color, d.a.bold, DT_CENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
+		}
+	}
+	// legend: one colour per category
+	ly := y + 2*r + nameH + d.px(10)
+	lw := w / 3
+	for i, l := range ds.Labels {
+		lx, lyy := x+(i%3)*lw, ly+(i/3)*d.px(20)
+		fillRect(d.hdc, RECT{int32(lx), int32(lyy + d.px(5)), int32(lx + d.px(10)), int32(lyy + d.px(15))}, cols[i])
+		d.later(l, lx+d.px(14), lyy, lw-d.px(16), d.px(20), d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+	}
+}
+
+func (d *drawCtx) tableForm(ds *dataset, x, y, w, h int) {
+	rowH := d.px(19)
+	maxRows := max(1, h/rowH-1)
+	if len(ds.Rows) > 0 { // a ready-made table (cheapest)
+		W := w
+		cPrice, cYear, cKm, cPlace := d.px(46), d.px(40), d.px(62), W*22/100
+		if W < d.px(420) {
+			cPlace = 0
+		}
+		if W < d.px(320) {
+			cKm = 0
+		}
+		cTitle := W - cPrice - cYear - cKm - cPlace - d.px(24)
+		for i, r := range ds.Rows {
+			if i > maxRows {
+				break
+			}
+			yy := y + i*rowH
+			xx := x
+			d.later(r[0], xx, yy, cPrice, rowH, ds.RowColors[i], d.a.bold, DT_SINGLELINE|DT_VCENTER|DT_RIGHT)
+			xx += cPrice + d.px(8)
+			d.later(r[1], xx, yy, cTitle, rowH, d.t.Text, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+			xx += cTitle + d.px(6)
+			d.later(r[2], xx, yy, cYear, rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER)
+			xx += cYear + d.px(4)
+			if cKm > 0 {
+				d.later(r[3], xx, yy, cKm, rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER)
+			}
+			xx += cKm + d.px(6)
+			if cPlace > 0 {
+				d.later(r[4], xx, yy, cPlace, rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+			}
+		}
+		return
+	}
+	// label column + one column per series
+	k := len(ds.Series)
+	labW := w * 40 / 100
+	colW := (w - labW) / max(1, k)
+	for si, s := range ds.Series {
+		name := s.Name
+		if k == 1 || name == "" {
+			name = "value"
+		}
+		d.later(name, x+labW+si*colW, y, colW-d.px(4), rowH, s.Color, d.a.bold, DT_SINGLELINE|DT_RIGHT|DT_END_ELLIPSIS)
+	}
+	rows := len(ds.Labels)
+	from := 0
+	if ds.Time && rows > maxRows { // newest days
+		from = rows - maxRows
+	}
+	shown := 0
+	for i := from; i < rows && shown < maxRows; i++ {
+		any := false
+		for _, s := range ds.Series {
+			if i < len(s.Vals) && !math.IsNaN(s.Vals[i]) {
+				any = true
+			}
+		}
+		if !any {
+			continue
+		}
+		yy := y + (shown+1)*rowH
+		label := ds.Labels[i]
+		if ds.Time {
+			label = dayLabel(label)
+		}
+		d.later(label, x, yy, labW, rowH, d.t.Muted, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+		for si, s := range ds.Series {
+			val := "–"
+			if i < len(s.Vals) && !math.IsNaN(s.Vals[i]) {
+				val = ds.Fmt(s.Vals[i])
+			}
+			d.later(val, x+labW+si*colW, yy, colW-d.px(4), rowH, d.t.Text, d.a.font, DT_SINGLELINE|DT_VCENTER|DT_RIGHT)
+		}
+		shown++
+	}
+}
+
+func (d *drawCtx) dotForm(ds *dataset, x, y, w, h int) {
+	var xs, ys []float64
+	for _, pts := range ds.Points {
+		for _, q := range pts {
+			xs, ys = append(xs, q.X), append(ys, q.Y)
+		}
+	}
+	if len(xs) < 3 {
+		d.message(ds.Empty, x-d.px(60), y, w+d.px(60), h)
+		return
+	}
+	sort.Float64s(xs)
+	sort.Float64s(ys)
+	xhi := xs[len(xs)*97/100] * 1.05 // leave out the most extreme 3 %
+	yhi := ys[len(ys)*97/100] * 1.1
+	d.gridY(x, y, w, h, 0, yhi, shortKr)
+	r := max(1, d.px(2))
+	for si, pts := range ds.Points {
+		for _, q := range pts {
+			if q.X > xhi || q.Y > yhi {
+				continue
+			}
+			d.p.dot(x+int(float64(w)*q.X/xhi), y+h-int(float64(h)*q.Y/yhi), r, ds.PointColors[si])
+		}
+	}
+	d.later("0 km", x, y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_LEFT|DT_SINGLELINE)
+	d.later(shortKr(xhi)+" km", x+w-d.px(90), y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+}
+
+// pie fills a pie slice (GDI+).
+func (p *painter) pie(x, y, w, h int, start, sweep float32, color uint32) {
+	if p.g == 0 {
+		return
+	}
+	var br uintptr
+	pGdipCreateSolidFill.Call(argb(color, 235), uintptr(unsafe.Pointer(&br)))
+	pGdipFillPieI.Call(p.g, br, uintptr(x), uintptr(y), uintptr(w), uintptr(h), uintptr(math.Float32bits(start)), uintptr(math.Float32bits(sweep)))
+	pGdipDeleteBrush.Call(br)
+}

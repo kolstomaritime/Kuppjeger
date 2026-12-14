@@ -199,9 +199,10 @@ type App struct {
 	logEdit                                           uintptr
 	logSig                                            int
 
-	layouts [pageCount]func(w, h int)
-	b       *builderUI // set in Markedsloggen mode
-	uiTick  func()     // window test mode
+	layouts   [pageCount]func(w, h int)
+	b         *builderUI  // set in Markedsloggen mode
+	uiTick    func()      // window test mode
+	chartWins []*chartWin // charts opened in their own windows
 }
 
 func (a *App) px(v int) int { return int(math.Round(float64(v) * a.scale)) }
@@ -409,6 +410,7 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 	registerClass(mainClass, a.iconBig, a.icon)
 	registerClass(dlgClass, a.iconBig, a.icon)
 	registerClass(canvasClass, 0, 0)
+	registerClass(chartWinClass, a.iconBig, a.icon)
 
 	creating = a
 	w, h := int(1180*a.dpi), int(780*a.dpi)
@@ -1013,6 +1015,13 @@ func (a *App) eraseBackground(hdc uintptr) {
 
 // applyLook rebuilds fonts, colours and sizes after an appearance change.
 func (a *App) applyLook() {
+	defer func() { // chart windows follow the theme too
+		for _, cw := range a.chartWins {
+			setTitleBarDark(cw.h, a.theme.Dark)
+			pInvalidateRect.Call(cw.h, 0, 1)
+			pInvalidateRect.Call(cw.canvas.h, 0, 0)
+		}
+	}()
 	look := a.look()
 	trace("appearance: theme=%s accent=%06X text=%d%% density=%s", look.Theme, look.Accent, look.TextSize, look.Density)
 	old := a.theme
@@ -1311,6 +1320,7 @@ func (a *App) bringToFront() {
 func (a *App) exit() {
 	a.quitting = true
 	a.saveWidths()
+	a.closeChartWindows()
 	a.removeTray()
 	pDestroyWindow.Call(a.hwnd)
 }

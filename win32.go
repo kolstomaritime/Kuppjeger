@@ -45,6 +45,9 @@ var (
 	pTrackPopupMenu        = user32.NewProc("TrackPopupMenu")
 	pDestroyMenu           = user32.NewProc("DestroyMenu")
 	pGetCursorPos          = user32.NewProc("GetCursorPos")
+	pClientToScreen        = user32.NewProc("ClientToScreen")
+	pScreenToClient        = user32.NewProc("ScreenToClient")
+	pSetCursor             = user32.NewProc("SetCursor")
 	pSetTimer              = user32.NewProc("SetTimer")
 	pGetDpiForSystem       = user32.NewProc("GetDpiForSystem")
 	pSetProcessDpiAwareCtx = user32.NewProc("SetProcessDpiAwarenessContext")
@@ -142,6 +145,7 @@ const (
 	WM_CTLCOLORBTN     = 0x0135
 	WM_CTLCOLORSTATIC  = 0x0138
 	WM_LBUTTONUP       = 0x0202
+	WM_SETCURSOR       = 0x0020
 	WM_LBUTTONDBLCLK   = 0x0203
 	WM_RBUTTONUP       = 0x0205
 	WM_USER            = 0x0400
@@ -707,6 +711,7 @@ var (
 	pGdipFillRectI       = gdiplus.NewProc("GdipFillRectangleI")
 	pGdipFillEllipseI    = gdiplus.NewProc("GdipFillEllipseI")
 	pGdipFillPolygonI    = gdiplus.NewProc("GdipFillPolygonI")
+	pGdipFillPieI        = gdiplus.NewProc("GdipFillPieI")
 )
 
 const (

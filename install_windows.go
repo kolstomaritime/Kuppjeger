@@ -108,9 +108,11 @@ $s.Save()`
 	return runPowerShell(script)
 }
 
-func startMenuShortcut() string { return filepath.Join(knownFolder(folderPrograms), "Markedsloggen.lnk") }
-func desktopShortcut() string   { return filepath.Join(knownFolder(folderDesktop), "Markedsloggen.lnk") }
-func addonShortcut() string     { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
+func startMenuShortcut() string {
+	return filepath.Join(knownFolder(folderPrograms), "Markedsloggen.lnk")
+}
+func desktopShortcut() string { return filepath.Join(knownFolder(folderDesktop), "Markedsloggen.lnk") }
+func addonShortcut() string   { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
 
 // shortcuts from before the rename (Kuppjeger was the main program then)
 func oldShortcuts() (desktop, builder string) {

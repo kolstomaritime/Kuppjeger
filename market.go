@@ -412,3 +412,11 @@ func typeGroups(cls map[string]map[string]int) []GroupCount {
 	}
 	return out
 }
+
+// SeriesSpec is one compared selection (the filter row is shared by all).
+type SeriesSpec struct {
+	Type  string `json:"type,omitempty"`
+	Make  string `json:"make,omitempty"`
+	Model string `json:"model,omitempty"`
+	Label string `json:"label"`
+}

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 	"unsafe"
 )
 
@@ -369,13 +370,20 @@ func (a *App) currentStatView() StatView {
 	}
 	if b.sc.shard {
 		v.Charts = a.currentCharts(b.sc.vehicle)
+		v.Series = append([]SeriesSpec(nil), b.compare...)
 	}
 	// a name that says what it is: "MC · Yamaha MT-07 · used – private sellers · 2018–2022"
 	parts := []string{strings.TrimSpace(a.comboText(a.statSearch))}
 	if v.Filter.Type != "" {
 		parts = append(parts, strings.TrimSpace(stripCount(a.comboText(b.sc.typ))))
 	}
-	if v.Make != "" {
+	if len(b.compare) > 0 {
+		var ls []string
+		for _, sp := range b.compare {
+			ls = append(ls, sp.Label)
+		}
+		parts = append(parts, strings.Join(ls, " vs "))
+	} else if v.Make != "" {
 		parts = append(parts, strings.TrimSpace(stripCount(a.comboText(a.statMake))+" "+strings.TrimSuffix(strings.TrimSpace(stripCount(a.comboText(a.statModel))), " (plain)")))
 		parts[len(parts)-1] = strings.TrimSpace(strings.TrimSuffix(parts[len(parts)-1], "All models"))
 	}
@@ -450,6 +458,7 @@ func (a *App) applySavedView() {
 		a.setCharts(vehicle, v.Charts)
 	}
 	b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = v.Make, v.Model, true
+	b.compare, b.compareIn, b.seriesKey = append([]SeriesSpec(nil), v.Series...), strings.TrimPrefix(v.Source, "shard:"), ""
 	a.svKey = ""
 	a.refreshBuilderStats(true)
 }
@@ -516,4 +525,73 @@ func topReasons(m map[string]int) string {
 		}
 	}
 	return strings.Join(order, ", ")
+}
+
+// ---------------------------------------------------------------- comparison
+
+// setMarketSeries puts the current selection – or the compared selections –
+// on the canvas, with the comparison chips.
+func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f StatFilter, days int, now time.Time, cur SeriesSpec, vehicle bool) {
+	b := a.b
+	c := a.canvas
+	if b.compareIn != shardID {
+		b.compare, b.compareIn = nil, shardID
+	}
+	if cur.Label == "" {
+		cur.Label = "All"
+	}
+	if len(b.compare) == 0 {
+		c.series = []seriesView{{Spec: cur, Label: cur.Label, Color: a.theme.Accent, V: *sv}}
+	} else {
+		key := fmt.Sprintf("%s|%d|%d|%d|%+v|%+v", shardID, len(db.Recs), days, dayNum(now), f, b.compare)
+		if key != b.seriesKey {
+			var out []seriesView
+			for i, sp := range b.compare {
+				f2 := f
+				f2.Type = sp.Type
+				out = append(out, seriesView{Spec: sp, Label: sp.Label, Color: compareColors[i%len(compareColors)], V: db.View(sp.Make, sp.Model, f2, days, now)})
+			}
+			b.seriesKey, b.seriesCache = key, out
+		}
+		c.series = b.seriesCache
+	}
+	c.getForm, c.setForm = a.chartFormGet, func(id, form string) {
+		a.chartFormSet(id, form)
+		pInvalidateRect.Call(c.h, 0, 0)
+	}
+	title := c.title
+	c.onOpen = func(id string) { a.openChartWindow(id, append([]seriesView(nil), c.series...), title) }
+	// chips: the compared selections (click to remove), then "+ add"
+	c.chips = nil
+	if !vehicle {
+		return
+	}
+	inList := false
+	for i, sp := range b.compare {
+		i := i
+		col := compareColors[i%len(compareColors)]
+		inList = inList || sp == cur
+		c.chips = append(c.chips, chip{label: sp.Label + "   ✕", fg: a.theme.Text, bg: mix(a.theme.Panel, col, 0.35), fn: func() {
+			b.compare = append(b.compare[:i:i], b.compare[i+1:]...)
+			b.seriesKey = ""
+			a.refreshBuilderStats(true)
+		}})
+	}
+	if !inList && len(b.compare) < len(compareColors) {
+		label := "+ Add " + cur.Label
+		if len(b.compare) == 0 {
+			label = "+ Add " + cur.Label + " to compare"
+		}
+		c.chips = append(c.chips, chip{label: label, fg: a.theme.Text, bg: mix(a.theme.Panel, a.theme.Line, 0.6), fn: func() {
+			b.compare = append(b.compare, cur)
+			b.seriesKey = ""
+			a.refreshBuilderStats(true)
+		}})
+	}
+	if len(b.compare) > 0 {
+		c.chips = append(c.chips, chip{label: "Clear", fg: a.theme.Muted, bg: a.theme.Bg, fn: func() {
+			b.compare, b.seriesKey = nil, ""
+			a.refreshBuilderStats(true)
+		}})
+	}
 }

@@ -348,6 +348,101 @@ func (a *App) uiSteps() []uiStep {
 					captureScreen(fmt.Sprintf("%s-%s-%d-statistics-model-list", prefix, theme, p))
 					sendMsg(a.statModel, CB_SHOWDROPDOWN, 0, 0)
 				})
+				addChip := func(a *App) bool {
+					for _, ch := range a.canvas.chips {
+						if strings.HasPrefix(ch.label, "+ Add") {
+							ch.fn()
+							return true
+						}
+					}
+					uiNote("ERROR: no add-to-compare chip")
+					caughtErrors.Add(1)
+					return false
+				}
+				pickModel := func(a *App, make_ int, family string) {
+					sendMsg(a.statMake, CB_SETCURSEL, uintptr(make_), 0)
+					a.refreshBuilderStats(true)
+					for i, k := range a.comboKeys[a.statModel] {
+						if k == family {
+							sendMsg(a.statModel, CB_SETCURSEL, uintptr(i), 0)
+						}
+					}
+					a.refreshBuilderStats(true)
+				}
+				add("compare 1", 2, func(a *App) { pickModel(a, 1, "f:xc60"); addChip(a) })
+				add("compare 2", 2, func(a *App) { pickModel(a, 1, "f:v70"); addChip(a) })
+				add("compare 3", 3, func(a *App) {
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statMake, CB_SETCURSEL, 2, 0)
+					a.refreshBuilderStats(true)
+					addChip(a)
+					uiNote("comparing %d series: %v", len(a.canvas.series), a.b.compare)
+					if len(a.canvas.series) != 3 {
+						uiNote("ERROR: expected 3 compared series")
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-compare", prefix, theme, p)) })
+				add("compare charts", 3, func(a *App) {
+					a.setCharts(true, []string{"median", "kept", "mix", "year", "top", "cheapest"})
+					a.chartFormSet("year", "line")
+					a.chartFormSet("mix", "pie")
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-compare-forms", prefix, theme, p)) })
+				add("chart window", 4, func(a *App) {
+					a.canvas.onOpen("kept")
+					if len(a.chartWins) != 1 {
+						uiNote("ERROR: chart window did not open")
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) {
+					if len(a.chartWins) > 0 {
+						captureWindow(a.chartWins[0].h, fmt.Sprintf("%s-%s-%d-chart-window", prefix, theme, p))
+					}
+				})
+				add("table form in window", 3, func(a *App) {
+					a.chartFormSet("kept", "table")
+					for _, cw := range a.chartWins {
+						pInvalidateRect.Call(cw.canvas.h, 0, 0)
+					}
+				})
+				add("capture", 1, func(a *App) {
+					if len(a.chartWins) > 0 {
+						captureWindow(a.chartWins[0].h, fmt.Sprintf("%s-%s-%d-chart-window-table", prefix, theme, p))
+					}
+					a.closeChartWindows()
+					a.chartFormSet("kept", "")
+					a.chartFormSet("year", "")
+					a.chartFormSet("mix", "")
+				})
+				add("save compare view", 2, func(a *App) {
+					a.saveStatView()
+					uiNote("saved: %s", a.currentStatView().Name)
+					a.b.compare, a.b.seriesKey = nil, ""
+					a.setCharts(true, nil)
+					a.refreshBuilderStats(true)
+				})
+				add("apply compare view", 4, func(a *App) {
+					sendMsg(a.b.sc.views, CB_SETCURSEL, 1, 0)
+					a.applySavedView()
+					if len(a.canvas.series) != 3 {
+						uiNote("ERROR: saved comparison came back with %d series", len(a.canvas.series))
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-compare-view", prefix, theme, p)) })
+				add("end compare", 2, func(a *App) {
+					sendMsg(a.b.sc.views, CB_SETCURSEL, 1, 0)
+					a.deleteStatView()
+					a.b.compare, a.b.seriesKey = nil, ""
+					a.setCharts(true, nil)
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.refreshBuilderStats(true)
+				})
 				add("private sellers", 3, func(a *App) {
 					sendMsg(a.b.sc.seg, CB_SETCURSEL, 1, 0)
 					a.statFilterChanged()

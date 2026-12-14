@@ -122,6 +122,15 @@ type StatsCanvas struct {
 	title   string
 	content func(k *chartKit, v StatsView) ([]kpi, []chartDef) // custom screens (data builder overview)
 	charts  []string                                           // chart ids to show for a swept category
+
+	// Markedsloggen market charts (see market_paint.go)
+	series  []seriesView           // what is shown: one series, or up to four compared
+	single  string                 // chart id when this canvas is a chart window
+	chips   []chip                 // comparison chips above the number tiles
+	hits    []hitArea              // clickable spots from the last paint
+	getForm func(id string) string // the chosen form per chart
+	setForm func(id, form string)  //
+	onOpen  func(id string)        // open a chart in its own window
 }
 
 // marketChart is one chart the user can pick for a collected category.
@@ -176,6 +185,21 @@ func (a *App) newCanvas(page int) *StatsCanvas {
 
 func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	switch msg {
+	case WM_LBUTTONUP:
+		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if hit := c.hitAt(x, y); hit != nil {
+			hit.fn()
+		}
+		return 0, true
+	case WM_SETCURSOR:
+		var pt POINT
+		pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
+		pScreenToClient.Call(h, uintptr(unsafe.Pointer(&pt)))
+		if c.hitAt(pt.X, pt.Y) != nil {
+			cur, _, _ := pLoadCursorW.Call(0, 32649) // hand
+			pSetCursor.Call(cur)
+			return 1, true
+		}
 	case WM_ERASEBKGND:
 		return 1, true
 	case WM_PAINT:
@@ -223,6 +247,10 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	}
 	fillRect(hdc, RECT{0, 0, int32(W), int32(H)}, t.Bg)
 	pSetBkMode.Call(hdc, TRANSPARENT)
+	if len(c.series) > 0 {
+		c.paintMarket(hdc, W, H)
+		return
+	}
 	px := a.px
 	text := func(s string, x, y, w, h int, color uint32, font uintptr, flags uint32) {
 		old, _, _ := pSelectObject.Call(hdc, font)

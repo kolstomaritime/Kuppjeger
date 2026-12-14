@@ -54,6 +54,10 @@ type builderUI struct {
 	rowsSig     string
 	exeStamp    time.Time
 	sc          statControls
+	compare     []SeriesSpec // compared selections (in the category compareIn)
+	compareIn   string
+	seriesKey   string // cache for the compared series
+	seriesCache []seriesView
 	restartWait bool
 }
 
@@ -919,6 +923,7 @@ func (a *App) refreshBuilderStats(force bool) {
 				})
 			}
 			a.canvas.sweep = nil
+			a.canvas.series, a.canvas.chips = nil, nil
 			a.canvas.content = func(k *chartKit, v StatsView) ([]kpi, []chartDef) {
 				return []kpi{{"Loading", "…", "reading stored listings"}}, []chartDef{{title: "Loading", draw: k.message("Reading the stored listings for this category…")}}
 			}
@@ -932,6 +937,7 @@ func (a *App) refreshBuilderStats(force bool) {
 		db := b.cacheDB
 		if db == nil {
 			a.canvas.sweep = nil
+			a.canvas.series, a.canvas.chips = nil, nil
 			a.canvas.content = func(k *chartKit, v StatsView) ([]kpi, []chartDef) {
 				return []kpi{{"For sale", "–", "not collected yet"}}, []chartDef{{title: "Nothing collected yet", draw: k.message("This category hasn't been collected yet. Use “Collect now” on the Overview tab.")}}
 			}
@@ -998,6 +1004,7 @@ func (a *App) refreshBuilderStats(force bool) {
 		a.canvas.title = title
 		a.canvas.sweep = &sv
 		a.canvas.content = nil
+		a.setMarketSeries(id, db, &sv, f, days, now, SeriesSpec{Type: f.Type, Make: mk, Model: md, Label: title}, vehicle)
 		setTextIfChanged(a.sweepInfo, statInfo(row, &sv, f))
 		a.setExclLabel(&sv)
 		pInvalidateRect.Call(a.canvas.h, 0, 0)
@@ -1009,6 +1016,7 @@ func (a *App) refreshBuilderStats(force bool) {
 	a.setHidden(a.statModel, true)
 	a.showStatControls(false, false)
 	a.canvas.charts = nil
+	a.canvas.series, a.canvas.chips = nil, nil
 	var sel []ShardRow
 	for _, r := range rows {
 		switch {
