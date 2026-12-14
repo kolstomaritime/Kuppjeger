@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 	"unsafe"
 )
@@ -26,6 +27,10 @@ func main() {
 			afterUpdate = args[i+1]
 		}
 	}
+	previewMode = has("--preview") || strings.Contains(strings.ToLower(filepath.Base(currentExe())), "preview")
+	if previewMode {
+		mainClass, dlgClass, canvasClass = "KuppjegerPreviewMain", "KuppjegerPreviewDialog", "KuppjegerPreviewCanvas"
+	}
 	initUI()
 
 	if has("--uninstall") {
@@ -40,7 +45,7 @@ func main() {
 	}
 
 	// First run from a download: offer to install.
-	if !isInstalledCopy() && !has("--background") && !has("--portable") && afterUpdate == "" {
+	if !previewMode && !isInstalledCopy() && !has("--background") && !has("--portable") && afterUpdate == "" {
 		msg := "Install Kuppjeger on this PC?\n\n" +
 			"• Installed just for you (no admin rights needed)\n" +
 			"• Start menu and desktop shortcuts, listed in Settings → Apps\n" +
@@ -101,6 +106,10 @@ func main() {
 	}
 	os.Remove(filepath.Join(filepath.Dir(currentExe()), "Kuppjeger.rolledback.exe"))
 	eng := newEngine(st, knownFolder(folderDownloads))
+	if previewMode {
+		eng.NoUpdates, eng.NoEmail = true, true
+		st.logf("Running as a PREVIEW copy on %s (no updates, no emails, no changes to the real Kuppjeger)", dir)
+	}
 	runApp(st, eng, has("--background"), afterUpdate)
 }
 

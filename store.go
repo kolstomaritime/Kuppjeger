@@ -12,7 +12,7 @@ import (
 
 // currentDataVersion is bumped whenever the saved file format changes.
 // migrate() upgrades older files so every later version keeps all data.
-const currentDataVersion = 2
+const currentDataVersion = 3
 
 // defaultRepo is where updates are published.
 const defaultRepo = "kolstomaritime/Kuppjeger"
@@ -34,6 +34,22 @@ type UpdateConfig struct {
 	LastGitHub    time.Time `json:"lastGitHub"`
 }
 
+// Appearance holds the look of the window.
+type Appearance struct {
+	Theme     string `json:"theme"`     // "system", "light" or "dark"
+	Accent    uint32 `json:"accent"`    // COLORREF (0x00BBGGRR); 0 = default blue
+	DealColor uint32 `json:"dealColor"` // row colours; 0 = default for the theme
+	DropColor uint32 `json:"dropColor"`
+	WarnColor uint32 `json:"warnColor"`
+	TextSize  int    `json:"textSize"` // percent, 90–150
+	Density   string `json:"density"`  // "compact", "normal" or "roomy"
+	Grid      bool   `json:"grid"`
+	StartTab  int    `json:"startTab"`
+	// Hidden columns and widths per list, keyed "list:column title".
+	Hidden map[string]bool `json:"hidden"`
+	Widths map[string]int  `json:"widths"`
+}
+
 type Config struct {
 	DataVersion int          `json:"dataVersion"`
 	IntervalMin int          `json:"intervalMin"`
@@ -45,12 +61,14 @@ type Config struct {
 	Email       EmailConfig  `json:"email"`
 	Update      UpdateConfig `json:"update"`
 	Paused      bool         `json:"paused"`
+	Look        Appearance   `json:"appearance"`
 }
 
 func defaultConfig() Config {
 	return Config{DataVersion: currentDataVersion, IntervalMin: 15, MaxPages: 3, BelowPct: 25, DropPct: 5, MinSamples: 6,
 		Popups: true, Email: EmailConfig{Host: "smtp.gmail.com", Port: 587},
-		Update: UpdateConfig{AutoInstall: true, WatchDownload: true, GitHubRepo: defaultRepo}}
+		Update: UpdateConfig{AutoInstall: true, WatchDownload: true, GitHubRepo: defaultRepo},
+		Look:   Appearance{Theme: "system", TextSize: 100, Density: "normal"}}
 }
 
 type Search struct {
@@ -116,6 +134,7 @@ type Store struct {
 	Config    Config
 	Searches  []*Search
 	Listings  map[string]*Listing
+	Stats     map[string][]DayStat
 	LastCheck time.Time
 	NextCheck time.Time
 	Running   bool
@@ -174,6 +193,9 @@ func (s *Store) Load() {
 	for _, l := range ls {
 		s.Listings[l.Key] = l
 	}
+	if err := readJSON(s.path("stats.json"), &s.Stats); err != nil && !os.IsNotExist(err) {
+		s.logf("Could not read stats.json: %v", err)
+	}
 	var rs runState
 	if readJSON(s.path("state.json"), &rs) == nil {
 		s.LastCheck = rs.LastCheck
@@ -208,6 +230,11 @@ func (s *Store) migrate() {
 		}
 		s.Config.Update.LastGitHub = time.Time{}
 	}
+	if from < 3 {
+		// 1.1.0: statistics and appearance settings.
+		s.Config.Look = defaultConfig().Look
+		s.backfillStats()
+	}
 	s.logf("Data upgraded from format %d to %d", from, currentDataVersion)
 	s.Config.DataVersion = currentDataVersion
 	s.Save()
@@ -237,6 +264,22 @@ func (s *Store) sanitize() {
 	if c.Email.Port == 0 {
 		c.Email.Port = 587
 	}
+	l := &c.Look
+	if l.TextSize < 80 || l.TextSize > 175 {
+		l.TextSize = 100
+	}
+	if l.Theme != "light" && l.Theme != "dark" {
+		l.Theme = "system"
+	}
+	if l.Density != "compact" && l.Density != "roomy" {
+		l.Density = "normal"
+	}
+	if l.Hidden == nil {
+		l.Hidden = map[string]bool{}
+	}
+	if l.Widths == nil {
+		l.Widths = map[string]int{}
+	}
 }
 
 // Save writes everything; call with s.mu held.
@@ -255,6 +298,11 @@ func (s *Store) Save() {
 		s.logf("Save listings failed: %v", err)
 	}
 	writeJSON(s.path("state.json"), runState{LastCheck: s.LastCheck})
+	if s.Stats != nil {
+		if err := writeJSON(s.path("stats.json"), s.Stats); err != nil {
+			s.logf("Save statistics failed: %v", err)
+		}
+	}
 }
 
 func (s *Store) findSearch(id string) *Search {

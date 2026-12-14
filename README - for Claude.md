@@ -16,3 +16,9 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
 - Tests: `go test ./...` (logic, migration, update signing). The GUI files are `//go:build windows`.
 - FINN parsing: search pages embed results as JSON (plain or base64) in `<script type="application/json">`; `finn.go` finds the
   object with `docs` + `metadata`. Paging uses `page=N`, newest-first sort is `sort=PUBLISHED_DESC`.
+- **Preview before publishing big changes**: copy `dist/Kuppjeger.exe` as `Kuppjeger-<version>-preview.exe` into the user's
+  Downloads. A file name containing "preview" runs as a separate test copy (own window class and mutex, data copied to
+  `Documents\Kuppjeger-preview`, no updates, no emails, no install). The GUI cannot be run in Claude's workspace (Wine fails),
+  so previews are how the window gets checked.
+- Dark mode: push buttons and combo boxes are owner-drawn in dark mode (darktext.go), list headers are coloured via a
+  subclass; keep new controls going through `App.ctl` / `Builder.ctl` so they get themed.

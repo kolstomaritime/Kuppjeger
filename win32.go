@@ -667,3 +667,200 @@ func regDeleteValue(path, name string) {
 }
 
 func regDeleteKey(path string) { pRegDeleteKeyW.Call(hkcu, uintptr(unsafe.Pointer(u16(path)))) }
+
+var (
+	gdiplus = syscall.NewLazyDLL("gdiplus.dll")
+
+	pSetWindowLongPtrW   = user32.NewProc("SetWindowLongPtrW")
+	pGetWindowLongPtrW   = user32.NewProc("GetWindowLongPtrW")
+	pOpenClipboard       = user32.NewProc("OpenClipboard")
+	pCloseClipboard      = user32.NewProc("CloseClipboard")
+	pGetClipboardData    = user32.NewProc("GetClipboardData")
+	pKillTimer           = user32.NewProc("KillTimer")
+	pRedrawWindow        = user32.NewProc("RedrawWindow")
+	pGetDlgCtrlID        = user32.NewProc("GetDlgCtrlID")
+	pFrameRect           = user32.NewProc("FrameRect")
+	pCreateCompatibleDC  = gdi32.NewProc("CreateCompatibleDC")
+	pCreateCompatibleBmp = gdi32.NewProc("CreateCompatibleBitmap")
+	pBitBlt              = gdi32.NewProc("BitBlt")
+	pDeleteDC            = gdi32.NewProc("DeleteDC")
+	pGetTextExtentW      = gdi32.NewProc("GetTextExtentPoint32W")
+	pGlobalLock          = kernel32.NewProc("GlobalLock")
+	pGlobalUnlock        = kernel32.NewProc("GlobalUnlock")
+	pGetProcAddress      = kernel32.NewProc("GetProcAddress")
+	pImageListCreate     = comctl32.NewProc("ImageList_Create")
+	pImageListDestroy    = comctl32.NewProc("ImageList_Destroy")
+	pChooseColorW        = comdlg32.NewProc("ChooseColorW")
+
+	pGdiplusStartup      = gdiplus.NewProc("GdiplusStartup")
+	pGdipCreateFromHDC   = gdiplus.NewProc("GdipCreateFromHDC")
+	pGdipDeleteGraphics  = gdiplus.NewProc("GdipDeleteGraphics")
+	pGdipSetSmoothing    = gdiplus.NewProc("GdipSetSmoothingMode")
+	pGdipCreatePen1      = gdiplus.NewProc("GdipCreatePen1")
+	pGdipDeletePen       = gdiplus.NewProc("GdipDeletePen")
+	pGdipDrawLinesI      = gdiplus.NewProc("GdipDrawLinesI")
+	pGdipCreateSolidFill = gdiplus.NewProc("GdipCreateSolidFill")
+	pGdipDeleteBrush     = gdiplus.NewProc("GdipDeleteBrush")
+	pGdipFillRectI       = gdiplus.NewProc("GdipFillRectangleI")
+	pGdipFillEllipseI    = gdiplus.NewProc("GdipFillEllipseI")
+	pGdipFillPolygonI    = gdiplus.NewProc("GdipFillPolygonI")
+)
+
+const (
+	WM_DRAWITEM        = 0x002B
+	WM_THEMECHANGED    = 0x031A
+	WM_SETTINGCHANGE   = 0x001A
+	WM_VSCROLL         = 0x0115
+	BS_OWNERDRAW       = 0xB
+	EN_CHANGE          = 0x0300
+	STN_CLICKED        = 0
+	SS_CENTERIMAGE     = 0x200
+	SS_RIGHT           = 0x2
+	GWL_STYLE          = -16
+	ODS_SELECTED       = 0x1
+	ODS_FOCUS          = 0x10
+	LVM_SETBKCOLOR     = LVM_FIRST + 1
+	LVM_SETIMAGELIST   = LVM_FIRST + 3
+	LVM_GETHEADER      = LVM_FIRST + 31
+	LVM_GETCOLUMNWIDTH = LVM_FIRST + 29
+	LVM_SETTEXTCOLOR   = LVM_FIRST + 36
+	LVM_SETTEXTBKCOLOR = LVM_FIRST + 38
+	MF_CHECKED         = 0x8
+	DT_CENTER          = 0x1
+	DT_RIGHT           = 0x2
+	DT_VCENTER         = 0x4
+	DT_SINGLELINE      = 0x20
+	DT_END_ELLIPSIS    = 0x8000
+
+	TV_FIRST             = 0x1100
+	TVM_INSERTITEMW      = TV_FIRST + 50
+	TVM_DELETEITEM       = TV_FIRST + 1
+	TVM_EXPAND           = TV_FIRST + 2
+	TVM_GETITEMSTATE     = TV_FIRST + 39
+	TVM_SETBKCOLOR       = TV_FIRST + 29
+	TVM_SETTEXTCOLOR     = TV_FIRST + 30
+	TVM_SETLINECOLOR     = TV_FIRST + 40
+	TVM_SETEXTENDEDSTYLE = TV_FIRST + 44
+	TVS_HASBUTTONS       = 0x1
+	TVS_HASLINES         = 0x2
+	TVS_LINESATROOT      = 0x4
+	TVS_SHOWSELALWAYS    = 0x20
+	TVS_CHECKBOXES       = 0x100
+	TVS_FULLROWSELECT    = 0x1000
+	TVIF_TEXT            = 0x1
+	TVIF_PARAM           = 0x4
+	TVIF_STATE           = 0x8
+	TVIS_STATEIMAGEMASK  = 0xF000
+	TVN_ITEMCHANGEDW     = -419
+	TVE_EXPAND           = 2
+	TVS_EX_DOUBLEBUFFER  = 0x4
+)
+
+var tviRoot = ^uintptr(0xFFFF) // TVI_ROOT = (HTREEITEM)-0x10000
+var tviLast = ^uintptr(0xFFFD) // TVI_LAST = (HTREEITEM)-0xFFFE
+
+type TVITEMEX struct {
+	Mask          uint32
+	HItem         uintptr
+	State         uint32
+	StateMask     uint32
+	Text          *uint16
+	TextMax       int32
+	Image         int32
+	SelectedImage int32
+	Children      int32
+	LParam        uintptr
+	Integral      int32
+	StateEx       uint32
+	Hwnd          uintptr
+	ExpandedImage int32
+	Reserved      int32
+}
+
+type TVINSERTSTRUCT struct {
+	Parent      uintptr
+	InsertAfter uintptr
+	Item        TVITEMEX
+}
+
+type NMTVITEMCHANGE struct {
+	Hdr      NMHDR
+	Changed  uint32
+	HItem    uintptr
+	StateNew uint32
+	StateOld uint32
+	LParam   uintptr
+}
+
+type DRAWITEMSTRUCT struct {
+	CtlType    uint32
+	CtlID      uint32
+	ItemID     uint32
+	ItemAction uint32
+	ItemState  uint32
+	HwndItem   uintptr
+	Hdc        uintptr
+	RcItem     RECT
+	ItemData   uintptr
+}
+
+type CHOOSECOLOR struct {
+	StructSize   uint32
+	Owner        uintptr
+	Instance     uintptr
+	Result       uint32
+	CustColors   *[16]uint32
+	Flags        uint32
+	CustData     uintptr
+	Hook         uintptr
+	TemplateName *uint16
+}
+
+func regGetDWORD(path, name string) (uint32, bool) {
+	var key uintptr
+	if r, _, _ := pRegOpenKeyExW.Call(hkcu, uintptr(unsafe.Pointer(u16(path))), 0, 0x20019, uintptr(unsafe.Pointer(&key))); r != 0 {
+		return 0, false
+	}
+	defer pRegCloseKey.Call(key)
+	var v, typ uint32
+	size := uint32(4)
+	if r, _, _ := pRegQueryValueExW.Call(key, uintptr(unsafe.Pointer(u16(name))), 0, uintptr(unsafe.Pointer(&typ)), uintptr(unsafe.Pointer(&v)), uintptr(unsafe.Pointer(&size))); r != 0 {
+		return 0, false
+	}
+	return v, true
+}
+
+func clipboardText() string {
+	if r, _, _ := pOpenClipboard.Call(0); r == 0 {
+		return ""
+	}
+	defer pCloseClipboard.Call()
+	h, _, _ := pGetClipboardData.Call(13) // CF_UNICODETEXT
+	if h == 0 {
+		return ""
+	}
+	p, _, _ := pGlobalLock.Call(h)
+	if p == 0 {
+		return ""
+	}
+	defer pGlobalUnlock.Call(h)
+	return utf16PtrToString((*uint16)(unsafe.Pointer(p)))
+}
+
+func textWidth(hdc uintptr, s string) int {
+	u, _ := syscall.UTF16FromString(s)
+	var sz struct{ CX, CY int32 }
+	pGetTextExtentW.Call(hdc, uintptr(unsafe.Pointer(&u[0])), uintptr(len(u)-1), uintptr(unsafe.Pointer(&sz)))
+	return int(sz.CX)
+}
+
+func drawText(hdc uintptr, s string, r RECT, flags uint32) {
+	u, _ := syscall.UTF16FromString(s)
+	pDrawTextW.Call(hdc, uintptr(unsafe.Pointer(&u[0])), uintptr(len(u)-1), uintptr(unsafe.Pointer(&r)), uintptr(flags|DT_NOPREFIX))
+}
+
+func fillRect(hdc uintptr, r RECT, color uint32) {
+	b, _, _ := pCreateSolidBrush.Call(uintptr(color))
+	pFillRect.Call(hdc, uintptr(unsafe.Pointer(&r)), b)
+	pDeleteObject.Call(b)
+}

@@ -18,6 +18,8 @@ type Engine struct {
 	OnUpdateReady  func(*UpdatePackage)
 	downloadsDir   string
 	lastUpdateSeen string
+	NoUpdates      bool // preview copies never update
+	NoEmail        bool
 }
 
 func newEngine(st *Store, downloads string) *Engine {
@@ -46,7 +48,9 @@ func (e *Engine) CheckUpdatesNow() {
 
 func (e *Engine) Start() {
 	go e.searchLoop()
-	go e.updateLoop()
+	if !e.NoUpdates {
+		go e.updateLoop()
+	}
 }
 
 func (e *Engine) searchLoop() {
@@ -148,7 +152,7 @@ func (e *Engine) checkAll() {
 		if e.OnEvents != nil {
 			e.OnEvents(all)
 		}
-		if cfg.Email.Enabled {
+		if cfg.Email.Enabled && !e.NoEmail {
 			subj := fmt.Sprintf("Kuppjeger: %d new %s on FINN", len(all), plural(len(all), "find", "finds"))
 			if len(all) == 1 {
 				subj, _ = eventLine(all[0])

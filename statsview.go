@@ -1,0 +1,524 @@
+//go:build windows
+
+package main
+
+import (
+	"fmt"
+	"math"
+	"strings"
+	"time"
+	"unsafe"
+)
+
+// ---------------------------------------------------------------- GDI+ helpers
+
+var gdipOK bool
+
+func startGDIPlus() {
+	input := struct {
+		Version  uint32
+		Callback uintptr
+		NoThread int32
+		NoCodecs int32
+	}{Version: 1}
+	var token uintptr
+	r, _, _ := pGdiplusStartup.Call(uintptr(unsafe.Pointer(&token)), uintptr(unsafe.Pointer(&input)), 0)
+	gdipOK = r == 0
+}
+
+type painter struct {
+	hdc uintptr
+	g   uintptr
+}
+
+func argb(c uint32, alpha byte) uintptr {
+	r, g, b := c&0xff, c>>8&0xff, c>>16&0xff
+	return uintptr(uint32(alpha)<<24 | r<<16 | g<<8 | b)
+}
+
+func newPainter(hdc uintptr) *painter {
+	p := &painter{hdc: hdc}
+	if gdipOK {
+		pGdipCreateFromHDC.Call(hdc, uintptr(unsafe.Pointer(&p.g)))
+		if p.g != 0 {
+			pGdipSetSmoothing.Call(p.g, 4) // anti-alias
+		}
+	}
+	return p
+}
+
+func (p *painter) close() {
+	if p.g != 0 {
+		pGdipDeleteGraphics.Call(p.g)
+		p.g = 0
+	}
+}
+
+func (p *painter) lines(pts []POINT, color uint32, width float32) {
+	if len(pts) < 2 {
+		return
+	}
+	if p.g != 0 {
+		var pen uintptr
+		pGdipCreatePen1.Call(argb(color, 255), uintptr(math.Float32bits(width)), 2, uintptr(unsafe.Pointer(&pen)))
+		pGdipDrawLinesI.Call(p.g, pen, uintptr(unsafe.Pointer(&pts[0])), uintptr(len(pts)))
+		pGdipDeletePen.Call(pen)
+		return
+	}
+	pen, _, _ := pCreatePen.Call(0, uintptr(width), uintptr(color))
+	old, _, _ := pSelectObject.Call(p.hdc, pen)
+	pMoveToEx.Call(p.hdc, uintptr(pts[0].X), uintptr(pts[0].Y), 0)
+	for _, q := range pts[1:] {
+		pLineTo.Call(p.hdc, uintptr(q.X), uintptr(q.Y))
+	}
+	pSelectObject.Call(p.hdc, old)
+	pDeleteObject.Call(pen)
+}
+
+func (p *painter) rect(x, y, w, h int, color uint32, alpha byte) {
+	if w <= 0 || h <= 0 {
+		return
+	}
+	if p.g != 0 {
+		var br uintptr
+		pGdipCreateSolidFill.Call(argb(color, alpha), uintptr(unsafe.Pointer(&br)))
+		pGdipFillRectI.Call(p.g, br, uintptr(x), uintptr(y), uintptr(w), uintptr(h))
+		pGdipDeleteBrush.Call(br)
+		return
+	}
+	fillRect(p.hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, color)
+}
+
+func (p *painter) area(pts []POINT, baseY int, color uint32, alpha byte) {
+	if p.g == 0 || len(pts) < 2 {
+		return
+	}
+	poly := append([]POINT{{pts[0].X, int32(baseY)}}, pts...)
+	poly = append(poly, POINT{pts[len(pts)-1].X, int32(baseY)})
+	var br uintptr
+	pGdipCreateSolidFill.Call(argb(color, alpha), uintptr(unsafe.Pointer(&br)))
+	pGdipFillPolygonI.Call(p.g, br, uintptr(unsafe.Pointer(&poly[0])), uintptr(len(poly)), 0)
+	pGdipDeleteBrush.Call(br)
+}
+
+func (p *painter) dot(x, y, r int, color uint32) {
+	if p.g != 0 {
+		var br uintptr
+		pGdipCreateSolidFill.Call(argb(color, 255), uintptr(unsafe.Pointer(&br)))
+		pGdipFillEllipseI.Call(p.g, br, uintptr(x-r), uintptr(y-r), uintptr(2*r), uintptr(2*r))
+		pGdipDeleteBrush.Call(br)
+	}
+}
+
+// ---------------------------------------------------------------- the canvas
+
+type StatsCanvas struct {
+	a    *App
+	h    uintptr
+	view StatsView
+	days int
+}
+
+func (a *App) newCanvas(page int) *StatsCanvas {
+	c := &StatsCanvas{a: a}
+	creating = c
+	h, _, _ := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(u16(canvasClass))), 0, WS_CHILD, 0, 0, 10, 10, a.hwnd, 0, hInstance, 0)
+	creating = nil
+	c.h = h
+	ci := &ctlInfo{h: h, kind: kCanvas, page: page, sec: -1}
+	a.ctls = append(a.ctls, ci)
+	a.info[h] = ci
+	return c
+}
+
+func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
+	switch msg {
+	case WM_ERASEBKGND:
+		return 1, true
+	case WM_PAINT:
+		var ps PAINTSTRUCT
+		hdc, _, _ := pBeginPaint.Call(h, uintptr(unsafe.Pointer(&ps)))
+		r := clientRect(h)
+		mem, _, _ := pCreateCompatibleDC.Call(hdc)
+		bmp, _, _ := pCreateCompatibleBmp.Call(hdc, uintptr(r.Right), uintptr(r.Bottom))
+		old, _, _ := pSelectObject.Call(mem, bmp)
+		c.paint(mem, int(r.Right), int(r.Bottom))
+		pBitBlt.Call(hdc, 0, 0, uintptr(r.Right), uintptr(r.Bottom), mem, 0, 0, 0x00CC0020)
+		pSelectObject.Call(mem, old)
+		pDeleteObject.Call(bmp)
+		pDeleteDC.Call(mem)
+		pEndPaint.Call(h, uintptr(unsafe.Pointer(&ps)))
+		return 0, true
+	case WM_SIZE:
+		pInvalidateRect.Call(h, 0, 0)
+		return 0, true
+	}
+	return 0, false
+}
+
+func shortKr(v float64) string {
+	switch {
+	case math.Abs(v) >= 1e6:
+		return strings.TrimSuffix(strings.TrimSuffix(fmt.Sprintf("%.2f", v/1e6), "0"), ".0") + " mill"
+	case math.Abs(v) >= 10000:
+		return fmt.Sprintf("%.0fk", v/1000)
+	}
+	return fmt.Sprintf("%.0f", v)
+}
+
+func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
+	a := c.a
+	t := a.theme
+	v := c.view
+	fillRect(hdc, RECT{0, 0, int32(W), int32(H)}, t.Bg)
+	pSetBkMode.Call(hdc, TRANSPARENT)
+	px := a.px
+	text := func(s string, x, y, w, h int, color uint32, font uintptr, flags uint32) {
+		old, _, _ := pSelectObject.Call(hdc, font)
+		pSetTextColor.Call(hdc, uintptr(color))
+		drawText(hdc, s, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, flags)
+		pSelectObject.Call(hdc, old)
+	}
+	card := func(x, y, w, h int) {
+		fillRect(hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Line)
+		fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + w - 1), int32(y + h - 1)}, t.Panel)
+	}
+
+	// KPI tiles
+	type kpi struct{ label, value, sub string }
+	medianSub := ""
+	if v.OneSearch && v.MedianStart > 0 && v.MedianNow > 0 {
+		ch := (v.MedianNow - v.MedianStart) / v.MedianStart * 100
+		medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
+	}
+	medianVal := "–"
+	if v.OneSearch && v.MedianNow > 0 {
+		medianVal = kr(v.MedianNow)
+	} else if !v.OneSearch {
+		medianSub = "pick one search"
+	}
+	avg := "–"
+	if v.AvgDays > 0 {
+		avg = fmt.Sprintf("%.1f days", v.AvgDays)
+	}
+	kpis := []kpi{
+		{"For sale now", fmt.Sprint(v.ActiveNow), "tracked listings"},
+		{"New listings", fmt.Sprint(v.NewSum), "in the period"},
+		{"Sold or removed", fmt.Sprint(v.GoneSum), "in the period"},
+		{"Median price", medianVal, medianSub},
+		{"Time on FINN", avg, "average before gone"},
+		{"Good buys found", fmt.Sprint(v.DealsSum), fmt.Sprintf("+ %d price cuts", v.DropsSum)},
+	}
+	gap := px(12)
+	tileW := (W - gap*(len(kpis)-1)) / len(kpis)
+	tileH := px(84)
+	for i, k := range kpis {
+		x := i * (tileW + gap)
+		card(x, 0, tileW, tileH)
+		text(k.label, x+px(14), px(10), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+		text(k.value, x+px(14), px(30), tileW-px(20), px(30), t.Text, a.big, DT_SINGLELINE|DT_END_ELLIPSIS)
+		text(k.sub, x+px(14), px(60), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+	}
+
+	// Chart grid: 3 columns × 2 rows
+	top := tileH + gap
+	cw := (W - 2*gap) / 3
+	ch := (H - top - gap) / 2
+	if ch < px(120) {
+		ch = px(120)
+	}
+	slot := func(i int) (int, int) { return (i % 3) * (cw + gap), top + (i/3)*(ch+gap) }
+
+	type chart struct {
+		title, note string
+		draw        func(x, y, w, h int, p *painter) []func()
+	}
+	nDays := len(v.Days)
+	xOf := func(i, x, w int) int {
+		if nDays <= 1 {
+			return x + w/2
+		}
+		return x + i*w/(nDays-1)
+	}
+	var texts []func()
+	axis := func(x, y, w, h int, lo, hi float64, fmtv func(float64) string) {
+		for k := 0; k <= 2; k++ {
+			yy := y + h - k*h/2
+			fillRect(hdc, RECT{int32(x), int32(yy), int32(x + w), int32(yy + 1)}, mix(t.Panel, t.Line, 0.7))
+			val := lo + (hi-lo)*float64(k)/2
+			s := fmtv(val)
+			texts = append(texts, func() { text(s, x-px(60), yy-px(9), px(54), px(18), t.Muted, a.font, DT_RIGHT|DT_SINGLELINE) })
+		}
+		if nDays > 0 {
+			d0, d1 := dayLabel(v.Days[0]), dayLabel(v.Days[nDays-1])
+			texts = append(texts, func() {
+				text(d0, x, y+h+px(4), px(80), px(18), t.Muted, a.font, DT_LEFT|DT_SINGLELINE)
+				text(d1, x+w-px(80), y+h+px(4), px(80), px(18), t.Muted, a.font, DT_RIGHT|DT_SINGLELINE)
+			})
+		}
+	}
+	lineChart := func(series []float64, color uint32, money bool) func(x, y, w, h int, p *painter) []func() {
+		return func(x, y, w, h int, p *painter) []func() {
+			lo, hi := math.Inf(1), math.Inf(-1)
+			for _, s := range series {
+				if !math.IsNaN(s) {
+					lo, hi = math.Min(lo, s), math.Max(hi, s)
+				}
+			}
+			if math.IsInf(lo, 1) {
+				return []func(){func() {
+					text("No data yet – it builds up as Kuppjeger checks FINN.", x, y+h/2-px(10), w, px(20), t.Muted, a.font, DT_CENTER|DT_SINGLELINE)
+				}}
+			}
+			if hi == lo {
+				lo, hi = lo*0.9, hi*1.1+1
+			}
+			pad := (hi - lo) * 0.1
+			lo, hi = math.Max(0, lo-pad), hi+pad
+			fv := func(f float64) string { return shortKr(f) }
+			if !money {
+				fv = func(f float64) string { return fmt.Sprintf("%.0f", f) }
+			}
+			axis(x, y, w, h, lo, hi, fv)
+			var seg []POINT
+			flush := func() {
+				if len(seg) == 1 {
+					p.dot(int(seg[0].X), int(seg[0].Y), px(3), color)
+				}
+				p.area(seg, y+h, color, 40)
+				p.lines(seg, color, float32(2*a.scale))
+				seg = nil
+			}
+			for i, s := range series {
+				if math.IsNaN(s) {
+					flush()
+					continue
+				}
+				yy := y + h - int(float64(h)*(s-lo)/(hi-lo))
+				seg = append(seg, POINT{int32(xOf(i, x, w)), int32(yy)})
+			}
+			flush()
+			return nil
+		}
+	}
+	barChart := func(a1, a2 []float64, c1, c2 uint32) func(x, y, w, h int, p *painter) []func() {
+		return func(x, y, w, h int, p *painter) []func() {
+			hi := 1.0
+			for i := range a1 {
+				hi = math.Max(hi, math.Max(a1[i], a2[i]))
+			}
+			hi = math.Ceil(hi * 1.1)
+			axis(x, y, w, h, 0, hi, func(f float64) string { return fmt.Sprintf("%.0f", f) })
+			n := len(a1)
+			if n == 0 {
+				return nil
+			}
+			slotW := float64(w) / float64(n)
+			bw := int(math.Max(1, slotW*0.38))
+			for i := 0; i < n; i++ {
+				bx := x + int(float64(i)*slotW+slotW*0.1)
+				h1 := int(float64(h) * a1[i] / hi)
+				h2 := int(float64(h) * a2[i] / hi)
+				p.rect(bx, y+h-h1, bw, h1, c1, 230)
+				p.rect(bx+bw, y+h-h2, bw, h2, c2, 230)
+			}
+			return nil
+		}
+	}
+	histogram := func(vals []float64, edges []float64, labels []string, color uint32, empty string) func(x, y, w, h int, p *painter) []func() {
+		return func(x, y, w, h int, p *painter) []func() {
+			if len(vals) == 0 {
+				return []func(){func() { text(empty, x, y+h/2-px(10), w, px(20), t.Muted, a.font, DT_CENTER|DT_SINGLELINE) }}
+			}
+			counts := make([]float64, len(labels))
+			for _, vv := range vals {
+				for b := len(edges) - 1; b >= 0; b-- {
+					if vv >= edges[b] {
+						counts[b]++
+						break
+					}
+				}
+			}
+			hi := 1.0
+			for _, cnt := range counts {
+				hi = math.Max(hi, cnt)
+			}
+			n := len(counts)
+			slotW := w / n
+			var out []func()
+			for b, cnt := range counts {
+				bh := int(float64(h-px(4)) * cnt / hi)
+				bx := x + b*slotW + slotW/8
+				p.rect(bx, y+h-bh, slotW*3/4, bh, color, 220)
+				lbl, num, bxx, sw, top := labels[b], fmt.Sprintf("%.0f", cnt), x+b*slotW, slotW, y+h-bh
+				out = append(out, func() {
+					text(lbl, bxx, y+h+px(4), sw, px(18), t.Muted, a.font, DT_CENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
+					if cnt > 0 {
+						text(num, bxx, top-px(18), sw, px(18), t.Text, a.font, DT_CENTER|DT_SINGLELINE)
+					}
+				})
+			}
+			return out
+		}
+	}
+
+	// price spread buckets around the median
+	var pEdges []float64
+	var pLabels []string
+	if v.OneSearch && len(v.Prices) > 0 {
+		m := median(v.Prices)
+		for _, f := range []float64{0, 0.5, 0.75, 0.9, 1.1, 1.25, 1.5} {
+			pEdges = append(pEdges, m*f)
+		}
+		pLabels = []string{"<50%", "50–75", "75–90", "±10%", "110–125", "125–150", ">150%"}
+	}
+	gone := "Nothing has sold or been removed in this period yet."
+	charts := []chart{
+		{"Listings for sale", "per day", lineChart(v.Active, t.Accent, false)},
+		{"Median price", "of listings for sale", nil},
+		{"New and sold per day", "", barChart(v.New, v.Gone, t.Accent, mix(t.Accent, rgb(230, 120, 40), 0.85))},
+		{"Price spread now", "compared with the median", nil},
+		{"Time on FINN", "for listings that went in the period", histogram(v.DaysOnMkt, []float64{0, 1, 3, 7, 14, 30}, []string{"<1 d", "1–3", "3–7", "1–2 w", "2–4 w", ">4 w"}, t.Accent, gone)},
+		{"Good buys and price cuts", "", nil},
+	}
+	if v.OneSearch {
+		charts[1].draw = lineChart(v.Median, mix(t.Accent, rgb(34, 160, 90), 0.7), true)
+		charts[3].draw = histogram(v.Prices, pEdges, pLabels, mix(t.Accent, rgb(140, 90, 200), 0.6), "No prices yet.")
+	} else {
+		msg := "Choose one search above to see prices."
+		charts[1].draw = func(x, y, w, h int, p *painter) []func() {
+			return []func(){func() { text(msg, x, y+h/2-px(10), w, px(20), t.Muted, a.font, DT_CENTER|DT_SINGLELINE) }}
+		}
+		charts[3].draw = charts[1].draw
+	}
+	deals := make([]float64, nDays)
+	drops := make([]float64, nDays)
+	a.st.mu.Lock()
+	for _, sr := range a.st.Searches {
+		if v.OneSearch && (len(a.statIDs) == 0 || sr.ID != c.searchID()) {
+			continue
+		}
+		idx := map[string]int{}
+		for i, d := range v.Days {
+			idx[d] = i
+		}
+		for _, d := range a.st.Stats[sr.ID] {
+			if i, ok := idx[d.Day]; ok {
+				deals[i] += float64(d.Deals)
+				drops[i] += float64(d.Drops)
+			}
+		}
+	}
+	a.st.mu.Unlock()
+	charts[5].draw = barChart(deals, drops, mix(t.Accent, rgb(34, 160, 90), 0.8), mix(t.Accent, rgb(230, 160, 30), 0.85))
+
+	p := newPainter(hdc)
+	type pending struct{ fns []func() }
+	var later []func()
+	for i, chd := range charts {
+		x, y := slot(i)
+		card(x, y, cw, ch)
+		title, note := chd.title, chd.note
+		later = append(later, func() {
+			text(title, x+px(14), y+px(10), cw-px(28), px(20), t.Text, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
+			if note != "" {
+				text(note, x+px(14), y+px(30), cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+			}
+		})
+		plotX, plotY := x+px(70), y+px(56)
+		plotW, plotH := cw-px(70)-px(18), ch-px(56)-px(30)
+		if plotH < px(30) {
+			continue
+		}
+		if chd.draw != nil {
+			later = append(later, chd.draw(plotX, plotY, plotW, plotH, p)...)
+		}
+	}
+	p.close()
+	for _, f := range texts {
+		f()
+	}
+	for _, f := range later {
+		f()
+	}
+	// legends for the two bar charts
+	lx, ly := slot(2)
+	legend := func(x, y int, items []struct {
+		s string
+		c uint32
+	}) {
+		xx := x + cw - px(14)
+		for i := len(items) - 1; i >= 0; i-- {
+			it := items[i]
+			w := a.textW(it.s, a.font)
+			xx -= w
+			text(it.s, xx, y+px(10), w+px(4), px(20), t.Muted, a.font, DT_SINGLELINE)
+			xx -= px(16)
+			fillRect(hdc, RECT{int32(xx), int32(y + px(15)), int32(xx + px(10)), int32(y + px(25))}, it.c)
+			xx -= px(12)
+		}
+	}
+	legend(lx, ly, []struct {
+		s string
+		c uint32
+	}{{"new", t.Accent}, {"sold/removed", mix(t.Accent, rgb(230, 120, 40), 0.85)}})
+	lx, ly = slot(5)
+	legend(lx, ly, []struct {
+		s string
+		c uint32
+	}{{"good buys", mix(t.Accent, rgb(34, 160, 90), 0.8)}, {"price cuts", mix(t.Accent, rgb(230, 160, 30), 0.85)}})
+}
+
+func dayLabel(d string) string {
+	t, err := time.Parse(dayFmt, d)
+	if err != nil {
+		return d
+	}
+	return t.Format("2 Jan")
+}
+
+func (c *StatsCanvas) searchID() string {
+	a := c.a
+	sel := cbSel(a.statSearch)
+	if sel > 0 && sel-1 < len(a.statIDs) {
+		return a.statIDs[sel-1]
+	}
+	return ""
+}
+
+// refreshStats rebuilds the search list and the chart data.
+func (a *App) refreshStats() {
+	a.st.mu.Lock()
+	var ids []string
+	for _, s := range a.st.Searches {
+		ids = append(ids, s.ID)
+	}
+	if strings.Join(ids, ",") != strings.Join(a.statIDs, ",") {
+		old := a.canvas.searchID()
+		sendMsg(a.statSearch, CB_RESETCONTENT, 0, 0)
+		sendMsg(a.statSearch, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16("All searches"))))
+		sel := 0
+		for i, s := range a.st.Searches {
+			sendMsg(a.statSearch, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(s.Name))))
+			if s.ID == old {
+				sel = i + 1
+			}
+		}
+		sendMsg(a.statSearch, CB_SETCURSEL, uintptr(sel), 0)
+		a.statIDs = ids
+	}
+	days := []int{7, 30, 90, 365}[max(0, min(3, cbSel(a.statPeriod)))]
+	a.canvas.view = a.st.buildStats(a.canvas.searchID(), days, time.Now())
+	a.st.mu.Unlock()
+	pInvalidateRect.Call(a.canvas.h, 0, 0)
+}
+
+func (a *App) showStatsFor(id string) {
+	a.showPage(pgStats)
+	for i, sid := range a.statIDs {
+		if sid == id {
+			sendMsg(a.statSearch, CB_SETCURSEL, uintptr(i+1), 0)
+		}
+	}
+	a.refreshStats()
+}

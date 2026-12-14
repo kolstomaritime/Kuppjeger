@@ -52,6 +52,19 @@ func dataDirWin() string {
 		docs = home
 	}
 	d := filepath.Join(docs, "Kuppjeger")
+	if previewMode {
+		// A preview works on its own copy of the real data.
+		p := filepath.Join(docs, "Kuppjeger-preview")
+		if !fileExists(filepath.Join(p, "settings.json")) {
+			os.MkdirAll(p, 0o755)
+			for _, f := range []string{"settings.json", "searches.json", "listings.json", "state.json", "stats.json"} {
+				if fileExists(filepath.Join(d, f)) {
+					copyFile(filepath.Join(d, f), filepath.Join(p, f))
+				}
+			}
+		}
+		return p
+	}
 	os.MkdirAll(d, 0o755)
 	return d
 }
@@ -138,6 +151,9 @@ func registerApp(desktop bool) {
 
 // install copies the running program into the install folder.
 func install(desktop, autostart bool) error {
+	if previewMode {
+		return errors.New("a preview copy can't be installed; use the normal Kuppjeger.exe")
+	}
 	if err := os.MkdirAll(installDir(), 0o755); err != nil {
 		return err
 	}
@@ -152,6 +168,9 @@ func install(desktop, autostart bool) error {
 func autostartEnabled() bool { return regGetString(runKey, "Kuppjeger") != "" }
 
 func setAutostart(on bool) error {
+	if previewMode {
+		return errors.New("not changed from a preview copy")
+	}
 	if !on {
 		regDeleteValue(runKey, "Kuppjeger")
 		return nil
@@ -171,6 +190,9 @@ func fileExists(p string) bool {
 // uninstall removes the program, shortcuts and registry entries. The data
 // folder (searches and history) is kept unless removeData is true.
 func uninstall(removeData bool, dataDir string) {
+	if previewMode {
+		return
+	}
 	regDeleteValue(runKey, "Kuppjeger")
 	regDeleteKey(uninstallKey)
 	regDeleteKey(appKey)
@@ -188,6 +210,9 @@ func uninstall(removeData bool, dataDir string) {
 // applyUpdate swaps in the new program and starts it. The old version is kept
 // as Kuppjeger.previous.exe so it can be rolled back.
 func applyUpdate(p *UpdatePackage) error {
+	if previewMode {
+		return errors.New("a preview copy is never updated")
+	}
 	exe := currentExe()
 	dir := filepath.Dir(exe)
 	newPath := filepath.Join(dir, "Kuppjeger.new.exe")
@@ -238,7 +263,11 @@ var instanceMutex uintptr
 // acquireInstance returns true if this is the only running Kuppjeger.
 // waitFor lets a freshly updated copy wait for the old one to exit.
 func acquireInstance(waitFor time.Duration) bool {
-	h, _, err := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16("Local\\Kuppjeger.SingleInstance"))))
+	name := "Local\\Kuppjeger.SingleInstance"
+	if previewMode {
+		name = "Local\\Kuppjeger.Preview"
+	}
+	h, _, err := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16(name))))
 	if h == 0 {
 		return true
 	}

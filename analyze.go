@@ -123,6 +123,14 @@ func (s *Store) applyResults(sr *Search, docs []Doc, total int, now time.Time) [
 		pool = append(pool, Doc{ID: l.ID, Price: l.Price, Year: l.Year, Mileage: l.Mileage})
 	}
 
+	firstRun := true
+	for _, l := range s.Listings {
+		if l.SearchID == sr.ID {
+			firstRun = false
+			break
+		}
+	}
+	newCount, goneCount := 0, 0
 	var events []Event
 	for _, d := range docs {
 		key := sr.ID + ":" + d.ID
@@ -130,6 +138,7 @@ func (s *Store) applyResults(sr *Search, docs []Doc, total int, now time.Time) [
 		if !exists {
 			l = &Listing{Key: key, ID: d.ID, SearchID: sr.ID, FirstSeen: now}
 			s.Listings[key] = l
+			newCount++
 		}
 		oldPrice := l.Price
 		l.Title, l.URL, l.Image, l.Location = d.Heading, d.URL, d.Image, d.Location
@@ -197,6 +206,7 @@ func (s *Store) applyResults(sr *Search, docs []Doc, total int, now time.Time) [
 		if l.Active && inWindow {
 			l.Active = false
 			l.GoneAt = now
+			goneCount++
 		} else if l.Active && now.Sub(l.LastSeen) > 7*24*time.Hour {
 			l.Active = false // not seen for a week; treat as gone
 			l.GoneAt = l.LastSeen
@@ -205,6 +215,7 @@ func (s *Store) applyResults(sr *Search, docs []Doc, total int, now time.Time) [
 			delete(s.Listings, k)
 		}
 	}
+	s.recordRun(sr, firstRun, newCount, goneCount, events, now)
 	return events
 }
 
