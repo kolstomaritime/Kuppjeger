@@ -45,7 +45,25 @@ func uiNote(format string, a ...any) {
 func captureWindow(h uintptr, name string) {
 	var r RECT
 	pGetWindowRect.Call(h, uintptr(unsafe.Pointer(&r)))
-	w, ht := int(r.Right-r.Left), int(r.Bottom-r.Top)
+	capture(name, int(r.Right-r.Left), int(r.Bottom-r.Top), func(mem uintptr, w, ht int) bool {
+		ok, _, _ := pPrintWindow.Call(h, mem, 2 /*PW_RENDERFULLCONTENT*/)
+		return ok != 0
+	})
+}
+
+// captureScreen takes the whole screen, so open dropdown lists show too.
+func captureScreen(name string) {
+	w, _, _ := pGetSystemMetrics.Call(0)
+	ht, _, _ := pGetSystemMetrics.Call(1)
+	capture(name, int(w), int(ht), func(mem uintptr, w, ht int) bool {
+		screen, _, _ := pGetDC.Call(0)
+		ok, _, _ := pBitBlt.Call(mem, 0, 0, uintptr(w), uintptr(ht), screen, 0, 0, 0x00CC0020 /*SRCCOPY*/)
+		pReleaseDC.Call(0, screen)
+		return ok != 0
+	})
+}
+
+func capture(name string, w, ht int, draw func(mem uintptr, w, ht int) bool) {
 	if w <= 0 || ht <= 0 {
 		uiNote("capture %s: window has no size", name)
 		return
@@ -54,7 +72,7 @@ func captureWindow(h uintptr, name string) {
 	mem, _, _ := pCreateCompatibleDC.Call(screen)
 	bmp, _, _ := pCreateCompatibleBmp.Call(screen, uintptr(w), uintptr(ht))
 	old, _, _ := pSelectObject.Call(mem, bmp)
-	ok, _, _ := pPrintWindow.Call(h, mem, 2 /*PW_RENDERFULLCONTENT*/)
+	ok := draw(mem, w, ht)
 	type bih struct {
 		Size                   uint32
 		Width, Height          int32
@@ -81,7 +99,7 @@ func captureWindow(h uintptr, name string) {
 	}
 	png.Encode(f, img)
 	f.Close()
-	uiNote("captured %s (%dx%d)%s", name, w, ht, map[bool]string{true: "", false: " – PrintWindow failed"}[ok != 0])
+	uiNote("captured %s (%dx%d)%s", name, w, ht, map[bool]string{true: "", false: " – capture failed"}[ok])
 }
 
 // ---------------------------------------------------------------- sample data
@@ -136,7 +154,9 @@ func seedKDB(k *KDB) {
 		{ID: "boat", Market: "boat", Group: "Vehicles", Name: "Boats", URL: "https://www.finn.no/mobility/search/boat", Expected: 400},
 	}
 	k.Set.Off["boat"] = true
-	makes := []struct{ mk, md string }{{"Volvo", "V70"}, {"Volvo", "XC60"}, {"Toyota", "RAV4"}, {"Tesla", "Model 3"}, {"Volkswagen", "Golf"}}
+	// messy, seller-typed names like the real MC and boat data
+	makes := []struct{ mk, md string }{{"Volvo", "V70"}, {"Volvo", "XC60"}, {"VOLVO", "XC 60 D4 *** NY SERVICE ***"}, {"Volvo", "V70 2.4 D5"},
+		{"Volvo", "V70 Cross Country"}, {"Volvo", "XC60 - Kampanje!"}, {"Toyota", "RAV4"}, {"Tesla", "Model 3"}, {"Volkswagen", "Golf"}, {"Volkswagen", "Golf GTI"}}
 	for si, sh := range k.Cat.Shards[:4] {
 		db := &MarketDB{SweepID: sh.ID, Path: searchPath(sh.URL), Recs: map[string]*MarketRec{}}
 		n := []int{900, 600, 300, 1200}[si]
@@ -250,6 +270,16 @@ func (a *App) uiSteps() []uiStep {
 					a.refreshBuilderStats(true)
 				})
 				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-car-make", prefix, theme, p)) })
+				add("stats model", 3, func(a *App) {
+					sendMsg(a.statModel, CB_SETCURSEL, 2, 0) // first variant under the biggest family
+					a.refreshBuilderStats(true)
+					uiNote("model list: %s", strings.Join(a.comboKeys[a.statModel], ", "))
+				})
+				add("open model list", 2, func(a *App) { sendMsg(a.statModel, CB_SHOWDROPDOWN, 1, 0) })
+				add("capture", 1, func(a *App) {
+					captureScreen(fmt.Sprintf("%s-%s-%d-statistics-model-list", prefix, theme, p))
+					sendMsg(a.statModel, CB_SHOWDROPDOWN, 0, 0)
+				})
 			}
 		}
 		if a.b == nil {

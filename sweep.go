@@ -351,6 +351,8 @@ func (r *MarketRec) priceAt(day int) float64 {
 type GroupCount struct {
 	Name  string
 	Count int
+	Key   string // make key, or "f:family" / "v:variant" for models
+	Level int    // 1 = a variant listed under its model family
 }
 
 type YearPoint struct {
@@ -369,22 +371,14 @@ type SweepView struct {
 	Weekday   [7]float64     // new listings per weekday (Mon…Sun) in the period
 	Scatter   []ScatterPoint // km vs price, listings for sale
 	Makes     []GroupCount
-	Models    []GroupCount
+	Models    []GroupCount // families, each followed by its variants (Level 1)
+	MakeName  string       // the chosen make and model as they read
+	ModelName string
 	LastRun   string
 }
 
-// matches says whether a record belongs to the chosen make / model.
-func matchGroup(r *MarketRec, make_, model string) bool {
-	if make_ != "" && r.Make != make_ {
-		return false
-	}
-	if model != "" && r.Model != model {
-		return false
-	}
-	return true
-}
-
-// View builds the charts for one make/model ("" = all) over the last `days` days.
+// View builds the charts over the last `days` days for one make (a make key,
+// "" = all) and one model ("f:family", "v:variant" or "" = all models).
 // Call with dbMu held (read).
 func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView {
 	v := SweepView{}
@@ -427,17 +421,54 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		return i
 	}
 	makes := map[string]int{}
-	models := map[string]int{}
+	makeNames := nameCounter{}
+	mkOf := map[string]string{} // raw make → key
+	keyOf := func(raw string) string {
+		k, ok := mkOf[raw]
+		if !ok {
+			k = makeKey(raw)
+			mkOf[raw] = k
+		}
+		return k
+	}
+	allRaw, activeRaw := map[string]int{}, map[string]int{}
+	for _, r := range db.Recs {
+		if r.Make == "" {
+			continue
+		}
+		k := keyOf(r.Make)
+		if r.Gone == 0 {
+			makes[k]++
+			makeNames.add(k, r.Make, 1)
+		}
+		if make_ != "" && k == make_ && r.Model != "" {
+			allRaw[r.Model]++
+			if r.Gone == 0 {
+				activeRaw[r.Model]++
+			}
+		}
+	}
+	var ms *ModelSet
+	if make_ != "" {
+		ms = newModelSet(make_, allRaw)
+	}
+	match := func(r *MarketRec) bool {
+		if make_ == "" {
+			return true
+		}
+		if keyOf(r.Make) != make_ {
+			return false
+		}
+		if model == "" {
+			return true
+		}
+		f, vk := ms.keys(r.Model)
+		return model == "f:"+f || model == "v:"+vk
+	}
 	years := map[int][]float64{}
 	var dom []float64
 	for _, r := range db.Recs {
-		if r.Gone == 0 && r.Make != "" {
-			makes[r.Make]++
-			if make_ != "" && r.Make == make_ && r.Model != "" {
-				models[r.Model]++
-			}
-		}
-		if !matchGroup(r, make_, model) {
+		if !match(r) {
 			continue
 		}
 		v.TotalRecs++
@@ -515,20 +546,29 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		}
 		v.Scatter = thin
 	}
-	toList := func(m map[string]int) []GroupCount {
-		var out []GroupCount
-		for k, c := range m {
-			out = append(out, GroupCount{k, c})
-		}
-		sort.Slice(out, func(i, j int) bool {
-			if out[i].Count != out[j].Count {
-				return out[i].Count > out[j].Count
-			}
-			return out[i].Name < out[j].Name
-		})
-		return out
+	for k, c := range makes {
+		v.Makes = append(v.Makes, GroupCount{Name: makeNames.best(k), Count: c, Key: k})
 	}
-	v.Makes, v.Models = toList(makes), toList(models)
+	sort.Slice(v.Makes, func(i, j int) bool {
+		if v.Makes[i].Count != v.Makes[j].Count {
+			return v.Makes[i].Count > v.Makes[j].Count
+		}
+		return v.Makes[i].Name < v.Makes[j].Name
+	})
+	if ms != nil {
+		for _, g := range ms.group(activeRaw) {
+			v.Models = append(v.Models, GroupCount{Name: g.Name, Count: g.Count, Key: "f:" + g.Key})
+			for i, vr := range g.Variants {
+				v.Models = append(v.Models, GroupCount{Name: vr.Name, Count: vr.Count, Key: "v:" + g.VarKeys[i], Level: 1})
+			}
+		}
+		v.MakeName = makeNames.best(make_)
+		for _, g := range v.Models {
+			if g.Key == model {
+				v.ModelName = g.Name
+			}
+		}
+	}
 	if n := len(db.Runs); n > 0 {
 		r := db.Runs[n-1]
 		v.LastRun = fmt.Sprintf("%s: %d listings%s", dayTime(r.Day).Format("02.01.2006"), r.Count, map[bool]string{true: "", false: " (incomplete)"}[r.Complete])
@@ -550,7 +590,8 @@ func rebuildIndex(dbs map[string]*MarketDB) {
 			if r.Make == "" || r.Price <= 0 {
 				continue
 			}
-			k := db.Path + "|" + strings.ToLower(groupKey(r.Make, r.Model))
+			mk := makeKey(r.Make)
+			k := db.Path + "|" + mk + "|" + modelOf(mk, r.Model).Family
 			idx[k] = append(idx[k], r)
 		}
 	}
@@ -564,24 +605,33 @@ func marketTypical(path string, d Doc, minSamples int, now time.Time) (float64, 
 		return 0, 0, ""
 	}
 	dbMu.RLock()
-	recs := marketIndex[path+"|"+strings.ToLower(groupKey(d.Make, d.Model))]
+	mk := makeKey(d.Make)
+	want := modelOf(mk, d.Model)
+	recs := marketIndex[path+"|"+mk+"|"+want.Family]
 	dbMu.RUnlock()
 	if len(recs) == 0 {
 		return 0, 0, ""
 	}
 	cutoff := dayNum(now) - 90
 	seen := map[string]bool{}
+	sameVariant := func(r *MarketRec) bool { return modelOf(mk, r.Model).Variant == want.Variant }
 	pick := func(keep func(r *MarketRec) bool) []float64 {
-		var p []float64
-		for _, r := range recs {
-			if r.ID == d.ID || seen[r.ID] || (r.Gone != 0 && r.Gone < cutoff) || r.Last < cutoff {
-				continue
+		// the same variant (MT-09 SP) if there are enough of them, else the whole family (MT-09)
+		for _, strict := range []bool{true, false} {
+			var p []float64
+			for _, r := range recs {
+				if r.ID == d.ID || seen[r.ID] || (r.Gone != 0 && r.Gone < cutoff) || r.Last < cutoff {
+					continue
+				}
+				if keep(r) && (!strict || sameVariant(r)) {
+					p = append(p, r.Price)
+				}
 			}
-			if keep(r) {
-				p = append(p, r.Price)
+			if len(p) >= minSamples || !strict {
+				return p
 			}
 		}
-		return p
+		return nil
 	}
 	if d.Year > 1900 && d.Mileage > 0 {
 		lo, hi := float64(d.Mileage)*0.7-10000, float64(d.Mileage)*1.3+10000
@@ -612,7 +662,7 @@ func (db *MarketDB) exportCSV(path string) error {
 	f.Write([]byte{0xEF, 0xBB, 0xBF}) // UTF-8 marker so Excel shows æøå
 	w := csv.NewWriter(f)
 	w.Comma = ';'
-	w.Write([]string{"FINN id", "Title", "Make", "Model", "Year", "Km", "Location", "Seller", "Price now", "First price", "First seen", "Last seen", "Gone", "Days on FINN", "Link"})
+	w.Write([]string{"FINN id", "Title", "Make", "Model", "Model family", "Variant", "Year", "Km", "Location", "Seller", "Price now", "First price", "First seen", "Last seen", "Gone", "Days on FINN", "Link"})
 	ids := make([]string, 0, len(db.Recs))
 	for id := range db.Recs {
 		ids = append(ids, id)
@@ -638,7 +688,8 @@ func (db *MarketDB) exportCSV(path string) error {
 		if r.Km > 0 {
 			km = fmt.Sprint(r.Km)
 		}
-		w.Write([]string{r.ID, r.Title, r.Make, r.Model, yr, km, r.Loc, r.Seller, fmt.Sprintf("%.0f", r.Price), first,
+		mi := modelOf(makeKey(r.Make), r.Model)
+		w.Write([]string{r.ID, r.Title, r.Make, r.Model, mi.FamilyName, mi.VariantName, yr, km, r.Loc, r.Seller, fmt.Sprintf("%.0f", r.Price), first,
 			dayTime(r.First).Format("2006-01-02"), dayTime(r.Last).Format("2006-01-02"), gone, days, "https://www.finn.no/" + r.ID})
 	}
 	w.Flush()

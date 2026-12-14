@@ -188,6 +188,7 @@ type App struct {
 	statModel                                         uintptr
 	sweepInfo                                         uintptr
 	comboSig                                          map[uintptr]string
+	comboKeys                                         map[uintptr][]string // key behind each combo line
 	svKey                                             string
 	btnEditSweep, btnRunSweep, btnDelSweep, btnExport uintptr
 	canvas                                            *StatsCanvas
@@ -389,7 +390,7 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 		pageNames = builderPages
 	}
 	a := &App{st: st, eng: eng, cmds: map[uint16]func(){}, nextID: 100, info: map[uintptr]*ctlInfo{},
-		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}, comboSig: map[uintptr]string{}}
+		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}, comboSig: map[uintptr]string{}, comboKeys: map[uintptr][]string{}}
 	dpi, _, _ := pGetDpiForSystem.Call()
 	if dpi == 0 {
 		dpi = 96

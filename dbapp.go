@@ -185,6 +185,7 @@ func (a *App) buildBuilder() {
 		a.refreshBuilderStats(true)
 	})
 	a.statModel = a.combo(bpStats, -1, []string{"All models"}, func() { a.refreshBuilderStats(true) })
+	sendMsg(a.statModel, CB_SETDROPPEDWIDTH, uintptr(a.px(360)), 0) // variant names are long
 	a.setHidden(a.statMake, true)
 	a.setHidden(a.statModel, true)
 	a.sweepInfo = a.label(bpStats, "", true)
@@ -917,11 +918,11 @@ func (a *App) refreshBuilderStats(force bool) {
 		vehicle := row != nil && row.Market != "torget"
 		a.setHidden(a.statMake, !vehicle)
 		a.setHidden(a.statModel, !vehicle)
-		mk, md := stripCount(a.comboText(a.statMake)), stripCount(a.comboText(a.statModel))
-		if strings.HasPrefix(mk, "All ") || !vehicle {
-			mk = ""
+		mk, md := a.comboKey(a.statMake), a.comboKey(a.statModel)
+		if !vehicle {
+			mk, md = "", ""
 		}
-		if strings.HasPrefix(md, "All ") || !vehicle {
+		if mk == "" {
 			md = ""
 		}
 		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d", id, mk, md, days, len(db.Recs), dayNum(now))
@@ -933,15 +934,15 @@ func (a *App) refreshBuilderStats(force bool) {
 			a.svKey = ck
 		}
 		if vehicle {
-			a.fillGroupCombo(a.statMake, "All makes", sv.Makes, mk)
-			a.fillGroupCombo(a.statModel, "All models", sv.Models, md)
+			a.fillKeyCombo(a.statMake, "All makes", sv.Makes, mk)
+			a.fillKeyCombo(a.statModel, "All models", sv.Models, md)
 		}
 		title := ""
 		if row != nil {
 			title = row.Name
 		}
 		if mk != "" {
-			title = strings.TrimSpace(mk + " " + md)
+			title = strings.TrimSpace(sv.MakeName + " " + sv.ModelName)
 		}
 		a.canvas.title = title
 		a.canvas.sweep = &sv

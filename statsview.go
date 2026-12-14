@@ -677,6 +677,50 @@ func (a *App) fillGroupCombo(h uintptr, all string, groups []GroupCount, cur str
 	sendMsg(h, CB_SETCURSEL, uintptr(sel), 0)
 }
 
+// fillKeyCombo lists groups (makes, or model families with their variants
+// indented below) and remembers the key behind each line, keeping the choice.
+func (a *App) fillKeyCombo(h uintptr, all string, groups []GroupCount, cur string) {
+	items, keys := []string{all}, []string{""}
+	sel := 0
+	for _, g := range groups {
+		if len(items) > 400 {
+			break
+		}
+		indent := ""
+		if g.Level > 0 {
+			indent = "      "
+		}
+		items = append(items, fmt.Sprintf("%s%s  (%d)", indent, g.Name, g.Count))
+		keys = append(keys, g.Key)
+		if g.Key == cur {
+			sel = len(items) - 1
+		}
+	}
+	sig := strings.Join(items, "\x1f")
+	a.comboKeys[h] = keys
+	if a.comboSig[h] == sig {
+		if cbSel(h) != sel {
+			sendMsg(h, CB_SETCURSEL, uintptr(sel), 0)
+		}
+		return
+	}
+	a.comboSig[h] = sig
+	sendMsg(h, CB_RESETCONTENT, 0, 0)
+	for _, it := range items {
+		sendMsg(h, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(it))))
+	}
+	sendMsg(h, CB_SETCURSEL, uintptr(sel), 0)
+}
+
+// comboKey gives the key behind the chosen line of a fillKeyCombo list.
+func (a *App) comboKey(h uintptr) string {
+	i, ks := cbSel(h), a.comboKeys[h]
+	if i < 0 || i >= len(ks) {
+		return ""
+	}
+	return ks[i]
+}
+
 func (a *App) showStatsFor(id string) {
 	a.showPage(pgStats)
 	for i, sid := range a.statIDs {
