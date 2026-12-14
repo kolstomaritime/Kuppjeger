@@ -20,15 +20,16 @@ import (
 
 // StatFilter is what the user has chosen on the statistics page.
 type StatFilter struct {
-	Segment        string  `json:"segment,omitempty"` // used (default), private, dealer, new, all
-	Type           string  `json:"type,omitempty"`    // "c:<class>" or "c:<class>|b:<body>" ("" = all types)
-	YearFrom       int     `json:"yearFrom,omitempty"`
-	YearTo         int     `json:"yearTo,omitempty"`
-	KmMax          int     `json:"kmMax,omitempty"`
-	PriceFrom      float64 `json:"priceFrom,omitempty"`
-	PriceTo        float64 `json:"priceTo,omitempty"`
-	ShowExcluded   bool    `json:"showExcluded,omitempty"`
-	KeepDuplicates bool    `json:"keepDuplicates,omitempty"`
+	Segment        string       `json:"segment,omitempty"` // used (default), private, dealer, new, all
+	Type           string       `json:"type,omitempty"`    // "c:<class>" or "c:<class>|b:<body>" ("" = all types)
+	YearFrom       int          `json:"yearFrom,omitempty"`
+	YearTo         int          `json:"yearTo,omitempty"`
+	KmMax          int          `json:"kmMax,omitempty"`
+	PriceFrom      float64      `json:"priceFrom,omitempty"`
+	PriceTo        float64      `json:"priceTo,omitempty"`
+	ShowExcluded   bool         `json:"showExcluded,omitempty"`
+	KeepDuplicates bool         `json:"keepDuplicates,omitempty"`
+	Custom         []CustomStat `json:"-"` // the user's own statistics to work out too
 }
 
 var segmentKeys = []string{"used", "private", "dealer", "new", "all"}

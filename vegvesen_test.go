@@ -59,3 +59,20 @@ func TestVegvesenLookup(t *testing.T) {
 		t.Fatalf("both should now be one model: %+v", v.Models)
 	}
 }
+
+func TestRegCover(t *testing.T) {
+	recs := []*MarketRec{
+		{ID: "1", VVDay: 10, VVMake: "Yamaha", VVModel: "MT-07", Make: "Yamaha", Model: "MT07"},
+		{ID: "2", VVDay: 10, VVMake: "Honda", VVModel: "CB650R", Make: "Honda", Model: "Hornet"},
+		{ID: "3", VVDay: 10},
+		{ID: "4"},
+		{ID: "5", Year: 2010},
+		{ID: "6", DetDay: 5, Year: 2010},
+		{ID: "7", Sale: "new"},
+	}
+	c := regCover(recs, map[string]string{"4": "AB12345"})
+	want := [regKinds]int{2, 1, 1, 1, 1, 1}
+	if c.N != want || c.Differs != 1 || c.Checked() != 3 || c.Checkable() != 6 || c.LastCheck != 10 {
+		t.Fatalf("got %+v", c)
+	}
+}

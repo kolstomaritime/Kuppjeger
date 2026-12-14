@@ -503,9 +503,11 @@ type SweepView struct {
 	ModelName  string
 	LastRun    string
 	Vehicle    bool
-	Types      []GroupCount         // types for sale (MC type, boat class, car class › body type)
-	Care       map[string]*CareStat // care and maintenance comparisons (see careStats)
-	Heat       [][]float64          // median price per model year (rows, as HeatYears) × km band (columns, as KmLabels); 0 = too few
+	Types      []GroupCount             // types for sale (MC type, boat class, car class › body type)
+	Care       map[string]*CareStat     // care and maintenance comparisons (see careStats)
+	Reg        RegCover                 // how much of the selection is checked against Statens vegvesen
+	Custom     map[string]*CustomResult // the user's own statistics, by CustomStat.ID
+	Heat       [][]float64              // median price per model year (rows, as HeatYears) × km band (columns, as KmLabels); 0 = too few
 	HeatYears  []int
 	Excluded   map[string]int // left out of the statistics, by reason (for the current selection)
 	Dups       int            // ads counted once because the same vehicle was in several
@@ -621,7 +623,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		return model == "f:"+fk || model == "v:"+vk
 	}
 
-	var act []*MarketRec
+	var act, goneRecs []*MarketRec
 	years := map[int][]float64{}
 	ages := map[int][]float64{}
 	var dom, sold []float64
@@ -694,6 +696,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 				v.Gone[i]++
 				v.GoneSum++
 				sold = append(sold, r.Price)
+				goneRecs = append(goneRecs, r)
 				if fc := ma.firstOfChain(r); fc != db.FirstDay {
 					dom = append(dom, float64(r.Gone-fc))
 				}
@@ -756,6 +759,10 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 	}
 	if vehicle {
 		v.Care = careStats(act, ma, today)
+		v.Reg = regCover(act, db.Plates)
+		if len(f.Custom) > 0 {
+			v.Custom = customStats(f.Custom, act, goneRecs, ma, now, bandEdges, v.KmLabels)
+		}
 	}
 	v.DaysOnMkt = dom
 	if len(dom) > 0 {

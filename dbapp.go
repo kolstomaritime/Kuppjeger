@@ -41,6 +41,7 @@ type builderUI struct {
 	colStatus   uintptr
 	colProg     uintptr
 	colNext     uintptr
+	regInfo     uintptr
 	btnPause    uintptr
 	pace        uintptr
 	anyTime     uintptr
@@ -100,7 +101,7 @@ func (a *App) buildBuilder() {
 	bFolder := a.button(bpOverview, "Open data folder", func() { shellOpen(b.k.Root) })
 	bCols := a.button(bpOverview, "Columns…", func() { a.columnsMenu(b.ov) })
 	b.ov = a.newListView(bpOverview, "builder", []Col{{"Category", 230, false}, {"Group", 170, false}, {"For sale", 80, true}, {"New 7 d", 70, true},
-		{"Sold 7 d", 70, true}, {"Median", 90, true}, {"Days on FINN", 90, true}, {"Collected", 120, false}, {"Time", 60, true}, {"Size", 70, true}, {"Status", 180, false}}, 2, true)
+		{"Sold 7 d", 70, true}, {"Median", 90, true}, {"Days on FINN", 90, true}, {"Collected", 120, false}, {"Time", 60, true}, {"Size", 70, true}, {"Register checked", 130, true}, {"Status", 180, false}}, 2, true)
 	a.layouts[bpOverview] = func(w, h int) {
 		y := row(w, []uintptr{bStat, bNow, bExp}, []uintptr{bFolder, bCols}, 130)
 		moveWin(b.ovInfo, a.px(14), y+a.px(8), w-a.px(28), a.px(22))
@@ -130,6 +131,7 @@ func (a *App) buildBuilder() {
 	a.role(b.colStatus, roleHeading)
 	b.colProg = a.label(bpCollect, "", false)
 	b.colNext = a.label(bpCollect, "", true)
+	b.regInfo = a.label(bpCollect, "", false)
 	b.btnPause = a.button(bpCollect, "Pause collecting", func() { a.togglePause() })
 	bSkip := a.button(bpCollect, "Skip this category", func() { b.k.Skip() })
 	bSel := a.button(bpCollect, "Collect selected now", func() { a.collectNow(a.treeSelected()) })
@@ -181,6 +183,7 @@ func (a *App) buildBuilder() {
 		moveWin(b.details, x, sy+a.px(156), a.px(18), a.px(20))
 		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(560)), a.px(20))
 		moveWin(setHint, x, sy+a.px(192), min(rw, a.px(620)), a.px(80))
+		moveWin(b.regInfo, x, sy+a.px(282), min(rw, a.px(620)), a.px(66))
 	}
 
 	// Statistics
@@ -722,6 +725,7 @@ func (a *App) refreshBuilder() {
 		var out []Row
 		totalRec, totalAct, cats, on := 0, 0, 0, 0
 		var size int64
+		var regTot RegCover
 		for _, r := range rows {
 			cats++
 			if !r.Off {
@@ -765,9 +769,18 @@ func (a *App) refreshBuilder() {
 			if r.Bytes > 0 {
 				sizeS = fmt.Sprintf("%.1f MB", float64(r.Bytes)/1e6)
 			}
+			regS, regF := "", nan()
+			if c := r.Reg; c != nil && c.Checkable() > 0 {
+				regF = float64(c.Checked()) / float64(c.Checkable())
+				regS = fmt.Sprintf("%.0f %%  (%s of %s)", 100*regF, groupDigits(fmt.Sprint(c.Checked()), false), groupDigits(fmt.Sprint(c.Checkable()), false))
+				regTot.N[regFound] += c.Checked()
+				regTot.N[regWaiting] += c.N[regWaiting]
+				regTot.N[regNoAdYet] += c.N[regNoAdYet]
+				regTot.N[regNoPlate] += c.N[regNoPlate]
+			}
 			row := Row{Key: r.ID, Gray: r.Off,
-				Cells: []string{r.Name, r.Group, groupDigits(fmt.Sprint(r.Active), false), fmt.Sprint(r.New7), fmt.Sprint(r.Gone7), krs(r.Median), days, collected, mins, sizeS, status},
-				Sort:  []float64{nan(), nan(), float64(r.Active), float64(r.New7), float64(r.Gone7), r.Median, r.AvgDays, tnum(r.LastSweep), float64(r.Secs), float64(r.Bytes), nan()}}
+				Cells: []string{r.Name, r.Group, groupDigits(fmt.Sprint(r.Active), false), fmt.Sprint(r.New7), fmt.Sprint(r.Gone7), krs(r.Median), days, collected, mins, sizeS, regS, status},
+				Sort:  []float64{nan(), nan(), float64(r.Active), float64(r.New7), float64(r.Gone7), r.Median, r.AvgDays, tnum(r.LastSweep), float64(r.Secs), float64(r.Bytes), regF, nan()}}
 			if r.ID == running {
 				row.Bg = a.theme.Deal
 			} else if r.Error != "" {
@@ -776,8 +789,12 @@ func (a *App) refreshBuilder() {
 			out = append(out, row)
 		}
 		b.ov.SetRows(out)
-		setTextIfChanged(b.ovInfo, fmt.Sprintf("%d categories (%d collected) · %s listings in the database, %s for sale · %s in %s",
-			cats, on, groupDigits(fmt.Sprint(totalRec), false), groupDigits(fmt.Sprint(totalAct), false), fileSize(size), b.k.Root))
+		info := fmt.Sprintf("%d categories (%d collected) · %s listings in the database, %s for sale · %s in %s",
+			cats, on, groupDigits(fmt.Sprint(totalRec), false), groupDigits(fmt.Sprint(totalAct), false), fileSize(size), b.k.Root)
+		if regTot.Checkable() > 0 {
+			info = fmt.Sprintf("Statens vegvesen: %.0f %% of vehicles for sale checked · ", 100*float64(regTot.Checked())/float64(regTot.Checkable())) + info
+		}
+		setTextIfChanged(b.ovInfo, info)
 	case bpCollect:
 		b.k.mu.Lock()
 		note, running, p := b.k.Note, b.k.Running, b.k.Progress
@@ -819,6 +836,7 @@ func (a *App) refreshBuilder() {
 			nextS += " Next up: " + shardTitle(*nxt) + "."
 		}
 		setTextIfChanged(b.colNext, nextS)
+		setTextIfChanged(b.regInfo, a.regCoverText())
 	case bpStats:
 		a.refreshBuilderStats(false)
 	case bpLog:
@@ -1330,4 +1348,36 @@ func (a *App) testVegvesenKey() {
 			}
 		})
 	})
+}
+
+// regCoverText sums up the register check for the Collect page.
+func (a *App) regCoverText() string {
+	var t RegCover
+	for _, r := range a.builderRows() {
+		if r.Reg == nil {
+			continue
+		}
+		for i := range t.N {
+			t.N[i] += r.Reg.N[i]
+		}
+		t.Differs += r.Reg.Differs
+	}
+	a.b.k.mu.Lock()
+	key := a.b.k.Set.VegvesenKey
+	a.b.k.mu.Unlock()
+	g := func(n int) string { return groupDigits(fmt.Sprint(n), false) }
+	s := "Statens vegvesen: "
+	if t.Checkable() == 0 {
+		s += "no count yet – it is made each time a vehicle category is collected."
+	} else {
+		s += fmt.Sprintf("%s of %s vehicles for sale checked (%.0f %%). Waiting: %s with a known plate, %s whose ad page is not read yet. %s ads have no plate.",
+			g(t.Checked()), g(t.Checkable()), 100*float64(t.Checked())/float64(t.Checkable()), g(t.N[regWaiting]), g(t.N[regNoAdYet]), g(t.N[regNoPlate]))
+		if t.Differs > 0 {
+			s += fmt.Sprintf(" The register corrected the model name on %s.", g(t.Differs))
+		}
+	}
+	if strings.TrimSpace(key) == "" {
+		s += " No API key yet – add it under Settings › Vehicle register."
+	}
+	return s
 }

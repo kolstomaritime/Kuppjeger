@@ -243,6 +243,27 @@ func seedKDB(k *KDB) {
 						r.Sale = "new"
 					}
 				}
+				// what the register check would have reached so far
+				if (sh.Market == "car" || sh.Market == "mc") && r.Sale != "new" && r.VVDay == 0 {
+					today := dayNum(now)
+					switch m := i % 10; {
+					case m < 6:
+						r.DetDay, r.VVDay, r.VVMake, r.VVModel = max(r.DetDay, today), today, r.Make, r.Model
+						if i%25 == 0 {
+							r.VVModel = "Register name " + fmt.Sprint(i%3)
+						}
+					case m == 6:
+						r.DetDay, r.VVDay = max(r.DetDay, today), today // not in the register
+					case m < 9:
+						r.DetDay = max(r.DetDay, today)
+						if db.Plates == nil {
+							db.Plates = map[string]string{}
+						}
+						db.Plates[r.ID] = fmt.Sprintf("AB%05d", i)
+					default:
+						r.DetDay = 0 // ad page not read yet
+					}
+				}
 			}
 			k.addSummary(sh.ID, db, t, first)
 		}
@@ -252,6 +273,16 @@ func seedKDB(k *KDB) {
 			if r.Gone == 0 {
 				active++
 			}
+		}
+		if sh.Market == "car" || sh.Market == "mc" {
+			var forSale []*MarketRec
+			for _, r := range db.Recs {
+				if r.Gone == 0 {
+					forSale = append(forSale, r)
+				}
+			}
+			rc := regCover(forSale, db.Plates)
+			sh.Reg = &rc
 		}
 		st, _ := os.Stat(k.shardFile(sh.ID))
 		sh.LastSweep, sh.LastTry, sh.Secs, sh.Count, sh.Active, sh.Records, sh.Complete = now, now, 300+si*60, active, active, len(db.Recs), true
@@ -583,6 +614,44 @@ func (a *App) uiSteps() []uiStep {
 				})
 				add("capture", 1, func(a *App) {
 					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-care", prefix, theme, p))
+					a.setCharts(true, []string{"register", "active", "year"})
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+					if len(a.canvas.series) > 0 && a.canvas.series[0].V.Reg.Checked() == 0 {
+						uiNote("ERROR: register coverage missing")
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-register", prefix, theme, p))
+					// the user's own statistics
+					a.b.k.mu.Lock()
+					a.b.k.Set.CustomStats = []CustomStat{
+						{ID: "t1", Measure: "perkm", Split: "year", Name: defaultStatName("perkm", "year")},
+						{ID: "t2", Measure: "peryear", Split: "make", Name: defaultStatName("peryear", "make")},
+						{ID: "t3", Measure: "kmyear", Split: "seller", Name: "How far they are driven"},
+						{ID: "t4", Measure: "perkm", Split: "none", Name: defaultStatName("perkm", "none")},
+						{ID: "t5", Measure: "price", Split: "owners", Name: defaultStatName("price", "owners")},
+						{ID: "t6", Measure: "days", Split: "kmband", Name: defaultStatName("days", "kmband")},
+					}
+					setUserStats(a.b.k.Set.CustomStats)
+					a.b.k.mu.Unlock()
+					a.setCharts(true, []string{"u:t1", "u:t2", "u:t3", "u:t4", "u:t5", "u:t6"})
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+					if len(a.canvas.series) > 0 {
+						if r := a.canvas.series[0].V.Custom["t1"]; r == nil || len(r.Labels) == 0 {
+							uiNote("ERROR: own statistic missing: %+v", r)
+							caughtErrors.Add(1)
+						}
+					}
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-own", prefix, theme, p))
+					a.b.k.mu.Lock()
+					a.b.k.Set.CustomStats = nil
+					setUserStats(nil)
+					a.b.k.mu.Unlock()
 					a.setCharts(true, nil)
 				})
 				add("private sellers", 3, func(a *App) {

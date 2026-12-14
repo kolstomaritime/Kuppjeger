@@ -169,7 +169,17 @@ var marketCharts = []marketChart{
 	{"eu", "Next EU-kontroll", true},
 	{"import", "Imported or Norwegian from new", true},
 	{"ownedfor", "How long the seller has owned it", true},
+	{"register", "Checked against Statens vegvesen", true},
 	{"weekday", "New listings by weekday", false},
+}
+
+// chartList is the chart library plus the user's own statistics.
+func chartList() []marketChart {
+	out := append([]marketChart(nil), marketCharts...)
+	for _, s := range userStats {
+		out = append(out, marketChart{"u:" + s.ID, s.Name, true})
+	}
+	return out
 }
 
 var defaultVehicleCharts = []string{"active", "median", "newgone", "spread", "year", "km"}

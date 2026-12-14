@@ -222,6 +222,7 @@ func runBuilder(background bool, afterUpdate string) {
 		return
 	}
 	setModelMerges(k.Set.ModelMerges)
+	setUserStats(k.Set.CustomStats)
 	st.mu.Lock()
 	st.Save()
 	st.mu.Unlock()

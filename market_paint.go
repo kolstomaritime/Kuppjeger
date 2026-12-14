@@ -128,7 +128,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 	}
 	var dss []dataset
 	var dsIDs []string
-	for _, mc := range marketCharts {
+	for _, mc := range chartList() {
 		if !containsStr(ids, mc.ID) {
 			continue
 		}
@@ -284,10 +284,18 @@ func (c *StatsCanvas) attachClick(id string, ds *dataset) {
 	case "heat":
 		rows := ds.HeatRows
 		ds.Click = func(r, _ int) { c.onFilter("year", rows[r]) }
+	default:
+		if !strings.HasPrefix(id, "u:") {
+			return
+		}
+		fallthrough
 	case "mix", "top":
 		if len(ds.Keys) == len(ds.Labels) && len(ds.Keys) > 0 {
 			keys := ds.Keys
 			ds.Click = func(i, _ int) {
+				if keys[i] == "" {
+					return
+				}
 				kind, val, _ := strings.Cut(keys[i], ":")
 				if kind == "f" || kind == "v" {
 					kind, val = "model", keys[i]
@@ -347,9 +355,22 @@ func (c *StatsCanvas) pickForm(id string, forms []string, r RECT) {
 			pAppendMenuW.Call(m, flags, uintptr(100+i), uintptr(unsafe.Pointer(u16(it.text))))
 		}
 	}
+	if _, mine := userStat(id); mine && c.single == "" {
+		pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+		pAppendMenuW.Call(m, MF_STRING, 200, uintptr(unsafe.Pointer(u16("Change this statistic…"))))
+		pAppendMenuW.Call(m, MF_STRING, 201, uintptr(unsafe.Pointer(u16("Delete this statistic"))))
+	}
 	pt := POINT{r.Left, r.Bottom}
 	pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
 	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(pt.X), uintptr(pt.Y), 0, c.h, 0)
+	switch cmd {
+	case 200:
+		c.a.editUserStat(id)
+		return
+	case 201:
+		c.a.deleteUserStat(id)
+		return
+	}
 	if cmd >= 100 && cmd <= 104 {
 		modes := []string{"", "zero", "zoom", "log", "fixed"}
 		sc.Mode = modes[cmd-100]
@@ -418,7 +439,7 @@ func (a *App) openChartWindow(id string, series []seriesView, title string, src 
 	cw := &chartWin{a: a, src: src}
 	creating = cw
 	name := id
-	for _, mc := range marketCharts {
+	for _, mc := range chartList() {
 		if mc.ID == id {
 			name = mc.Title
 		}

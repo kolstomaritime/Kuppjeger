@@ -176,6 +176,7 @@ func (a *App) readStatFilter() StatFilter {
 	if f.Type == "" && c.typWanted != "" {
 		f.Type = c.typWanted // from a saved filter, before the list is filled
 	}
+	f.Custom = append([]CustomStat(nil), userStats...)
 	if f.YearFrom > 0 && f.YearFrom < 1900 || f.YearTo > 0 && f.YearTo < 1900 { // still typing
 		f.YearFrom, f.YearTo = 0, 0
 	}
@@ -265,7 +266,7 @@ func (a *App) chartsMenu() {
 	m, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(m)
 	var list []marketChart
-	for _, mc := range marketCharts {
+	for _, mc := range chartList() {
 		if mc.VehicleOnly && !vehicle {
 			continue
 		}
@@ -279,6 +280,9 @@ func (a *App) chartsMenu() {
 		pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(mc.Title))))
 	}
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+	if vehicle {
+		pAppendMenuW.Call(m, MF_STRING, 960, uintptr(unsafe.Pointer(u16("Make your own statistic…"))))
+	}
 	pAppendMenuW.Call(m, MF_STRING, 900, uintptr(unsafe.Pointer(u16("Show the standard six"))))
 	pAppendMenuW.Call(m, MF_STRING, 901, uintptr(unsafe.Pointer(u16(fmt.Sprintf("Show the first %d", maxCharts)))))
 	if vehicle {
@@ -298,6 +302,9 @@ func (a *App) chartsMenu() {
 	case cmd == 950:
 		c.keepDups = !c.keepDups
 		a.statFilterChanged()
+		return
+	case cmd == 960:
+		a.editUserStat("")
 		return
 	case cmd == 900:
 		ids = nil
@@ -787,5 +794,109 @@ func (a *App) splitModel(mk, from, name string) {
 	b.k.logf("Split %s out again", name)
 	b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = mk, "f:"+from, true
 	a.svKey, b.seriesKey = "", ""
+	a.refreshBuilderStats(true)
+}
+
+// ---------------------------------------------------------------- your own statistics
+
+// editUserStat makes a new statistic (chartID "") or changes one ("u:…").
+func (a *App) editUserStat(chartID string) {
+	sp, old := userStat(chartID)
+	if !old {
+		sp = CustomStat{Measure: "perkm", Split: "year"}
+	}
+	var mNames, sNames []string
+	mi, si := 0, 0
+	for i, c := range customMeasures {
+		mNames = append(mNames, c.Name)
+		if c.Key == sp.Measure {
+			mi = i
+		}
+	}
+	for i, c := range customSplits {
+		sNames = append(sNames, c.Name)
+		if c.Key == sp.Split {
+			si = i
+		}
+	}
+	help := func(vals []string) string {
+		m, _ := strconv.Atoi(vals[0])
+		m = max(0, min(m, len(customMeasures)-1))
+		return customMeasures[m].Help + " Uses the listings the filters above choose."
+	}
+	title := "Make your own statistic"
+	if old {
+		title = "Change statistic"
+	}
+	vals, ok := a.askFields(a.hwnd, title, help([]string{strconv.Itoa(mi)}), []askField{
+		{Label: "Measure", Options: mNames, Value: strconv.Itoa(mi)},
+		{Label: "Split by", Options: sNames, Value: strconv.Itoa(si)},
+		{Label: "Name (optional)", Value: map[bool]string{true: sp.Name, false: ""}[old && sp.Name != defaultStatName(sp.Measure, sp.Split)]},
+	}, help)
+	if !ok {
+		return
+	}
+	m, _ := strconv.Atoi(vals[0])
+	sv, _ := strconv.Atoi(vals[1])
+	sp.Measure = customMeasures[max(0, min(m, len(customMeasures)-1))].Key
+	sp.Split = customSplits[max(0, min(sv, len(customSplits)-1))].Key
+	sp.Name = strings.TrimSpace(vals[2])
+	if sp.Name == "" {
+		sp.Name = defaultStatName(sp.Measure, sp.Split)
+	}
+	b := a.b
+	b.k.mu.Lock()
+	if old {
+		for i := range b.k.Set.CustomStats {
+			if b.k.Set.CustomStats[i].ID == sp.ID {
+				b.k.Set.CustomStats[i] = sp
+			}
+		}
+	} else {
+		sp.ID = strconv.FormatInt(time.Now().UnixMilli(), 36)
+		b.k.Set.CustomStats = append(b.k.Set.CustomStats, sp)
+	}
+	setUserStats(b.k.Set.CustomStats)
+	b.k.Save()
+	b.k.mu.Unlock()
+	if !old { // show it straight away
+		ids := a.currentCharts(true)
+		if len(ids) >= maxCharts {
+			ids = ids[:maxCharts-1]
+		}
+		a.setCharts(true, append(ids, "u:"+sp.ID))
+	}
+	a.svKey = ""
+	a.refreshBuilderStats(true)
+}
+
+// deleteUserStat removes one of the user's statistics.
+func (a *App) deleteUserStat(chartID string) {
+	sp, ok := userStat(chartID)
+	if !ok {
+		return
+	}
+	if r, _, _ := pMessageBoxW.Call(a.hwnd, uintptr(unsafe.Pointer(u16("Delete the statistic “"+sp.Name+"”?"))), uintptr(unsafe.Pointer(u16("Markedsloggen"))), MB_YESNO|MB_ICONQUESTION); r != IDYES {
+		return
+	}
+	b := a.b
+	b.k.mu.Lock()
+	var keep []CustomStat
+	for _, s := range b.k.Set.CustomStats {
+		if s.ID != sp.ID {
+			keep = append(keep, s)
+		}
+	}
+	b.k.Set.CustomStats = keep
+	setUserStats(keep)
+	b.k.mu.Unlock()
+	var ids []string
+	for _, id := range a.currentCharts(true) {
+		if id != chartID {
+			ids = append(ids, id)
+		}
+	}
+	a.setCharts(true, ids)
+	a.svKey = ""
 	a.refreshBuilderStats(true)
 }

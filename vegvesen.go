@@ -17,6 +17,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
 )
 
 var vegvesenURL = "https://www.vegvesen.no/ws/no/vegvesen/kjoretoy/felles/datautlevering/enkeltoppslag/kjoretoydata"
@@ -213,4 +214,91 @@ func applyVehicleInfo(r *MarketRec, vi VehicleInfo, today int) {
 	if vi.EULast != 0 {
 		r.EULast = vi.EULast
 	}
+}
+
+// ---------------------------------------------------------------- coverage
+
+// Where a listing stands with the register check, for the coverage chart.
+const (
+	regFound      = iota // looked up and found
+	regNotFound          // looked up, the register did not know the plate
+	regWaiting           // plate known, lookup not done yet
+	regNoAdYet           // ad page not read yet, so no plate known
+	regNoPlate           // ad page read, but no registration number in it
+	regNotChecked        // new, leasing, rent or wanted: never looked up
+	regKinds
+)
+
+var regLabels = [regKinds]string{"Checked – found in the register", "Checked – not found", "Plate known – waiting for lookup",
+	"Ad page not read yet", "No plate in the ad", "New, leasing or rent – not checked"}
+
+// RegCover counts listings by register-check status.
+type RegCover struct {
+	N         [regKinds]int
+	Differs   int // found, and the register's make or model name differs from the seller's
+	LastCheck int // day of the latest lookup
+}
+
+// Checked and Checkable: looked up, out of those that can be.
+func (c RegCover) Checked() int { return c.N[regFound] + c.N[regNotFound] }
+func (c RegCover) Checkable() int {
+	t := 0
+	for i, n := range c.N {
+		if i != regNotChecked {
+			t += n
+		}
+	}
+	return t
+}
+
+func regStatus(r *MarketRec, plate string, thisYear int) int {
+	switch {
+	case r.VVDay != 0 && (r.VVMake != "" || r.VVModel != ""):
+		return regFound
+	case r.VVDay != 0:
+		return regNotFound
+	case plate != "":
+		return regWaiting
+	case r.Sale == "new" || r.Sale == "wanted" || r.Sale == "rent" || r.Sale == "leasing" || r.Sale == "auction":
+		return regNotChecked
+	case r.Sale == "" && r.Year >= thisYear && r.Km <= 500:
+		return regNotChecked // most likely new
+	case r.DetDay == 0:
+		return regNoAdYet
+	}
+	return regNoPlate
+}
+
+// regCover counts the listings given.
+func regCover(recs []*MarketRec, plates map[string]string) RegCover {
+	var c RegCover
+	thisYear := time.Now().Year()
+	for _, r := range recs {
+		s := regStatus(r, plates[r.ID], thisYear)
+		c.N[s]++
+		if s == regFound && (nameDiffers(r.Make, r.VVMake) || nameDiffers(r.Model, r.VVModel)) {
+			c.Differs++
+		}
+		c.LastCheck = max(c.LastCheck, r.VVDay)
+	}
+	return c
+}
+
+// nameDiffers: two names are the same when one holds the other once spaces,
+// dashes and case are ignored ("MT-07" = "mt07", "Golf" in "Golf Variant").
+func nameDiffers(seller, reg string) bool {
+	norm := func(s string) string {
+		var b strings.Builder
+		for _, c := range strings.ToLower(s) {
+			if unicode.IsLetter(c) || unicode.IsDigit(c) {
+				b.WriteRune(c)
+			}
+		}
+		return b.String()
+	}
+	a, b := norm(seller), norm(reg)
+	if a == "" || b == "" {
+		return false
+	}
+	return !strings.Contains(a, b) && !strings.Contains(b, a)
 }

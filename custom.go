@@ -1,0 +1,402 @@
+package main
+
+// Statistics the user puts together: a measure, split by something, on the
+// listings the filters above choose. Saved in builder.json and shown as charts
+// next to the built-in ones (chart id "u:<ID>").
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+	"time"
+)
+
+type CustomStat struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Measure string `json:"measure"`
+	Split   string `json:"split"`
+}
+
+type statChoice struct{ Key, Name, Help string }
+
+var customMeasures = []statChoice{
+	{"perkm", "Value lost per 1 000 km", "How much the price drops for every 1 000 km driven, comparing listings of the same model and year."},
+	{"peryear", "Value lost per year", "How much the price drops (%) for each year older, comparing listings of the same model."},
+	{"price", "Median asking price", "The middle asking price of the listings for sale."},
+	{"count", "Number for sale", "How many listings are for sale now."},
+	{"km", "Median kilometres", "The middle mileage of the listings for sale."},
+	{"kmyear", "Kilometres per year", "Mileage divided by the vehicle's age (median)."},
+	{"days", "Days on FINN before gone", "Median days from listed to gone, for listings that went in the period."},
+	{"perhp", "Price per horsepower", "Asking price divided by horsepower (median). Needs horsepower in the ads."},
+	{"owners", "Number of owners", "Median number of owners, from the ad pages."},
+	{"private", "Share sold privately", "Share of the listings for sale that private sellers have (%)."},
+}
+
+var customSplits = []statChoice{
+	{"year", "Model year", ""},
+	{"make", "Make", ""},
+	{"model", "Model", ""},
+	{"kmband", "Kilometres", ""},
+	{"type", "Type", ""},
+	{"seller", "Seller", ""},
+	{"fuel", "Fuel", ""},
+	{"gear", "Gearbox", ""},
+	{"owners", "Number of owners", ""},
+	{"month", "Month listed", ""},
+	{"none", "Nothing (one number)", ""},
+}
+
+func choiceName(list []statChoice, key string) string {
+	for _, c := range list {
+		if c.Key == key {
+			return c.Name
+		}
+	}
+	return key
+}
+
+// CustomResult is a computed custom statistic.
+type CustomResult struct {
+	Labels []string
+	Vals   []float64 // NaN = too few
+	N      []int
+	Keys   []string // what a click filters on ("year:2016", "make:yamaha", "seg:private"; "" = nothing)
+	Unit   string   // "kr", "%", "km", "" (count / plain number), "days"
+}
+
+// userStats are the user's own statistics (from builder.json), kept here so
+// the chart code can find them by id. Set from the UI thread.
+var userStats []CustomStat
+
+func setUserStats(s []CustomStat) { userStats = append([]CustomStat(nil), s...) }
+
+func userStat(chartID string) (CustomStat, bool) {
+	id, ok := strings.CutPrefix(chartID, "u:")
+	if !ok {
+		return CustomStat{}, false
+	}
+	for _, s := range userStats {
+		if s.ID == id {
+			return s, true
+		}
+	}
+	return CustomStat{}, false
+}
+
+// defaultStatName names a statistic from its parts.
+func defaultStatName(measure, split string) string {
+	if split == "none" || split == "" {
+		return choiceName(customMeasures, measure)
+	}
+	return choiceName(customMeasures, measure) + " by " + strings.ToLower(choiceName(customSplits, split))
+}
+
+// customUnit is the unit of a measure.
+func customUnit(measure string) string {
+	switch measure {
+	case "perkm", "price", "perhp":
+		return "kr"
+	case "peryear", "private":
+		return "%"
+	case "km", "kmyear":
+		return "km"
+	case "days":
+		return "days"
+	}
+	return ""
+}
+
+// customFmt formats a value of a measure.
+func customFmt(measure string) func(float64) string {
+	switch customUnit(measure) {
+	case "kr":
+		return func(f float64) string { return shortKr(f) }
+	case "%":
+		return func(f float64) string { return strings.Replace(fmt.Sprintf("%.1f %%", f), ".", ",", 1) }
+	case "km":
+		return func(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) + " km" }
+	case "days":
+		return func(f float64) string { return fmt.Sprintf("%.0f d", f) }
+	}
+	if measure == "owners" {
+		return func(f float64) string { return strings.Replace(fmt.Sprintf("%.1f", f), ".", ",", 1) }
+	}
+	return func(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
+}
+
+// customStats works out each spec. act: for sale now; gone: went in the period.
+func customStats(specs []CustomStat, act, gone []*MarketRec, ma *marketAnalysis, now time.Time, bandEdges []int, bandLabels []string) map[string]*CustomResult {
+	out := map[string]*CustomResult{}
+	makeNames, modelNames := nameCounter{}, nameCounter{}
+	for _, r := range act {
+		in := ma.info[r]
+		makeNames.add(in.MakeKey, r.Make, 1)
+		modelNames.add(in.MakeKey+"|"+in.Family, r.Make+" "+r.model(), 1)
+	}
+	for _, sp := range specs {
+		recs := act
+		if sp.Measure == "days" {
+			recs = gone
+		}
+		groupOf := splitter(sp.Split, ma, now, bandEdges, bandLabels, makeNames, modelNames)
+		groups := map[string][]*MarketRec{}
+		for _, r := range recs {
+			if g, ok := groupOf(r); ok {
+				groups[g.key] = append(groups[g.key], r)
+			}
+		}
+		order := splitOrder(sp.Split, groups, groupOf)
+		res := &CustomResult{Unit: customUnit(sp.Measure)}
+		for _, k := range order {
+			rs := groups[k]
+			label := k
+			if len(rs) > 0 {
+				g, _ := groupOf(rs[0])
+				label = g.name
+			}
+			res.Labels = append(res.Labels, label)
+			res.Vals = append(res.Vals, measureOf(sp.Measure, rs, ma, now))
+			res.N = append(res.N, len(rs))
+			key := ""
+			switch sp.Split {
+			case "year":
+				key = "year:" + k
+			case "make":
+				key = "make:" + k
+			case "seller":
+				key = "seg:" + k
+			}
+			res.Keys = append(res.Keys, key)
+		}
+		out[sp.ID] = res
+	}
+	return out
+}
+
+type splitGroup struct {
+	key, name string
+	order     float64 // for splits with a natural order
+}
+
+func splitter(split string, ma *marketAnalysis, now time.Time, bandEdges []int, bandLabels []string, makeNames, modelNames nameCounter) func(r *MarketRec) (splitGroup, bool) {
+	return func(r *MarketRec) (splitGroup, bool) {
+		in := ma.info[r]
+		switch split {
+		case "year":
+			if r.Year < 1900 {
+				return splitGroup{}, false
+			}
+			return splitGroup{fmt.Sprint(r.Year), fmt.Sprint(r.Year), float64(r.Year)}, true
+		case "make":
+			return splitGroup{in.MakeKey, orStr(makeNames.best(in.MakeKey), r.Make), 0}, true
+		case "model":
+			k := in.MakeKey + "|" + in.Family
+			return splitGroup{k, orStr(modelNames.best(k), r.model()), 0}, true
+		case "kmband":
+			if r.Km <= 0 || len(bandEdges) == 0 {
+				return splitGroup{}, false
+			}
+			for b := len(bandEdges) - 1; b >= 0; b-- {
+				if r.Km >= bandEdges[b] {
+					return splitGroup{bandLabels[b], bandLabels[b], float64(b)}, true
+				}
+			}
+		case "type":
+			t := orStr(r.Cls, "Not sorted yet")
+			if r.Body != "" {
+				t += " › " + r.Body
+			}
+			return splitGroup{t, t, 0}, true
+		case "seller":
+			switch {
+			case in.New:
+				return splitGroup{"new", "New", 0}, true
+			case in.Dealer:
+				return splitGroup{"dealer", "Used, dealer", 1}, true
+			}
+			return splitGroup{"private", "Used, private", 2}, true
+		case "fuel":
+			if r.Fuel == "" {
+				return splitGroup{}, false
+			}
+			return splitGroup{strings.ToLower(r.Fuel), calmCaps(r.Fuel), 0}, true
+		case "gear":
+			if r.Gear == "" {
+				return splitGroup{}, false
+			}
+			return splitGroup{strings.ToLower(r.Gear), calmCaps(r.Gear), 0}, true
+		case "owners":
+			if r.Owners <= 0 {
+				return splitGroup{}, false
+			}
+			n := min(r.Owners, 5)
+			name := fmt.Sprintf("%d owners", n)
+			if n == 1 {
+				name = "1 owner"
+			} else if n == 5 {
+				name = "5 or more"
+			}
+			return splitGroup{fmt.Sprint(n), name, float64(n)}, true
+		case "month":
+			t := dayTime(r.First)
+			return splitGroup{t.Format("2006-01"), t.Format("Jan 06"), float64(t.Year()*12 + int(t.Month()))}, true
+		default: // none
+			return splitGroup{"all", "All", 0}, true
+		}
+		return splitGroup{}, false
+	}
+}
+
+// splitOrder: natural order where there is one, else the 15 biggest groups.
+func splitOrder(split string, groups map[string][]*MarketRec, groupOf func(*MarketRec) (splitGroup, bool)) []string {
+	var keys []string
+	for k := range groups {
+		keys = append(keys, k)
+	}
+	switch split {
+	case "year", "kmband", "seller", "owners", "month":
+		ord := map[string]float64{}
+		for k, rs := range groups {
+			g, _ := groupOf(rs[0])
+			ord[k] = g.order
+		}
+		sort.Slice(keys, func(i, j int) bool { return ord[keys[i]] < ord[keys[j]] })
+		if split == "year" && len(keys) > 25 { // the newest 25 years
+			keys = keys[len(keys)-25:]
+		}
+		return keys
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if len(groups[keys[i]]) != len(groups[keys[j]]) {
+			return len(groups[keys[i]]) > len(groups[keys[j]])
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 15 {
+		keys = keys[:15]
+	}
+	return keys
+}
+
+// measureOf works out one measure for one group of listings (NaN = too few).
+func measureOf(measure string, rs []*MarketRec, ma *marketAnalysis, now time.Time) float64 {
+	nan := math.NaN()
+	collect := func(f func(r *MarketRec) (float64, bool)) []float64 {
+		var vs []float64
+		for _, r := range rs {
+			if v, ok := f(r); ok {
+				vs = append(vs, v)
+			}
+		}
+		return vs
+	}
+	med := func(vs []float64) float64 {
+		if len(vs) < 3 {
+			return nan
+		}
+		return median(vs)
+	}
+	switch measure {
+	case "count":
+		return float64(len(rs))
+	case "price":
+		return med(collect(func(r *MarketRec) (float64, bool) { return r.Price, r.Price > 0 }))
+	case "km":
+		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.Km), r.Km > 0 }))
+	case "kmyear":
+		y := now.Year()
+		return med(collect(func(r *MarketRec) (float64, bool) {
+			age := float64(y-r.Year) + 0.5
+			return float64(r.Km) / age, r.Km > 0 && r.Year > 1900 && r.Year <= y
+		}))
+	case "days":
+		return med(collect(func(r *MarketRec) (float64, bool) {
+			fc := ma.firstOfChain(r)
+			return float64(r.Gone - fc), r.Gone > fc
+		}))
+	case "perhp":
+		return med(collect(func(r *MarketRec) (float64, bool) { return r.Price / float64(r.HP), r.HP > 20 }))
+	case "owners":
+		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.Owners), r.Owners > 0 }))
+	case "private":
+		if len(rs) < 3 {
+			return nan
+		}
+		p := 0
+		for _, r := range rs {
+			if in := ma.info[r]; !in.New && !in.Dealer {
+				p++
+			}
+		}
+		return 100 * float64(p) / float64(len(rs))
+	case "perkm":
+		// within each model and year, how price moves with km (pooled slope)
+		slope, n := pooledSlope(rs, ma, func(r *MarketRec) string {
+			in := ma.info[r]
+			return fmt.Sprintf("%s|%s|%d", in.MakeKey, in.Family, r.Year)
+		}, func(r *MarketRec) (float64, float64, bool) {
+			return float64(r.Km), r.Price, r.Km > 0 && r.Year > 1900 && r.Price > 0
+		})
+		if n < 8 {
+			return nan
+		}
+		return -slope * 1000
+	case "peryear":
+		slope, n := pooledSlope(rs, ma, func(r *MarketRec) string {
+			in := ma.info[r]
+			return in.MakeKey + "|" + in.Family
+		}, func(r *MarketRec) (float64, float64, bool) {
+			return float64(r.Year), math.Log(r.Price), r.Year > 1900 && r.Price > 0 && !ma.info[r].New
+		})
+		if n < 8 {
+			return nan
+		}
+		return (1 - math.Exp(-slope)) * 100
+	}
+	return nan
+}
+
+// pooledSlope fits y = a_group + b·x over all groups (each group with 3 or
+// more points and some spread in x) and gives b and the number of points used.
+func pooledSlope(rs []*MarketRec, ma *marketAnalysis, groupKey func(*MarketRec) string, xy func(*MarketRec) (float64, float64, bool)) (float64, int) {
+	type pt struct{ x, y float64 }
+	groups := map[string][]pt{}
+	for _, r := range rs {
+		if x, y, ok := xy(r); ok {
+			k := groupKey(r)
+			groups[k] = append(groups[k], pt{x, y})
+		}
+	}
+	var sxy, sxx float64
+	n := 0
+	for _, ps := range groups {
+		if len(ps) < 3 {
+			continue
+		}
+		var mx, my float64
+		for _, p := range ps {
+			mx += p.x
+			my += p.y
+		}
+		mx /= float64(len(ps))
+		my /= float64(len(ps))
+		var gxx float64
+		for _, p := range ps {
+			gxx += (p.x - mx) * (p.x - mx)
+		}
+		if gxx == 0 {
+			continue
+		}
+		for _, p := range ps {
+			sxy += (p.x - mx) * (p.y - my)
+			sxx += (p.x - mx) * (p.x - mx)
+		}
+		n += len(ps)
+	}
+	if sxx == 0 {
+		return 0, 0
+	}
+	return sxy / sxx, n
+}

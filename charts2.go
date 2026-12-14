@@ -109,6 +109,10 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 	}
 	nan := math.NaN()
 	ds := dataset{Legend: !one, Fmt: countFmt}
+	if sp, ok := userStat(id); ok {
+		customDataset(&ds, sp, ss, col, t)
+		return ds
+	}
 	v0 := ss[0].V
 	perSeries := func(single uint32, get func(v *SweepView) []float64) {
 		for i := range ss {
@@ -321,6 +325,17 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			}
 			return out
 		})
+	case "register":
+		ds.Title, ds.Note = "Checked against Statens vegvesen", "listings for sale in the selection"
+		ds.Labels = append([]string(nil), regLabels[:]...)
+		ds.Forms, ds.Empty = []string{fPie, fHBars, fTable}, "Nothing for sale."
+		perSeries(t.Accent, func(v *SweepView) []float64 {
+			out := make([]float64, regKinds)
+			for i, n := range v.Reg.N {
+				out[i] = float64(n)
+			}
+			return out
+		})
 	case "mix":
 		ds.Title, ds.Note, ds.Labels = "Who is selling", "for sale now, whatever is chosen above", []string{"New", "Used, dealer", "Used, private"}
 		ds.Keys = []string{"seg:new", "seg:dealer", "seg:private"}
@@ -452,6 +467,15 @@ func insight(id string, ss []seriesView) string {
 				}
 				parts = append(parts, name+strings.Join(bits, ", "))
 			}
+		case "register":
+			if c := v.Reg; c.Checkable() > 0 {
+				s := fmt.Sprintf("%s%.0f%% checked (%s of %s that can be)", name, 100*float64(c.Checked())/float64(c.Checkable()),
+					groupDigits(fmt.Sprint(c.Checked()), false), groupDigits(fmt.Sprint(c.Checkable()), false))
+				if c.Differs > 0 {
+					s += fmt.Sprintf(" · model name corrected on %d", c.Differs)
+				}
+				parts = append(parts, s)
+			}
 		case "mix":
 			if tot := v.Mix[0] + v.Mix[1] + v.Mix[2]; tot > 0 {
 				parts = append(parts, fmt.Sprintf("%s%.0f%% sold privately", name, 100*v.Mix[2]/tot))
@@ -462,6 +486,102 @@ func insight(id string, ss []seriesView) string {
 		return ""
 	}
 	return strings.Join(parts, " · ")
+}
+
+// customDataset fills in a chart for one of the user's own statistics.
+func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, uint32) uint32, t *Theme) {
+	ds.Title = sp.Name
+	ds.Note = choiceName(customMeasures, sp.Measure)
+	if sp.Split != "none" {
+		ds.Note += " · by " + strings.ToLower(choiceName(customSplits, sp.Split))
+	}
+	if sp.Measure == "days" {
+		ds.Note += " · listings that went in the period"
+	} else {
+		ds.Note += " · for sale now"
+	}
+	ds.Fmt = customFmt(sp.Measure)
+	switch sp.Split {
+	case "year", "month", "kmband", "owners":
+		ds.Forms = []string{fBars, fLine, fTable}
+	case "none":
+		ds.Forms = []string{fBars, fTable}
+	default:
+		ds.Forms = []string{fHBars, fBars, fTable}
+	}
+	if sp.Measure == "count" && sp.Split != "none" {
+		ds.Forms = append(ds.Forms, fPie)
+	}
+	ds.Empty = "Too few listings for this yet."
+	if sp.Measure == "perkm" || sp.Measure == "peryear" {
+		ds.Empty = "Needs 8 or more listings of the same model (and year) to compare."
+	}
+	// labels in the first series' order, then any the others add
+	idx := map[string]int{}
+	var keys []string
+	var counts []int
+	for i := range ss {
+		res := ss[i].V.Custom[sp.ID]
+		if res == nil {
+			continue
+		}
+		for j, l := range res.Labels {
+			if _, ok := idx[l]; !ok {
+				idx[l] = len(ds.Labels)
+				ds.Labels = append(ds.Labels, l)
+				keys = append(keys, res.Keys[j])
+				counts = append(counts, 0)
+			}
+			counts[idx[l]] += res.N[j]
+		}
+	}
+	if len(ss) == 1 && sp.Measure != "count" {
+		for i := range ds.Labels {
+			ds.Labels[i] += fmt.Sprintf(" (%d)", counts[i])
+		}
+	}
+	ds.Keys = keys
+	for i := range ss {
+		vals := make([]float64, len(ds.Labels))
+		for j := range vals {
+			vals[j] = math.NaN()
+		}
+		if res := ss[i].V.Custom[sp.ID]; res != nil {
+			for j, l := range res.Labels {
+				vals[idx[l]] = res.Vals[j]
+			}
+		}
+		ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals})
+	}
+	// a conclusion: the one number, or the highest and lowest
+	var parts []string
+	for i, s := range ds.Series {
+		hi, lo := -1, -1
+		for j, v := range s.Vals {
+			if math.IsNaN(v) {
+				continue
+			}
+			if hi < 0 || v > s.Vals[hi] {
+				hi = j
+			}
+			if lo < 0 || v < s.Vals[lo] {
+				lo = j
+			}
+		}
+		name := ""
+		if len(ds.Series) > 1 {
+			name = ss[i].Label + ": "
+		}
+		label := func(j int) string { l, _, _ := strings.Cut(ds.Labels[j], " ("); return l }
+		switch {
+		case hi < 0:
+		case hi == lo:
+			parts = append(parts, name+ds.Fmt(s.Vals[hi]))
+		default:
+			parts = append(parts, fmt.Sprintf("%shighest %s %s, lowest %s %s", name, label(hi), ds.Fmt(s.Vals[hi]), label(lo), ds.Fmt(s.Vals[lo])))
+		}
+	}
+	ds.Insight = strings.Join(parts, " · ")
 }
 
 func yearOf(l string) int {

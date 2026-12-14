@@ -11,6 +11,8 @@ import (
 )
 
 type numPrompt struct {
+	fields  []askField
+	onPick  func()
 	a       *App
 	h       uintptr
 	edits   []uintptr
@@ -22,6 +24,10 @@ type numPrompt struct {
 func (np *numPrompt) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	switch msg {
 	case WM_COMMAND:
+		if id := uint16(w & 0xffff); id >= 10 && uint16(w>>16) == CBN_SELCHANGE && np.onPick != nil {
+			np.onPick()
+			return 0, true
+		}
 		switch uint16(w & 0xffff) {
 		case 1: // OK / Enter
 			np.ok, np.done = true, true
@@ -33,6 +39,12 @@ func (np *numPrompt) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	case WM_CLOSE:
 		np.done = true
 		return 0, true
+	case WM_MEASUREITEM:
+		mi := (*MEASUREITEMSTRUCT)(unsafe.Pointer(l))
+		if mi.CtlType == ODT_COMBOBOX {
+			mi.ItemHeight = uint32(np.a.fontPx() + np.a.px(8))
+			return 1, true
+		}
 	case WM_DRAWITEM:
 		if ownerDraw((*DRAWITEMSTRUCT)(unsafe.Pointer(l)), np.a.theme, np.a.font, np.a.scale) {
 			return 1, true
@@ -82,10 +94,32 @@ func (a *App) askNumbers(owner uintptr, title, note string, labels []string, val
 
 // askStrings shows a small modal box with one text field per label.
 func (a *App) askStrings(owner uintptr, title, note string, labels []string, vals []string) ([]string, bool) {
+	fields := make([]askField, len(labels))
+	for i, l := range labels {
+		fields[i] = askField{Label: l, Value: vals[i]}
+	}
+	return a.askFields(owner, title, note, fields, nil)
+}
+
+// askField is a text field, or a drop-down list when Options are given (its
+// Value and answer are then the chosen option's number, as text).
+type askField struct {
+	Label   string
+	Value   string
+	Options []string
+}
+
+// askFields shows a small modal box with the fields. onPick, if set, is told
+// when a list changes and may give a new note (the fields' current answers).
+func (a *App) askFields(owner uintptr, title, note string, fields []askField, onPick func(vals []string) string) ([]string, bool) {
 	np := &numPrompt{a: a}
 	px := a.px
 	w, rowH := px(360), px(34)
-	h := px(80) + len(labels)*rowH + px(60)
+	noteH := px(40)
+	if onPick != nil {
+		w, noteH = px(480), px(64)
+	}
+	h := px(40) + noteH + len(fields)*rowH + px(60)
 	var r RECT
 	pGetWindowRect.Call(owner, uintptr(unsafe.Pointer(&r)))
 	x, y := int(r.Left+r.Right)/2-w/2, int(r.Top+r.Bottom)/2-h/2
@@ -103,15 +137,31 @@ func (a *App) askStrings(owner uintptr, title, note string, labels []string, val
 		moveWin(c, cx, cy, cw, ch)
 		return c
 	}
-	child("STATIC", note, SS_LEFT, 0, 0, px(16), px(12), w-px(40), px(40))
-	for i, l := range labels {
-		yy := px(56) + i*rowH
-		child("STATIC", l, SS_LEFT, 0, 0, px(16), yy+px(4), px(120), px(22))
-		e := child("EDIT", vals[i], WS_TABSTOP|ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, 0, px(140), yy, px(180), px(26))
-		themeControl(e, kEdit, a.theme)
+	noteC := child("STATIC", note, SS_LEFT, 0, 0, px(16), px(12), w-px(40), noteH)
+	ew := w - px(180)
+	for i, f := range fields {
+		yy := px(16) + noteH + i*rowH
+		child("STATIC", f.Label, SS_LEFT, 0, 0, px(16), yy+px(4), px(120), px(22))
+		var e uintptr
+		if len(f.Options) > 0 {
+			e = child("COMBOBOX", "", WS_TABSTOP|CBS_DROPDOWNLIST|CBS_OWNERDRAWFIXED|CBS_HASSTRINGS|WS_VSCROLL, 0, uint16(10+i), px(140), yy, ew, px(400))
+			for _, o := range f.Options {
+				sendMsg(e, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(o))))
+			}
+			sel, _ := strconv.Atoi(f.Value)
+			sendMsg(e, CB_SETCURSEL, uintptr(sel), 0)
+			themeControl(e, kCombo, a.theme)
+		} else {
+			e = child("EDIT", f.Value, WS_TABSTOP|ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, 0, px(140), yy, ew, px(26))
+			themeControl(e, kEdit, a.theme)
+		}
 		np.edits = append(np.edits, e)
 	}
-	by := px(56) + len(labels)*rowH + px(8)
+	np.fields = fields
+	if onPick != nil {
+		np.onPick = func() { setText(noteC, onPick(np.values())) }
+	}
+	by := px(16) + noteH + len(fields)*rowH + px(8)
 	okB := child("BUTTON", "OK", WS_TABSTOP|BS_DEFPUSHBUTTON, 0, 1, w-px(220), by, px(90), px(30))
 	cB := child("BUTTON", "Cancel", WS_TABSTOP|BS_PUSHBUTTON, 0, 2, w-px(120), by, px(90), px(30))
 	themeControl(okB, kButton, a.theme)
@@ -135,13 +185,23 @@ func (a *App) askStrings(owner uintptr, title, note string, labels []string, val
 		pTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
 		pDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
 	}
-	out := make([]string, len(np.edits))
-	for i, e := range np.edits {
-		out[i] = getText(e)
-	}
+	out := np.values()
 	pEnableWindow.Call(owner, 1)
 	pDestroyWindow.Call(hw)
 	delete(handlers, hw)
 	pSetForegroundWindow.Call(owner)
 	return out, np.ok
+}
+
+// values reads the fields: text, or the chosen option's number.
+func (np *numPrompt) values() []string {
+	out := make([]string, len(np.edits))
+	for i, e := range np.edits {
+		if i < len(np.fields) && len(np.fields[i].Options) > 0 {
+			out[i] = strconv.Itoa(cbSel(e))
+		} else {
+			out[i] = getText(e)
+		}
+	}
+	return out
 }

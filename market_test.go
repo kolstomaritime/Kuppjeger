@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"testing"
 	"time"
 )
@@ -129,5 +130,31 @@ func TestCareStats(t *testing.T) {
 	}
 	if v.Care["eu"] == nil || v.Care["service"] != nil {
 		t.Fatalf("eu should compare (two groups), service shouldn't (all 'not stated'): %+v", v.Care)
+	}
+}
+
+func TestCustomStats(t *testing.T) {
+	now := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	var docs []Doc
+	for i := 0; i < 60; i++ {
+		year := 2016 + i%3
+		km := 10000 + (i*733)%30000
+		// 0.6 kr per km, and 10 % per year
+		price := 90000*math.Pow(0.9, float64(2018-year)) - 0.6*float64(km)
+		docs = append(docs, Doc{ID: fmt.Sprint(i), Heading: "Yamaha MT-07", Make: "Yamaha", Model: "MT-07", Year: year, Mileage: km, Price: math.Round(price), DealerSegment: "Privat"})
+	}
+	db.merge(docs, len(docs), true, now, 1)
+	f := StatFilter{Segment: "all", Custom: []CustomStat{{ID: "a", Measure: "perkm", Split: "none"}, {ID: "b", Measure: "price", Split: "year"}, {ID: "c", Measure: "peryear", Split: "make"}}}
+	v := db.View("", "", f, 30, now)
+	a, b, c := v.Custom["a"], v.Custom["b"], v.Custom["c"]
+	if a == nil || len(a.Vals) != 1 || math.Abs(a.Vals[0]-600) > 1 {
+		t.Fatalf("per km: %+v", a)
+	}
+	if b == nil || len(b.Labels) != 3 || b.Labels[0] != "2016" || !(b.Vals[0] < b.Vals[2]) {
+		t.Fatalf("price by year: %+v", b)
+	}
+	if c == nil || len(c.Vals) != 1 || math.Abs(c.Vals[0]-10) > 2 {
+		t.Fatalf("per year: %+v", c)
 	}
 }

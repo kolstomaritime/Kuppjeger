@@ -46,6 +46,7 @@ type Shard struct {
 	Rush      bool      `json:"rush"`           // "collect now" was pressed
 	SkipUntil time.Time `json:"skipUntil"`      // skipped by hand
 	Tags      tagState  `json:"tags,omitempty"` // FINN filters read in full once (see tags.go)
+	Reg       *RegCover `json:"reg,omitempty"`  // register check of the listings for sale, after the last pass
 }
 
 // torgetEnabled: Torget (everything that isn't a vehicle) is switched off for
@@ -61,6 +62,7 @@ type Catalog struct {
 }
 
 type BuilderSettings struct {
+	CustomStats  []CustomStat    `json:"customStats,omitempty"` // the user's own statistics
 	PaceMs       int             `json:"paceMs"`
 	AnyTime      bool            `json:"anyTime"`
 	FromHour     int             `json:"fromHour"`
@@ -428,6 +430,7 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	stopped := err != nil && err.Error() == "stopped"
 	now := time.Now()
 	var added, gone, active, records int
+	var regNow *RegCover
 	var size int64
 	if len(docs) > 0 || (complete && err == nil) {
 		db, lerr := k.LoadShard(id)
@@ -504,10 +507,16 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		if complete && err == nil {
 			k.addSummary(id, db, now, firstSweep)
 		}
+		var forSale []*MarketRec
 		for _, r := range db.Recs {
 			if r.Gone == 0 {
 				active++
+				forSale = append(forSale, r)
 			}
+		}
+		if isVehicleDB(db) && market != "boat" {
+			rc := regCover(forSale, db.Plates)
+			regNow = &rc
 		}
 		records = len(db.Recs)
 		if st, e := os.Stat(k.shardFile(id)); e == nil {
@@ -519,6 +528,9 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		sh.LastTry, sh.Secs, sh.Count, sh.Rush = now, secs, len(docs), false
 		if records > 0 {
 			sh.Active, sh.Records, sh.Bytes = active, records, size
+		}
+		if regNow != nil {
+			sh.Reg = regNow
 		}
 		sh.Error = ""
 		if err != nil && !stopped {
