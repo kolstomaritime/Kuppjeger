@@ -264,6 +264,9 @@ func nan() float64 { return math.NaN() }
 
 // createChild makes a control inside another window (used by dialogs).
 func createChild(parent uintptr, class, text string, style, ex uint32, id uint16, font uintptr) uintptr {
+	if class == "STATIC" {
+		style |= SS_NOPREFIX
+	}
 	h, _, _ := pCreateWindowExW.Call(uintptr(ex), uintptr(unsafe.Pointer(u16(class))), uintptr(unsafe.Pointer(u16(text))),
 		uintptr(WS_CHILD|style), 0, 0, 10, 10, parent, uintptr(id), hInstance, 0)
 	sendMsg(h, WM_SETFONT, font, 1)

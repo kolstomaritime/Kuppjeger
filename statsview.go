@@ -432,7 +432,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{"Sold or removed", groupDigits(fmt.Sprint(v.GoneSum), false), "in the period"},
 			{"Median price", medianVal, medianSub},
 			{"Time on FINN", avg, "average before gone"},
-			{"In the database", groupDigits(fmt.Sprint(sv.TotalRecs), false), "listings stored, sold ones too"},
+			{"In the database", groupDigits(fmt.Sprint(sv.TotalRecs), false), "stored, incl. sold"},
 		}
 		var yv []float64
 		var yl []string
