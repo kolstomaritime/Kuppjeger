@@ -93,7 +93,7 @@ func TestSweepSplitsPastFiftyPages(t *testing.T) {
 	if r := db.Recs[fmt.Sprint(all[0].id)]; len(r.Hist) != 2 || r.Price != 4000 {
 		t.Fatalf("price history not kept: %+v", r)
 	}
-	v := db.View("", "", 30, now.AddDate(0, 0, 1))
+	v := db.View("", "", StatFilter{Segment: "all", KeepDuplicates: true, ShowExcluded: true}, 30, now.AddDate(0, 0, 1))
 	if v.ActiveNow != 6950 || v.NewSum != 50 || v.GoneSum != 100 || v.TotalRecs != 7050 || len(v.Makes) != 1 {
 		t.Fatalf("view: now %d new %d gone %d recs %d", v.ActiveNow, v.NewSum, v.GoneSum, v.TotalRecs)
 	}

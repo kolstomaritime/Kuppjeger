@@ -349,10 +349,11 @@ func (r *MarketRec) priceAt(day int) float64 {
 // ---------------------------------------------------------------- views for the Statistics tab
 
 type GroupCount struct {
-	Name  string
-	Count int
-	Key   string // make key, or "f:family" / "v:variant" for models
-	Level int    // 1 = a variant listed under its model family
+	Name   string
+	Count  int
+	Key    string // make key, or "f:family" / "v:variant" for models
+	Level  int    // 1 = a variant listed under its model family
+	Median float64
 }
 
 type YearPoint struct {
@@ -366,23 +367,40 @@ type ScatterPoint struct{ X, Y float64 }
 // SweepView extends StatsView with market-wide charts.
 type SweepView struct {
 	StatsView
-	TotalRecs int
-	ByYear    []YearPoint
-	Weekday   [7]float64     // new listings per weekday (Mon…Sun) in the period
-	Scatter   []ScatterPoint // km vs price, listings for sale
-	Makes     []GroupCount
-	Models    []GroupCount // families, each followed by its variants (Level 1)
-	MakeName  string       // the chosen make and model as they read
-	ModelName string
-	LastRun   string
+	TotalRecs  int
+	ByYear     []YearPoint
+	Weekday    [7]float64     // new listings per weekday (Mon…Sun) in the period
+	Scatter    []ScatterPoint // km vs price, listings for sale
+	Makes      []GroupCount
+	Models     []GroupCount // families, each followed by its variants (Level 1)
+	MakeName   string       // the chosen make and model as they read
+	ModelName  string
+	LastRun    string
+	Vehicle    bool
+	Excluded   map[string]int // left out of the statistics, by reason (for the current selection)
+	Dups       int            // ads counted once because the same vehicle was in several
+	Relists    int            // reposted ads linked to their earlier ad
+	Mix        [3]float64     // for sale now: new, used from dealers, used from private sellers
+	MixMedian  [3]float64
+	KmBands    []float64 // median price per km band (NaN = too few)
+	KmLabels   []string
+	Top        []GroupCount // most listed makes / models / variants in the selection, with median price
+	TopWhat    string
+	KeptByAge  []float64 // median price at each age as % of the newest age with data
+	AgeLabels  []string
+	Cheapest   []MarketRec // cheapest for sale in the selection (copies)
+	SoldMedian float64     // last asking price of listings that went in the period
 }
 
 // View builds the charts over the last `days` days for one make (a make key,
-// "" = all) and one model ("f:family", "v:variant" or "" = all models).
-// Call with dbMu held (read).
-func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView {
+// "" = all) and one model ("f:family", "v:variant" or "" = all models), with
+// the user's filter. Call with dbMu held (read).
+func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.Time) SweepView {
 	v := SweepView{}
 	v.OneSearch = true
+	ma := analyse(db)
+	vehicle := isVehicleDB(db)
+	v.Vehicle = vehicle
 	today := dayNum(now)
 	start := today - days + 1
 	// sample at most 60 points
@@ -407,7 +425,6 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		v.Active[i] = nan
 		v.Median[i] = nan
 	}
-	// New/gone per point bucket
 	v.New = make([]float64, len(pts))
 	v.Gone = make([]float64, len(pts))
 	bucket := func(day int) int {
@@ -420,30 +437,26 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		}
 		return i
 	}
+
+	// make and model lists (listings that count, for sale now, any segment)
 	makes := map[string]int{}
 	makeNames := nameCounter{}
-	mkOf := map[string]string{} // raw make → key
-	keyOf := func(raw string) string {
-		k, ok := mkOf[raw]
-		if !ok {
-			k = makeKey(raw)
-			mkOf[raw] = k
-		}
-		return k
-	}
 	allRaw, activeRaw := map[string]int{}, map[string]int{}
+	countsAny := func(r *MarketRec, in *recInfo) bool {
+		return (in.Excl == "" || f.ShowExcluded) && (in.DupOf == nil || f.KeepDuplicates)
+	}
 	for _, r := range db.Recs {
+		in := ma.info[r]
 		if r.Make == "" {
 			continue
 		}
-		k := keyOf(r.Make)
-		if r.Gone == 0 {
-			makes[k]++
-			makeNames.add(k, r.Make, 1)
+		if r.Gone == 0 && countsAny(r, in) {
+			makes[in.MakeKey]++
+			makeNames.add(in.MakeKey, r.Make, 1)
 		}
-		if make_ != "" && k == make_ && r.Model != "" {
+		if make_ != "" && in.MakeKey == make_ && r.Model != "" {
 			allRaw[r.Model]++
-			if r.Gone == 0 {
+			if r.Gone == 0 && countsAny(r, in) && in.segmentOK(f.Segment) {
 				activeRaw[r.Model]++
 			}
 		}
@@ -452,23 +465,65 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 	if make_ != "" {
 		ms = newModelSet(make_, allRaw)
 	}
-	match := func(r *MarketRec) bool {
+	inSelection := func(r *MarketRec, in *recInfo) bool {
 		if make_ == "" {
 			return true
 		}
-		if keyOf(r.Make) != make_ {
+		if in.MakeKey != make_ {
 			return false
 		}
 		if model == "" {
 			return true
 		}
-		f, vk := ms.keys(r.Model)
-		return model == "f:"+f || model == "v:"+vk
+		fk, vk := ms.keys(r.Model)
+		return model == "f:"+fk || model == "v:"+vk
 	}
+
 	years := map[int][]float64{}
-	var dom []float64
+	ages := map[int][]float64{}
+	var dom, sold []float64
+	var bandEdges []int
+	if strings.Contains(db.Path, "/car") {
+		bandEdges, v.KmLabels = []int{0, 50000, 100000, 150000, 200000, 250000}, []string{"<50k", "50–100k", "100–150k", "150–200k", "200–250k", "250k+"}
+	} else if strings.Contains(db.Path, "/boat") {
+		bandEdges, v.KmLabels = nil, nil
+	} else {
+		bandEdges, v.KmLabels = []int{0, 5000, 10000, 20000, 35000, 60000}, []string{"<5k", "5–10k", "10–20k", "20–35k", "35–60k", "60k+"}
+	}
+	bands := make([][]float64, len(bandEdges))
+	mixP := [3][]float64{}
+	top := map[string]int{}
+	topP := map[string][]float64{}
+	topName := nameCounter{}
+	v.Excluded = map[string]int{}
+	thisYear := now.Year()
 	for _, r := range db.Recs {
-		if !match(r) {
+		in := ma.info[r]
+		if !inSelection(r, in) {
+			continue
+		}
+		// counts of what is left out, for the selection and segment
+		if !vehicle || in.segmentOK(f.Segment) {
+			if in.Excl != "" && !f.ShowExcluded && (r.Gone == 0 || bucket(r.Gone) >= 0) {
+				v.Excluded[in.Excl]++
+			}
+			if in.DupOf != nil && !f.KeepDuplicates && r.Gone == 0 {
+				v.Dups++
+			}
+		}
+		// who is selling (ignores the segment choice)
+		if r.Gone == 0 && vehicle && countsAny(r, in) {
+			seg := 0
+			if !in.New {
+				seg = 2
+				if in.Dealer {
+					seg = 1
+				}
+			}
+			v.Mix[seg]++
+			mixP[seg] = append(mixP[seg], r.Price)
+		}
+		if !f.passes(r, in, vehicle) {
 			continue
 		}
 		v.TotalRecs++
@@ -480,31 +535,68 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 				prices[i] = append(prices[i], p)
 			}
 		}
-		if r.First != db.FirstDay {
+		if r.First != db.FirstDay && in.RelistOf == nil {
 			if i := bucket(r.First); i >= 0 {
 				v.New[i]++
 				v.NewSum++
 				v.Weekday[(int(dayTime(r.First).Weekday())+6)%7]++
 			}
 		}
-		if r.Gone != 0 {
+		if in.RelistOf != nil && bucket(r.First) >= 0 {
+			v.Relists++
+		}
+		if r.Gone != 0 && in.RelistedAs == nil {
 			if i := bucket(r.Gone); i >= 0 {
 				v.Gone[i]++
 				v.GoneSum++
-				if r.First != db.FirstDay {
-					dom = append(dom, float64(r.Gone-r.First))
+				sold = append(sold, r.Price)
+				if fc := ma.firstOfChain(r); fc != db.FirstDay {
+					dom = append(dom, float64(r.Gone-fc))
 				}
 			}
-		} else {
-			v.ActiveNow++
-			v.Prices = append(v.Prices, r.Price)
-			if r.Year > 1900 {
-				years[r.Year] = append(years[r.Year], r.Price)
-			}
-			if r.Km > 0 {
-				v.Scatter = append(v.Scatter, ScatterPoint{float64(r.Km), r.Price})
+		}
+		if r.Gone != 0 {
+			continue
+		}
+		// for sale now
+		v.ActiveNow++
+		v.Prices = append(v.Prices, r.Price)
+		if r.Year > 1900 {
+			years[r.Year] = append(years[r.Year], r.Price)
+			if !in.New && r.Year <= thisYear {
+				age := max(0, thisYear-r.Year)
+				ages[age] = append(ages[age], r.Price)
 			}
 		}
+		if r.Km > 0 {
+			v.Scatter = append(v.Scatter, ScatterPoint{float64(r.Km), r.Price})
+			for b := len(bandEdges) - 1; b >= 0; b-- {
+				if r.Km >= bandEdges[b] {
+					bands[b] = append(bands[b], r.Price)
+					break
+				}
+			}
+		}
+		var tk, tn string
+		switch {
+		case make_ == "":
+			tk, tn, v.TopWhat = in.MakeKey, r.Make, "makes"
+		case model == "":
+			tk, v.TopWhat = familyOf2(ms, r.Model), "models"
+			tn = modelOf(make_, r.Model).FamilyName
+		default:
+			tk, v.TopWhat = in.Variant, "variants"
+			tn = modelOf(make_, r.Model).VariantName
+		}
+		if !vehicle {
+			tk = ""
+		}
+		if tk != "" {
+			top[tk]++
+			topP[tk] = append(topP[tk], r.Price)
+			topName.add(tk, tn, 1)
+		}
+		v.Cheapest = append(v.Cheapest, *r)
 	}
 	for i, d := range pts {
 		if d >= db.FirstDay && d <= today {
@@ -522,6 +614,9 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		}
 		v.AvgDays = s / float64(len(dom))
 	}
+	if len(sold) > 0 {
+		v.SoldMedian = median(sold)
+	}
 	v.MedianNow = median(v.Prices)
 	for _, m := range v.Median {
 		if !math.IsNaN(m) {
@@ -538,14 +633,64 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 	if len(v.ByYear) > 20 {
 		v.ByYear = v.ByYear[len(v.ByYear)-20:]
 	}
+	for i := range bands {
+		if len(bands[i]) >= 3 {
+			v.KmBands = append(v.KmBands, median(bands[i]))
+		} else {
+			v.KmBands = append(v.KmBands, 0)
+		}
+	}
+	for i := range mixP {
+		if len(mixP[i]) > 0 {
+			v.MixMedian[i] = median(mixP[i])
+		}
+	}
+	// value kept by age: median at each age (3+ listings) against the youngest age with data
+	base := 0.0
+	for age := 0; age <= 15; age++ {
+		ps := ages[age]
+		if len(ps) < 3 {
+			if base > 0 {
+				v.KeptByAge = append(v.KeptByAge, 0)
+				v.AgeLabels = append(v.AgeLabels, fmt.Sprint(age))
+			}
+			continue
+		}
+		m := median(ps)
+		if base == 0 {
+			base = m
+		}
+		v.KeptByAge = append(v.KeptByAge, m/base*100)
+		v.AgeLabels = append(v.AgeLabels, fmt.Sprint(age))
+	}
+	for len(v.KeptByAge) > 0 && v.KeptByAge[len(v.KeptByAge)-1] == 0 {
+		v.KeptByAge, v.AgeLabels = v.KeptByAge[:len(v.KeptByAge)-1], v.AgeLabels[:len(v.AgeLabels)-1]
+	}
+	for k, c := range top {
+		v.Top = append(v.Top, GroupCount{Name: topName.best(k), Count: c, Key: k, Median: median(topP[k])})
+	}
+	sort.Slice(v.Top, func(i, j int) bool {
+		if v.Top[i].Count != v.Top[j].Count {
+			return v.Top[i].Count > v.Top[j].Count
+		}
+		return v.Top[i].Name < v.Top[j].Name
+	})
+	if len(v.Top) > 10 {
+		v.Top = v.Top[:10]
+	}
+	sort.Slice(v.Cheapest, func(i, j int) bool { return v.Cheapest[i].Price < v.Cheapest[j].Price })
+	if len(v.Cheapest) > 8 {
+		v.Cheapest = v.Cheapest[:8]
+	}
 	if len(v.Scatter) > 3000 { // thin out for drawing
 		k := len(v.Scatter) / 3000
 		var thin []ScatterPoint
-		for i := 0; i < len(v.Scatter); i += k + 1 {
+		for i := 0; i < len(v.Scatter); i += k {
 			thin = append(thin, v.Scatter[i])
 		}
 		v.Scatter = thin
 	}
+
 	for k, c := range makes {
 		v.Makes = append(v.Makes, GroupCount{Name: makeNames.best(k), Count: c, Key: k})
 	}
@@ -565,7 +710,7 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		v.MakeName = makeNames.best(make_)
 		for _, g := range v.Models {
 			if g.Key == model {
-				v.ModelName = g.Name
+				v.ModelName = strings.TrimSuffix(g.Name, " (plain)")
 			}
 		}
 	}
@@ -574,6 +719,11 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 		v.LastRun = fmt.Sprintf("%s: %d listings%s", dayTime(r.Day).Format("02.01.2006"), r.Count, map[bool]string{true: "", false: " (incomplete)"}[r.Complete])
 	}
 	return v
+}
+
+func familyOf2(ms *ModelSet, raw string) string {
+	f, _ := ms.keys(raw)
+	return f
 }
 
 // ---------------------------------------------------------------- typical prices from the market database
@@ -586,12 +736,13 @@ var marketIndex priceIndex
 func rebuildIndex(dbs map[string]*MarketDB) {
 	idx := priceIndex{}
 	for _, db := range dbs {
+		ma := analyse(db)
 		for _, r := range db.Recs {
-			if r.Make == "" || r.Price <= 0 {
-				continue
+			in := ma.info[r]
+			if r.Make == "" || in.Excl != "" || in.DupOf != nil {
+				continue // odd prices and second copies of the same vehicle don't set the typical price
 			}
-			mk := makeKey(r.Make)
-			k := db.Path + "|" + mk + "|" + modelOf(mk, r.Model).Family
+			k := db.Path + "|" + in.MakeKey + "|" + in.Family + "|" + map[bool]string{true: "new", false: "used"}[in.New]
 			idx[k] = append(idx[k], r)
 		}
 	}
@@ -599,7 +750,8 @@ func rebuildIndex(dbs map[string]*MarketDB) {
 }
 
 // marketTypical judges a listing against the market database: same make and
-// model, similar year and mileage, for sale within the last 90 days.
+// model, new against new and used against used, similar year and mileage,
+// for sale within the last 90 days.
 func marketTypical(path string, d Doc, minSamples int, now time.Time) (float64, int, string) {
 	if d.Make == "" {
 		return 0, 0, ""
@@ -607,7 +759,8 @@ func marketTypical(path string, d Doc, minSamples int, now time.Time) (float64, 
 	dbMu.RLock()
 	mk := makeKey(d.Make)
 	want := modelOf(mk, d.Model)
-	recs := marketIndex[path+"|"+mk+"|"+want.Family]
+	isNew := d.Year >= now.Year() && d.Mileage <= 500 // new vehicles are judged against new ones, used against used
+	recs := marketIndex[path+"|"+mk+"|"+want.Family+"|"+map[bool]string{true: "new", false: "used"}[isNew]]
 	dbMu.RUnlock()
 	if len(recs) == 0 {
 		return 0, 0, ""

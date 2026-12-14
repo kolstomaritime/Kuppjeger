@@ -310,11 +310,15 @@ func calmCaps(s string) string {
 		rs := []rune(w)
 		vowels := 0
 		for _, r := range strings.ToLower(w) {
-			if strings.ContainsRune("aeiouyæøåéü", r) {
+			if strings.ContainsRune("aeiouæøåéü", r) {
 				vowels++
 			}
 		}
-		if len(rs) >= 5 && vowels >= 2 && !hasDigit(w) && strings.ToUpper(w) == w && strings.ToLower(w) != w {
+		letters := true
+		for _, r := range rs {
+			letters = letters && unicode.IsLetter(r)
+		}
+		if letters && len(rs) >= 5 && vowels >= 2 && !hasDigit(w) && strings.ToUpper(w) == w && strings.ToLower(w) != w {
 			ws[i] = string(rs[0]) + strings.ToLower(string(rs[1:]))
 		}
 	}
@@ -406,7 +410,11 @@ func (ms *ModelSet) group(raws map[string]int) []ModelGroup {
 				return ks[i] < ks[j]
 			})
 			for _, k := range ks {
-				g.Variants = append(g.Variants, GroupCount{Name: varNames.best(k), Count: varCount[f][k]})
+				name := varNames.best(k)
+				if strings.HasSuffix(k, "|") {
+					name += " (plain)" // just the model, no variant given
+				}
+				g.Variants = append(g.Variants, GroupCount{Name: name, Count: varCount[f][k]})
 				g.VarKeys = append(g.VarKeys, k)
 			}
 		}

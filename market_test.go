@@ -1,0 +1,61 @@
+package main
+
+import (
+	"testing"
+	"time"
+)
+
+func TestMarketCleaning(t *testing.T) {
+	day := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	base := []Doc{
+		{ID: "1", Heading: "Yamaha MT-07", Make: "Yamaha", Model: "MT-07", Year: 2019, Mileage: 21000, Price: 85000, Location: "Bergen", DealerSegment: "Privat"},
+		{ID: "2", Heading: "Yamaha MT-07", Make: "Yamaha", Model: "MT-07", Year: 2018, Mileage: 30000, Price: 80000, Location: "Oslo", DealerSegment: "Privat"},
+		{ID: "3", Heading: "Yamaha MT-07 – samme sykkel, to annonser", Make: "Yamaha", Model: "MT-07", Year: 2018, Mileage: 30000, Price: 80000, Location: "Drammen", DealerSegment: "Privat"},
+		{ID: "4", Heading: "Triumph Tiger 660 // LEASING", Make: "Triumph", Model: "Tiger Sport 660", Year: 2026, Price: 2952, Location: "Oslo", DealerSegment: "Forhandler"},
+		{ID: "5", Heading: "X-PRO Balance 12 tommer – Julegavetips", Make: "X-PRO", Model: "Balance", Year: 2026, Price: 2895, Location: "Oslo", DealerSegment: "Forhandler"},
+		{ID: "6", Heading: "Yamaha MT-07 2026", Make: "Yamaha", Model: "MT-07", Year: 2026, Price: 125900, Location: "Oslo", DealerSegment: "Forhandler"},
+		{ID: "7", Heading: "Yamaha MT-07 2026", Make: "Yamaha", Model: "MT-07", Year: 2026, Price: 125900, Location: "Oslo", DealerSegment: "Forhandler"},
+	}
+	db.merge(base, len(base), true, day, 60)
+	// two days later ad 1 is gone and the same bike is posted again as ad 8
+	next := append([]Doc{}, base[1:]...)
+	next = append(next, Doc{ID: "8", Heading: "Yamaha MT-07 pent brukt", Make: "Yamaha", Model: "MT-07", Year: 2019, Mileage: 21040, Price: 82000, Location: "Bergen", DealerSegment: "Privat"})
+	db.merge(next, len(next), true, day.AddDate(0, 0, 2), 60)
+
+	ma := analyse(db)
+	why := map[string]string{}
+	for r, in := range ma.info {
+		why[r.ID] = in.Excl
+	}
+	if why["4"] != "leasing, rent or monthly price" || why["5"] != "toy or children's vehicle" || why["1"] != "" {
+		t.Fatalf("exclusions: %v", why)
+	}
+	if ma.dups != 1 || ma.info[db.Recs["3"]].DupOf != db.Recs["2"] {
+		t.Fatalf("duplicates: %d", ma.dups)
+	}
+	if ma.info[db.Recs["7"]].DupOf != nil {
+		t.Fatal("two identical new bikes at a dealer are two bikes")
+	}
+	if ma.relists != 1 || ma.info[db.Recs["1"]].RelistedAs != db.Recs["8"] {
+		t.Fatalf("repost not linked: %d", ma.relists)
+	}
+	v := db.View("", "", StatFilter{Segment: "used"}, 30, day.AddDate(0, 0, 2))
+	if v.GoneSum != 0 || v.NewSum != 0 || v.ActiveNow != 2 || v.Relists != 1 || v.Dups != 1 {
+		t.Fatalf("used view: gone %d new %d for sale %d reposts %d dups %d", v.GoneSum, v.NewSum, v.ActiveNow, v.Relists, v.Dups)
+	}
+	if v.Mix != [3]float64{2, 0, 2} {
+		t.Fatalf("mix %v", v.Mix)
+	}
+	v = db.View("", "", StatFilter{Segment: "new"}, 30, day.AddDate(0, 0, 2))
+	if v.ActiveNow != 2 || v.MedianNow != 125900 {
+		t.Fatalf("new view: %d %.0f", v.ActiveNow, v.MedianNow)
+	}
+	v = db.View("", "", StatFilter{Segment: "all", ShowExcluded: true, KeepDuplicates: true}, 30, day.AddDate(0, 0, 2))
+	if v.ActiveNow != 7 {
+		t.Fatalf("everything: %d", v.ActiveNow)
+	}
+	if f := (StatFilter{Segment: "private", YearFrom: 2018, KmMax: 25000}); !f.passes(db.Recs["8"], ma.info[db.Recs["8"]], true) || f.passes(db.Recs["2"], ma.info[db.Recs["2"]], true) {
+		t.Fatal("year/km filter")
+	}
+}

@@ -73,11 +73,11 @@ func TestViewGroupsModels(t *testing.T) {
 		docs = append(docs, Doc{ID: fmt.Sprint(1000 + i), Make: n.mk, Model: n.md, Price: 100000, Year: 2015, Mileage: 100000})
 	}
 	db.merge(docs, len(docs), true, now, 60)
-	v := db.View("", "", 30, now)
+	v := db.View("", "", StatFilter{Segment: "all", KeepDuplicates: true}, 30, now)
 	if len(v.Makes) != 2 || v.Makes[0].Key != "volvo" || v.Makes[0].Count != 50 || v.Makes[0].Name != "Volvo" {
 		t.Fatalf("makes: %+v", v.Makes)
 	}
-	v = db.View("volvo", "", 30, now)
+	v = db.View("volvo", "", StatFilter{Segment: "all", KeepDuplicates: true}, 30, now)
 	got := map[string]int{}
 	for _, g := range v.Models {
 		got[g.Key] = g.Count
@@ -85,10 +85,10 @@ func TestViewGroupsModels(t *testing.T) {
 	if got["f:xc60"] != 30 || got["f:v70"] != 20 || got["v:xc60|d4"] != 10 || got["v:xc60|"] != 20 {
 		t.Fatalf("models: %+v", v.Models)
 	}
-	if v = db.View("volvo", "f:xc60", 30, now); v.ActiveNow != 30 || v.ModelName != "XC60" {
+	if v = db.View("volvo", "f:xc60", StatFilter{Segment: "all", KeepDuplicates: true}, 30, now); v.ActiveNow != 30 || v.ModelName != "XC60" {
 		t.Fatalf("xc60 family: %d %q", v.ActiveNow, v.ModelName)
 	}
-	if v = db.View("volkswagen", "f:golf", 30, now); v.ActiveNow != 20 {
+	if v = db.View("volkswagen", "f:golf", StatFilter{Segment: "all", KeepDuplicates: true}, 30, now); v.ActiveNow != 20 {
 		t.Fatalf("Golf GTI should be under Golf: %d", v.ActiveNow)
 	}
 }

@@ -121,7 +121,36 @@ type StatsCanvas struct {
 	sweep   *SweepView // set when one swept category is shown
 	title   string
 	content func(k *chartKit, v StatsView) ([]kpi, []chartDef) // custom screens (data builder overview)
+	charts  []string                                           // chart ids to show for a swept category
 }
+
+// marketChart is one chart the user can pick for a collected category.
+type marketChart struct {
+	ID, Title   string
+	VehicleOnly bool
+}
+
+// marketCharts is the chart library, in the order charts are laid out.
+var marketCharts = []marketChart{
+	{"active", "Listings for sale", false},
+	{"median", "Median asking price", false},
+	{"newgone", "New and sold", false},
+	{"spread", "Price spread", false},
+	{"year", "Median price by model year", true},
+	{"kept", "Value kept by age", true},
+	{"km", "Price and kilometres", true},
+	{"kmband", "Median price by kilometres", true},
+	{"mix", "Who is selling", true},
+	{"top", "Most listed", false},
+	{"cheapest", "Cheapest for sale now", false},
+	{"dom", "Time on FINN", false},
+	{"weekday", "New listings by weekday", false},
+}
+
+var defaultVehicleCharts = []string{"active", "median", "newgone", "spread", "year", "km"}
+var defaultOtherCharts = []string{"active", "median", "newgone", "spread", "weekday", "dom"}
+
+const maxCharts = 9
 
 // chartKit hands the chart helpers to custom screens.
 type chartKit struct {
@@ -362,6 +391,71 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 		}
 		return labelledBars(counts, labels, color, func(f float64) string { return fmt.Sprintf("%.0f", f) }, empty)
 	}
+	// hbars: a ranked list with bars, using the whole card width
+	hbars := func(items []GroupCount, color uint32, empty string) func(x, y, w, h int, p *painter) []func() {
+		return func(x, y, w, h int, p *painter) []func() {
+			if len(items) == 0 {
+				return message(empty)(x, y, w, h, p)
+			}
+			x0, W := x-px(60), w+px(60)
+			h += px(14)
+			n := min(len(items), max(1, h/px(18)))
+			rowH := h / n
+			hi := 1
+			for _, it := range items[:n] {
+				hi = max(hi, it.Count)
+			}
+			nameW, valW := W*40/100, px(104)
+			var out []func()
+			for i, it := range items[:n] {
+				yy := y + i*rowH
+				bw := max(1, (W-nameW-valW)*it.Count/hi)
+				p.rect(x0+nameW, yy+rowH/5, bw, rowH*3/5, color, 220)
+				it, bx := it, x0+nameW+bw+px(6)
+				out = append(out, func() {
+					text(it.Name, x0, yy, nameW-px(8), rowH, t.Text, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+					text(fmt.Sprintf("%s · %s", groupDigits(fmt.Sprint(it.Count), false), shortKr(it.Median)), bx, yy, valW+px(40), rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
+				})
+			}
+			return out
+		}
+	}
+	// cheapTable: the cheapest listings as a small table
+	cheapTable := func(recs []MarketRec) func(x, y, w, h int, p *painter) []func() {
+		return func(x, y, w, h int, p *painter) []func() {
+			if len(recs) == 0 {
+				return message("Nothing for sale.")(x, y, w, h, p)
+			}
+			x0, W := x-px(60), w+px(60)
+			h += px(14)
+			rowH := px(19)
+			n := min(len(recs), max(1, h/rowH))
+			cPrice, cYear, cKm, cPlace := px(74), px(40), px(62), W*22/100
+			cTitle := W - cPrice - cYear - cKm - cPlace - px(24)
+			var out []func()
+			for i, r := range recs[:n] {
+				yy := y + i*rowH
+				r := r
+				out = append(out, func() {
+					xx := x0
+					text(shortKr(r.Price), xx, yy, cPrice, rowH, t.Text, a.bold, DT_SINGLELINE|DT_VCENTER|DT_RIGHT)
+					xx += cPrice + px(8)
+					text(r.Title, xx, yy, cTitle, rowH, t.Text, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+					xx += cTitle + px(6)
+					if r.Year > 0 {
+						text(fmt.Sprint(r.Year), xx, yy, cYear, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
+					}
+					xx += cYear + px(4)
+					if r.Km > 0 {
+						text(shortKr(float64(r.Km))+" km", xx, yy, cKm, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER)
+					}
+					xx += cKm + px(6)
+					text(r.Loc, xx, yy, cPlace, rowH, t.Muted, a.font, DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS)
+				})
+			}
+			return out
+		}
+	}
 	scatter := func(pts []ScatterPoint, color uint32) func(x, y, w, h int, p *painter) []func() {
 		return func(x, y, w, h int, p *painter) []func() {
 			if len(pts) < 3 {
@@ -426,13 +520,17 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 		kpis, charts = c.content(&chartKit{line: lineChart, bars: barChart, labelled: labelledBars, hist: histogram, message: message,
 			accent: t.Accent, green: green, orange: orange, purple: purple}, v)
 	} else if sv := c.sweep; sv != nil {
+		soldVal, soldSub := "–", "needs two or more sweeps"
+		if sv.SoldMedian > 0 {
+			soldVal, soldSub = kr(sv.SoldMedian), fmt.Sprintf("median of %d that went", v.GoneSum)
+		}
 		kpis = []kpi{
 			{"For sale now", groupDigits(fmt.Sprint(v.ActiveNow), false), c.title},
 			{"New listings", groupDigits(fmt.Sprint(v.NewSum), false), "in the period"},
 			{"Sold or removed", groupDigits(fmt.Sprint(v.GoneSum), false), "in the period"},
-			{"Median price", medianVal, medianSub},
+			{"Median asking price", medianVal, medianSub},
 			{"Time on FINN", avg, "average before gone"},
-			{"In the database", groupDigits(fmt.Sprint(sv.TotalRecs), false), "stored, incl. sold"},
+			{"Last price before gone", soldVal, soldSub},
 		}
 		var yv []float64
 		var yl []string
@@ -440,28 +538,49 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			yv = append(yv, yp.Median)
 			yl = append(yl, fmt.Sprintf("'%02d", yp.Year%100))
 		}
-		fifth := chartDef{title: "Median price by model year", note: "listings for sale, 3 or more per year", draw: labelledBars(yv, yl, green, shortKr, "No model years in this data.")}
-		if len(yv) == 0 {
-			wd := sv.Weekday[:]
-			if sv.NewSum == 0 {
-				wd = nil
+		count := func(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
+		var wd []float64
+		if sv.NewSum > 0 {
+			wd = sv.Weekday[:]
+		}
+		mixNote := "for sale now, whatever is chosen above"
+		if sv.MixMedian[0]+sv.MixMedian[1]+sv.MixMedian[2] > 0 {
+			mixNote = fmt.Sprintf("median %s · %s · %s kr", shortKr(sv.MixMedian[0]), shortKr(sv.MixMedian[1]), shortKr(sv.MixMedian[2]))
+		}
+		lib := map[string]chartDef{
+			"active":  {title: "Listings for sale", note: "from each sweep", draw: lineChart(v.Active, t.Accent, false)},
+			"median":  {title: "Median asking price", note: "of listings for sale", draw: lineChart(v.Median, green, true)},
+			"newgone": {title: "New and sold", draw: barChart(v.New, v.Gone, t.Accent, orange), legend: [][2]any{{"new", t.Accent}, {"sold/removed", orange}}},
+			"spread":  {title: "Price spread now", note: "% under / over the median", draw: histogram(v.Prices, pEdges, pLabels, purple, "No prices yet.")},
+			"year":    {title: "Median price by model year", note: "for sale, 3 or more per year", draw: labelledBars(yv, yl, green, shortKr, "No model years in this data.")},
+			"kept": {title: "Value kept by age", note: "used, years old · 100% = youngest with data",
+				draw: labelledBars(sv.KeptByAge, sv.AgeLabels, green, func(f float64) string { return fmt.Sprintf("%.0f%%", f) }, "Needs 3 or more used listings per age.")},
+			"km":     {title: "Price and kilometres", note: "each dot is a listing for sale", draw: scatter(sv.Scatter, purple)},
+			"kmband": {title: "Median price by kilometres", note: "for sale, 3 or more per band", draw: labelledBars(sv.KmBands, sv.KmLabels, purple, shortKr, "No kilometres given in these listings.")},
+			"mix": {title: "Who is selling", note: mixNote,
+				draw: labelledBars(sv.Mix[:], []string{"New", "Used, dealer", "Used, private"}, t.Accent, count, "Nothing for sale.")},
+			"top":      {title: "Most listed " + orStr(sv.TopWhat, "makes"), note: "for sale now · count · median price", draw: hbars(sv.Top, t.Accent, "Nothing for sale.")},
+			"cheapest": {title: "Cheapest for sale now", note: "price · listing · year · km · place", draw: cheapTable(sv.Cheapest)},
+			"dom": {title: "Time on FINN", note: "for listings that went in the period",
+				draw: histogram(v.DaysOnMkt, domEdges, domLabels, t.Accent, "Nothing has gone yet – needs two or more sweeps.")},
+			"weekday": {title: "New listings by weekday", note: "which days sellers post", draw: labelledBars(wd, []string{"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}, green, count, "No new listings in the period yet.")},
+		}
+		ids := c.charts
+		if len(ids) == 0 {
+			ids = defaultVehicleCharts
+			if !sv.Vehicle {
+				ids = defaultOtherCharts
 			}
-			fifth = chartDef{title: "New listings by weekday", note: "which days sellers post", draw: labelledBars(wd, []string{"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}, green,
-				func(f float64) string { return fmt.Sprintf("%.0f", f) }, "No new listings in the period yet.")}
 		}
-		sixth := chartDef{title: "Price and kilometres", note: "each dot is a listing for sale", draw: scatter(sv.Scatter, purple)}
-		if len(sv.Scatter) < 3 {
-			sixth = chartDef{title: "Time on FINN", note: "for listings that went in the period",
-				draw: histogram(v.DaysOnMkt, domEdges, domLabels, t.Accent, "Nothing has gone yet – needs two or more sweeps.")}
-		}
-		charts = []chartDef{
-			{title: "Listings for sale", note: "from each sweep", draw: lineChart(v.Active, t.Accent, false)},
-			{title: "Median price", note: "of listings for sale", draw: lineChart(v.Median, green, true)},
-			{title: "New and sold", note: "", draw: barChart(v.New, v.Gone, t.Accent, orange),
-				legend: [][2]any{{"new", t.Accent}, {"sold/removed", orange}}},
-			{title: "Price spread now", note: "% under / over the median", draw: histogram(v.Prices, pEdges, pLabels, purple, "No prices yet.")},
-			fifth,
-			sixth,
+		for _, mc := range marketCharts {
+			if !containsStr(ids, mc.ID) {
+				continue
+			}
+			cd := lib[mc.ID]
+			if mc.VehicleOnly && !sv.Vehicle {
+				cd.draw = message("Only for vehicles.")
+			}
+			charts = append(charts, cd)
 		}
 	} else {
 		kpis = []kpi{
@@ -526,12 +645,20 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 		text(k.sub, x+px(14), px(60), tileW-px(20), px(20), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
 	}
 	top := tileH + gap
-	cw := (W - 2*gap) / 3
-	ch := (H - top - gap) / 2
+	cols := 3
+	if len(charts) <= 4 && len(charts) != 3 {
+		cols = 2
+	}
+	if len(charts) == 1 {
+		cols = 1
+	}
+	rows := (len(charts) + cols - 1) / cols
+	cw := (W - (cols-1)*gap) / cols
+	ch := (H - top - (rows-1)*gap) / max(1, rows)
 	if ch < px(120) {
 		ch = px(120)
 	}
-	slot := func(i int) (int, int) { return (i % 3) * (cw + gap), top + (i/3)*(ch+gap) }
+	slot := func(i int) (int, int) { return (i % cols) * (cw + gap), top + (i/cols)*(ch+gap) }
 	p := newPainter(hdc)
 	var later []func()
 	for i, cd := range charts {
@@ -741,4 +868,13 @@ func safeFileName(s string) string {
 		}
 	}
 	return strings.TrimSpace(b.String())
+}
+
+func containsStr(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
 }

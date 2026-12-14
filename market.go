@@ -1,0 +1,340 @@
+package main
+
+// Market analysis on top of the stored records, worked out when the data is
+// read (so the rules can improve without collecting anything again):
+//
+//   - segment: new bike/car from a dealer, used from a dealer, used from a private seller
+//   - left out: prices that aren't sale prices (leasing, rent, monthly, toys,
+//     deposits) – kept in the database, just not in the statistics
+//   - duplicates: the same vehicle in several ads at the same time counts once
+//   - reposts: an ad deleted and posted again is one listing, not "sold" + "new"
+
+import (
+	"fmt"
+	"regexp"
+	"sort"
+	"strings"
+	"sync"
+)
+
+// StatFilter is what the user has chosen on the statistics page.
+type StatFilter struct {
+	Segment        string  `json:"segment,omitempty"` // used (default), private, dealer, new, all
+	YearFrom       int     `json:"yearFrom,omitempty"`
+	YearTo         int     `json:"yearTo,omitempty"`
+	KmMax          int     `json:"kmMax,omitempty"`
+	PriceFrom      float64 `json:"priceFrom,omitempty"`
+	PriceTo        float64 `json:"priceTo,omitempty"`
+	ShowExcluded   bool    `json:"showExcluded,omitempty"`
+	KeepDuplicates bool    `json:"keepDuplicates,omitempty"`
+}
+
+var segmentKeys = []string{"used", "private", "dealer", "new", "all"}
+var segmentNames = []string{"Used – all sellers", "Used – private sellers", "Used – dealers", "New", "New and used"}
+
+func segmentName(k string) string {
+	for i, s := range segmentKeys {
+		if s == k {
+			return segmentNames[i]
+		}
+	}
+	return segmentNames[0]
+}
+
+// recInfo is what the analysis knows about one stored listing.
+type recInfo struct {
+	MakeKey, Family, Variant string
+	New                      bool
+	Dealer                   bool
+	Excl                     string     // why it is left out of the statistics ("" = it counts)
+	DupOf                    *MarketRec // the same vehicle in another ad at the same time
+	RelistOf                 *MarketRec // this ad is a repost of an earlier one
+	RelistedAs               *MarketRec // this ad was deleted and posted again
+}
+
+type marketAnalysis struct {
+	info     map[*MarketRec]*recInfo
+	excluded map[string]int
+	dups     int
+	relists  int
+}
+
+var (
+	analysisMu    sync.Mutex
+	analysisCache = map[*MarketDB]struct {
+		stamp string
+		a     *marketAnalysis
+	}{}
+)
+
+// isVehicleDB says whether a database holds cars, MC, boats or caravans.
+func isVehicleDB(db *MarketDB) bool { return strings.HasPrefix(db.Path, "/mobility/") }
+
+var (
+	reLeasing = regexp.MustCompile(`(?i)leasing|utleie|\bleie\b|til leie|pr\.? ?mnd|per mnd|/ ?mnd|månedspris|mndpris|delbetal|månedlig`)
+	reToy     = regexp.MustCompile(`(?i)balance|minimoto|mini moto|barnesykkel|barnemotor|for barn|\bbarn\b|julegave|sparkesykkel|el-?sparkesykkel|leketøy`)
+	reWanted  = regexp.MustCompile(`(?i)^\s*(ønskes kjøpt|kjøpes|søker)\b`)
+)
+
+// analyse works out segments, exclusions, duplicates and reposts for a
+// database. Cached until the database changes. Call with dbMu held (read) or
+// on a database nobody else is changing.
+func analyse(db *MarketDB) *marketAnalysis {
+	stamp := fmt.Sprintf("%d|%d|%d", len(db.Recs), len(db.Runs), db.FirstDay)
+	if n := len(db.Runs); n > 0 {
+		stamp += fmt.Sprintf("|%d|%d", db.Runs[n-1].Day, db.Runs[n-1].Count)
+	}
+	analysisMu.Lock()
+	if c, ok := analysisCache[db]; ok && c.stamp == stamp {
+		analysisMu.Unlock()
+		return c.a
+	}
+	analysisMu.Unlock()
+
+	ma := &marketAnalysis{info: make(map[*MarketRec]*recInfo, len(db.Recs)), excluded: map[string]int{}}
+	vehicle := isVehicleDB(db)
+	recs := make([]*MarketRec, 0, len(db.Recs))
+	for _, r := range db.Recs {
+		recs = append(recs, r)
+	}
+	sort.Slice(recs, func(i, j int) bool { // oldest first, stable
+		if recs[i].First != recs[j].First {
+			return recs[i].First < recs[j].First
+		}
+		return recs[i].ID < recs[j].ID
+	})
+	for _, r := range recs {
+		in := &recInfo{Dealer: r.Seller == "Forhandler" || r.Seller == "Dealer" || r.Seller == "Firma"}
+		if r.Make != "" {
+			in.MakeKey = makeKey(r.Make)
+			mi := modelOf(in.MakeKey, r.Model)
+			in.Family, in.Variant = mi.Family, mi.Variant
+		}
+		if vehicle {
+			fy := dayTime(r.First).Year()
+			in.New = (r.Year >= fy && r.Km <= 500) || (in.Dealer && r.Year >= fy-1 && r.Km <= 100)
+		}
+		text := r.Title + " " + r.Model
+		switch {
+		case r.Price <= 0:
+			in.Excl = "no price"
+		case reWanted.MatchString(r.Title):
+			in.Excl = "wanted ad, not for sale"
+		case reLeasing.MatchString(text):
+			in.Excl = "leasing, rent or monthly price"
+		case vehicle && reToy.MatchString(text):
+			in.Excl = "toy or children's vehicle"
+		case vehicle && r.Price < 2000:
+			in.Excl = "price too low to be real"
+		}
+		ma.info[r] = in
+	}
+
+	// prices far from similar vehicles: deposits, monthly prices, parts, typos
+	if vehicle {
+		peers := map[string][]float64{}
+		key := func(in *recInfo) string { return fmt.Sprintf("%s|%s|%v", in.MakeKey, in.Family, in.New) }
+		for _, r := range recs {
+			if in := ma.info[r]; in.Excl == "" && in.Family != "" {
+				peers[key(in)] = append(peers[key(in)], r.Price)
+			}
+		}
+		meds := map[string]float64{}
+		for k, ps := range peers {
+			if len(ps) >= 5 {
+				meds[k] = median(ps)
+			}
+		}
+		for _, r := range recs {
+			in := ma.info[r]
+			if in.Excl != "" || in.Family == "" {
+				continue
+			}
+			m := meds[key(in)]
+			switch {
+			case m > 0 && r.Price < m*0.25:
+				in.Excl = "far below similar (deposit, monthly price or parts?)"
+			case m > 0 && r.Price > m*5:
+				in.Excl = "far above similar (typo or wrong model?)"
+			}
+		}
+	}
+	for _, in := range ma.info {
+		if in.Excl != "" {
+			ma.excluded[in.Excl]++
+		}
+	}
+
+	// the same used vehicle in several ads at once: same make, model, year,
+	// km and price, and the ads were up at the same time. (New vehicles are
+	// left alone – a dealer with five identical new bikes really has five.)
+	if vehicle {
+		groups := map[string][]*MarketRec{}
+		for _, r := range recs {
+			in := ma.info[r]
+			if in.Excl != "" || in.MakeKey == "" || in.New {
+				continue
+			}
+			k := fmt.Sprintf("%s|%s|%d|%d|%.0f", in.MakeKey, in.Variant, r.Year, r.Km, r.Price/100)
+			groups[k] = append(groups[k], r)
+		}
+		for _, g := range groups {
+			for i := 1; i < len(g); i++ {
+				for j := 0; j < i; j++ {
+					a, b := g[j], g[i]
+					if ma.info[a].DupOf == nil && a.First <= b.Last && b.First <= a.Last {
+						ma.info[b].DupOf = a
+						ma.dups++
+						break
+					}
+				}
+			}
+		}
+	}
+
+	// reposts: an ad disappears and the same vehicle turns up again shortly
+	// after (or just before) from the same kind of seller in the same place
+	if vehicle {
+		groups := map[string][]*MarketRec{}
+		for _, r := range recs {
+			in := ma.info[r]
+			if in.MakeKey == "" || in.DupOf != nil {
+				continue
+			}
+			k := fmt.Sprintf("%s|%s|%d|%v|%s", in.MakeKey, in.Variant, r.Year, in.Dealer, strings.ToLower(r.Loc))
+			groups[k] = append(groups[k], r)
+		}
+		for _, g := range groups {
+			if len(g) < 2 {
+				continue
+			}
+			for _, old := range g {
+				if old.Gone == 0 || ma.info[old].RelistedAs != nil {
+					continue
+				}
+				for _, nw := range g {
+					ni := ma.info[nw]
+					if nw == old || ni.RelistOf != nil || nw.First <= old.First {
+						continue
+					}
+					if nw.First < old.Last-7 || nw.First > old.Gone+30 {
+						continue
+					}
+					if !similarKm(old.Km, nw.Km) || nw.Price > old.Price*1.3 || nw.Price < old.Price*0.7 {
+						continue
+					}
+					ma.info[old].RelistedAs, ni.RelistOf = nw, old
+					ma.relists++
+					break
+				}
+			}
+		}
+	}
+
+	analysisMu.Lock()
+	if len(analysisCache) > 64 {
+		analysisCache = map[*MarketDB]struct {
+			stamp string
+			a     *marketAnalysis
+		}{}
+	}
+	analysisCache[db] = struct {
+		stamp string
+		a     *marketAnalysis
+	}{stamp, ma}
+	analysisMu.Unlock()
+	return ma
+}
+
+func similarKm(a, b int) bool {
+	if a == 0 && b == 0 {
+		return true
+	}
+	if a == 0 || b == 0 || b < a-100 {
+		return false
+	}
+	d := b - a
+	return d <= 500 || float64(d) <= float64(a)*0.03
+}
+
+// firstOfChain follows reposts back to when the vehicle was first advertised.
+func (ma *marketAnalysis) firstOfChain(r *MarketRec) int {
+	f := r.First
+	for i := 0; i < 20; i++ {
+		p := ma.info[r].RelistOf
+		if p == nil {
+			break
+		}
+		r, f = p, p.First
+	}
+	return f
+}
+
+// segmentOK says whether a listing belongs to the chosen segment.
+func (in *recInfo) segmentOK(seg string) bool {
+	switch seg {
+	case "all":
+		return true
+	case "new":
+		return in.New
+	case "private":
+		return !in.New && !in.Dealer
+	case "dealer":
+		return !in.New && in.Dealer
+	default: // used
+		return !in.New
+	}
+}
+
+// passes says whether a listing counts under the filter.
+func (f StatFilter) passes(r *MarketRec, in *recInfo, vehicle bool) bool {
+	if in.Excl != "" && !f.ShowExcluded {
+		return false
+	}
+	if in.DupOf != nil && !f.KeepDuplicates {
+		return false
+	}
+	if vehicle {
+		if !in.segmentOK(f.Segment) {
+			return false
+		}
+		if f.YearFrom > 0 && r.Year < f.YearFrom || f.YearTo > 0 && (r.Year == 0 || r.Year > f.YearTo) {
+			return false
+		}
+		if f.KmMax > 0 && r.Km > f.KmMax {
+			return false
+		}
+	}
+	if f.PriceFrom > 0 && r.Price < f.PriceFrom || f.PriceTo > 0 && r.Price > f.PriceTo {
+		return false
+	}
+	return true
+}
+
+// describe sums up a filter in a few words, for view names and the info line.
+func (f StatFilter) describe(vehicle bool) string {
+	var parts []string
+	if vehicle {
+		parts = append(parts, strings.ToLower(segmentName(f.Segment)[:1])+segmentName(f.Segment)[1:])
+		switch {
+		case f.YearFrom > 0 && f.YearTo > 0:
+			parts = append(parts, fmt.Sprintf("%d–%d", f.YearFrom, f.YearTo))
+		case f.YearFrom > 0:
+			parts = append(parts, fmt.Sprintf("%d or newer", f.YearFrom))
+		case f.YearTo > 0:
+			parts = append(parts, fmt.Sprintf("%d or older", f.YearTo))
+		}
+		if f.KmMax > 0 {
+			parts = append(parts, "under "+groupDigits(fmt.Sprint(f.KmMax), false)+" km")
+		}
+	}
+	switch {
+	case f.PriceFrom > 0 && f.PriceTo > 0:
+		parts = append(parts, shortKr(f.PriceFrom)+"–"+shortKr(f.PriceTo)+" kr")
+	case f.PriceFrom > 0:
+		parts = append(parts, "from "+shortKr(f.PriceFrom)+" kr")
+	case f.PriceTo > 0:
+		parts = append(parts, "up to "+shortKr(f.PriceTo)+" kr")
+	}
+	return strings.Join(parts, " · ")
+}

@@ -53,6 +53,7 @@ type builderUI struct {
 	rowsAt      time.Time
 	rowsSig     string
 	exeStamp    time.Time
+	sc          statControls
 	restartWait bool
 }
 
@@ -190,14 +191,17 @@ func (a *App) buildBuilder() {
 	a.setHidden(a.statModel, true)
 	a.sweepInfo = a.label(bpStats, "", true)
 	a.canvas = a.newCanvas(bpStats)
+	a.buildStatControls()
 	a.layouts[bpStats] = func(w, h int) {
 		y := a.top()
 		moveWin(a.statSearch, a.px(14), y+a.px(2), a.px(330), a.px(500))
 		moveWin(a.statPeriod, a.px(356), y+a.px(2), a.px(160), a.px(200))
 		moveWin(a.statMake, a.px(528), y+a.px(2), a.px(210), a.px(400))
-		moveWin(a.statModel, a.px(750), y+a.px(2), a.px(210), a.px(400))
-		moveWin(a.sweepInfo, a.px(14), y+a.px(40), w-a.px(28), a.px(22))
-		cy := y + a.px(70)
+		moveWin(a.statModel, a.px(750), y+a.px(2), a.px(240), a.px(400))
+		iy := y + a.px(76)
+		infoW := a.layoutStatControls(y+a.px(38), iy, w)
+		moveWin(a.sweepInfo, a.px(14), iy+a.px(5), infoW, a.px(22))
+		cy := y + a.px(114)
 		moveWin(a.canvas.h, a.px(14), cy, w-a.px(28), h-cy-a.px(10))
 	}
 
@@ -901,6 +905,7 @@ func (a *App) refreshBuilderStats(force bool) {
 			}
 			a.setHidden(a.statMake, true)
 			a.setHidden(a.statModel, true)
+			a.showStatControls(false, false)
 			setTextIfChanged(a.sweepInfo, "Loading…")
 			pInvalidateRect.Call(a.canvas.h, 0, 0)
 			return
@@ -911,6 +916,7 @@ func (a *App) refreshBuilderStats(force bool) {
 			a.canvas.content = func(k *chartKit, v StatsView) ([]kpi, []chartDef) {
 				return []kpi{{"For sale", "–", "not collected yet"}}, []chartDef{{title: "Nothing collected yet", draw: k.message("This category hasn't been collected yet. Use “Collect now” on the Overview tab.")}}
 			}
+			a.showStatControls(false, false)
 			setTextIfChanged(a.sweepInfo, "Not collected yet.")
 			pInvalidateRect.Call(a.canvas.h, 0, 0)
 			return
@@ -918,21 +924,29 @@ func (a *App) refreshBuilderStats(force bool) {
 		vehicle := row != nil && row.Market != "torget"
 		a.setHidden(a.statMake, !vehicle)
 		a.setHidden(a.statModel, !vehicle)
+		a.showStatControls(true, vehicle)
 		mk, md := a.comboKey(a.statMake), a.comboKey(a.statModel)
+		if b.sc.wantSet { // from a saved view
+			mk, md = b.sc.wantMake, b.sc.wantModel
+			b.sc.wantSet = false
+		}
 		if !vehicle {
 			mk, md = "", ""
 		}
 		if mk == "" {
 			md = ""
 		}
-		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d", id, mk, md, days, len(db.Recs), dayNum(now))
+		f := a.readStatFilter()
+		charts := a.currentCharts(vehicle)
+		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d|%+v", id, mk, md, days, len(db.Recs), dayNum(now), f)
 		var sv SweepView
 		if ck == a.svKey && a.canvas.sweep != nil {
 			sv = *a.canvas.sweep
 		} else {
-			sv = db.View(mk, md, days, now)
+			sv = db.View(mk, md, f, days, now)
 			a.svKey = ck
 		}
+		a.canvas.charts = charts
 		if vehicle {
 			a.fillKeyCombo(a.statMake, "All makes", sv.Makes, mk)
 			a.fillKeyCombo(a.statModel, "All models", sv.Models, md)
@@ -947,11 +961,7 @@ func (a *App) refreshBuilderStats(force bool) {
 		a.canvas.title = title
 		a.canvas.sweep = &sv
 		a.canvas.content = nil
-		info := ""
-		if row != nil {
-			info = fmt.Sprintf("%s – %s listings stored, last collected %s.", shardTitle(row.Shard), groupDigits(fmt.Sprint(row.Records), false), orStr(short(row.LastSweep), "not completely yet"))
-		}
-		setTextIfChanged(a.sweepInfo, info)
+		setTextIfChanged(a.sweepInfo, statInfo(row, &sv, f))
 		pInvalidateRect.Call(a.canvas.h, 0, 0)
 		return
 	}
@@ -959,6 +969,8 @@ func (a *App) refreshBuilderStats(force bool) {
 	// several categories added up from the daily summaries
 	a.setHidden(a.statMake, true)
 	a.setHidden(a.statModel, true)
+	a.showStatControls(false, false)
+	a.canvas.charts = nil
 	var sel []ShardRow
 	for _, r := range rows {
 		switch {

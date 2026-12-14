@@ -1,0 +1,490 @@
+//go:build windows
+
+package main
+
+// The Data Builder's statistics controls: a filter row (new/used, year, km,
+// price, include left-out ads), a chart picker and saved views. Everything is
+// kept in builder.json in the database folder.
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"unsafe"
+)
+
+type statControls struct {
+	seg                 uintptr
+	yFrom, yTo, km      uintptr
+	pFrom, pTo          uintptr
+	excl, exclLbl       uintptr
+	keepDups            bool // "count repeat ads" (in the Charts… menu)
+	lYear, lDash, lKm   uintptr
+	lPrice, lDash2, lKr uintptr
+	charts              uintptr
+	views               uintptr
+	saveView, delView   uintptr
+	filling             bool   // setting the boxes from code: ignore change notices
+	wantMake, wantModel string // from a saved view, used once the category is shown
+	wantSet             bool
+	vehicle, shard      bool // what the page shows now
+}
+
+// buildStatControls makes the filter row and the chart/view controls.
+func (a *App) buildStatControls() {
+	b := a.b
+	c := &b.sc
+	c.seg = a.combo(bpStats, -1, segmentNames, func() { a.statFilterChanged() })
+	sendMsg(c.seg, CB_SETDROPPEDWIDTH, uintptr(a.px(200)), 0)
+	c.lYear = a.label(bpStats, "Year", true)
+	c.yFrom = a.edit(bpStats, -1, ES_NUMBER)
+	c.lDash = a.label(bpStats, "–", true)
+	c.yTo = a.edit(bpStats, -1, ES_NUMBER)
+	c.lKm = a.label(bpStats, "Km under", true)
+	c.km = a.edit(bpStats, -1, ES_NUMBER)
+	c.lPrice = a.label(bpStats, "Price", true)
+	c.pFrom = a.edit(bpStats, -1, ES_NUMBER)
+	c.lDash2 = a.label(bpStats, "–", true)
+	c.pTo = a.edit(bpStats, -1, ES_NUMBER)
+	c.lKr = a.label(bpStats, "kr", true)
+	a.cue(c.yFrom, "from")
+	a.cue(c.yTo, "to")
+	a.cue(c.km, "any")
+	a.cue(c.pFrom, "from")
+	a.cue(c.pTo, "to")
+	for _, h := range []uintptr{c.yFrom, c.yTo, c.km, c.pFrom, c.pTo} {
+		a.editFns[h] = func() {
+			if !b.sc.filling {
+				pSetTimer.Call(a.hwnd, timerStatFilter, 700, 0)
+			}
+		}
+	}
+	c.excl, c.exclLbl = a.checkbox(bpStats, -1, "Include left-out ads", func() { a.statFilterChanged() })
+	c.charts = a.button(bpStats, "Charts…", func() { a.chartsMenu() })
+	c.views = a.combo(bpStats, -1, []string{"Saved views"}, func() { a.applySavedView() })
+	sendMsg(c.views, CB_SETDROPPEDWIDTH, uintptr(a.px(380)), 0)
+	c.saveView = a.button(bpStats, "Save view", func() { a.saveStatView() })
+	c.delView = a.button(bpStats, "Delete", func() { a.deleteStatView() })
+	a.loadStatFilter()
+	a.fillViewsCombo("")
+}
+
+// layoutStatControls places the filter row at y and the view controls on the
+// info line at iy (right-aligned within width w). Returns the info label width.
+func (a *App) layoutStatControls(y, iy, w int) int {
+	c := &a.b.sc
+	px := a.px
+	x := px(14)
+	place := func(h uintptr, width, dy, hh int) {
+		moveWin(h, x, y+dy, width, hh)
+		x += width + px(6)
+	}
+	place(c.seg, px(176), px(2), px(300))
+	x += px(8)
+	place(c.lYear, a.textW("Year", a.font)+px(4), px(6), px(20))
+	place(c.yFrom, px(50), px(2), px(26))
+	place(c.lDash, px(10), px(6), px(20))
+	place(c.yTo, px(50), px(2), px(26))
+	x += px(8)
+	place(c.lKm, a.textW("Km under", a.font)+px(4), px(6), px(20))
+	place(c.km, px(66), px(2), px(26))
+	x += px(8)
+	place(c.lPrice, a.textW("Price", a.font)+px(4), px(6), px(20))
+	place(c.pFrom, px(72), px(2), px(26))
+	place(c.lDash2, px(10), px(6), px(20))
+	place(c.pTo, px(72), px(2), px(26))
+	place(c.lKr, px(18), px(6), px(20))
+	x += px(8)
+	place(c.excl, px(18), px(6), px(20))
+	place(c.exclLbl, a.textW("Include left-out ads", a.font)+px(4), px(7), px(20))
+
+	// right side of the info line: Charts… | views | Save view | Delete
+	rx := w - px(14)
+	put := func(h uintptr, width, hh int) {
+		rx -= width
+		moveWin(h, rx, iy, width, hh)
+		rx -= px(6)
+	}
+	put(c.delView, px(70), px(28))
+	put(c.saveView, px(92), px(28))
+	put(c.views, px(220), px(400))
+	put(c.charts, px(86), px(28))
+	return rx - px(14) - px(8)
+}
+
+// showStatControls shows the filter boxes that make sense for what is on screen.
+func (a *App) showStatControls(shard, vehicle bool) {
+	c := &a.b.sc
+	c.shard, c.vehicle = shard, vehicle
+	for _, h := range []uintptr{c.seg, c.lYear, c.yFrom, c.lDash, c.yTo, c.lKm, c.km} {
+		a.setHidden(h, !(shard && vehicle))
+	}
+	for _, h := range []uintptr{c.lPrice, c.pFrom, c.lDash2, c.pTo, c.lKr, c.excl, c.exclLbl} {
+		a.setHidden(h, !shard)
+	}
+	a.setHidden(c.charts, !shard)
+}
+
+func numBox(h uintptr) int {
+	s := strings.Map(func(r rune) rune {
+		if r >= '0' && r <= '9' {
+			return r
+		}
+		return -1
+	}, getText(h))
+	n, _ := strconv.Atoi(s)
+	return n
+}
+
+func setNum(h uintptr, n int) {
+	if n > 0 {
+		setTextIfChanged(h, fmt.Sprint(n))
+	} else {
+		setTextIfChanged(h, "")
+	}
+}
+
+// readStatFilter reads the filter boxes.
+func (a *App) readStatFilter() StatFilter {
+	c := &a.b.sc
+	f := StatFilter{
+		YearFrom: numBox(c.yFrom), YearTo: numBox(c.yTo), KmMax: numBox(c.km),
+		PriceFrom: float64(numBox(c.pFrom)), PriceTo: float64(numBox(c.pTo)),
+		ShowExcluded: isChecked(c.excl), KeepDuplicates: c.keepDups,
+	}
+	if i := cbSel(c.seg); i >= 0 && i < len(segmentKeys) {
+		f.Segment = segmentKeys[i]
+	}
+	if f.YearFrom > 0 && f.YearFrom < 1900 || f.YearTo > 0 && f.YearTo < 1900 { // still typing
+		f.YearFrom, f.YearTo = 0, 0
+	}
+	return f
+}
+
+// setStatFilter puts a filter into the boxes.
+func (a *App) setStatFilter(f StatFilter) {
+	c := &a.b.sc
+	c.filling = true
+	defer func() { c.filling = false }()
+	seg := 0
+	for i, k := range segmentKeys {
+		if k == f.Segment {
+			seg = i
+		}
+	}
+	sendMsg(c.seg, CB_SETCURSEL, uintptr(seg), 0)
+	setNum(c.yFrom, f.YearFrom)
+	setNum(c.yTo, f.YearTo)
+	setNum(c.km, f.KmMax)
+	setNum(c.pFrom, int(f.PriceFrom))
+	setNum(c.pTo, int(f.PriceTo))
+	setChecked(c.excl, f.ShowExcluded)
+	c.keepDups = f.KeepDuplicates
+}
+
+func (a *App) loadStatFilter() {
+	b := a.b
+	b.k.mu.Lock()
+	f := b.k.Set.StatFilter
+	b.k.mu.Unlock()
+	a.setStatFilter(f)
+}
+
+// statFilterChanged saves the filter and redraws.
+func (a *App) statFilterChanged() {
+	b := a.b
+	if b.sc.filling {
+		return
+	}
+	f := a.readStatFilter()
+	b.k.mu.Lock()
+	b.k.Set.StatFilter = f
+	b.k.Save()
+	b.k.mu.Unlock()
+	a.svKey = ""
+	a.refreshBuilderStats(true)
+}
+
+// currentCharts gives the chosen charts for vehicles or other categories.
+func (a *App) currentCharts(vehicle bool) []string {
+	b := a.b
+	b.k.mu.Lock()
+	defer b.k.mu.Unlock()
+	ids := b.k.Set.ChartsOther
+	if vehicle {
+		ids = b.k.Set.ChartsVehicle
+	}
+	if len(ids) == 0 {
+		if vehicle {
+			return defaultVehicleCharts
+		}
+		return defaultOtherCharts
+	}
+	return append([]string(nil), ids...)
+}
+
+func (a *App) setCharts(vehicle bool, ids []string) {
+	b := a.b
+	b.k.mu.Lock()
+	if vehicle {
+		b.k.Set.ChartsVehicle = ids
+	} else {
+		b.k.Set.ChartsOther = ids
+	}
+	b.k.Save()
+	b.k.mu.Unlock()
+}
+
+// chartsMenu lets the user tick which charts to show (up to nine).
+func (a *App) chartsMenu() {
+	c := &a.b.sc
+	vehicle := c.vehicle
+	ids := a.currentCharts(vehicle)
+	m, _, _ := pCreatePopupMenu.Call()
+	defer pDestroyMenu.Call(m)
+	var list []marketChart
+	for _, mc := range marketCharts {
+		if mc.VehicleOnly && !vehicle {
+			continue
+		}
+		list = append(list, mc)
+	}
+	for i, mc := range list {
+		flags := uintptr(MF_STRING)
+		if containsStr(ids, mc.ID) {
+			flags |= MF_CHECKED
+		}
+		pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(mc.Title))))
+	}
+	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+	pAppendMenuW.Call(m, MF_STRING, 900, uintptr(unsafe.Pointer(u16("Show the standard six"))))
+	pAppendMenuW.Call(m, MF_STRING, 901, uintptr(unsafe.Pointer(u16(fmt.Sprintf("Show the first %d", maxCharts)))))
+	if vehicle {
+		pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+		flags := uintptr(MF_STRING)
+		if c.keepDups {
+			flags |= MF_CHECKED
+		}
+		pAppendMenuW.Call(m, flags, 950, uintptr(unsafe.Pointer(u16("Count the same used vehicle in several ads more than once"))))
+	}
+	var r RECT
+	pGetWindowRect.Call(c.charts, uintptr(unsafe.Pointer(&r)))
+	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(r.Left), uintptr(r.Bottom), 0, a.hwnd, 0)
+	switch {
+	case cmd == 0:
+		return
+	case cmd == 950:
+		c.keepDups = !c.keepDups
+		a.statFilterChanged()
+		return
+	case cmd == 900:
+		ids = nil
+	case cmd == 901:
+		ids = nil
+		for _, mc := range list[:min(maxCharts, len(list))] {
+			ids = append(ids, mc.ID)
+		}
+	case int(cmd) <= len(list):
+		id := list[cmd-1].ID
+		if containsStr(ids, id) {
+			if len(ids) == 1 {
+				return // keep at least one
+			}
+			var keep []string
+			for _, x := range ids {
+				if x != id {
+					keep = append(keep, x)
+				}
+			}
+			ids = keep
+		} else {
+			if len(ids) >= maxCharts {
+				a.b.k.logf("Up to %d charts fit – untick one first.", maxCharts)
+				setTextIfChanged(a.sweepInfo, fmt.Sprintf("Up to %d charts fit on the page – untick one before adding another.", maxCharts))
+				return
+			}
+			ids = append(ids, id)
+		}
+	}
+	a.setCharts(vehicle, ids)
+	a.svKey = ""
+	a.refreshBuilderStats(true)
+}
+
+// ---------------------------------------------------------------- saved views
+
+func (a *App) fillViewsCombo(sel string) {
+	b := a.b
+	b.k.mu.Lock()
+	views := append([]StatView(nil), b.k.Set.Views...)
+	b.k.mu.Unlock()
+	head := "Saved views"
+	if len(views) == 0 {
+		head = "Saved views (none yet)"
+	}
+	h := b.sc.views
+	sendMsg(h, CB_RESETCONTENT, 0, 0)
+	sendMsg(h, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(head))))
+	cur := 0
+	for i, v := range views {
+		sendMsg(h, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(v.Name))))
+		if v.Name == sel {
+			cur = i + 1
+		}
+	}
+	sendMsg(h, CB_SETCURSEL, uintptr(cur), 0)
+	a.setDisabled(b.sc.delView, cur == 0)
+}
+
+func (a *App) setDisabled(h uintptr, off bool) {
+	if off {
+		pEnableWindow.Call(h, 0)
+	} else {
+		pEnableWindow.Call(h, 1)
+	}
+}
+
+// currentStatView describes what is on the page now.
+func (a *App) currentStatView() StatView {
+	b := a.b
+	v := StatView{Period: max(0, cbSel(a.statPeriod)), Filter: a.readStatFilter()}
+	if i := cbSel(a.statSearch); i >= 0 && i < len(b.statKeys) {
+		v.Source = b.statKeys[i]
+	}
+	if b.sc.shard && b.sc.vehicle {
+		v.Make, v.Model = a.comboKey(a.statMake), a.comboKey(a.statModel)
+	}
+	if b.sc.shard {
+		v.Charts = a.currentCharts(b.sc.vehicle)
+	}
+	// a name that says what it is: "MC · Yamaha MT-07 · used – private sellers · 2018–2022"
+	parts := []string{strings.TrimSpace(a.comboText(a.statSearch))}
+	if v.Make != "" {
+		parts = append(parts, strings.TrimSpace(stripCount(a.comboText(a.statMake))+" "+strings.TrimSuffix(strings.TrimSpace(stripCount(a.comboText(a.statModel))), " (plain)")))
+		parts[len(parts)-1] = strings.TrimSpace(strings.TrimSuffix(parts[len(parts)-1], "All models"))
+	}
+	if b.sc.shard {
+		if d := v.Filter.describe(b.sc.vehicle); d != "" {
+			parts = append(parts, d)
+		}
+	}
+	v.Name = strings.Join(parts, " · ")
+	return v
+}
+
+func (a *App) saveStatView() {
+	b := a.b
+	v := a.currentStatView()
+	b.k.mu.Lock()
+	replaced := false
+	for i := range b.k.Set.Views {
+		if b.k.Set.Views[i].Name == v.Name {
+			b.k.Set.Views[i], replaced = v, true
+		}
+	}
+	if !replaced {
+		b.k.Set.Views = append(b.k.Set.Views, v)
+	}
+	b.k.Save()
+	b.k.mu.Unlock()
+	a.fillViewsCombo(v.Name)
+	b.k.logf("Saved the statistics view “%s”", v.Name)
+}
+
+func (a *App) deleteStatView() {
+	b := a.b
+	i := cbSel(b.sc.views) - 1
+	b.k.mu.Lock()
+	if i >= 0 && i < len(b.k.Set.Views) {
+		b.k.Set.Views = append(b.k.Set.Views[:i], b.k.Set.Views[i+1:]...)
+		b.k.Save()
+	}
+	b.k.mu.Unlock()
+	a.fillViewsCombo("")
+}
+
+// applySavedView puts a saved view on the page.
+func (a *App) applySavedView() {
+	b := a.b
+	i := cbSel(b.sc.views) - 1
+	b.k.mu.Lock()
+	if i < 0 || i >= len(b.k.Set.Views) {
+		b.k.mu.Unlock()
+		a.setDisabled(b.sc.delView, true)
+		return
+	}
+	v := b.k.Set.Views[i]
+	b.k.Set.StatFilter = v.Filter
+	b.k.mu.Unlock()
+	a.setDisabled(b.sc.delView, false)
+	for j, k := range b.statKeys {
+		if k == v.Source {
+			sendMsg(a.statSearch, CB_SETCURSEL, uintptr(j), 0)
+		}
+	}
+	sendMsg(a.statPeriod, CB_SETCURSEL, uintptr(max(0, min(3, v.Period))), 0)
+	a.setStatFilter(v.Filter)
+	if len(v.Charts) > 0 && strings.HasPrefix(v.Source, "shard:") {
+		vehicle := false
+		for _, r := range a.builderRows() {
+			if "shard:"+r.ID == v.Source {
+				vehicle = r.Market != "torget"
+			}
+		}
+		a.setCharts(vehicle, v.Charts)
+	}
+	b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = v.Make, v.Model, true
+	a.svKey = ""
+	a.refreshBuilderStats(true)
+}
+
+// statInfo is the line under the controls: what's shown and what was left out.
+func statInfo(row *ShardRow, sv *SweepView, f StatFilter) string {
+	var parts []string
+	if row != nil {
+		parts = append(parts, fmt.Sprintf("%s – %s stored, collected %s", shardTitle(row.Shard), groupDigits(fmt.Sprint(row.Records), false), orStr(short(row.LastSweep), "not completely yet")))
+	}
+	out := 0
+	for _, n := range sv.Excluded {
+		out += n
+	}
+	if out > 0 {
+		parts = append(parts, fmt.Sprintf("%d left out (%s)", out, topReasons(sv.Excluded)))
+	}
+	if sv.Dups > 0 {
+		parts = append(parts, fmt.Sprintf("%d repeat ads counted once", sv.Dups))
+	}
+	if sv.Relists > 0 {
+		parts = append(parts, fmt.Sprintf("%d reposts linked", sv.Relists))
+	}
+	return strings.Join(parts, " · ")
+}
+
+func topReasons(m map[string]int) string {
+	short := map[string]string{
+		"leasing, rent or monthly price":                       "leasing/rent",
+		"toy or children's vehicle":                            "toys",
+		"far below similar (deposit, monthly price or parts?)": "odd low prices",
+		"far above similar (typo or wrong model?)":             "odd high prices",
+		"price too low to be real":                             "odd low prices",
+		"wanted ad, not for sale":                              "wanted ads",
+		"no price":                                             "no price",
+	}
+	seen := map[string]int{}
+	var order []string
+	for k, n := range m {
+		s := orStr(short[k], k)
+		if seen[s] == 0 {
+			order = append(order, s)
+		}
+		seen[s] += n
+	}
+	for i := 0; i < len(order); i++ {
+		for j := i + 1; j < len(order); j++ {
+			if seen[order[j]] > seen[order[i]] {
+				order[i], order[j] = order[j], order[i]
+			}
+		}
+	}
+	return strings.Join(order, ", ")
+}

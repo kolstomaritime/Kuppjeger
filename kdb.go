@@ -60,6 +60,23 @@ type BuilderSettings struct {
 	RefreshHours int             `json:"refreshHours"`
 	Paused       bool            `json:"paused"`
 	Off          map[string]bool `json:"off"` // categories switched off (everything else is collected)
+
+	// statistics page
+	StatFilter    StatFilter `json:"statFilter"`
+	ChartsVehicle []string   `json:"chartsVehicle,omitempty"` // chosen charts for cars, MC, boats …
+	ChartsOther   []string   `json:"chartsOther,omitempty"`   // … and for Torget categories
+	Views         []StatView `json:"views,omitempty"`
+}
+
+// StatView is a saved statistics page: what is shown, filtered how, with which charts.
+type StatView struct {
+	Name   string     `json:"name"`
+	Source string     `json:"source"` // "shard:mc", "group:…", "all"
+	Make   string     `json:"make,omitempty"`
+	Model  string     `json:"model,omitempty"`
+	Period int        `json:"period"`
+	Filter StatFilter `json:"filter"`
+	Charts []string   `json:"charts,omitempty"`
 }
 
 func defaultBuilderSettings() BuilderSettings {

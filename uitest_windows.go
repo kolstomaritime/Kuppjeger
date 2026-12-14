@@ -177,6 +177,18 @@ func seedKDB(k *KDB) {
 					if d.Price < 15000 {
 						d.Price = 15000
 					}
+					d.Heading = m.mk + " " + m.md
+					d.Location = []string{"Bergen", "Oslo", "Trondheim", "Stavanger", "Tromsø"}[i%5]
+					d.DealerSegment = "Privat"
+					if i%3 == 0 {
+						d.DealerSegment = "Forhandler"
+					}
+					if i%11 == 0 { // new from a dealer
+						d.Year, d.Mileage, d.DealerSegment, d.Price = now.Year(), 0, "Forhandler", 520000+float64(i%7)*10000
+					}
+					if i%97 == 0 { // a leasing price that must be left out
+						d.Heading, d.Price = m.mk+" "+m.md+" *LEASING*", 2990
+					}
 				}
 				docs = append(docs, d)
 			}
@@ -279,6 +291,62 @@ func (a *App) uiSteps() []uiStep {
 				add("capture", 1, func(a *App) {
 					captureScreen(fmt.Sprintf("%s-%s-%d-statistics-model-list", prefix, theme, p))
 					sendMsg(a.statModel, CB_SHOWDROPDOWN, 0, 0)
+				})
+				add("private sellers", 3, func(a *App) {
+					sendMsg(a.b.sc.seg, CB_SETCURSEL, 1, 0)
+					a.statFilterChanged()
+					uiNote("info line: %s", getText(a.sweepInfo))
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-private", prefix, theme, p)) })
+				add("nine charts", 3, func(a *App) {
+					var ids []string
+					for _, mc := range marketCharts[:maxCharts] {
+						ids = append(ids, mc.ID)
+					}
+					a.setCharts(true, ids)
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-9-charts", prefix, theme, p)) })
+				add("other charts", 3, func(a *App) {
+					a.setCharts(true, []string{"mix", "top", "cheapest", "kept", "kmband", "weekday"})
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-more-charts", prefix, theme, p)) })
+				add("type years", 4, func(a *App) {
+					setText(a.b.sc.yFrom, "2012") // goes through the edit-box timer like typing
+					setText(a.b.sc.yTo, "2018")
+				})
+				add("save view", 2, func(a *App) {
+					a.saveStatView()
+					uiNote("saved view: %s", a.currentStatView().Name)
+				})
+				add("reset filter", 3, func(a *App) {
+					a.setStatFilter(StatFilter{})
+					a.statFilterChanged()
+					a.setCharts(true, nil)
+					a.refreshBuilderStats(true)
+				})
+				add("apply saved view", 4, func(a *App) {
+					sendMsg(a.b.sc.views, CB_SETCURSEL, 1, 0)
+					a.applySavedView()
+					f := a.readStatFilter()
+					if f.YearFrom != 2012 || f.YearTo != 2018 || f.Segment != "private" {
+						uiNote("ERROR: saved view did not come back: %+v", f)
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-saved-view", prefix, theme, p)) })
+				add("clean up", 2, func(a *App) {
+					sendMsg(a.b.sc.views, CB_SETCURSEL, 1, 0)
+					a.deleteStatView()
+					a.setStatFilter(StatFilter{})
+					a.statFilterChanged()
+					a.setCharts(true, nil)
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					a.refreshBuilderStats(true)
 				})
 			}
 		}

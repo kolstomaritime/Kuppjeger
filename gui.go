@@ -26,8 +26,9 @@ const (
 	msgQuitForUpd  = WM_APP + 6
 	msgTray        = WM_APP + 10
 
-	timerStatus = 1
-	timerBeat   = 2
+	timerStatus     = 1
+	timerBeat       = 2
+	timerStatFilter = 12 // short pause after typing in a statistics filter box
 )
 
 const (
@@ -189,6 +190,7 @@ type App struct {
 	sweepInfo                                         uintptr
 	comboSig                                          map[uintptr]string
 	comboKeys                                         map[uintptr][]string // key behind each combo line
+	editFns                                           map[uintptr]func()   // called when an edit box changes
 	svKey                                             string
 	btnEditSweep, btnRunSweep, btnDelSweep, btnExport uintptr
 	canvas                                            *StatsCanvas
@@ -390,7 +392,7 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 		pageNames = builderPages
 	}
 	a := &App{st: st, eng: eng, cmds: map[uint16]func(){}, nextID: 100, info: map[uintptr]*ctlInfo{},
-		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}, comboSig: map[uintptr]string{}, comboKeys: map[uintptr][]string{}}
+		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}, comboSig: map[uintptr]string{}, comboKeys: map[uintptr][]string{}, editFns: map[uintptr]func(){}}
 	dpi, _, _ := pGetDpiForSystem.Call()
 	if dpi == 0 {
 		dpi = 96
@@ -1088,6 +1090,12 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	case WM_COMMAND:
 		id := uint16(w & 0xffff)
 		code := uint16(w >> 16)
+		if code == EN_CHANGE {
+			if fn := a.editFns[l]; fn != nil {
+				fn()
+				return 0, true
+			}
+		}
 		if fn := a.cmds[id]; fn != nil && (code == BN_CLICKED || code == CBN_SELCHANGE) {
 			trace("click %q", getText(l))
 			fn()
@@ -1162,6 +1170,13 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	case WM_TIMER:
 		heartbeat()
 		if w == timerBeat {
+			return 0, true
+		}
+		if w == timerStatFilter {
+			pKillTimer.Call(a.hwnd, timerStatFilter)
+			if a.b != nil {
+				a.statFilterChanged()
+			}
 			return 0, true
 		}
 		if w == timerUITest {
