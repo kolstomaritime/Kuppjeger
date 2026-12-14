@@ -506,6 +506,57 @@ func (a *App) uiSteps() []uiStep {
 					a.setCharts(true, nil)
 					a.refreshBuilderStats(true)
 				})
+				add("scales", 3, func(a *App) {
+					a.setCharts(true, []string{"median", "year", "range", "km", "active", "kept"})
+					a.chartScaleSet("median", ChartScale{Mode: "zero"})
+					a.chartScaleSet("year", ChartScale{Mode: "fixed", Min: 0, Max: 500000})
+					a.chartScaleSet("range", ChartScale{Mode: "log"})
+					a.chartScaleSet("km", ChartScale{Mode: "zoom"})
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-scales", prefix, theme, p))
+					for _, id := range []string{"median", "year", "range", "km"} {
+						a.chartScaleSet(id, ChartScale{})
+					}
+					a.setCharts(true, nil)
+				})
+				add("combine models", 3, func(a *App) {
+					sendMsg(a.statMake, CB_SETCURSEL, 1, 0) // Volvo
+					a.refreshBuilderStats(true)
+					before := map[string]int{}
+					for _, g := range a.b.sc.lastModels {
+						before[g.Key] = g.Count
+					}
+					a.combineModels(a.b.sc.lastMake, "v70", "xc60", "V70", "XC60")
+					after := map[string]int{}
+					for _, g := range a.b.sc.lastModels {
+						after[g.Key] = g.Count
+					}
+					uiNote("combine V70 into XC60: before %d+%d, after xc60 %d, v70 %d", before["f:xc60"], before["f:v70"], after["f:xc60"], after["f:v70"])
+					if after["f:v70"] != 0 || after["f:xc60"] != before["f:xc60"]+before["f:v70"] {
+						uiNote("ERROR: combining models did not add up")
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) { captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-combined", prefix, theme, p)) })
+				add("split again", 3, func(a *App) {
+					a.splitModel(a.b.sc.lastMake, "v70", "V70")
+					found := false
+					for _, g := range a.b.sc.lastModels {
+						found = found || g.Key == "f:v70"
+					}
+					if !found {
+						uiNote("ERROR: splitting did not bring V70 back")
+						caughtErrors.Add(1)
+					}
+					sendMsg(a.statMake, CB_SETCURSEL, 0, 0)
+					sendMsg(a.statModel, CB_SETCURSEL, 0, 0)
+					a.refreshBuilderStats(true)
+				})
 				add("private sellers", 3, func(a *App) {
 					sendMsg(a.b.sc.seg, CB_SETCURSEL, 1, 0)
 					a.statFilterChanged()

@@ -70,11 +70,14 @@ type BuilderSettings struct {
 	Off          map[string]bool `json:"off"` // categories switched off (everything else is collected)
 
 	// statistics page
-	StatFilter    StatFilter        `json:"statFilter"`
-	ChartsVehicle []string          `json:"chartsVehicle,omitempty"` // chosen charts for cars, MC, boats …
-	ChartsOther   []string          `json:"chartsOther,omitempty"`   // … and for Torget categories
-	Views         []StatView        `json:"views,omitempty"`
-	Forms         map[string]string `json:"forms,omitempty"` // chosen form per chart (line, bars, pie …)
+	StatFilter    StatFilter                   `json:"statFilter"`
+	ChartsVehicle []string                     `json:"chartsVehicle,omitempty"` // chosen charts for cars, MC, boats …
+	ChartsOther   []string                     `json:"chartsOther,omitempty"`   // … and for Torget categories
+	Views         []StatView                   `json:"views,omitempty"`
+	Forms         map[string]string            `json:"forms,omitempty"`       // chosen form per chart (line, bars, pie …)
+	Scales        map[string]ChartScale        `json:"scales,omitempty"`      // value axis per chart
+	ModelMerges   map[string]map[string]string `json:"modelMerges,omitempty"` // make → model family → the family it was combined into
+	MergeNames    map[string]string            `json:"mergeNames,omitempty"`  // "make|family" → how it read, for the list of combinations
 }
 
 // StatView is a saved statistics page: what is shown, filtered how, with which charts.
@@ -661,6 +664,10 @@ func (k *KDB) Aggregate(ids []string, days int, now time.Time) (StatsView, []flo
 // LoadVehicleIndex reads the vehicle categories from the database so Kuppjeger
 // can judge typical prices against the whole market. Returns the number of listings.
 func LoadVehicleIndex(root string) int {
+	var set BuilderSettings // the user's model combinations count for typical prices too
+	if readJSON(filepath.Join(root, "builder.json"), &set) == nil {
+		setModelMerges(set.ModelMerges)
+	}
 	dbs := map[string]*MarketDB{}
 	n := 0
 	for _, v := range vehicleShards {

@@ -448,6 +448,76 @@ type drawCtx struct {
 	p      *painter
 	texts  []func()
 	hovers []hoverArea
+	scale  ChartScale // the user's choice for the chart being drawn
+}
+
+// yAxis maps values to heights: linear or logarithmic, between lo and hi.
+type yAxis struct {
+	lo, hi float64
+	log    bool
+}
+
+// axis works out the value axis from the data range and the user's scale.
+// zeroDefault: the chart normally starts at zero (bars).
+func (d *drawCtx) axis(lo, hi float64, zeroDefault bool) yAxis {
+	mode := d.scale.Mode
+	if mode == "" {
+		mode = map[bool]string{true: "zero", false: "zoom"}[zeroDefault]
+	}
+	switch mode {
+	case "zero":
+		return yAxis{0, hi * 1.08, false}
+	case "fixed":
+		if d.scale.Max > d.scale.Min {
+			return yAxis{d.scale.Min, d.scale.Max, false}
+		}
+	case "log":
+		l := math.Max(lo*0.8, 1)
+		if hi > l {
+			return yAxis{l, hi * 1.25, true}
+		}
+	}
+	if hi == lo {
+		lo, hi = lo*0.9, hi*1.1+1
+	}
+	pad := (hi - lo) * 0.1
+	return yAxis{math.Max(0, lo-pad), hi + pad, false}
+}
+
+// frac is where a value sits between the bottom (0) and the top (1).
+func (ax yAxis) frac(v float64) float64 {
+	if ax.log {
+		if v <= 0 {
+			return 0
+		}
+		return math.Log(math.Max(v, ax.lo)/ax.lo) / math.Log(ax.hi/ax.lo)
+	}
+	return (v - ax.lo) / (ax.hi - ax.lo)
+}
+
+// yOf is the screen y of a value in a plot area (clamped).
+func (ax yAxis) yOf(v float64, y, h int) int {
+	f := math.Max(0, math.Min(1, ax.frac(v)))
+	return y + h - int(float64(h)*f)
+}
+
+// at gives the value at a fraction of the height (for grid labels).
+func (ax yAxis) at(f float64) float64 {
+	if ax.log {
+		return ax.lo * math.Pow(ax.hi/ax.lo, f)
+	}
+	return ax.lo + (ax.hi-ax.lo)*f
+}
+
+func (d *drawCtx) gridAxis(x, y, w, h int, ax yAxis, fv func(float64) string) {
+	for k := 0; k <= 2; k++ {
+		yy := y + h - k*h/2
+		fillRect(d.hdc, RECT{int32(x), int32(yy), int32(x + w), int32(yy + 1)}, mix(d.t.Panel, d.t.Line, 0.7))
+		d.later(fv(ax.at(float64(k)/2)), x-d.px(64), yy-d.px(9), d.px(58), d.px(18), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+	}
+	if ax.log {
+		d.later("log", x+w-d.px(30), y-d.px(4), d.px(30), d.px(14), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+	}
 }
 
 // hoverArea shows a tip when the mouse is over it, and may filter on click.
@@ -622,8 +692,9 @@ func (d *drawCtx) render(ds *dataset, form string, x, y, w, h int) {
 }
 
 func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
-	lo, hi, _ := valueRange(ds, false)
-	d.gridY(x, y, w, h, lo, hi, ds.Fmt)
+	lo, hi, _ := rawRange(ds)
+	ax := d.axis(lo, hi, false)
+	d.gridAxis(x, y, w, h, ax, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
 	d.slotHovers(ds, x, y, w, h, false)
 	n := len(ds.Labels)
@@ -659,19 +730,20 @@ func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 				flush()
 				continue
 			}
-			seg = append(seg, POINT{int32(xOf(i)), int32(y + h - int(float64(h)*(v-lo)/(hi-lo)))})
+			seg = append(seg, POINT{int32(xOf(i)), int32(ax.yOf(v, y, h))})
 		}
 		flush()
 	}
 }
 
 func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
-	_, hi, _ := valueRange(ds, true)
+	lo, hi, _ := rawRange(ds)
+	ax := d.axis(lo, hi, true)
 	n := max(1, len(ds.Labels))
 	if len(ds.Labels) == 0 { // series without labels (shouldn't happen)
 		n = len(ds.Series[0].Vals)
 	}
-	d.gridY(x, y, w, h, 0, hi, ds.Fmt)
+	d.gridAxis(x, y, w, h, ax, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
 	d.slotHovers(ds, x, y, w, h, true)
 	k := len(ds.Series)
@@ -693,7 +765,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 			if math.IsNaN(v) || v <= 0 || i >= n {
 				continue
 			}
-			bh := int(float64(h) * v / hi)
+			bh := y + h - ax.yOf(v, y, h)
 			bx := x + int(float64(i)*slotW+slotW*0.1+float64(si)*bw)
 			d.p.rect(bx, y+h-bh, max(1, int(bw)-1), bh, s.Color, 230)
 			if showNums {
@@ -919,14 +991,21 @@ func (d *drawCtx) dotForm(ds *dataset, x, y, w, h int) {
 	sort.Float64s(ys)
 	xhi := xs[len(xs)*97/100] * 1.05 // leave out the most extreme 3 %
 	yhi := ys[len(ys)*97/100] * 1.1
-	d.gridY(x, y, w, h, 0, yhi, shortKr)
+	ax := d.axis(ys[len(ys)*3/100], ys[len(ys)*97/100], true)
+	if d.scale.Mode != "" {
+		yhi = ax.hi
+	}
+	d.gridAxis(x, y, w, h, ax, shortKr)
 	r := max(1, d.px(2))
 	for si, pts := range ds.Points {
 		for _, q := range pts {
 			if q.X > xhi || q.Y > yhi {
 				continue
 			}
-			d.p.dot(x+int(float64(w)*q.X/xhi), y+h-int(float64(h)*q.Y/yhi), r, ds.PointColors[si])
+			if q.Y < ax.lo {
+				continue
+			}
+			d.p.dot(x+int(float64(w)*q.X/xhi), ax.yOf(q.Y, y, h), r, ds.PointColors[si])
 		}
 	}
 	d.later("0 km", x, y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_LEFT|DT_SINGLELINE)
@@ -959,14 +1038,22 @@ func (d *drawCtx) boxForm(ds *dataset, x, y, w, h int) {
 		d.message(ds.Empty, x, y, w, h)
 		return
 	}
-	hi *= 1.08
-	d.gridY(x, y, w, h, 0, hi, ds.Fmt)
+	lo := math.Inf(1)
+	for _, bs := range ds.Boxes {
+		for _, b := range bs {
+			if !math.IsNaN(b[0]) {
+				lo = math.Min(lo, b[0])
+			}
+		}
+	}
+	ax := d.axis(lo, hi, true)
+	d.gridAxis(x, y, w, h, ax, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
 	n := max(1, len(ds.Labels))
 	k := max(1, len(ds.Boxes))
 	slotW := float64(w) / float64(n)
 	bw := math.Max(3, slotW*0.7/float64(k))
-	yOf := func(v float64) int { return y + h - int(float64(h)*v/hi) }
+	yOf := func(v float64) int { return ax.yOf(v, y, h) }
 	for si, bs := range ds.Boxes {
 		col := ds.Series[si].Color
 		for i, b := range bs {
@@ -1076,4 +1163,25 @@ func (d *drawCtx) heatForm(ds *dataset, x, y, w, h int) {
 		}
 		d.later(l, x+labW+ci*cellW-cellW/2, ly, 2*cellW, d.px(16), d.t.Muted, d.a.font, DT_SINGLELINE|DT_CENTER)
 	}
+}
+
+// rawRange is the smallest and largest value in a data set.
+func rawRange(ds *dataset) (lo, hi float64, ok bool) {
+	lo, hi = math.Inf(1), math.Inf(-1)
+	for _, s := range ds.Series {
+		for _, v := range s.Vals {
+			if !math.IsNaN(v) {
+				lo, hi = math.Min(lo, v), math.Max(hi, v)
+			}
+		}
+	}
+	if math.IsInf(lo, 1) {
+		return 0, 1, false
+	}
+	return lo, hi, true
+}
+
+// scalable says whether a form has a value axis the user can adjust.
+func scalable(form string) bool {
+	return form == fLine || form == fBars || form == fBox || form == fDots
 }

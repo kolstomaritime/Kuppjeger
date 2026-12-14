@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"testing"
 	"time"
 )
@@ -68,5 +69,36 @@ func TestYearlyValueLoss(t *testing.T) {
 	}
 	if _, ok := yearlyValueLoss([]float64{100, 90}, []string{"1", "2"}); ok {
 		t.Fatal("two points are too few")
+	}
+}
+
+func TestModelMerges(t *testing.T) {
+	defer setModelMerges(nil)
+	now := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	var docs []Doc
+	for i, md := range []string{"MT-07", "MT-07", "MT 07 ABS", "FZ-07", "FZ-07", "MT-09"} {
+		docs = append(docs, Doc{ID: fmt.Sprint(i), Heading: "Yamaha " + md, Make: "Yamaha", Model: md, Year: 2018, Mileage: 10000 + i*1000, Price: 80000 + float64(i)*100, DealerSegment: "Privat"})
+	}
+	db.merge(docs, len(docs), true, now, 1)
+	count := func(key string) int {
+		v := db.View("yamaha", "", StatFilter{Segment: "all"}, 30, now)
+		for _, g := range v.Models {
+			if g.Key == key {
+				return g.Count
+			}
+		}
+		return 0
+	}
+	if count("f:mt07") != 3 || count("f:fz07") != 2 {
+		t.Fatalf("before: mt07 %d fz07 %d", count("f:mt07"), count("f:fz07"))
+	}
+	setModelMerges(map[string]map[string]string{"yamaha": {"fz07": "mt07"}}) // FZ-07 is the US name of the MT-07
+	if count("f:mt07") != 5 || count("f:fz07") != 0 {
+		t.Fatalf("after: mt07 %d fz07 %d", count("f:mt07"), count("f:fz07"))
+	}
+	v := db.View("yamaha", "f:mt07", StatFilter{Segment: "all"}, 30, now)
+	if v.ActiveNow != 5 || v.ModelName != "MT-07" {
+		t.Fatalf("merged family: %d %q", v.ActiveNow, v.ModelName)
 	}
 }

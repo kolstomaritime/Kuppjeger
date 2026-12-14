@@ -82,7 +82,7 @@ var (
 // database. Cached until the database changes. Call with dbMu held (read) or
 // on a database nobody else is changing.
 func analyse(db *MarketDB) *marketAnalysis {
-	stamp := fmt.Sprintf("%d|%d|%d", len(db.Recs), len(db.Runs), db.FirstDay)
+	stamp := fmt.Sprintf("%d|%d|%d|m%d", len(db.Recs), len(db.Runs), db.FirstDay, currentMergeVersion())
 	if n := len(db.Runs); n > 0 {
 		stamp += fmt.Sprintf("|%d|%d", db.Runs[n-1].Day, db.Runs[n-1].Count)
 	}
@@ -110,7 +110,7 @@ func analyse(db *MarketDB) *marketAnalysis {
 		if r.Make != "" {
 			in.MakeKey = makeKey(r.Make)
 			mi := modelOf(in.MakeKey, r.Model)
-			in.Family, in.Variant = mi.Family, mi.Variant
+			in.Family, in.Variant = mergedFamily(in.MakeKey, mi.Family), mi.Variant
 		}
 		if vehicle {
 			switch r.Sale {
@@ -463,4 +463,57 @@ func medianOf(vals []float64) float64 {
 		return 0
 	}
 	return median(append([]float64(nil), vals...))
+}
+
+// ChartScale is how a chart's value axis is drawn.
+type ChartScale struct {
+	Mode string  `json:"mode,omitempty"` // "" automatic, zero, zoom, log, fixed
+	Min  float64 `json:"min,omitempty"`  // for fixed
+	Max  float64 `json:"max,omitempty"`
+}
+
+// ---------------------------------------------------------------- model combinations
+
+// Combinations the user made by hand: within a make, one model family
+// counts as another ("MT 07" → "MT-07"). Applied when data is read.
+var (
+	mergeMu      sync.RWMutex
+	modelMerges  = map[string]map[string]string{} // make key → family → family it joins
+	mergeVersion int
+)
+
+// setModelMerges replaces the combination rules (from builder.json).
+func setModelMerges(m map[string]map[string]string) {
+	cp := map[string]map[string]string{}
+	for mk, fs := range m {
+		cp[mk] = map[string]string{}
+		for a, b := range fs {
+			cp[mk][a] = b
+		}
+	}
+	mergeMu.Lock()
+	modelMerges = cp
+	mergeVersion++
+	mergeMu.Unlock()
+}
+
+// mergedFamily follows the rules from a family to the one it now belongs to.
+func mergedFamily(makeKey, family string) string {
+	mergeMu.RLock()
+	defer mergeMu.RUnlock()
+	fs := modelMerges[makeKey]
+	for i := 0; i < 8 && fs != nil; i++ {
+		to, ok := fs[family]
+		if !ok || to == family {
+			break
+		}
+		family = to
+	}
+	return family
+}
+
+func currentMergeVersion() int {
+	mergeMu.RLock()
+	defer mergeMu.RUnlock()
+	return mergeVersion
 }

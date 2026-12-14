@@ -8,6 +8,7 @@ package main
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -15,6 +16,10 @@ import (
 )
 
 type statControls struct {
+	combine             uintptr // "Combine…" (model families of a make)
+	lastMake            string  // the make and model list shown last (for Combine…)
+	lastModels          []GroupCount
+	lastModel           string
 	typ                 uintptr // MC type, boat class, car class › body type
 	typWanted           string  // type from a saved filter, kept until the list holds it
 	seg                 uintptr
@@ -70,6 +75,7 @@ func (a *App) buildStatControls() {
 	}
 	c.excl, c.exclLbl = a.checkbox(bpStats, -1, "Include left-out ads", func() { a.statFilterChanged() })
 	c.charts = a.button(bpStats, "Charts…", func() { a.chartsMenu() })
+	c.combine = a.button(bpStats, "Combine…", func() { a.combineMenu() })
 	c.views = a.combo(bpStats, -1, []string{"Saved views"}, func() { a.applySavedView() })
 	sendMsg(c.views, CB_SETDROPPEDWIDTH, uintptr(a.px(380)), 0)
 	c.saveView = a.button(bpStats, "Save view", func() { a.saveStatView() })
@@ -106,6 +112,7 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 	x += px(8)
 	place(c.excl, px(18), px(6), px(20))
 	place(c.exclLbl, a.textW("Include 9 999 left-out ads", a.font)+px(4), px(7), px(20))
+	place(c.combine, px(96), px(1), px(28))
 
 	// right side of the info line: Charts… | views | Save view | Delete
 	rx := w - px(14)
@@ -132,6 +139,7 @@ func (a *App) showStatControls(shard, vehicle bool) {
 		a.setHidden(h, !shard)
 	}
 	a.setHidden(c.charts, !shard)
+	a.setHidden(c.combine, !(shard && vehicle && c.lastMake != ""))
 }
 
 func numBox(h uintptr) int {
@@ -543,7 +551,7 @@ func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f Sta
 	if len(b.compare) == 0 {
 		c.series = []seriesView{{Spec: cur, Label: cur.Label, Color: a.theme.Accent, V: *sv}}
 	} else {
-		key := fmt.Sprintf("%s|%d|%d|%d|%+v|%+v", shardID, len(db.Recs), days, dayNum(now), f, b.compare)
+		key := fmt.Sprintf("%s|%d|%d|%d|%+v|%+v|m%d", shardID, len(db.Recs), days, dayNum(now), f, b.compare, currentMergeVersion())
 		if key != b.seriesKey {
 			var out []seriesView
 			for i, sp := range b.compare {
@@ -557,6 +565,10 @@ func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f Sta
 	}
 	c.getForm, c.setForm = a.chartFormGet, func(id, form string) {
 		a.chartFormSet(id, form)
+		pInvalidateRect.Call(c.h, 0, 0)
+	}
+	c.getScale, c.setScale = a.chartScaleGet, func(id string, sc ChartScale) {
+		a.chartScaleSet(id, sc)
 		pInvalidateRect.Call(c.h, 0, 0)
 	}
 	title := c.title
@@ -628,7 +640,7 @@ func (a *App) setMarketSeries(shardID string, db *MarketDB, sv *SweepView, f Sta
 
 // dbStamp changes when a category's data changes (a new collection, a new day).
 func dbStamp(db *MarketDB, now time.Time) string {
-	return fmt.Sprintf("%p|%d|%d|%d", db, len(db.Recs), len(db.Runs), dayNum(now))
+	return fmt.Sprintf("%p|%d|%d|%d|m%d", db, len(db.Recs), len(db.Runs), dayNum(now), currentMergeVersion())
 }
 
 // chartClicked filters the page on what was clicked in a chart.
@@ -655,4 +667,125 @@ func (a *App) chartClicked(kind, val string, cur SeriesSpec) {
 		a.svKey = ""
 		a.refreshBuilderStats(true)
 	}
+}
+
+// ---------------------------------------------------------------- combining models
+
+// combineMenu lets the user put the chosen model family into another one
+// of the same make (or split earlier combinations).
+func (a *App) combineMenu() {
+	b := a.b
+	c := &b.sc
+	mk := c.lastMake
+	if mk == "" {
+		return
+	}
+	cur := ""
+	if strings.HasPrefix(c.lastModel, "f:") {
+		cur = c.lastModel[2:]
+	} else if strings.HasPrefix(c.lastModel, "v:") {
+		cur, _, _ = strings.Cut(c.lastModel[2:], "|")
+		cur = mergedFamily(mk, cur)
+	}
+	names := map[string]string{}
+	var fams []GroupCount
+	for _, g := range c.lastModels {
+		if g.Level == 0 && strings.HasPrefix(g.Key, "f:") {
+			names[g.Key[2:]] = g.Name
+			if g.Key[2:] != cur {
+				fams = append(fams, g)
+			}
+		}
+	}
+	m, _, _ := pCreatePopupMenu.Call()
+	defer pDestroyMenu.Call(m)
+	add := func(id int, flags uintptr, text string) {
+		pAppendMenuW.Call(m, MF_STRING|flags, uintptr(id), uintptr(unsafe.Pointer(u16(text))))
+	}
+	if cur == "" {
+		add(0, 0x1 /*MF_GRAYED*/, "Pick a model first, then Combine… puts it into another")
+	} else {
+		add(0, 0x1, "Put “"+names[cur]+"” into:")
+		for i, g := range fams {
+			if i >= 40 {
+				break
+			}
+			add(1000+i, 0, fmt.Sprintf("      %s  (%d)", g.Name, g.Count))
+		}
+	}
+	// earlier combinations for this make, to split again
+	b.k.mu.Lock()
+	rules := map[string]string{}
+	for from, to := range b.k.Set.ModelMerges[mk] {
+		rules[from] = to
+	}
+	mnames := map[string]string{}
+	for k, v := range b.k.Set.MergeNames {
+		mnames[k] = v
+	}
+	b.k.mu.Unlock()
+	var froms []string
+	for from := range rules {
+		froms = append(froms, from)
+	}
+	sort.Strings(froms)
+	if len(froms) > 0 {
+		pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+		add(0, 0x1, "Combined earlier – click to split again:")
+		for i, from := range froms {
+			to := rules[from]
+			add(2000+i, 0, fmt.Sprintf("      %s  (now in %s)", orStr(mnames[mk+"|"+from], from), orStr(mnames[mk+"|"+to], orStr(names[to], to))))
+		}
+	}
+	var r RECT
+	pGetWindowRect.Call(c.combine, uintptr(unsafe.Pointer(&r)))
+	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(r.Left), uintptr(r.Bottom), 0, a.hwnd, 0)
+	switch {
+	case cmd >= 1000 && cmd < 2000 && int(cmd-1000) < len(fams):
+		to := fams[cmd-1000].Key[2:]
+		a.combineModels(mk, cur, to, names[cur], names[to])
+	case cmd >= 2000 && int(cmd-2000) < len(froms):
+		a.splitModel(mk, froms[cmd-2000], orStr(mnames[mk+"|"+froms[cmd-2000]], froms[cmd-2000]))
+	}
+}
+
+// combineModels makes family `from` count as `to` (same make) from now on.
+func (a *App) combineModels(mk, cur, to, curName, toName string) {
+	b := a.b
+	c := &b.sc
+	{
+		b.k.mu.Lock()
+		if b.k.Set.ModelMerges == nil {
+			b.k.Set.ModelMerges = map[string]map[string]string{}
+		}
+		if b.k.Set.ModelMerges[mk] == nil {
+			b.k.Set.ModelMerges[mk] = map[string]string{}
+		}
+		if b.k.Set.MergeNames == nil {
+			b.k.Set.MergeNames = map[string]string{}
+		}
+		b.k.Set.ModelMerges[mk][cur] = to
+		b.k.Set.MergeNames[mk+"|"+cur], b.k.Set.MergeNames[mk+"|"+to] = curName, toName
+		setModelMerges(b.k.Set.ModelMerges)
+		b.k.Save()
+		b.k.mu.Unlock()
+		b.k.logf("Combined %s into %s", curName, toName)
+		c.wantMake, c.wantModel, c.wantSet = mk, "f:"+to, true
+	}
+	a.svKey, b.seriesKey = "", ""
+	a.refreshBuilderStats(true)
+}
+
+// splitModel undoes a combination.
+func (a *App) splitModel(mk, from, name string) {
+	b := a.b
+	b.k.mu.Lock()
+	delete(b.k.Set.ModelMerges[mk], from)
+	setModelMerges(b.k.Set.ModelMerges)
+	b.k.Save()
+	b.k.mu.Unlock()
+	b.k.logf("Split %s out again", name)
+	b.sc.wantMake, b.sc.wantModel, b.sc.wantSet = mk, "f:"+from, true
+	a.svKey, b.seriesKey = "", ""
+	a.refreshBuilderStats(true)
 }

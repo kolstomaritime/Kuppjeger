@@ -361,10 +361,11 @@ func newModelSet(makeName string, raws map[string]int) *ModelSet {
 // keys gives a listing's family and variant key within this set.
 func (ms *ModelSet) keys(raw string) (family, variant string) {
 	mi := modelOf(ms.makeName, raw)
-	if p, ok := ms.parent[mi.Family]; ok {
-		return p, mi.Variant
+	f := mi.Family
+	if p, ok := ms.parent[f]; ok {
+		f = p
 	}
-	return mi.Family, mi.Variant
+	return mergedFamily(ms.makeName, f), mi.Variant // the user's own combinations win
 }
 
 // groupModels lists the families (most listings first) with their variants.
@@ -387,6 +388,8 @@ func (ms *ModelSet) group(raws map[string]int) []ModelGroup {
 		famCount[f] += c
 		if f == mi.Family {
 			famNames.add(f, mi.FamilyName, c)
+		} else {
+			famNames.add(f, mi.FamilyName, 0) // fallback name if the target has none of its own
 		}
 		varNames.add(v, mi.VariantName, c)
 		if varCount[f] == nil {

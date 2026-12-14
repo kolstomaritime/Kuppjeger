@@ -876,7 +876,7 @@ func marketTypical(path string, d Doc, minSamples int, now time.Time) (float64, 
 	mk := makeKey(d.Make)
 	want := modelOf(mk, d.Model)
 	isNew := d.Year >= now.Year() && d.Mileage <= 500 // new vehicles are judged against new ones, used against used
-	recs := marketIndex[path+"|"+mk+"|"+want.Family+"|"+map[bool]string{true: "new", false: "used"}[isNew]]
+	recs := marketIndex[path+"|"+mk+"|"+mergedFamily(mk, want.Family)+"|"+map[bool]string{true: "new", false: "used"}[isNew]]
 	dbMu.RUnlock()
 	if len(recs) == 0 {
 		return 0, 0, ""

@@ -171,7 +171,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 			c.hits = append(c.hits, hitArea{r, func() { c.onOpen(id) }})
 			bx -= px(4)
 		}
-		if len(ds.Forms) > 1 {
+		if len(ds.Forms) > 1 || scalable(form) && c.setScale != nil {
 			label := formNames[form] + " ▾"
 			bw := a.textW(label, a.font) + px(14)
 			bx -= bw
@@ -208,6 +208,10 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 		plotW, plotH := cw-px(74)-px(18), ch-px(58)-px(30)-extra
 		if plotH < px(30) {
 			continue
+		}
+		d.scale = ChartScale{}
+		if c.getScale != nil && scalable(form) {
+			d.scale = c.getScale(id)
 		}
 		d.render(ds, form, plotX, plotY, plotW, plotH)
 	}
@@ -311,16 +315,53 @@ func (c *StatsCanvas) pickForm(id string, forms []string, r RECT) {
 	m, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(m)
 	cur := c.formFor(id, &dataset{Forms: forms})
-	for i, f := range forms {
-		flags := uintptr(MF_STRING)
-		if f == cur {
-			flags |= MF_CHECKED
+	if len(forms) > 1 {
+		for i, f := range forms {
+			flags := uintptr(MF_STRING)
+			if f == cur {
+				flags |= MF_CHECKED
+			}
+			pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(formNames[f]))))
 		}
-		pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(formNames[f]))))
+	}
+	// the value axis
+	var sc ChartScale
+	if c.getScale != nil {
+		sc = c.getScale(id)
+	}
+	if scalable(cur) && c.setScale != nil {
+		if len(forms) > 1 {
+			pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
+		}
+		for i, it := range []struct{ mode, text string }{
+			{"", "Scale: automatic"}, {"zero", "Scale: start at zero"}, {"zoom", "Scale: zoom to the data"},
+			{"log", "Scale: logarithmic (good for prices far apart)"}, {"fixed", "Scale: my own min and max…"},
+		} {
+			flags := uintptr(MF_STRING)
+			if sc.Mode == it.mode {
+				flags |= MF_CHECKED
+			}
+			pAppendMenuW.Call(m, flags, uintptr(100+i), uintptr(unsafe.Pointer(u16(it.text))))
+		}
 	}
 	pt := POINT{r.Left, r.Bottom}
 	pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
 	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(pt.X), uintptr(pt.Y), 0, c.h, 0)
+	if cmd >= 100 && cmd <= 104 {
+		modes := []string{"", "zero", "zoom", "log", "fixed"}
+		sc.Mode = modes[cmd-100]
+		if sc.Mode == "fixed" {
+			root, _, _ := pGetAncestor.Call(c.h, 2)
+			vals, ok := c.a.askNumbers(root, "Scale", "The lowest and highest value on the chart's axis. You can write 250k for 250 000.", []string{"Lowest", "Highest"}, []float64{sc.Min, sc.Max})
+			if !ok || vals[1] <= vals[0] {
+				return
+			}
+			sc.Min, sc.Max = vals[0], vals[1]
+		}
+		c.setScale(id, sc)
+		pInvalidateRect.Call(c.h, 0, 0)
+		return
+	}
 	if cmd == 0 || int(cmd) > len(forms) {
 		return
 	}
@@ -402,6 +443,12 @@ func (a *App) openChartWindow(id string, series []seriesView, title string, src 
 	creating = nil
 	cv.h = ch
 	cv.single, cv.series, cv.title = id, series, title
+	cv.getScale, cv.setScale = a.chartScaleGet, func(id string, sc ChartScale) {
+		a.chartScaleSet(id, sc)
+		if a.canvas != nil {
+			pInvalidateRect.Call(a.canvas.h, 0, 0)
+		}
+	}
 	cv.getForm, cv.setForm = a.chartFormGet, func(id, f string) {
 		a.chartFormSet(id, f)
 		if a.canvas != nil {
@@ -472,6 +519,33 @@ func (a *App) chartFormSet(id, f string) {
 		a.b.k.Set.Forms = map[string]string{}
 	}
 	a.b.k.Set.Forms[id] = f
+	a.b.k.Save()
+	a.b.k.mu.Unlock()
+}
+
+// chartScaleGet / chartScaleSet keep each chart's value axis in builder.json.
+func (a *App) chartScaleGet(id string) ChartScale {
+	if a.b == nil {
+		return ChartScale{}
+	}
+	a.b.k.mu.Lock()
+	defer a.b.k.mu.Unlock()
+	return a.b.k.Set.Scales[id]
+}
+
+func (a *App) chartScaleSet(id string, sc ChartScale) {
+	if a.b == nil {
+		return
+	}
+	a.b.k.mu.Lock()
+	if a.b.k.Set.Scales == nil {
+		a.b.k.Set.Scales = map[string]ChartScale{}
+	}
+	if sc.Mode == "" {
+		delete(a.b.k.Set.Scales, id)
+	} else {
+		a.b.k.Set.Scales[id] = sc
+	}
 	a.b.k.Save()
 	a.b.k.mu.Unlock()
 }

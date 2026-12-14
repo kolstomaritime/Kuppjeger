@@ -124,16 +124,18 @@ type StatsCanvas struct {
 	charts  []string                                           // chart ids to show for a swept category
 
 	// Markedsloggen market charts (see market_paint.go)
-	series   []seriesView             // what is shown: one series, or up to four compared
-	single   string                   // chart id when this canvas is a chart window
-	chips    []chip                   // comparison chips above the number tiles
-	hits     []hitArea                // clickable spots from the last paint
-	getForm  func(id string) string   // the chosen form per chart
-	setForm  func(id, form string)    //
-	onOpen   func(id string)          // open a chart in its own window
-	onFilter func(kind, value string) // a click on a bar/slice/cell: year, seg, make, f:/v: model
-	hovers   []hoverArea              // hover spots from the last paint
-	tip      string                   // the tip shown now, and where
+	series   []seriesView               // what is shown: one series, or up to four compared
+	single   string                     // chart id when this canvas is a chart window
+	chips    []chip                     // comparison chips above the number tiles
+	hits     []hitArea                  // clickable spots from the last paint
+	getForm  func(id string) string     // the chosen form per chart
+	setForm  func(id, form string)      //
+	onOpen   func(id string)            // open a chart in its own window
+	onFilter func(kind, value string)   // a click on a bar/slice/cell: year, seg, make, f:/v: model
+	getScale func(id string) ChartScale // the chosen value axis per chart
+	setScale func(id string, sc ChartScale)
+	hovers   []hoverArea // hover spots from the last paint
+	tip      string      // the tip shown now, and where
 	tipX     int32
 	tipY     int32
 	tracking bool

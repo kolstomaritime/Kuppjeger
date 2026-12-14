@@ -973,7 +973,7 @@ func (a *App) refreshBuilderStats(force bool) {
 				f.Type, b.sc.typWanted = "", ""
 			}
 		}
-		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d|%+v", id, mk, md, days, len(db.Recs), dayNum(now), f)
+		ck := fmt.Sprintf("%s|%s|%s|%d|%d|%d|%+v|m%d", id, mk, md, days, len(db.Recs), dayNum(now), f, currentMergeVersion())
 		var sv SweepView
 		if ck == a.svKey && a.canvas.sweep != nil {
 			sv = *a.canvas.sweep
@@ -990,6 +990,8 @@ func (a *App) refreshBuilderStats(force bool) {
 			}
 			a.fillKeyCombo(a.statMake, "All makes", sv.Makes, mk)
 			a.fillKeyCombo(a.statModel, "All models", sv.Models, md)
+			b.sc.lastMake, b.sc.lastModels, b.sc.lastModel = mk, sv.Models, md
+			a.setHidden(b.sc.combine, mk == "")
 		}
 		title := ""
 		if row != nil {

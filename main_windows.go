@@ -221,6 +221,7 @@ func runBuilder(background bool, afterUpdate string) {
 		msgBox(0, "Markedsloggen can't use its database folder "+root+":\n\n"+err.Error(), "Markedsloggen", MB_ICONERROR)
 		return
 	}
+	setModelMerges(k.Set.ModelMerges)
 	st.mu.Lock()
 	st.Save()
 	st.mu.Unlock()
