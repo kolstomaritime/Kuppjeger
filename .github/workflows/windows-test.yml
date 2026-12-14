@@ -1,0 +1,95 @@
+name: Windows test
+
+# Runs on GitHub's Windows machines for every upload to main or next:
+# unit tests, a build, and a walk through every screen of Kuppjeger and the
+# Data Builder with sample data. Screenshots and reports go to the
+# ci-results branch (one folder per branch).
+
+on:
+  push:
+    branches: [main, next]
+    paths-ignore: ["updates/**", "download/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-test-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Unit tests
+        shell: bash
+        run: |
+          mkdir -p ci-out
+          set -o pipefail
+          go test ./... 2>&1 | tee ci-out/unit-tests.txt
+
+      - name: Build
+        shell: bash
+        run: |
+          ./build.sh "0.0.${{ github.run_number }}" "test build" 2>&1 | tee ci-out/build.txt
+          echo "commit ${{ github.sha }} on ${{ github.ref_name }}, run ${{ github.run_number }}" > ci-out/about.txt
+
+      - name: Screen info
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          "Screen: " + [System.Windows.Forms.Screen]::PrimaryScreen.Bounds | Out-File ci-out\about.txt -Append
+          "Windows: " + [Environment]::OSVersion.VersionString | Out-File ci-out\about.txt -Append
+
+      - name: Window test – Kuppjeger
+        shell: pwsh
+        run: |
+          $out = "$PWD\ci-out\kuppjeger"
+          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--ui-test", "`"$out`"") -PassThru
+          if (-not $p.WaitForExit(480000)) { "KILLED after 8 minutes" | Out-File "$out\report.txt" -Append; $p.Kill() }
+          "Kuppjeger window test exit code: $($p.ExitCode)" | Tee-Object -FilePath ci-out\summary.txt -Append
+          Remove-Item -Recurse -Force "$out\data" -ErrorAction SilentlyContinue
+
+      - name: Window test – Data Builder
+        shell: pwsh
+        run: |
+          $out = "$PWD\ci-out\builder"
+          $p = Start-Process -FilePath "$PWD\dist\Kuppjeger.exe" -ArgumentList @("--databuilder", "--ui-test", "`"$out`"") -PassThru
+          if (-not $p.WaitForExit(480000)) { "KILLED after 8 minutes" | Out-File "$out\report.txt" -Append; $p.Kill() }
+          "Data Builder window test exit code: $($p.ExitCode)" | Tee-Object -FilePath ci-out\summary.txt -Append
+          Remove-Item -Recurse -Force "$out\kdb", "$out\data" -ErrorAction SilentlyContinue
+
+      - name: Save results to the ci-results branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "Kuppjeger test machine"
+          git config user.email "actions@users.noreply.github.com"
+          cp -r ci-out /tmp/ci-out
+          if git fetch origin ci-results; then
+            git checkout -f -B ci-results origin/ci-results
+          else
+            git checkout --orphan ci-results
+            git rm -rf -q .
+          fi
+          git clean -fdq -e dist
+          rm -rf "${{ github.ref_name }}"
+          mkdir -p "${{ github.ref_name }}"
+          cp -r /tmp/ci-out/. "${{ github.ref_name }}/"
+          git add -A "${{ github.ref_name }}"
+          git commit -q -m "Windows test results for ${{ github.sha }} (${{ github.ref_name }}, run ${{ github.run_number }})" || true
+          git push origin ci-results
+
+      - name: Fail if a window test failed
+        shell: pwsh
+        run: |
+          $s = Get-Content ci-out\summary.txt -Raw
+          if ($s -notmatch "Kuppjeger window test exit code: 0" -or $s -notmatch "Data Builder window test exit code: 0") { Write-Error "Window test failed:`n$s"; exit 1 }

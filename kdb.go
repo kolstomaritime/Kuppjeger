@@ -1,0 +1,650 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"math"
+	"net/url"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+)
+
+// KDB is the market database built by Kuppjeger Data Builder:
+//
+//   <root>/catalog.json            categories ("shards") and when each was swept
+//   <root>/builder.json            data builder settings
+//   <root>/shards/<id>.json.gz     every listing ever seen in that category, with price history
+//   <root>/summary/<id>.json       one line per day: for sale, new, gone, median price …
+//
+// Only one shard is held in memory at a time, so the whole of FINN fits on an ordinary PC.
+
+const defaultKDBRoot = `C:\KuppjegerData`
+
+// finnBase is FINN's address (a variable so tests can use a fake FINN).
+var finnBase = "https://www.finn.no"
+
+type Shard struct {
+	ID        string    `json:"id"`
+	Market    string    `json:"market"` // torget, car, boat, mc, caravan
+	Group     string    `json:"group"`  // e.g. "Elektronikk og hvitevarer" or "Vehicles"
+	Name      string    `json:"name"`
+	URL       string    `json:"url"`
+	Expected  int       `json:"expected"` // listings FINN reported when the category was found
+	LastSweep time.Time `json:"lastSweep"`
+	LastTry   time.Time `json:"lastTry"`
+	Secs      int       `json:"secs"`
+	Count     int       `json:"count"`  // listings read in the last sweep
+	Active    int       `json:"active"` // for sale in the database
+	Records   int       `json:"records"`
+	Bytes     int64     `json:"bytes"`
+	Complete  bool      `json:"complete"`
+	Error     string    `json:"error"`
+	Rush      bool      `json:"rush"`      // "collect now" was pressed
+	SkipUntil time.Time `json:"skipUntil"` // skipped by hand
+}
+
+type Catalog struct {
+	Discovered time.Time `json:"discovered"`
+	Shards     []*Shard  `json:"shards"`
+}
+
+type BuilderSettings struct {
+	PaceMs       int             `json:"paceMs"`
+	AnyTime      bool            `json:"anyTime"`
+	FromHour     int             `json:"fromHour"`
+	ToHour       int             `json:"toHour"`
+	RefreshHours int             `json:"refreshHours"`
+	Paused       bool            `json:"paused"`
+	Off          map[string]bool `json:"off"` // categories switched off (everything else is collected)
+}
+
+func defaultBuilderSettings() BuilderSettings {
+	return BuilderSettings{PaceMs: 2000, AnyTime: true, FromHour: 22, ToHour: 7, RefreshHours: 24, Off: map[string]bool{}}
+}
+
+type DaySummary struct {
+	Day     int     `json:"day"`
+	Active  int     `json:"active"`
+	Records int     `json:"records"`
+	New     int     `json:"new"`
+	Gone    int     `json:"gone"`
+	Median  float64 `json:"median"`
+	P25     float64 `json:"p25"`
+	P75     float64 `json:"p75"`
+	AvgDays float64 `json:"avgDays"`
+}
+
+type KDB struct {
+	Root string
+	mu   sync.Mutex
+	Cat  Catalog
+	Set  BuilderSettings
+
+	Running  string // shard being swept
+	Note     string
+	Progress SweepProgress
+	stop     chan struct{}
+	skipping bool
+	poke     chan struct{}
+	backoff  time.Time
+
+	logf     func(format string, a ...any)
+	OnChange func()
+}
+
+func OpenKDB(root string, logf func(string, ...any)) (*KDB, error) {
+	if err := os.MkdirAll(filepath.Join(root, "shards"), 0o755); err != nil {
+		return nil, err
+	}
+	os.MkdirAll(filepath.Join(root, "summary"), 0o755)
+	k := &KDB{Root: root, Set: defaultBuilderSettings(), poke: make(chan struct{}, 1), logf: logf}
+	readJSON(filepath.Join(root, "catalog.json"), &k.Cat)
+	readJSON(filepath.Join(root, "builder.json"), &k.Set)
+	if k.Set.PaceMs < 1000 {
+		k.Set.PaceMs = 1000
+	}
+	if k.Set.RefreshHours < 1 {
+		k.Set.RefreshHours = 24
+	}
+	if k.Set.Off == nil {
+		k.Set.Off = map[string]bool{}
+	}
+	return k, nil
+}
+
+func (k *KDB) changed() {
+	if k.OnChange != nil {
+		k.OnChange()
+	}
+}
+
+// Save writes the catalog and settings. Call with k.mu held.
+func (k *KDB) Save() {
+	if err := writeJSON(filepath.Join(k.Root, "catalog.json"), k.Cat); err != nil {
+		k.logf("Could not save the catalog: %v", err)
+	}
+	writeJSON(filepath.Join(k.Root, "builder.json"), k.Set)
+}
+
+func (k *KDB) shardByID(id string) *Shard {
+	for _, s := range k.Cat.Shards {
+		if s.ID == id {
+			return s
+		}
+	}
+	return nil
+}
+
+func (k *KDB) shardFile(id string) string { return filepath.Join(k.Root, "shards", id+".json.gz") }
+func (k *KDB) summaryFile(id string) string {
+	return filepath.Join(k.Root, "summary", id+".json")
+}
+
+// LoadShard reads one category's listings.
+func (k *KDB) LoadShard(id string) (*MarketDB, error) {
+	db, err := loadMarketDBFile(k.shardFile(id))
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	return db, err
+}
+
+func (k *KDB) Summaries(id string) []DaySummary {
+	var s []DaySummary
+	readJSON(k.summaryFile(id), &s)
+	return s
+}
+
+// ---------------------------------------------------------------- finding FINN's categories
+
+var vehicleShards = []struct{ id, name, path string }{
+	{"car", "Cars", "/mobility/search/car"},
+	{"mc", "MC", "/mobility/search/mc"},
+	{"boat", "Boats", "/mobility/search/boat"},
+	{"caravan", "Caravans and motorhomes", "/mobility/search/caravan"},
+}
+
+// Discover asks FINN for its current categories and adds any new ones to the catalog.
+func (k *KDB) Discover() error {
+	var found []*Shard
+	info, err := FetchSearchInfo(finnBase + "/recommerce/forsale/search?trade_type=1")
+	if err != nil {
+		return fmt.Errorf("reading Torget's categories: %v", err)
+	}
+	for _, f := range info.Filters {
+		if f.Name != "category" {
+			continue
+		}
+		for _, top := range f.Items {
+			if len(top.Items) == 0 {
+				found = append(found, &Shard{ID: "torget-" + top.Value, Market: "torget", Group: top.Display, Name: top.Display,
+					URL: torgetURL(top.Name, top.Value), Expected: top.Hits})
+				continue
+			}
+			for _, sub := range top.Items {
+				name := sub.Name
+				if name == "" {
+					name = "sub_category"
+				}
+				found = append(found, &Shard{ID: "torget-" + sub.Value, Market: "torget", Group: top.Display, Name: sub.Display,
+					URL: torgetURL(name, sub.Value), Expected: sub.Hits})
+			}
+		}
+	}
+	if len(found) == 0 {
+		return errors.New("FINN did not list any Torget categories")
+	}
+	for _, v := range vehicleShards {
+		sh := &Shard{ID: v.id, Market: v.id, Group: "Vehicles", Name: v.name, URL: finnBase + v.path}
+		if inf, err := FetchSearchInfo(sh.URL); err == nil {
+			sh.Expected = inf.Total
+		}
+		found = append(found, sh)
+	}
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	added := 0
+	for _, f := range found {
+		if old := k.shardByID(f.ID); old != nil {
+			old.Name, old.Group, old.URL, old.Expected = f.Name, f.Group, f.URL, f.Expected
+		} else {
+			k.Cat.Shards = append(k.Cat.Shards, f)
+			added++
+		}
+	}
+	k.Cat.Discovered = time.Now()
+	k.Save()
+	k.logf("Found %d categories on FINN (%d new)", len(found), added)
+	return nil
+}
+
+func torgetURL(param, value string) string {
+	v := url.Values{}
+	v.Set(param, value)
+	v.Set("trade_type", "1")
+	return finnBase + "/recommerce/forsale/search?" + v.Encode()
+}
+
+// ---------------------------------------------------------------- the collecting loop
+
+func (k *KDB) Poke() {
+	select {
+	case k.poke <- struct{}{}:
+	default:
+	}
+}
+
+// Skip stops the current category and leaves it until its next turn.
+func (k *KDB) Skip() {
+	k.mu.Lock()
+	k.skipping = k.stop != nil
+	k.mu.Unlock()
+	k.Stop()
+}
+
+func (k *KDB) Stop() {
+	k.mu.Lock()
+	if k.stop != nil {
+		close(k.stop)
+		k.stop = nil
+	}
+	k.mu.Unlock()
+}
+
+func (k *KDB) allowedNow(now time.Time) bool {
+	if k.Set.AnyTime {
+		return true
+	}
+	h, from, to := now.Hour(), k.Set.FromHour, k.Set.ToHour
+	if from == to {
+		return true
+	}
+	if from < to {
+		return h >= from && h < to
+	}
+	return h >= from || h < to // e.g. 22 → 07
+}
+
+// next picks the category that has gone longest without a full sweep. Call with k.mu held.
+func (k *KDB) next(now time.Time) *Shard {
+	var best *Shard
+	for _, s := range k.Cat.Shards {
+		if s.Rush && !k.Set.Off[s.ID] {
+			return s
+		}
+	}
+	for _, s := range k.Cat.Shards {
+		if k.Set.Off[s.ID] {
+			continue
+		}
+		if now.Sub(s.LastSweep) < time.Duration(k.Set.RefreshHours)*time.Hour {
+			continue
+		}
+		if s.Error != "" && now.Sub(s.LastTry) < 30*time.Minute {
+			continue
+		}
+		if now.Before(s.SkipUntil) {
+			continue
+		}
+		if best == nil || s.LastSweep.Before(best.LastSweep) || (s.LastSweep.Equal(best.LastSweep) && s.Expected < best.Expected) {
+			best = s
+		}
+	}
+	return best
+}
+
+func (k *KDB) setNote(s string) {
+	k.mu.Lock()
+	changed := k.Note != s
+	k.Note = s
+	k.mu.Unlock()
+	if changed {
+		k.changed()
+	}
+}
+
+// Loop collects forever: one category at a time, stalest first.
+func (k *KDB) Loop() {
+	for {
+		now := time.Now()
+		k.mu.Lock()
+		paused, allowed := k.Set.Paused, k.allowedNow(now)
+		needDiscover := len(k.Cat.Shards) == 0 || now.Sub(k.Cat.Discovered) > 7*24*time.Hour
+		backoff := k.backoff
+		k.mu.Unlock()
+		switch {
+		case paused:
+			k.setNote("Paused.")
+		case !allowed:
+			k.setNote(fmt.Sprintf("Waiting for the allowed hours (%02d:00–%02d:00).", k.Set.FromHour, k.Set.ToHour))
+		case now.Before(backoff):
+			k.setNote(fmt.Sprintf("FINN asked us to slow down – resting until %s.", backoff.Format("15:04")))
+		case needDiscover:
+			k.setNote("Reading FINN's list of categories…")
+			if err := k.Discover(); err != nil {
+				k.logf("%v", err)
+				k.mu.Lock()
+				k.backoff = time.Now().Add(15 * time.Minute)
+				k.mu.Unlock()
+			}
+			continue
+		default:
+			k.mu.Lock()
+			sh := k.next(now)
+			var id string
+			if sh != nil {
+				id = sh.ID
+			}
+			k.mu.Unlock()
+			if id != "" {
+				k.sweepShard(id)
+				continue
+			}
+			k.setNote(fmt.Sprintf("All chosen categories are up to date (refreshed every %d hours).", k.Set.RefreshHours))
+		}
+		select {
+		case <-time.After(30 * time.Second):
+		case <-k.poke:
+		}
+	}
+}
+
+func (k *KDB) sweepShard(id string) { k.sweepShardPace(id, 0) }
+
+// sweepShardPace sweeps one category; pace 0 = the configured pace.
+func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
+	k.mu.Lock()
+	sh := k.shardByID(id)
+	if sh == nil {
+		k.mu.Unlock()
+		return
+	}
+	name, u, pace := sh.Group+" › "+sh.Name, sh.URL, time.Duration(k.Set.PaceMs)*time.Millisecond
+	if sh.Group == sh.Name || sh.Group == "Vehicles" {
+		name = sh.Name
+	}
+	if paceOverride > 0 {
+		pace = paceOverride
+	}
+	stop := make(chan struct{})
+	k.Running, k.stop, k.Progress = id, stop, SweepProgress{}
+	k.Note = "Collecting " + name
+	k.mu.Unlock()
+	k.changed()
+	started := time.Now()
+	lastPing := time.Time{}
+	docs, total, complete, err := RunSweep(u, pace, stop, func(p SweepProgress) {
+		k.mu.Lock()
+		k.Progress = p
+		k.mu.Unlock()
+		if time.Since(lastPing) > 2*time.Second {
+			lastPing = time.Now()
+			k.changed()
+		}
+	})
+	secs := int(time.Since(started).Seconds())
+	stopped := err != nil && err.Error() == "stopped"
+	now := time.Now()
+	var added, gone, active, records int
+	var size int64
+	if len(docs) > 0 || (complete && err == nil) {
+		db, lerr := k.LoadShard(id)
+		if lerr != nil {
+			k.logf("Could not read stored data for %s: %v", name, lerr)
+		}
+		if db == nil {
+			db = &MarketDB{SweepID: id, Path: searchPath(u), Recs: map[string]*MarketRec{}}
+		}
+		firstSweep := len(db.Runs) == 0
+		added, gone = db.merge(docs, total, complete && err == nil, now, secs)
+		if serr := db.saveFile(k.shardFile(id)); serr != nil {
+			k.logf("Could not save %s: %v", name, serr)
+		}
+		if complete && err == nil {
+			k.addSummary(id, db, now, firstSweep)
+		}
+		for _, r := range db.Recs {
+			if r.Gone == 0 {
+				active++
+			}
+		}
+		records = len(db.Recs)
+		if st, e := os.Stat(k.shardFile(id)); e == nil {
+			size = st.Size()
+		}
+	}
+	k.mu.Lock()
+	if sh := k.shardByID(id); sh != nil {
+		sh.LastTry, sh.Secs, sh.Count, sh.Rush = now, secs, len(docs), false
+		if records > 0 {
+			sh.Active, sh.Records, sh.Bytes = active, records, size
+		}
+		sh.Error = ""
+		if err != nil && !stopped {
+			sh.Error = err.Error()
+		}
+		if err == nil {
+			// a finished pass counts even if FINN's limits kept a few listings out
+			sh.LastSweep, sh.Complete = now, complete
+		}
+		if stopped && k.skipping {
+			sh.SkipUntil = now.Add(time.Duration(k.Set.RefreshHours) * time.Hour)
+		}
+	}
+	k.skipping = false
+	if err != nil && !stopped && (strings.Contains(err.Error(), "429") || strings.Contains(err.Error(), "403")) {
+		k.backoff = now.Add(30 * time.Minute)
+	}
+	k.Running, k.stop = "", nil
+	k.Save()
+	k.mu.Unlock()
+	switch {
+	case stopped:
+		k.logf("%s: stopped after %d listings (kept; it will be read again)", name, len(docs))
+	case err != nil:
+		k.logf("%s: problem after %d listings: %v", name, len(docs), err)
+	default:
+		k.logf("%s: %d listings in %d min – %d new, %d gone, %d in the database", name, len(docs), (secs+59)/60, added, gone, records)
+	}
+	k.changed()
+}
+
+// addSummary records today's numbers for a category.
+func (k *KDB) addSummary(id string, db *MarketDB, now time.Time, firstSweep bool) {
+	today := dayNum(now)
+	s := DaySummary{Day: today, Records: len(db.Recs)}
+	var prices, dom []float64
+	for _, r := range db.Recs {
+		if r.Gone == 0 {
+			s.Active++
+			prices = append(prices, r.Price)
+		}
+		if !firstSweep && r.First == today {
+			s.New++
+		}
+		if r.Gone == today {
+			s.Gone++
+		}
+		if r.Gone != 0 && r.Gone > today-30 && r.First != db.FirstDay {
+			dom = append(dom, float64(r.Gone-r.First))
+		}
+	}
+	sort.Float64s(prices)
+	q := func(f float64) float64 {
+		if len(prices) == 0 {
+			return 0
+		}
+		return prices[int(math.Min(float64(len(prices)-1), f*float64(len(prices))))]
+	}
+	s.Median, s.P25, s.P75 = median(prices), q(0.25), q(0.75)
+	if len(dom) > 0 {
+		sum := 0.0
+		for _, d := range dom {
+			sum += d
+		}
+		s.AvgDays = sum / float64(len(dom))
+	}
+	list := k.Summaries(id)
+	if n := len(list); n > 0 && list[n-1].Day == today {
+		s.New += list[n-1].New // two sweeps in one day
+		s.Gone += list[n-1].Gone
+		list[n-1] = s
+	} else {
+		list = append(list, s)
+	}
+	writeJSON(k.summaryFile(id), list)
+}
+
+// ---------------------------------------------------------------- overview numbers
+
+type ShardRow struct {
+	Shard
+	New7, Gone7 int
+	Median      float64
+	AvgDays     float64
+	Off         bool
+}
+
+// Rows gives one line per category for the overview table.
+func (k *KDB) Rows() []ShardRow {
+	k.mu.Lock()
+	shards := make([]Shard, len(k.Cat.Shards))
+	off := map[string]bool{}
+	for i, s := range k.Cat.Shards {
+		shards[i] = *s
+		off[s.ID] = k.Set.Off[s.ID]
+	}
+	k.mu.Unlock()
+	week := dayNum(time.Now()) - 7
+	var rows []ShardRow
+	for _, s := range shards {
+		r := ShardRow{Shard: s, Off: off[s.ID]}
+		sums := k.Summaries(s.ID)
+		for _, d := range sums {
+			if d.Day > week {
+				r.New7 += d.New
+				r.Gone7 += d.Gone
+			}
+		}
+		if n := len(sums); n > 0 {
+			r.Median, r.AvgDays = sums[n-1].Median, sums[n-1].AvgDays
+		}
+		rows = append(rows, r)
+	}
+	return rows
+}
+
+// Aggregate adds up the daily summaries of several categories into chart series.
+func (k *KDB) Aggregate(ids []string, days int, now time.Time) (StatsView, []float64) {
+	v := StatsView{}
+	today := dayNum(now)
+	start := today - days + 1
+	n := days
+	v.Days = make([]string, n)
+	v.Active = make([]float64, n)
+	v.New = make([]float64, n)
+	v.Gone = make([]float64, n)
+	records := make([]float64, n)
+	has := make([]bool, n)
+	for i := 0; i < n; i++ {
+		v.Days[i] = dayTime(start + i).Format(dayFmt)
+	}
+	for _, id := range ids {
+		sums := k.Summaries(id)
+		// carry the last known value forward so categories swept on different days add up
+		j := 0
+		var last *DaySummary
+		for i := 0; i < n; i++ {
+			d := start + i
+			for j < len(sums) && sums[j].Day <= d {
+				if sums[j].Day == d {
+					v.New[i] += float64(sums[j].New)
+					v.Gone[i] += float64(sums[j].Gone)
+				}
+				last = &sums[j]
+				j++
+			}
+			if last != nil {
+				v.Active[i] += float64(last.Active)
+				records[i] += float64(last.Records)
+				has[i] = true
+			}
+		}
+		if len(sums) > 0 {
+			l := sums[len(sums)-1]
+			v.ActiveNow += l.Active
+		}
+		for _, d := range sums {
+			if d.Day >= start {
+				v.NewSum += d.New
+				v.GoneSum += d.Gone
+			}
+		}
+	}
+	for i := range has {
+		if !has[i] {
+			v.Active[i] = math.NaN()
+			records[i] = math.NaN()
+		}
+	}
+	return v, records
+}
+
+// ---------------------------------------------------------------- price index for Kuppjeger
+
+// LoadVehicleIndex reads the vehicle categories from the database so Kuppjeger
+// can judge typical prices against the whole market. Returns the number of listings.
+func LoadVehicleIndex(root string) int {
+	dbs := map[string]*MarketDB{}
+	n := 0
+	for _, v := range vehicleShards {
+		db, err := loadMarketDBFile(filepath.Join(root, "shards", v.id+".json.gz"))
+		if err != nil || db == nil {
+			continue
+		}
+		if db.Path == "" {
+			db.Path = v.path
+		}
+		dbs[v.id] = db
+		n += len(db.Recs)
+	}
+	dbMu.Lock()
+	rebuildIndex(dbs)
+	dbMu.Unlock()
+	return n
+}
+
+// vehicleIndexStamp changes when any vehicle file changes (to know when to reload).
+func vehicleIndexStamp(root string) string {
+	var b strings.Builder
+	for _, v := range vehicleShards {
+		if st, err := os.Stat(filepath.Join(root, "shards", v.id+".json.gz")); err == nil {
+			fmt.Fprintf(&b, "%s:%d;", v.id, st.ModTime().Unix())
+		}
+	}
+	return b.String()
+}
+
+func (k *KDB) TotalBytes() int64 {
+	var n int64
+	filepath.Walk(k.Root, func(p string, info os.FileInfo, err error) error {
+		if err == nil && !info.IsDir() {
+			n += info.Size()
+		}
+		return nil
+	})
+	return n
+}
+
+// KDBRootFromFile reads where the database lives (shared between Kuppjeger and the builder).
+func KDBRoot(appData string) string {
+	b, err := os.ReadFile(filepath.Join(appData, "database-location.txt"))
+	if err == nil && strings.TrimSpace(string(b)) != "" {
+		return strings.TrimSpace(string(b))
+	}
+	return defaultKDBRoot
+}

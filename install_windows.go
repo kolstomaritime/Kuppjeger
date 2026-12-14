@@ -46,6 +46,11 @@ func isInstalledCopy() bool {
 }
 
 func dataDirWin() string {
+	if uiTestDir != "" {
+		d := filepath.Join(uiTestDir, "data")
+		os.MkdirAll(d, 0o755)
+		return d
+	}
 	docs := knownFolder(folderDocuments)
 	if docs == "" {
 		home, _ := os.UserHomeDir()
@@ -55,9 +60,13 @@ func dataDirWin() string {
 	if previewMode {
 		// A preview works on its own copy of the real data.
 		p := filepath.Join(docs, "Kuppjeger-preview")
-		if !fileExists(filepath.Join(p, "settings.json")) {
+		marker := filepath.Join(p, "preview-of.txt")
+		old, _ := os.ReadFile(marker)
+		if !fileExists(filepath.Join(p, "settings.json")) || strings.TrimSpace(string(old)) != appVersion {
+			// fresh copy of the real data for each new preview version
+			defer os.WriteFile(marker, []byte(appVersion), 0o644)
 			os.MkdirAll(p, 0o755)
-			for _, f := range []string{"settings.json", "searches.json", "listings.json", "state.json", "stats.json"} {
+			for _, f := range []string{"settings.json", "searches.json", "listings.json", "state.json", "stats.json", "sweeps.json"} {
 				if fileExists(filepath.Join(d, f)) {
 					copyFile(filepath.Join(d, f), filepath.Join(p, f))
 				}
@@ -101,6 +110,9 @@ $s.Save()`
 
 func startMenuShortcut() string { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
 func desktopShortcut() string   { return filepath.Join(knownFolder(folderDesktop), "Kuppjeger.lnk") }
+func builderShortcut() string {
+	return filepath.Join(knownFolder(folderPrograms), "Kuppjeger Data Builder.lnk")
+}
 
 func copyFile(src, dst string) error {
 	in, err := os.Open(src)
@@ -135,6 +147,7 @@ func registerApp(desktop bool) {
 	exe := installedExe()
 	ico := writeIconFile()
 	makeShortcut(startMenuShortcut(), exe, "", ico)
+	makeShortcut(builderShortcut(), exe, "--databuilder", ico)
 	if desktop {
 		makeShortcut(desktopShortcut(), exe, "", ico)
 	}
@@ -194,6 +207,8 @@ func uninstall(removeData bool, dataDir string) {
 		return
 	}
 	regDeleteValue(runKey, "Kuppjeger")
+	regDeleteValue(runKey, "KuppjegerDataBuilder")
+	os.Remove(builderShortcut())
 	regDeleteKey(uninstallKey)
 	regDeleteKey(appKey)
 	os.Remove(startMenuShortcut())
@@ -220,7 +235,15 @@ func applyUpdate(p *UpdatePackage) error {
 	if err := os.WriteFile(newPath, p.exe, 0o755); err != nil {
 		return fmt.Errorf("could not write the new version: %v", err)
 	}
-	os.Remove(prev)
+	if err := os.Remove(prev); err != nil && fileExists(prev) {
+		// still in use (e.g. the Data Builder runs it): move it out of the way
+		os.Rename(prev, filepath.Join(dir, fmt.Sprintf("Kuppjeger.old-%d.exe", time.Now().Unix())))
+	}
+	if olds, _ := filepath.Glob(filepath.Join(dir, "Kuppjeger.old-*.exe")); len(olds) > 0 {
+		for _, o := range olds {
+			os.Remove(o) // best effort; files still in use stay until next time
+		}
+	}
 	if err := os.Rename(exe, prev); err != nil {
 		os.Remove(newPath)
 		return fmt.Errorf("could not move the old version aside: %v", err)
@@ -266,6 +289,9 @@ func acquireInstance(waitFor time.Duration) bool {
 	name := "Local\\Kuppjeger.SingleInstance"
 	if previewMode {
 		name = "Local\\Kuppjeger.Preview"
+	}
+	if appMode == modeBuilder {
+		name = "Local\\Kuppjeger.DataBuilder" // one builder at a time, preview or not
 	}
 	h, _, err := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16(name))))
 	if h == 0 {

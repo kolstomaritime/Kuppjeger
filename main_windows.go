@@ -27,11 +27,28 @@ func main() {
 			afterUpdate = args[i+1]
 		}
 	}
-	previewMode = has("--preview") || strings.Contains(strings.ToLower(filepath.Base(currentExe())), "preview")
+	for i, a := range args {
+		if a == "--ui-test" && i+1 < len(args) {
+			uiTestDir = args[i+1]
+			os.MkdirAll(uiTestDir, 0o755)
+		}
+	}
+	exeName := strings.ToLower(filepath.Base(currentExe()))
+	previewMode = has("--preview") || strings.Contains(exeName, "preview") || uiTestDir != ""
+	if has("--databuilder") || strings.Contains(exeName, "databuilder") || strings.Contains(exeName, "data builder") || strings.Contains(exeName, "data-builder") {
+		appMode = modeBuilder
+	}
 	if previewMode {
 		mainClass, dlgClass, canvasClass = "KuppjegerPreviewMain", "KuppjegerPreviewDialog", "KuppjegerPreviewCanvas"
 	}
+	if appMode == modeBuilder {
+		mainClass, dlgClass, canvasClass = "KuppjegerBuilderMain", "KuppjegerBuilderDialog", "KuppjegerBuilderCanvas"
+	}
 	initUI()
+	if appMode == modeBuilder {
+		runBuilder(has("--background"), afterUpdate)
+		return
+	}
 
 	if has("--uninstall") {
 		dir := dataDirWin()
@@ -88,7 +105,12 @@ func main() {
 	dir := dataDirWin()
 	exeDir := filepath.Dir(currentExe())
 	prevCrash := setupCrashLog(exeDir, dir)
-	os.WriteFile(filepath.Join(exeDir, "datadir.txt"), []byte(dir+"\r\n"), 0o644)
+	if uiTestDir != "" {
+		crashDirs = []string{uiTestDir}
+		setupCrashLog(uiTestDir)
+	} else {
+		os.WriteFile(filepath.Join(exeDir, "datadir.txt"), []byte(dir+"\r\n"), 0o644)
+	}
 	defer func() {
 		if r := recover(); r != nil {
 			reportPanic("main", r)
@@ -119,11 +141,94 @@ func main() {
 	}
 	os.Remove(filepath.Join(filepath.Dir(currentExe()), "Kuppjeger.rolledback.exe"))
 	eng := newEngine(st, knownFolder(folderDownloads))
+	eng.KDBRoot = KDBRoot(dir)
 	if previewMode {
 		eng.NoUpdates, eng.NoEmail = true, true
 		st.logf("Running as a PREVIEW copy on %s (no updates, no emails, no changes to the real Kuppjeger)", dir)
 	}
-	runApp(st, eng, has("--background"), afterUpdate)
+	if uiTestDir != "" {
+		seedMainStore(st)
+		st.mu.Lock()
+		st.Save()
+		st.mu.Unlock()
+	}
+	runApp(st, eng, nil, has("--background"), afterUpdate)
+	if uiTestDir != "" {
+		finishUITest()
+	}
+}
+
+// runBuilder starts Kuppjeger Data Builder.
+func runBuilder(background bool, afterUpdate string) {
+	wait := time.Duration(0)
+	if afterUpdate != "" {
+		wait = 60 * time.Second
+	}
+	if !acquireInstance(wait) {
+		if !background {
+			if h, _, _ := pFindWindowW.Call(uintptr(unsafe.Pointer(u16(mainClass))), 0); h != 0 {
+				postMsg(h, msgShow, 0, 0)
+			}
+		}
+		return
+	}
+	defer releaseInstance()
+	appData := dataDirWin()
+	root := KDBRoot(appData)
+	if uiTestDir != "" {
+		root = filepath.Join(uiTestDir, "kdb")
+	}
+	if err := os.MkdirAll(root, 0o755); err != nil {
+		// C:\ not writable here: keep the database in the user's own app data instead
+		root = filepath.Join(knownFolder(folderLocalApp), "KuppjegerData")
+		os.MkdirAll(root, 0o755)
+		os.WriteFile(filepath.Join(appData, "database-location.txt"), []byte(root), 0o644)
+	}
+	exeDir := filepath.Dir(currentExe())
+	prevCrash := setupCrashLog(exeDir, root)
+	if uiTestDir != "" {
+		crashDirs = nil
+		setupCrashLog(uiTestDir)
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			reportPanic("data builder main", r)
+		}
+	}()
+	trace("start data builder %s (args %v)", appVersion, os.Args[1:])
+	st := newStore(filepath.Join(root, "app"))
+	os.MkdirAll(st.dir, 0o755)
+	firstRun := !fileExists(filepath.Join(root, "builder.json"))
+	st.Load()
+	crashLogger = func(s string) { st.logf("%s", s) }
+	if prevCrash != "" {
+		st.logf("The Data Builder stopped unexpectedly last time: %s (full report in crash.log)", prevCrash)
+	}
+	k, err := OpenKDB(root, st.logf)
+	if err != nil {
+		msgBox(0, "The Data Builder can't use its database folder "+root+":\n\n"+err.Error(), "Kuppjeger Data Builder", MB_ICONERROR)
+		return
+	}
+	st.mu.Lock()
+	st.Save()
+	st.mu.Unlock()
+	if uiTestDir != "" {
+		seedKDB(k)
+	} else if firstRun {
+		k.mu.Lock()
+		k.Save()
+		k.mu.Unlock()
+		if err := setBuilderAutostart(true); err == nil {
+			st.logf("The Data Builder will start with Windows (change this under Settings → Program)")
+		}
+	} else if builderAutostartEnabled() {
+		setBuilderAutostart(true) // keep it pointing at the right program file
+	}
+	st.logf("Kuppjeger Data Builder %s started – database in %s", appVersion, root)
+	runApp(st, nil, k, background, afterUpdate)
+	if uiTestDir != "" {
+		finishUITest()
+	}
 }
 
 // askRunningToQuit closes a running Kuppjeger (e.g. before reinstalling).

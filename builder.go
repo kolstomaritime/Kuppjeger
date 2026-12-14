@@ -41,19 +41,33 @@ type Builder struct {
 	building bool
 	nodes    []FilterItem
 	editing  bool // suppress EN_CHANGE while filling boxes
+	sweep    bool // editing a sweep instead of a search
+	hourBox  uintptr
 }
 
 const timerFetch = 7
 
-func (a *App) openBuilder(id string) {
-	trace("open search builder (search %q)", id)
+func (a *App) openBuilder(id string)      { a.openBuilderMode(id, false) }
+func (a *App) openSweepBuilder(id string) { a.openBuilderMode(id, true) }
+
+func (a *App) openBuilderMode(id string, sweep bool) {
+	trace("open builder (id %q, sweep %v)", id, sweep)
 	if activeBuilder != nil {
 		pSetForegroundWindow.Call(activeBuilder.h)
 		return
 	}
 	a.st.mu.Lock()
 	var s Search
-	if cur := a.st.findSearch(id); cur != nil {
+	hour := 3
+	if sweep {
+		if cur := a.st.findSweep(id); cur != nil {
+			s = Search{Name: cur.Name, URL: cur.URL, Enabled: true}
+			hour = cur.Hour
+		} else {
+			id = ""
+			s = Search{Enabled: true}
+		}
+	} else if cur := a.st.findSearch(id); cur != nil {
 		s = *cur
 	} else {
 		id = ""
@@ -62,7 +76,7 @@ func (a *App) openBuilder(id string) {
 	defBelow := a.st.Config.BelowPct
 	a.st.mu.Unlock()
 
-	b := &Builder{a: a, id: id, cmds: map[uint16]func(){}, nextID: 100, ctls: map[uintptr]int{}, roles: map[uintptr]int{}}
+	b := &Builder{a: a, id: id, sweep: sweep, cmds: map[uint16]func(){}, nextID: 100, ctls: map[uintptr]int{}, roles: map[uintptr]int{}}
 	if id != "" {
 		if q, err := ParseQuery(s.URL); err == nil {
 			b.q = q
@@ -84,6 +98,12 @@ func (a *App) openBuilder(id string) {
 	title := "Add a search"
 	if id != "" {
 		title = "Edit search – " + s.Name
+	}
+	if sweep {
+		title = "Add a sweep – reads every matching listing into the market database"
+		if id != "" {
+			title = "Edit sweep – " + s.Name
+		}
 	}
 	creating = b
 	pCreateWindowExW.Call(WS_EX_DLGMODALFRAME|WS_EX_CONTROLPARENT, uintptr(unsafe.Pointer(u16(dlgClass))), uintptr(unsafe.Pointer(u16(title))),
@@ -154,8 +174,23 @@ func (a *App) openBuilder(id string) {
 	b.button("Reset all", cw-L-px(100), cy, px(100), func() { b.resetAll() })
 	b.addr = b.lbl("", L, cy+px(34), cw-2*L, roleHint)
 
-	// Alert settings
 	ay := cy + px(66)
+	if sweep {
+		b.lbl("Run automatically every night at", L, ay+px(4), px(240), 0)
+		b.hourBox = b.ctl("COMBOBOX", "", WS_TABSTOP|CBS_DROPDOWNLIST|WS_VSCROLL, 0, kCombo, b.cmd(func() {}))
+		moveWin(b.hourBox, L+px(246), ay, px(220), px(300))
+		sendMsg(b.hourBox, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16("Off – only when I start it"))))
+		for hr := 0; hr < 24; hr++ {
+			sendMsg(b.hourBox, CB_ADDSTRING, 0, uintptr(unsafe.Pointer(u16(fmt.Sprintf("%02d:00", hr)))))
+		}
+		sendMsg(b.hourBox, CB_SETCURSEL, uintptr(hour+1), 0)
+		b.lbl("A sweep reads all pages of the search (beyond FINN's 50-page limit, by splitting price ranges), about 1 minute per 1 500 listings. Nights are best. Tip: leave out price limits and filters you might want to compare later – the statistics can narrow down by make and model.",
+			L, ay+px(36), cw-2*L, roleHint)
+		moveWin(b.ctlsLast(), L, ay+px(36), cw-2*L, px(44))
+		b.finish(s, chh, L, cw)
+		return
+	}
+	// Alert settings
 	b.lbl("Good buy when below typical by", L, ay+px(4), px(230), 0)
 	b.below = b.edit(L+px(234), ay, px(60), ES_NUMBER, fmt.Sprintf("%.0f", defBelow))
 	b.lbl("%", L+px(300), ay+px(4), px(20), 0)
@@ -181,17 +216,30 @@ func (a *App) openBuilder(id string) {
 	moveWin(el, L+px(24), ay+px(39), px(200), px(20))
 	b.lbl("A min price keeps cheap parts and accessories out of the typical-price comparison.", L+px(240), ay+px(39), cw-2*L-px(240), roleHint)
 
+	b.finish(s, chh, L, cw)
+}
+
+// finish adds the Save/Cancel buttons, shows the window and asks FINN for the filters.
+func (b *Builder) finish(s Search, chh, L, cw int) {
+	px := b.a.px
 	by := chh - px(48)
-	save := b.ctl("BUTTON", "Save search", WS_TABSTOP|BS_DEFPUSHBUTTON, 0, kButton, b.cmd(func() { b.save() }))
+	label := "Save search"
+	if b.sweep {
+		label = "Save sweep"
+	}
+	save := b.ctl("BUTTON", label, WS_TABSTOP|BS_DEFPUSHBUTTON, 0, kButton, b.cmd(func() { b.save() }))
 	moveWin(save, L, by, px(140), px(32))
 	b.button("Cancel", cw-L-px(120), by, px(120), func() { b.close() })
-
 	b.showEditor("")
-	enableWin(a.hwnd, false)
+	enableWin(b.a.hwnd, false)
 	showWin(b.h, SW_SHOW)
 	pSetFocus.Call(b.name)
 	b.fetch()
 }
+
+var lastCtl uintptr
+
+func (b *Builder) ctlsLast() uintptr { return lastCtl }
 
 // ---------------------------------------------------------------- controls
 
@@ -206,6 +254,7 @@ func (b *Builder) ctl(class, text string, style, ex uint32, kind int, id uint16)
 		style |= CBS_OWNERDRAWFIXED | CBS_HASSTRINGS
 	}
 	h := createChild(b.h, class, text, WS_VISIBLE|style, ex, id, b.a.font)
+	lastCtl = h
 	b.ctls[h] = kind
 	themeControl(h, kind, b.a.theme)
 	if kind == kButton {
@@ -285,7 +334,15 @@ func (b *Builder) fetch() {
 				return
 			}
 			b.info = info
-			setText(b.count, fmt.Sprintf("%s listings on FINN match", strings.TrimSuffix(kr(float64(info.Total)), " kr")))
+			msg := fmt.Sprintf("%s listings on FINN match", strings.TrimSuffix(kr(float64(info.Total)), " kr"))
+			if b.sweep && info.Total > 0 {
+				mins := float64(info.Total)/50*2.3/60 + 0.5
+				msg += fmt.Sprintf(" – a sweep takes about %s", map[bool]string{true: fmt.Sprintf("%.0f min", mins), false: "a minute"}[mins >= 1.5])
+				if mins >= 90 {
+					msg = fmt.Sprintf("%s listings – a sweep takes about %.1f hours", strings.TrimSuffix(kr(float64(info.Total)), " kr"), mins/60)
+				}
+			}
+			setText(b.count, msg)
 			b.fillFilterList()
 			if b.cur != "" && !b.isRangeCur() && sendMsg(b.tree, 0x1105 /*TVM_GETCOUNT*/, 0, 0) == 0 {
 				b.showEditor(b.cur)
@@ -675,13 +732,45 @@ func (b *Builder) save() {
 			fs = b.info.Filters
 		}
 		name = b.q.Describe(fs)
-		if name == b.q.Market.Name && len(b.q.Values) == 0 {
+		if !b.sweep && name == b.q.Market.Name && len(b.q.Values) == 0 {
 			if msgBox(b.h, "This search has no filters or keywords, so it will watch everything in "+b.q.Market.Name+". Save it anyway?", "Save search", MB_YESNO|MB_ICONQUESTION) != IDYES {
 				return
 			}
 		}
 	}
 	st := b.a.st
+	if b.sweep {
+		hour := cbSel(b.hourBox) - 1
+		st.mu.Lock()
+		sw := st.findSweep(b.id)
+		isNew := sw == nil
+		if isNew {
+			sw = &Sweep{ID: "w" + newID()[1:], Created: time.Now()}
+			st.Sweeps = append(st.Sweeps, sw)
+		}
+		if sw.URL != u && !isNew {
+			sw.LastError = ""
+		}
+		sw.Name, sw.URL, sw.Hour = name, u, hour
+		st.Save()
+		st.mu.Unlock()
+		if isNew {
+			st.logf("Added sweep \"%s\"", name)
+		} else {
+			st.logf("Changed sweep \"%s\"", name)
+		}
+		id := sw.ID
+		b.close()
+		a := b.a
+		a.refreshStats()
+		for i, sid := range a.statIDs {
+			if sid == "sweep:"+id {
+				sendMsg(a.statSearch, CB_SETCURSEL, uintptr(i+1), 0)
+			}
+		}
+		a.refreshStats()
+		return
+	}
 	st.mu.Lock()
 	s := st.findSearch(b.id)
 	isNew := s == nil

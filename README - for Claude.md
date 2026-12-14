@@ -22,3 +22,11 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   so previews are how the window gets checked.
 - Dark mode: push buttons and combo boxes are owner-drawn in dark mode (darktext.go), list headers are coloured via a
   subclass; keep new controls going through `App.ctl` / `Builder.ctl` so they get themed.
+- **Windows test machine**: `.github/workflows/windows-test.yml` runs on every push to `main` or `next` (GitHub Actions,
+  windows-latest): unit tests, build, then `Kuppjeger.exe --ui-test <dir>` and `--databuilder --ui-test <dir>`, which seed
+  sample data, walk every screen in light and dark mode and save PNGs + report.txt + crash.log. Results land in the
+  `ci-results` branch under `<branch>/`. Read them with `git fetch origin ci-results` (and `gh api repos/.../actions/runs`
+  for status). Process: push a new version to `next` → check results → only then publish to `main` (which is where
+  installed copies take updates from). Never publish without a clean run.
+- Data Builder = the same exe with `--databuilder` (or "databuilder" in the file name). Database in `C:\KuppjegerData`
+  (kdb.go), one shard file per category; Kuppjeger reads vehicle shards for typical prices (engine.indexLoop).

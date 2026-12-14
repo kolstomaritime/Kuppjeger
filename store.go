@@ -135,6 +135,11 @@ type Store struct {
 	Searches  []*Search
 	Listings  map[string]*Listing
 	Stats     map[string][]DayStat
+	Sweeps    []*Sweep
+	DBs       map[string]*MarketDB // guarded by dbMu
+	Sweeping  string               // id of the sweep running now
+	SweepNote string
+	sweepStop chan struct{}
 	LastCheck time.Time
 	NextCheck time.Time
 	Running   bool
@@ -147,7 +152,7 @@ type runState struct {
 }
 
 func newStore(dir string) *Store {
-	return &Store{dir: dir, Config: defaultConfig(), Listings: map[string]*Listing{}}
+	return &Store{dir: dir, Config: defaultConfig(), Listings: map[string]*Listing{}, DBs: map[string]*MarketDB{}}
 }
 
 func (s *Store) path(name string) string { return filepath.Join(s.dir, name) }
@@ -192,6 +197,9 @@ func (s *Store) Load() {
 	}
 	for _, l := range ls {
 		s.Listings[l.Key] = l
+	}
+	if err := readJSON(s.path("sweeps.json"), &s.Sweeps); err != nil && !os.IsNotExist(err) {
+		s.logf("Could not read sweeps.json: %v", err)
 	}
 	if err := readJSON(s.path("stats.json"), &s.Stats); err != nil && !os.IsNotExist(err) {
 		s.logf("Could not read stats.json: %v", err)
@@ -298,11 +306,47 @@ func (s *Store) Save() {
 		s.logf("Save listings failed: %v", err)
 	}
 	writeJSON(s.path("state.json"), runState{LastCheck: s.LastCheck})
+	if s.Sweeps != nil {
+		if err := writeJSON(s.path("sweeps.json"), s.Sweeps); err != nil {
+			s.logf("Save sweeps failed: %v", err)
+		}
+	}
 	if s.Stats != nil {
 		if err := writeJSON(s.path("stats.json"), s.Stats); err != nil {
 			s.logf("Save statistics failed: %v", err)
 		}
 	}
+}
+
+func (s *Store) findSweep(id string) *Sweep {
+	for _, x := range s.Sweeps {
+		if x.ID == id {
+			return x
+		}
+	}
+	return nil
+}
+
+// loadMarketDBs reads every sweep's database (can take a few seconds for big markets).
+func (s *Store) loadMarketDBs() {
+	s.mu.Lock()
+	sweeps := append([]*Sweep(nil), s.Sweeps...)
+	s.mu.Unlock()
+	dbs := map[string]*MarketDB{}
+	for _, sw := range sweeps {
+		db, err := loadMarketDB(s.dir, sw.ID)
+		if err != nil {
+			if !os.IsNotExist(err) {
+				s.logf("Could not read the market data for sweep \"%s\": %v", sw.Name, err)
+			}
+			continue
+		}
+		dbs[sw.ID] = db
+	}
+	dbMu.Lock()
+	s.DBs = dbs
+	rebuildIndex(dbs)
+	dbMu.Unlock()
 }
 
 func (s *Store) findSearch(id string) *Search {

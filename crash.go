@@ -104,8 +104,12 @@ func trace(format string, a ...any) {
 	}
 }
 
+// caughtErrors counts reportPanic calls (the window test fails if any).
+var caughtErrors atomic.Int32
+
 // reportPanic writes a caught error with its stack and recent actions.
 func reportPanic(where string, r any) {
+	caughtErrors.Add(1)
 	stack := string(debug.Stack())
 	crashMu.Lock()
 	recent := append([]string(nil), trail...)

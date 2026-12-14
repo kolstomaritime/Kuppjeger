@@ -2,6 +2,7 @@ package main
 
 import (
 	"math"
+	"net/url"
 	"sort"
 	"strings"
 	"time"
@@ -40,6 +41,13 @@ func comparable(d Doc) bool {
 		}
 	}
 	return true
+}
+
+func searchPath(u string) string {
+	if p, err := url.Parse(u); err == nil {
+		return strings.TrimRight(p.Path, "/")
+	}
+	return ""
 }
 
 func abs(x int) int {
@@ -179,7 +187,10 @@ func (s *Store) applyResults(sr *Search, docs []Doc, total int, now time.Time) [
 
 		l.Typical, l.BelowPct, l.PeerCount, l.PeerNote = 0, 0, 0, ""
 		if l.Comparable {
-			t, n, note := typicalPrice(d, pool, cfg.MinSamples)
+			t, n, note := marketTypical(searchPath(sr.URL), d, cfg.MinSamples, now)
+			if t == 0 {
+				t, n, note = typicalPrice(d, pool, cfg.MinSamples)
+			}
 			l.Typical, l.PeerCount, l.PeerNote = math.Round(t), n, note
 			if t > 0 {
 				l.BelowPct = math.Round((t-d.Price)/t*1000) / 10

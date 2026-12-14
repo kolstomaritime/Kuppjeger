@@ -18,7 +18,8 @@ type Engine struct {
 	OnUpdateReady  func(*UpdatePackage)
 	downloadsDir   string
 	lastUpdateSeen string
-	NoUpdates      bool // preview copies never update
+	KDBRoot        string // where Kuppjeger Data Builder keeps its database
+	NoUpdates      bool   // preview copies never update
 	NoEmail        bool
 }
 
@@ -47,6 +48,7 @@ func (e *Engine) CheckUpdatesNow() {
 }
 
 func (e *Engine) Start() {
+	safeGo("market database", e.indexLoop)
 	safeGo("automatic searching", e.searchLoop)
 	if !e.NoUpdates {
 		safeGo("update checks", e.updateLoop)
@@ -238,5 +240,21 @@ func (e *Engine) updateLoop() {
 			e.st.mu.Unlock()
 			e.lastUpdateSeen = ""
 		}
+	}
+}
+
+// indexLoop keeps the vehicle price index up to date with the Data Builder's database.
+func (e *Engine) indexLoop() {
+	stamp := ""
+	for {
+		if e.KDBRoot != "" {
+			if now := vehicleIndexStamp(e.KDBRoot); now != stamp {
+				stamp = now
+				if n := LoadVehicleIndex(e.KDBRoot); n > 0 {
+					e.st.logf("Using the market database for typical prices (%d vehicles)", n)
+				}
+			}
+		}
+		time.Sleep(time.Hour)
 	}
 }

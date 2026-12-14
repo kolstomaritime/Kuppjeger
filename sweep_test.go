@@ -1,0 +1,139 @@
+package main
+
+import (
+	"fmt"
+	"math/rand"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+)
+
+type fakeAd struct {
+	id    int
+	price float64
+	year  int
+	km    int
+	make_ string
+	model string
+}
+
+func fakeFinn(ads func() []fakeAd) *httptest.Server {
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		var lo, hi float64
+		fmt.Sscan(q.Get("price_from"), &lo)
+		fmt.Sscan(q.Get("price_to"), &hi)
+		var match []fakeAd
+		for _, a := range ads() {
+			if (lo == 0 || a.price >= lo) && (hi == 0 || a.price <= hi) {
+				match = append(match, a)
+			}
+		}
+		page := 1
+		fmt.Sscan(q.Get("page"), &page)
+		per := 50
+		last := (len(match) + per - 1) / per
+		if last > 50 {
+			last = 50
+		}
+		var docs []map[string]any
+		if page <= 50 {
+			for i := (page - 1) * per; i < page*per && i < len(match); i++ {
+				a := match[i]
+				docs = append(docs, map[string]any{"id": fmt.Sprint(a.id), "heading": "Bil " + fmt.Sprint(a.id), "location": "Bergen",
+					"price": map[string]any{"amount": a.price, "price_unit": "kr"}, "year": a.year, "mileage": a.km, "make": a.make_, "model": a.model,
+					"timestamp": 1000 + a.id})
+			}
+		}
+		w.Write([]byte(page2html(docs, last, len(match))))
+	}))
+}
+
+func page2html(docs []map[string]any, last, total int) string {
+	if docs == nil {
+		docs = []map[string]any{}
+	}
+	return page(docs, last, total, true)
+}
+
+func TestSweepSplitsPastFiftyPages(t *testing.T) {
+	rng := rand.New(rand.NewSource(1))
+	var all []fakeAd
+	for i := 0; i < 7000; i++ {
+		all = append(all, fakeAd{id: i + 1, price: float64(5000 + rng.Intn(400000)), year: 2005 + rng.Intn(18), km: 20000 + rng.Intn(250000), make_: "Volvo", model: "V70"})
+	}
+	srv := fakeFinn(func() []fakeAd { return all })
+	defer srv.Close()
+	docs, total, complete, err := RunSweep(srv.URL+"/mobility/search/car?q=x", 0, nil, func(SweepProgress) {})
+	if err != nil || !complete {
+		t.Fatalf("sweep failed: %v complete=%v", err, complete)
+	}
+	if total != 7000 || len(docs) != 7000 {
+		t.Fatalf("expected all 7000 listings, got %d of %d", len(docs), total)
+	}
+
+	// market database: first sweep, then 100 sold, 50 new, one price cut
+	db := &MarketDB{SweepID: "w", Path: "/mobility/search/car", Recs: map[string]*MarketRec{}}
+	now := time.Date(2026, 12, 1, 3, 0, 0, 0, time.Local)
+	added, gone := db.merge(docs, total, true, now, 60)
+	if added != 7000 || gone != 0 {
+		t.Fatalf("first merge %d/%d", added, gone)
+	}
+	all = all[100:]
+	for i := 0; i < 50; i++ {
+		all = append(all, fakeAd{id: 90000 + i, price: 123456, year: 2015, km: 100000, make_: "Volvo", model: "V70"})
+	}
+	all[0].price = 4000
+	docs, total, complete, _ = RunSweep(srv.URL+"/mobility/search/car?q=x", 0, nil, func(SweepProgress) {})
+	added, gone = db.merge(docs, total, complete, now.AddDate(0, 0, 1), 60)
+	if added != 50 || gone != 100 {
+		t.Fatalf("second merge: %d new, %d gone", added, gone)
+	}
+	if r := db.Recs[fmt.Sprint(all[0].id)]; len(r.Hist) != 2 || r.Price != 4000 {
+		t.Fatalf("price history not kept: %+v", r)
+	}
+	v := db.View("", "", 30, now.AddDate(0, 0, 1))
+	if v.ActiveNow != 6950 || v.NewSum != 50 || v.GoneSum != 100 || v.TotalRecs != 7050 || len(v.Makes) != 1 {
+		t.Fatalf("view: now %d new %d gone %d recs %d", v.ActiveNow, v.NewSum, v.GoneSum, v.TotalRecs)
+	}
+	if len(v.ByYear) == 0 || len(v.Scatter) == 0 {
+		t.Fatal("charts empty")
+	}
+	// typical price from the market database
+	dbMu.Lock()
+	rebuildIndex(map[string]*MarketDB{"w": db})
+	dbMu.Unlock()
+	tp, n, note := marketTypical("/mobility/search/car", Doc{ID: "new", Make: "Volvo", Model: "V70", Year: 2012, Mileage: 150000, Price: 1}, 6, now.AddDate(0, 0, 1))
+	if tp == 0 || n < 6 {
+		t.Fatalf("market typical: %v %d %s", tp, n, note)
+	}
+	t.Logf("typical %v from %d (%s)", tp, n, note)
+	// save / load / export
+	dir := t.TempDir()
+	if err := db.save(dir); err != nil {
+		t.Fatal(err)
+	}
+	db2, err := loadMarketDB(dir, "w")
+	if err != nil || len(db2.Recs) != 7050 {
+		t.Fatalf("reload: %v %d", err, len(db2.Recs))
+	}
+	if err := db2.exportCSV(dir + "/x.csv"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestSweepStop(t *testing.T) {
+	var all []fakeAd
+	for i := 0; i < 500; i++ {
+		all = append(all, fakeAd{id: i, price: 1000})
+	}
+	srv := fakeFinn(func() []fakeAd { return all })
+	defer srv.Close()
+	stop := make(chan struct{})
+	close(stop)
+	_, _, complete, err := RunSweep(srv.URL+"/x", time.Millisecond, stop, func(SweepProgress) {})
+	if complete || err == nil {
+		t.Fatal("a stopped sweep must not count as complete")
+	}
+}

@@ -106,6 +106,7 @@ func (a *App) trayMenu() {
 	} else {
 		add(4, "Pause automatic checks", 0)
 	}
+	add(6, "Open Data Builder", 0)
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
 	add(5, "Exit Kuppjeger", 0)
 	var pt POINT
@@ -128,7 +129,14 @@ func (a *App) trayMenu() {
 		a.refresh()
 	case 5:
 		a.exit()
+	case 6:
+		openDataBuilder()
 	}
+}
+
+// openDataBuilder starts (or shows) Kuppjeger Data Builder.
+func openDataBuilder() {
+	exec.Command(currentExe(), "--databuilder").Start()
 }
 
 func (a *App) notifyEvents(ev []Event) {
@@ -214,6 +222,10 @@ func marketOf(u string) string {
 }
 
 func (a *App) refresh() {
+	if a.b != nil {
+		a.refreshBuilder()
+		return
+	}
 	a.updateStatus()
 	if v, _, _ := pIsWindowVisible.Call(a.hwnd); v == 0 {
 		return
@@ -397,6 +409,10 @@ func (a *App) refreshListingsLocked(names map[string]string) {
 }
 
 func (a *App) updateStatus() {
+	if a.b != nil {
+		a.updateBuilderStatus()
+		return
+	}
 	st := a.st
 	st.mu.Lock()
 	running, prog := st.Running, st.Progress

@@ -43,6 +43,14 @@ const (
 var pageNames = []string{"Good buys", "Searches", "All listings", "Statistics", "Settings", "Log"}
 
 const (
+	modeMain = iota
+	modeBuilder
+)
+
+// appMode says whether this process is Kuppjeger or Kuppjeger Data Builder.
+var appMode = modeMain
+
+const (
 	secSearching = iota
 	secAlerts
 	secLook
@@ -115,11 +123,12 @@ func wndProc(h uintptr, msg uint32, w, l uintptr) (ret uintptr) {
 }
 
 type ctlInfo struct {
-	h    uintptr
-	kind int
-	page int // -1 = always visible
-	sec  int // settings section, -1 = all
-	role int
+	h      uintptr
+	kind   int
+	page   int // -1 = always visible
+	sec    int // settings section, -1 = all
+	role   int
+	hidden bool // hidden for now, even on its page
 }
 
 type placed struct {
@@ -162,26 +171,34 @@ type App struct {
 
 	statusL, statusM, statusR uintptr
 
-	dealsInfo  uintptr
-	deals      *ListView
-	searchInfo uintptr
-	searches   *ListView
-	btnPause   uintptr
-	filter     uintptr
-	showGone   uintptr
-	listInfo   uintptr
-	all        *ListView
-	filterIDs  []string
-	statSearch uintptr
-	statPeriod uintptr
-	statIDs    []string
-	canvas     *StatsCanvas
-	set        map[string]uintptr
-	secItems   [secCount][]placed
-	logEdit    uintptr
-	logSig     int
+	dealsInfo                                         uintptr
+	deals                                             *ListView
+	searchInfo                                        uintptr
+	searches                                          *ListView
+	btnPause                                          uintptr
+	filter                                            uintptr
+	showGone                                          uintptr
+	listInfo                                          uintptr
+	all                                               *ListView
+	filterIDs                                         []string
+	statSearch                                        uintptr
+	statPeriod                                        uintptr
+	statIDs                                           []string
+	statMake                                          uintptr
+	statModel                                         uintptr
+	sweepInfo                                         uintptr
+	comboSig                                          map[uintptr]string
+	svKey                                             string
+	btnEditSweep, btnRunSweep, btnDelSweep, btnExport uintptr
+	canvas                                            *StatsCanvas
+	set                                               map[string]uintptr
+	secItems                                          [secCount][]placed
+	logEdit                                           uintptr
+	logSig                                            int
 
 	layouts [pageCount]func(w, h int)
+	b       *builderUI // set in Data Builder mode
+	uiTick  func()     // window test mode
 }
 
 func (a *App) px(v int) int { return int(math.Round(float64(v) * a.scale)) }
@@ -240,10 +257,24 @@ func (a *App) ctl(page, sec, kind int, class, text string, style, ex uint32, id 
 }
 
 func (a *App) visible(ci *ctlInfo) bool {
+	if ci.hidden {
+		return false
+	}
 	if ci.page < 0 {
 		return true
 	}
 	return ci.page == a.cur && (ci.sec < 0 || ci.sec == a.sec)
+}
+
+func (a *App) setHidden(h uintptr, hidden bool) {
+	if ci := a.info[h]; ci != nil && ci.hidden != hidden {
+		ci.hidden = hidden
+		if a.visible(ci) {
+			showWin(h, SW_SHOW)
+		} else {
+			showWin(h, SW_HIDE)
+		}
+	}
 }
 
 func (a *App) role(h uintptr, r int) uintptr {
@@ -350,9 +381,12 @@ func initUI() {
 	startGDIPlus()
 }
 
-func runApp(st *Store, eng *Engine, startHidden bool, afterUpdateFrom string) {
+func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom string) {
+	if appMode == modeBuilder {
+		pageNames = builderPages
+	}
 	a := &App{st: st, eng: eng, cmds: map[uint16]func(){}, nextID: 100, info: map[uintptr]*ctlInfo{},
-		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}}
+		set: map[string]uintptr{}, swatches: map[uintptr]func() uint32{}, toggles: map[uintptr]uintptr{}, comboSig: map[uintptr]string{}}
 	dpi, _, _ := pGetDpiForSystem.Call()
 	if dpi == 0 {
 		dpi = 96
@@ -376,6 +410,12 @@ func runApp(st *Store, eng *Engine, startHidden bool, afterUpdateFrom string) {
 	if previewMode {
 		title = "Kuppjeger " + appVersion + " PREVIEW – test copy, changes here don't affect your real Kuppjeger"
 	}
+	if appMode == modeBuilder {
+		title = "Kuppjeger Data Builder – collecting FINN into " + kdb.Root
+		if previewMode {
+			title = "Kuppjeger Data Builder " + appVersion + " (preview) – collecting FINN into " + kdb.Root
+		}
+	}
 	pCreateWindowExW.Call(WS_EX_CONTROLPARENT, uintptr(unsafe.Pointer(u16(mainClass))), uintptr(unsafe.Pointer(u16(title))),
 		WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, uintptr(w), uintptr(h), 0, 0, hInstance, 0)
 	creating = nil
@@ -385,13 +425,52 @@ func runApp(st *Store, eng *Engine, startHidden bool, afterUpdateFrom string) {
 	}
 	allowDark(a.hwnd, a.theme.Dark)
 	setTitleBarDark(a.hwnd, a.theme.Dark)
-	if look.StartTab >= 0 && look.StartTab < pageCount {
+	if look.StartTab >= 0 && look.StartTab < len(pageNames) {
 		a.cur = look.StartTab
 	}
-	a.build()
+	if appMode == modeBuilder {
+		a.b = &builderUI{k: kdb}
+		a.buildBuilder()
+	} else {
+		a.build()
+	}
 	a.addTray()
 
 	logHook = func() { a.requestRefresh() }
+	if appMode == modeBuilder {
+		kdb.OnChange = func() { a.requestRefresh() }
+		safeGo("collecting", kdb.Loop)
+	} else {
+		a.hookEngine(eng, afterUpdateFrom)
+	}
+
+	if startHidden {
+		showWin(a.hwnd, SW_HIDE)
+	} else {
+		showWin(a.hwnd, SW_SHOWNORMAL)
+	}
+	a.showPage(a.cur)
+	pSetTimer.Call(a.hwnd, timerStatus, 20000, 0)
+	pSetTimer.Call(a.hwnd, timerBeat, 2000, 0)
+	startWatchdog()
+	if afterUpdateFrom != "" {
+		name := "Kuppjeger"
+		if appMode == modeBuilder {
+			name = "Kuppjeger Data Builder"
+		}
+		a.balloon(name+" updated to "+appVersion, "Everything you collected is kept.", "")
+	}
+	if eng != nil && appMode == modeMain {
+		eng.Start()
+	}
+	if uiTestDir != "" {
+		a.startUITest()
+	}
+	a.messageLoop()
+}
+
+func (a *App) hookEngine(eng *Engine, afterUpdateFrom string) {
+	st := a.st
 	eng.OnChange = func() { a.requestRefresh() }
 	eng.OnEvents = func(ev []Event) {
 		st.mu.Lock()
@@ -405,21 +484,9 @@ func runApp(st *Store, eng *Engine, startHidden bool, afterUpdateFrom string) {
 		st.mu.Unlock()
 		postMsg(a.hwnd, msgUpdateReady, 0, 0)
 	}
+}
 
-	if startHidden {
-		showWin(a.hwnd, SW_HIDE)
-	} else {
-		showWin(a.hwnd, SW_SHOWNORMAL)
-	}
-	a.showPage(a.cur)
-	pSetTimer.Call(a.hwnd, timerStatus, 20000, 0)
-	pSetTimer.Call(a.hwnd, timerBeat, 2000, 0)
-	startWatchdog()
-	if afterUpdateFrom != "" {
-		a.balloon("Kuppjeger updated to "+appVersion, "Your searches and price history are all kept.", "")
-	}
-	eng.Start()
-
+func (a *App) messageLoop() {
 	var m MSG
 	for {
 		r, _, _ := pGetMessageW.Call(uintptr(unsafe.Pointer(&m)), 0, 0, 0)
@@ -545,9 +612,9 @@ func (a *App) build() {
 	a.canvas = a.newCanvas(pgStats)
 	a.layouts[pgStats] = func(w, h int) {
 		y := a.top()
-		moveWin(a.statSearch, a.px(14), y+a.px(2), a.px(280), a.px(320))
-		moveWin(a.statPeriod, a.px(306), y+a.px(2), a.px(170), a.px(200))
-		cy := y + a.px(40)
+		moveWin(a.statSearch, a.px(14), y+a.px(2), a.px(280), a.px(400))
+		moveWin(a.statPeriod, a.px(306), y+a.px(2), a.px(160), a.px(200))
+		cy := y + a.px(42)
 		moveWin(a.canvas.h, a.px(14), cy, w-a.px(28), h-cy-a.px(10))
 	}
 
@@ -714,6 +781,8 @@ func (a *App) buildSettings() {
 	add("datadir", a.role(a.ctl(P, sec, kStatic, "STATIC", "", SS_LEFT, 0, 0), roleHint), 0, 186, 620, 44)
 	btn("Open data folder", 0, 236, 170, func() { shellOpen(a.st.dir) })
 	btn("Exit Kuppjeger", 180, 236, 160, func() { a.exit() })
+	hint("Kuppjeger Data Builder collects FINN into a database (all of Torget plus vehicles) for statistics. Kuppjeger uses that database to judge typical prices for cars, MC, boats and caravans.", 0, 290, 620, 44)
+	btn("Open Data Builder", 0, 340, 200, func() { openDataBuilder() })
 
 	a.layouts[pgSettings] = func(w, h int) {
 		y0 := a.top() + a.px(4)
@@ -794,6 +863,16 @@ func (a *App) showPage(p int) {
 	a.layout()
 	for _, b := range a.nav {
 		pInvalidateRect.Call(b, 0, 1)
+	}
+	if a.b != nil {
+		switch p {
+		case bpSettings:
+			a.loadBuilderSettingsPage()
+		case bpStats:
+			a.refreshBuilderStats(true)
+		}
+		a.refresh()
+		return
 	}
 	if p == pgSettings {
 		a.loadSettings()
@@ -992,6 +1071,10 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		}
 	case WM_NOTIFY:
 		hdr := (*NMHDR)(unsafe.Pointer(l))
+		if a.b != nil && hdr.HwndFrom == a.b.tree && hdr.Code == TVN_ITEMCHANGEDW {
+			a.onTreeCheck((*NMTVITEMCHANGE)(unsafe.Pointer(l)))
+			return 0, true
+		}
 		for _, lv := range a.lists {
 			if hdr.HwndFrom != lv.h {
 				continue
@@ -1003,6 +1086,10 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 				lv.onColumnClick(int((*NMLISTVIEW)(unsafe.Pointer(l)).SubItem))
 				return 0, true
 			case NM_DBLCLK:
+				if a.b != nil && lv == a.b.ov {
+					a.builderStatsFor(lv.Selected())
+					return 0, true
+				}
 				switch lv {
 				case a.deals, a.all:
 					a.openListing(lv.Selected())
@@ -1011,7 +1098,9 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 				}
 				return 0, true
 			case NM_RCLICK:
-				a.listMenu(lv)
+				if a.b == nil {
+					a.listMenu(lv)
+				}
 				return 0, true
 			case LVN_ITEMCHANGED:
 				if lv == a.searches {
@@ -1051,8 +1140,19 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		if w == timerBeat {
 			return 0, true
 		}
+		if w == timerUITest {
+			if a.uiTick != nil {
+				a.uiTick()
+			}
+			return 0, true
+		}
 		a.updateStatus()
-		if a.cur == pgStats {
+		if a.b != nil {
+			a.checkForNewVersion()
+			if a.cur == bpOverview || a.cur == bpCollect {
+				a.refresh()
+			}
+		} else if a.cur == pgStats {
 			a.refreshStats()
 		}
 		return 0, true
@@ -1064,7 +1164,11 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		showWin(h, SW_HIDE)
 		if !a.hiddenTip {
 			a.hiddenTip = true
-			a.balloon("Kuppjeger is still watching FINN", "It keeps running in the tray. Right-click the icon to exit.", "")
+			if a.b != nil {
+				a.balloon("The Data Builder keeps collecting", "It runs in the tray. Right-click the icon to pause or exit.", "")
+			} else {
+				a.balloon("Kuppjeger is still watching FINN", "It keeps running in the tray. Right-click the icon to exit.", "")
+			}
 		}
 		return 0, true
 	case WM_QUERYENDSESSION:
@@ -1079,7 +1183,7 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 	case msgRefresh:
 		atomic.StoreInt32(&a.refreshQ, 0)
 		a.refresh()
-		if a.cur == pgStats {
+		if a.b == nil && a.cur == pgStats {
 			a.refreshStats()
 		}
 		return 0, true
@@ -1120,7 +1224,11 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 		case NIN_SELECT, NIN_KEYSELECT, WM_LBUTTONDBLCLK, WM_LBUTTONUP:
 			a.bringToFront()
 		case WM_CONTEXTMENU, WM_RBUTTONUP:
-			a.trayMenu()
+			if a.b != nil {
+				a.builderTrayMenu()
+			} else {
+				a.trayMenu()
+			}
 		case NIN_BALLOONUSERCLICK:
 			if a.balloonTo == "#deals" || a.balloonTo == "" {
 				a.bringToFront()
