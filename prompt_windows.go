@@ -59,6 +59,29 @@ func (np *numPrompt) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 // askNumbers shows a small modal box with one number field per label.
 // Empty fields give 0. Returns false when cancelled.
 func (a *App) askNumbers(owner uintptr, title, note string, labels []string, vals []float64) ([]float64, bool) {
+	init := make([]string, len(vals))
+	for i, v := range vals {
+		if v != 0 {
+			init[i] = strconv.FormatFloat(v, 'f', -1, 64)
+		}
+	}
+	texts, ok := a.askStrings(owner, title, note, labels, init)
+	out := make([]float64, len(texts))
+	for i, t := range texts {
+		s := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(t), " ", ""), ",", ".")
+		low := strings.ToLower(s)
+		mult := 1.0
+		if strings.HasSuffix(low, "k") {
+			mult, low = 1000, strings.TrimSuffix(low, "k") // "250k" = 250 000
+		}
+		f, _ := strconv.ParseFloat(strings.TrimSuffix(low, "kr"), 64)
+		out[i] = f * mult
+	}
+	return out, ok
+}
+
+// askStrings shows a small modal box with one text field per label.
+func (a *App) askStrings(owner uintptr, title, note string, labels []string, vals []string) ([]string, bool) {
 	np := &numPrompt{a: a}
 	px := a.px
 	w, rowH := px(360), px(34)
@@ -84,11 +107,7 @@ func (a *App) askNumbers(owner uintptr, title, note string, labels []string, val
 	for i, l := range labels {
 		yy := px(56) + i*rowH
 		child("STATIC", l, SS_LEFT, 0, 0, px(16), yy+px(4), px(120), px(22))
-		txt := ""
-		if vals[i] != 0 {
-			txt = strconv.FormatFloat(vals[i], 'f', -1, 64)
-		}
-		e := child("EDIT", txt, WS_TABSTOP|ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, 0, px(140), yy, px(180), px(26))
+		e := child("EDIT", vals[i], WS_TABSTOP|ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, 0, px(140), yy, px(180), px(26))
 		themeControl(e, kEdit, a.theme)
 		np.edits = append(np.edits, e)
 	}
@@ -116,15 +135,9 @@ func (a *App) askNumbers(owner uintptr, title, note string, labels []string, val
 		pTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
 		pDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
 	}
-	out := make([]float64, len(np.edits))
+	out := make([]string, len(np.edits))
 	for i, e := range np.edits {
-		s := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(getText(e)), " ", ""), ",", ".")
-		s = strings.TrimSuffix(strings.TrimSuffix(strings.ToLower(s), "kr"), "k")
-		f, _ := strconv.ParseFloat(s, 64)
-		if strings.HasSuffix(strings.ToLower(strings.TrimSpace(getText(e))), "k") {
-			f *= 1000 // "250k" = 250 000
-		}
-		out[i] = f
+		out[i] = getText(e)
 	}
 	pEnableWindow.Call(owner, 1)
 	pDestroyWindow.Call(hw)

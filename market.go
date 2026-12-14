@@ -82,7 +82,14 @@ var (
 // database. Cached until the database changes. Call with dbMu held (read) or
 // on a database nobody else is changing.
 func analyse(db *MarketDB) *marketAnalysis {
-	stamp := fmt.Sprintf("%d|%d|%d|m%d", len(db.Recs), len(db.Runs), db.FirstDay, currentMergeVersion())
+	vv := 0
+	for _, r := range db.Recs {
+		vv += r.VVDay & 1 // changes when register answers arrive
+		if r.VVDay != 0 {
+			vv += 2
+		}
+	}
+	stamp := fmt.Sprintf("%d|%d|%d|m%d|v%d", len(db.Recs), len(db.Runs), db.FirstDay, currentMergeVersion(), vv)
 	if n := len(db.Runs); n > 0 {
 		stamp += fmt.Sprintf("|%d|%d", db.Runs[n-1].Day, db.Runs[n-1].Count)
 	}
@@ -109,7 +116,7 @@ func analyse(db *MarketDB) *marketAnalysis {
 		in := &recInfo{Dealer: r.Seller == "Forhandler" || r.Seller == "Dealer" || r.Seller == "Firma"}
 		if r.Make != "" {
 			in.MakeKey = makeKey(r.Make)
-			mi := modelOf(in.MakeKey, r.Model)
+			mi := modelOf(in.MakeKey, r.model())
 			in.Family, in.Variant = mergedFamily(in.MakeKey, mi.Family), mi.Variant
 		}
 		if vehicle {

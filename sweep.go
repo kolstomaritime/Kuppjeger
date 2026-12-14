@@ -70,6 +70,13 @@ type MarketRec struct {
 	EUNext   int     `json:"en,omitempty"` // day the next EU-kontroll is due
 	FirstReg int     `json:"fr,omitempty"` // day first registered
 	Warranty string  `json:"wa,omitempty"`
+
+	// from Statens vegvesen's register (see vegvesen.go)
+	VVDay      int    `json:"vd,omitempty"` // day looked up (0 = not yet)
+	VVMake     string `json:"vm,omitempty"`
+	VVModel    string `json:"vo,omitempty"` // "handelsbetegnelse"
+	FirstRegNO int    `json:"fn,omitempty"` // first registered in Norway
+	OwnerSince int    `json:"os,omitempty"` // registered on the current owner
 }
 
 // saleOf reads FINN's sales form for a listing ("" when FINN doesn't say).
@@ -588,10 +595,10 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 			makes[in.MakeKey]++
 			makeNames.add(in.MakeKey, r.Make, 1)
 		}
-		if make_ != "" && in.MakeKey == make_ && r.Model != "" {
-			allRaw[r.Model]++
+		if make_ != "" && in.MakeKey == make_ && r.model() != "" {
+			allRaw[r.model()]++
 			if r.Gone == 0 && countsAny(r, in) && in.segmentOK(f.Segment) {
-				activeRaw[r.Model]++
+				activeRaw[r.model()]++
 			}
 		}
 	}
@@ -609,7 +616,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		if model == "" {
 			return true
 		}
-		fk, vk := ms.keys(r.Model)
+		fk, vk := ms.keys(r.model())
 		return model == "f:"+fk || model == "v:"+vk
 	}
 
@@ -720,11 +727,11 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		case make_ == "":
 			tk, tn, v.TopWhat = in.MakeKey, r.Make, "makes"
 		case model == "":
-			tk, v.TopWhat = familyOf2(ms, r.Model), "models"
-			tn = modelOf(make_, r.Model).FamilyName
+			tk, v.TopWhat = familyOf2(ms, r.model()), "models"
+			tn = modelOf(make_, r.model()).FamilyName
 		default:
 			tk, v.TopWhat = in.Variant, "variants"
-			tn = modelOf(make_, r.Model).VariantName
+			tn = modelOf(make_, r.model()).VariantName
 		}
 		if !vehicle {
 			tk = ""
@@ -923,7 +930,7 @@ func marketTypical(path string, d Doc, minSamples int, now time.Time) (float64, 
 	}
 	cutoff := dayNum(now) - 90
 	seen := map[string]bool{}
-	sameVariant := func(r *MarketRec) bool { return modelOf(mk, r.Model).Variant == want.Variant }
+	sameVariant := func(r *MarketRec) bool { return modelOf(mk, r.model()).Variant == want.Variant }
 	pick := func(keep func(r *MarketRec) bool) []float64 {
 		// the same variant (MT-09 SP) if there are enough of them, else the whole family (MT-09)
 		for _, strict := range []bool{true, false} {
@@ -971,7 +978,7 @@ func (db *MarketDB) exportCSV(path string) error {
 	f.Write([]byte{0xEF, 0xBB, 0xBF}) // UTF-8 marker so Excel shows æøå
 	w := csv.NewWriter(f)
 	w.Comma = ';'
-	w.Write([]string{"FINN id", "Title", "Make", "Model", "Model family", "Variant", "Year", "Km", "Location", "Seller", "Price now", "First price", "First seen", "Last seen", "Gone", "Days on FINN", "Link"})
+	w.Write([]string{"FINN id", "Title", "Make", "Model (seller)", "Model (register)", "Model family", "Variant", "Year", "Km", "Location", "Seller", "Price now", "First price", "First seen", "Last seen", "Gone", "Days on FINN", "Link"})
 	ids := make([]string, 0, len(db.Recs))
 	for id := range db.Recs {
 		ids = append(ids, id)
@@ -997,8 +1004,8 @@ func (db *MarketDB) exportCSV(path string) error {
 		if r.Km > 0 {
 			km = fmt.Sprint(r.Km)
 		}
-		mi := modelOf(makeKey(r.Make), r.Model)
-		w.Write([]string{r.ID, r.Title, r.Make, r.Model, mi.FamilyName, mi.VariantName, yr, km, r.Loc, r.Seller, fmt.Sprintf("%.0f", r.Price), first,
+		mi := modelOf(makeKey(r.Make), r.model())
+		w.Write([]string{r.ID, r.Title, r.Make, r.Model, r.VVModel, mi.FamilyName, mi.VariantName, yr, km, r.Loc, r.Seller, fmt.Sprintf("%.0f", r.Price), first,
 			dayTime(r.First).Format("2006-01-02"), dayTime(r.Last).Format("2006-01-02"), gone, days, "https://www.finn.no/" + r.ID})
 	}
 	w.Flush()
@@ -1013,4 +1020,13 @@ func shortKr(v float64) string {
 		return fmt.Sprintf("%.0fk", v/1000)
 	}
 	return fmt.Sprintf("%.0f", v)
+}
+
+// model is the model to group a listing by: the register's when known
+// (it doesn't depend on how the seller typed it), else the seller's.
+func (r *MarketRec) model() string {
+	if r.VVModel != "" {
+		return r.VVModel
+	}
+	return r.Model
 }

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
 	"os"
@@ -235,7 +236,7 @@ func (a *App) buildBuilder() {
 
 func (a *App) buildBuilderSettings() {
 	P := bpSettings
-	names := []string{"Appearance", "Program"}
+	names := []string{"Appearance", "Program", "Vehicle register"}
 	for i, name := range names {
 		i := i
 		a.secNav = append(a.secNav, a.ctl(P, -1, kNav, "BUTTON", name, BS_OWNERDRAW, 0, a.id(func() { a.showSection(i) })))
@@ -322,6 +323,26 @@ func (a *App) buildBuilderSettings() {
 	btn("Install update file…", 200, 262, 170, func() { a.installFromFile() })
 	btn("Exit Markedsloggen", 0, 310, 190, func() { a.exit() })
 
+	sec = 2
+	head("Statens vegvesen", 0)
+	hint("", "With your own API key, Markedsloggen looks up each vehicle with a registration number once in Statens vegvesen's register: the exact make and model, when it was first registered in Norway, when it came to its current owner, and EU-kontroll dates. The register's model then groups the listing instead of the seller's text. The data stays on this PC.", 0, 46, 620, 84)
+	lbl("API key", 0, 142, 120)
+	keyBox := a.edit(P, sec, ES_PASSWORD)
+	add("vvkey", keyBox, 130, 140, 360, 28)
+	btn("Save key", 500, 139, 110, func() { a.saveVegvesenKey() })
+	btn("Test key", 0, 186, 130, func() { a.testVegvesenKey() })
+	btn("Show / hide key", 140, 186, 150, func() {
+		on := sendMsg(keyBox, EM_GETPASSWORDCHAR, 0, 0) != 0
+		if on {
+			sendMsg(keyBox, EM_SETPASSWORDCHAR, 0, 0)
+		} else {
+			sendMsg(keyBox, EM_SETPASSWORDCHAR, '●', 0)
+		}
+		pInvalidateRect.Call(keyBox, 0, 1)
+	})
+	hint("vvstatus", "", 0, 230, 620, 120)
+	hint("", "Get a key: vegvesen.no → “API for tekniske kjøretøyopplysninger” → Bestill API-nøkkel, log in with BankID as a private person. The key is kept in builder.json in the database folder.", 0, 356, 620, 44)
+
 	saveMsg := a.label(P, "", true)
 	a.set["savemsg"] = saveMsg
 	a.layouts[bpSettings] = func(w, h int) {
@@ -347,6 +368,15 @@ func (a *App) loadBuilderSettingsPage() {
 		extra = " (preview copy)"
 	}
 	setText(s["bversion"], "Markedsloggen version "+appVersion+extra)
+	a.b.k.mu.Lock()
+	key := a.b.k.Set.VegvesenKey
+	a.b.k.mu.Unlock()
+	setText(s["vvkey"], key)
+	if key == "" {
+		setText(s["vvstatus"], "No key yet.")
+	} else if getText(s["vvstatus"]) == "" || getText(s["vvstatus"]) == "No key yet." {
+		setText(s["vvstatus"], "A key is saved. Use “Test key” to check it.")
+	}
 	a.loadLook()
 }
 
@@ -1228,4 +1258,76 @@ func fileSize(n int64) string {
 	default:
 		return fmt.Sprintf("%d KB", (n+1023)/1024)
 	}
+}
+
+func (a *App) storeVegvesenKey(key string) {
+	a.b.k.mu.Lock()
+	a.b.k.Set.VegvesenKey = key
+	a.b.k.Save()
+	a.b.k.mu.Unlock()
+}
+
+func (a *App) saveVegvesenKey() {
+	key := strings.TrimSpace(getText(a.set["vvkey"]))
+	a.storeVegvesenKey(key)
+	if key == "" {
+		setText(a.set["vvstatus"], "Key removed – no more lookups.")
+		return
+	}
+	setText(a.set["vvstatus"], "Key saved. Lookups start after each category's next collection. Use “Test key” to check it now.")
+}
+
+// testVegvesenKey looks up one registration number and shows what came back.
+func (a *App) testVegvesenKey() {
+	key := strings.TrimSpace(getText(a.set["vvkey"]))
+	if key == "" {
+		setText(a.set["vvstatus"], "Paste your key in the box first.")
+		return
+	}
+	plate := ""
+	for _, id := range []string{"car", "mc", "caravan"} { // a registration number from your own data
+		if b, err := os.ReadFile(platesPath(a.b.k.shardFile(id))); err == nil {
+			var m map[string]string
+			if json.Unmarshal(b, &m) == nil {
+				for _, p := range m {
+					if len(p) <= 7 {
+						plate = p
+						break
+					}
+				}
+			}
+		}
+		if plate != "" {
+			break
+		}
+	}
+	if plate == "" {
+		vals, ok := a.askStrings(a.hwnd, "Test key", "No registration numbers collected yet. Type one to look up (e.g. your own car's).", []string{"Registration no."}, []string{""})
+		if !ok || strings.TrimSpace(vals[0]) == "" {
+			return
+		}
+		plate = strings.ToUpper(strings.ReplaceAll(vals[0], " ", ""))
+	}
+	setText(a.set["vvstatus"], "Looking up "+plate+" …")
+	safeGo("testing the vegvesen key", func() {
+		vi, err := vegvesenLookup(key, plate)
+		postResult(a.hwnd, func() {
+			switch {
+			case err != nil:
+				setText(a.set["vvstatus"], "✕ "+err.Error())
+			case vi.NotFound:
+				setText(a.set["vvstatus"], "✓ The key works, but "+plate+" wasn't found in the register.")
+			default:
+				d := func(n int) string {
+					if n == 0 {
+						return "–"
+					}
+					return dayTime(n).Format("02.01.2006")
+				}
+				a.storeVegvesenKey(key) // it works: keep it
+				setText(a.set["vvstatus"], fmt.Sprintf("✓ The key works and is saved. %s: %s %s · first registered in Norway %s · current owner since %s · EU-kontroll last %s, next due %s",
+					plate, vi.Make, vi.Model, d(vi.FirstRegNorway), d(vi.RegToOwner), d(vi.EULast), d(vi.EUNext)))
+			}
+		})
+	})
 }

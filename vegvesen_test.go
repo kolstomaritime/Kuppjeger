@@ -1,0 +1,61 @@
+package main
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+)
+
+const sampleRegister = `{"kjoretoydataListe":[{"kjoretoyId":{"kjennemerke":"BV 3520"},
+ "forstegangsregistrering":{"registrertForstegangNorgeDato":"2017-04-12"},
+ "registrering":{"registrertForstegangPaEierskap":"2023-06-01T00:00:00"},
+ "periodiskKjoretoyKontroll":{"kontrollfrist":"2027-04-30","sistGodkjent":"2025-04-02"},
+ "godkjenning":{"tekniskGodkjenning":{"tekniskeData":{"generelt":{"merke":[{"merke":"KTM","merkeKode":"7771"}],"handelsbetegnelse":["690 ENDURO R"]}}}}}]}`
+
+func TestVegvesenLookup(t *testing.T) {
+	var gotAuth, gotQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth, gotQuery = r.Header.Get("SVV-Authorization"), r.URL.RawQuery
+		switch r.URL.Query().Get("kjennemerke") {
+		case "BV3520":
+			w.Write([]byte(sampleRegister))
+		case "ZZ00000":
+			w.WriteHeader(204)
+		default:
+			w.WriteHeader(403)
+		}
+	}))
+	defer srv.Close()
+	old := vegvesenURL
+	vegvesenURL = srv.URL
+	defer func() { vegvesenURL = old }()
+
+	vi, err := vegvesenLookup(" key123 ", "BV3520")
+	if err != nil || gotAuth != "Apikey key123" || !strings.Contains(gotQuery, "kjennemerke=BV3520") {
+		t.Fatalf("request: %v %q %q", err, gotAuth, gotQuery)
+	}
+	if vi.Make != "KTM" || vi.Model != "690 ENDURO R" || vi.FirstRegNorway == 0 || vi.EUNext == 0 || vi.EULast == 0 || vi.RegToOwner == 0 {
+		t.Fatalf("info: %+v", vi)
+	}
+	if vi, err := vegvesenLookup("k", "ZZ00000"); err != nil || !vi.NotFound {
+		t.Fatalf("not found: %+v %v", vi, err)
+	}
+	if _, err := vegvesenLookup("k", "XX11111"); err == nil || !strings.Contains(err.Error(), "API key") {
+		t.Fatalf("bad key should say so: %v", err)
+	}
+	// looked up listings group by the register's model
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{
+		"1": {ID: "1", Make: "KTM", Model: "Enduro R", Year: 2017, Price: 90000, First: 3},
+		"2": {ID: "2", Make: "KTM", Model: "690 Enduro R", Year: 2018, Price: 95000, First: 3},
+	}, Plates: map[string]string{"1": "BV3520"}}
+	n, err := lookUpVehicles("key123", db, nil, func(string) {}, func() {})
+	if err != nil || n != 1 || db.Recs["1"].VVModel != "690 ENDURO R" || db.Recs["1"].OwnerSince == 0 {
+		t.Fatalf("lookups: %d %v %+v", n, err, db.Recs["1"])
+	}
+	v := db.View("ktm", "", StatFilter{Segment: "all"}, 30, time.Now())
+	if len(v.Models) != 1 || v.Models[0].Count != 2 {
+		t.Fatalf("both should now be one model: %+v", v.Models)
+	}
+}

@@ -67,8 +67,9 @@ type BuilderSettings struct {
 	ToHour       int             `json:"toHour"`
 	RefreshHours int             `json:"refreshHours"`
 	Paused       bool            `json:"paused"`
-	ReadDetails  bool            `json:"readDetails"` // read each used listing's ad page once
-	Off          map[string]bool `json:"off"`         // categories switched off (everything else is collected)
+	ReadDetails  bool            `json:"readDetails"`           // read each used listing's ad page once
+	VegvesenKey  string          `json:"vegvesenKey,omitempty"` // the user's own API key for Statens vegvesen's register
+	Off          map[string]bool `json:"off"`                   // categories switched off (everything else is collected)
 
 	// statistics page
 	StatFilter    StatFilter                   `json:"statFilter"`
@@ -477,6 +478,24 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			}
 			if derr != nil && derr.Error() != "stopped" {
 				k.logf("%s: reading ad pages paused: %v", name, derr)
+			}
+		}
+		k.mu.Lock()
+		vkey := k.Set.VegvesenKey
+		k.mu.Unlock()
+		if complete && err == nil && vkey != "" && len(db.Plates) > 0 {
+			db.saveFile(k.shardFile(id))
+			n, verr := lookUpVehicles(vkey, db, stop, func(s string) {
+				k.mu.Lock()
+				k.Note = name + ": " + s
+				k.mu.Unlock()
+				k.changed()
+			}, func() { db.saveFile(k.shardFile(id)) })
+			if n > 0 {
+				k.logf("%s: looked up %d vehicles at Statens vegvesen", name, n)
+			}
+			if verr != nil && verr.Error() != "stopped" {
+				k.logf("%s: Statens vegvesen lookups paused: %v", name, verr)
 			}
 		}
 		if serr := db.saveFile(k.shardFile(id)); serr != nil {
