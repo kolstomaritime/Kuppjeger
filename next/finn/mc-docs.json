@@ -1,5 +1,76 @@
 [
   {
+    "ad_id": 476307667,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/476307667",
+    "chassis_number": "JS1AJ111200104164",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.4216,
+      "lon": 6.02822
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Suzuki GSX 600 F",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Bensin",
+    "heading": "Suzuki GSX 600 F",
+    "id": "476307667",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3000,
+      "path": "item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
+      "url": "https://images.finncdn.no/dynamic/default/item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
+      "width": 4000
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/476307667/bf2f4c2f-ce30-4514-9c93-c0af78b5dbdf",
+      "https://images.finncdn.no/dynamic/default/item/476307667/59bf257f-503d-4486-86d7-7d18e53e2502",
+      "https://images.finncdn.no/dynamic/default/item/476307667/9e636a72-63f1-4aea-8d1c-75de6019d83e",
+      "https://images.finncdn.no/dynamic/default/item/476307667/289e2e2a-be02-4869-a7c1-140b5d7cb0c8",
+      "https://images.finncdn.no/dynamic/default/item/476307667/e86afe3d-6995-414a-8c35-659b6c26ecdd",
+      "https://images.finncdn.no/dynamic/default/item/476307667/3f339de5-61d3-4275-847a-ecb1a260d382",
+      "https://images.finncdn.no/dynamic/default/item/476307667/2148a885-698b-45d9-8293-3da55da7bf5f",
+      "https://images.finncdn.no/dynamic/default/item/476307667/cb5d0104-7565-4fa2-ac87-0e11169c0e03"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Egersund",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Suzuki",
+    "mileage": 29000,
+    "mileage_unit": "KILOMETER",
+    "model": "GSX 600 F",
+    "org_id": "229052604",
+    "price": {
+      "amount": 25645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "RR3292",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797275276000,
+    "type": "motor",
+    "volume": 600,
+    "year": 2001
+  },
+  {
     "ad_id": 482892582,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/482892582",
@@ -56,57 +127,5 @@
     "type": "motor",
     "volume": 798,
     "year": 2018
-  },
-  {
-    "ad_id": 482890994,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482890994",
-    "chassis_number": "WB10545A7WZD40129",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.14757,
-      "lon": 11.16932
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "BMW K 1200 LT",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "BMW K 1200 LT",
-    "id": "482890994",
-    "image": {
-      "aspect_ratio": 1.114792899408284,
-      "height": 845,
-      "path": "item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
-      "url": "https://images.finncdn.no/dynamic/default/item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
-      "width": 942
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
-      "https://images.finncdn.no/dynamic/default/item/482890994/8bdc002b-4eb9-42eb-aa5d-e6aa5954675b",
-      "https://images.finncdn.no/dynamic/default/item/482890994/a5d75427-5b27-443b-8435-87dcd8636f6e",
-      "https://images.finncdn.no/dynamic/default/item/482890994/4ee3070b-0b75-4a34-8367-d33970f2be7f",
-      "https://images.finncdn.no/dynamic/default/item/482890994/e3f8cb6b-ab64-4a3c-bcf3-4303a512c860"
-    ],
-    "labels": [],
-    "location": "Jessheim",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "BMW",
-    "mileage": 58000,
-    "mileage_unit": "KILOMETER",
-    "model": "K 1200 LT",
-    "org_id": "864726266",
-    "price": {
-      "amount": 26645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "DL4216",
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797272429000,
-    "type": "motor",
-    "volume": 1171,
-    "year": 1999
   }
 ]
