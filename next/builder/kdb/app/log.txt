@@ -1,2 +1,0 @@
-2026-12-14 16:39  Markedsloggen 0.0.14 started – database in D:\a\Kuppjeger\Kuppjeger\ci-out\builder\kdb
-2026-12-14 16:40  Saved the statistics view “Cars · used – private sellers · 2012–2018”

@@ -1,1 +1,2 @@
 Kuppjeger window test exit code: 0
+Markedsloggen window test exit code: 0
