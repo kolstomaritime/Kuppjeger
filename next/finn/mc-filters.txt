@@ -144,7 +144,7 @@ FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
   - Privat  name=dealer_segment value=1 hits=923
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=81
+  - Nye i dag  name=published value=1 hits=77
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2382

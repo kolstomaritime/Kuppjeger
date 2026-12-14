@@ -1,5 +1,70 @@
 [
   {
+    "ad_id": 482082787,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482082787",
+    "chassis_number": "ZAPM8620000003568",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.463,
+      "lon": 10.6937
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Piaggio MP3 300 LT",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Bensin",
+    "heading": "Piaggio MP3 300 LT",
+    "id": "482082787",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3000,
+      "path": "item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
+      "url": "https://images.finncdn.no/dynamic/default/item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
+      "width": 4000
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482082787/cd7c10e0-beb9-4bbf-ae9a-8824c38fac03",
+      "https://images.finncdn.no/dynamic/default/item/482082787/1d059913-b629-4581-a955-b5147687971e",
+      "https://images.finncdn.no/dynamic/default/item/482082787/7a0bedeb-140f-4305-82b1-ebfd48b2dad8",
+      "https://images.finncdn.no/dynamic/default/item/482082787/aa57c06f-96e5-4cb0-b8db-51cf5795b265"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Moss",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Piaggio",
+    "mileage": 20000,
+    "mileage_unit": "KILOMETER",
+    "model": "MP3 300 LT",
+    "org_id": "1731200147",
+    "price": {
+      "amount": 49645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "TE4796",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797277922000,
+    "type": "motor",
+    "volume": 278,
+    "year": 2015
+  },
+  {
     "ad_id": 476307667,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/476307667",
@@ -69,63 +134,5 @@
     "type": "motor",
     "volume": 600,
     "year": 2001
-  },
-  {
-    "ad_id": 482892582,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482892582",
-    "chassis_number": "WB10B0609JZ932239",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.4126,
-      "lon": 5.32111
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "BMW F 700 GS",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "BMW F 700 GS",
-    "id": "482892582",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
-      "url": "https://images.finncdn.no/dynamic/default/item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
-      "width": 1600
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482892582/144168a4-7cd7-4a6a-a8ba-4d30c62b8182",
-      "https://images.finncdn.no/dynamic/default/item/482892582/539d8769-2e3e-4550-b2b7-4ee5fbeab226",
-      "https://images.finncdn.no/dynamic/default/item/482892582/dd74b148-654e-441c-91ab-47a753de5435",
-      "https://images.finncdn.no/dynamic/default/item/482892582/396c7e8b-06de-43cf-8360-d3061e55c731",
-      "https://images.finncdn.no/dynamic/default/item/482892582/34b340f9-a5bd-4ca7-973d-93089297308f",
-      "https://images.finncdn.no/dynamic/default/item/482892582/b41b9c4f-8f0e-4cf3-adf1-19eeb3de2209",
-      "https://images.finncdn.no/dynamic/default/item/482892582/4c1c5036-a475-413e-8d5a-a8fc847ed3db",
-      "https://images.finncdn.no/dynamic/default/item/482892582/4f3eb89a-279f-4568-b851-642cd06ade81",
-      "https://images.finncdn.no/dynamic/default/item/482892582/ad8a4721-05b6-435a-aae3-040ba67774e0",
-      "https://images.finncdn.no/dynamic/default/item/482892582/bfd596f6-0476-45c7-b658-b96d82e6a92f",
-      "https://images.finncdn.no/dynamic/default/item/482892582/86204fe2-aef0-4437-89a3-c8bf0ba4aa17"
-    ],
-    "labels": [],
-    "location": "Haugesund",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "BMW",
-    "mileage": 86750,
-    "mileage_unit": "KILOMETER",
-    "model": "F 700 GS",
-    "org_id": "448674985",
-    "price": {
-      "amount": 69645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "BY2229",
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797274347000,
-    "type": "motor",
-    "volume": 798,
-    "year": 2018
   }
 ]
