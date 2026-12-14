@@ -356,8 +356,20 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			for step < n && widest+px(6) > slotW*step {
 				step++
 			}
+			// numbers on the bars: every bar if they fit, else every 2nd, 3rd …
+			numW := 0
+			for _, cnt := range vals {
+				if cnt > 0 {
+					numW = max(numW, a.textW(valFmt(cnt), a.font))
+				}
+			}
+			numStep := 1
+			for numStep < n && numW+px(4) > slotW*numStep {
+				numStep++
+			}
 			var out []func()
 			for b, cnt := range vals {
+				showNum := b%numStep == 0
 				last := b == n-1 && b%step != 0 && (b%step)*slotW >= widest+px(6)
 				showLbl := b%step == 0 || last
 				bh := int(float64(h-px(20)) * cnt / hi)
@@ -368,7 +380,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 					if showLbl {
 						text(lbl, bxx-px(30), y+h+px(4), sw+px(60), px(18), t.Muted, a.font, DT_CENTER|DT_SINGLELINE)
 					}
-					if cnt > 0 && (sw >= px(26) || sw >= px(19) && a.textW(num, a.font) <= sw+px(4)) {
+					if cnt > 0 && showNum {
 						text(num, bxx-px(10), top-px(18), sw+px(20), px(18), t.Text, a.font, DT_CENTER|DT_SINGLELINE)
 					}
 				})
