@@ -1,4 +1,4 @@
-caravan: 1219 hits
+caravan: 1217 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=85
@@ -11,9 +11,9 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Oslo  name=location value=0.20061 hits=6
   - Rogaland  name=location value=0.20012 hits=61
   - Svalbard  name=location value=0.20506 hits=0
-  - Telemark  name=location value=0.20009 hits=39
+  - Telemark  name=location value=0.20009 hits=38
   - Troms  name=location value=0.20019 hits=54
-  - Trøndelag  name=location value=0.20016 hits=145
+  - Trøndelag  name=location value=0.20016 hits=144
   - Vestfold  name=location value=0.20008 hits=15
   - Vestland  name=location value=0.22046 hits=124
   - Østfold  name=location value=0.20002 hits=86
@@ -33,10 +33,10 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Caravelair  name=make value=70 hits=14
   - Combi-Camp  name=make value=8367 hits=3
   - Dethleffs  name=make value=130 hits=61
-  - Fendt  name=make value=7980 hits=48
+  - Fendt  name=make value=7980 hits=47
   - Ford  name=make value=190 hits=1
   - HeroCamper  name=make value=8369 hits=9
-  - Hobby  name=make value=230 hits=279
+  - Hobby  name=make value=230 hits=278
   - Husvogner  name=make value=8300 hits=1
   - Hymer  name=make value=250 hits=10
   - KABE  name=make value=7979 hits=208
@@ -61,7 +61,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
   - Leies ut  name=sales_form value=2 hits=22
-  - Til salgs  name=sales_form value=1 hits=1197
+  - Til salgs  name=sales_form value=1 hits=1195
 
 FILTER "Pris" name="price" type=RANGE_FILTER
 
@@ -73,27 +73,27 @@ FILTER "Lengde" name="length" type=RANGE_FILTER
 
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
   - 1 - 2  name=no_of_sleepers value=1-2 hits=51
-  - 3 - 4  name=no_of_sleepers value=3-4 hits=651
-  - 5 - 6  name=no_of_sleepers value=5-6 hits=254
+  - 3 - 4  name=no_of_sleepers value=3-4 hits=650
+  - 5 - 6  name=no_of_sleepers value=5-6 hits=253
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=189
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig handel  name=smooth_trade value=true hits=32
 
 FILTER "Annonsør" name="caravan_dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=caravan_dealer_segment value=2 hits=967
-  - Privat  name=caravan_dealer_segment value=3 hits=252
+  - Forhandler  name=caravan_dealer_segment value=2 hits=966
+  - Privat  name=caravan_dealer_segment value=3 hits=251
 
 FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STANDARD_FILTER
-  - Norge  name=caravanlocation value=1 hits=1094
+  - Norge  name=caravanlocation value=1 hits=1092
   - Utlandet  name=caravanlocation value=2 hits=4
 
 FILTER "Tilstand" name="caravancondition" type=STANDARD_FILTER
-  - Brukt  name=caravancondition value=2 hits=764
+  - Brukt  name=caravancondition value=2 hits=762
   - Ny  name=caravancondition value=1 hits=434
 
 FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
-  - Campingvogn  name=caravan_segment value=1 hits=1211
+  - Campingvogn  name=caravan_segment value=1 hits=1209
   - Husvogn  name=caravan_segment value=200 hits=5
   - Teltvogn  name=caravan_segment value=1945 hits=3
 
