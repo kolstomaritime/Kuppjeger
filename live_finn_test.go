@@ -98,3 +98,20 @@ func TestLiveMCSort(t *testing.T) {
 	os.WriteFile(filepath.Join(out, "mc-live-sort.txt"), []byte(b.String()), 0o644)
 	t.Log(b.String())
 }
+
+// KJ_LIVE=<dir> go test -run TestLiveAdPages – saves a few ad pages to learn their layout.
+func TestLiveAdPages(t *testing.T) {
+	out := os.Getenv("KJ_LIVE")
+	if out == "" {
+		t.Skip()
+	}
+	for _, id := range []string{"307497825", "271413928", "482065534", "482883786", "469859556"} {
+		html, err := fetchPage("https://www.finn.no/mobility/item/" + id)
+		if err != nil {
+			t.Logf("%s: %v", id, err)
+			continue
+		}
+		os.WriteFile(filepath.Join(out, "ad-"+id+".html"), []byte(html), 0o644)
+		time.Sleep(time.Second)
+	}
+}
