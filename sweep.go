@@ -366,6 +366,7 @@ type SweepView struct {
 	StatsView
 	TotalRecs int
 	ByYear    []YearPoint
+	Weekday   [7]float64     // new listings per weekday (Mon…Sun) in the period
 	Scatter   []ScatterPoint // km vs price, listings for sale
 	Makes     []GroupCount
 	Models    []GroupCount
@@ -452,6 +453,7 @@ func (db *MarketDB) View(make_, model string, days int, now time.Time) SweepView
 			if i := bucket(r.First); i >= 0 {
 				v.New[i]++
 				v.NewSum++
+				v.Weekday[(int(dayTime(r.First).Weekday())+6)%7]++
 			}
 		}
 		if r.Gone != 0 {

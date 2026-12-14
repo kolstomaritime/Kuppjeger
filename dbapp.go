@@ -500,7 +500,7 @@ func (a *App) fillTree() {
 			}
 			total += n
 		}
-		label := fmt.Sprintf("%s  (%d categories, ~%s listings)", g, len(list), groupDigits(fmt.Sprint(total), false))
+		label := fmt.Sprintf("%s  (%d %s, ~%s listings)", g, len(list), map[bool]string{true: "category", false: "categories"}[len(list) == 1], groupDigits(fmt.Sprint(total), false))
 		if g == "Vehicles" {
 			label = fmt.Sprintf("Vehicles  (~%s listings)", groupDigits(fmt.Sprint(total), false))
 		}
@@ -717,8 +717,8 @@ func (a *App) refreshBuilder() {
 			out = append(out, row)
 		}
 		b.ov.SetRows(out)
-		setTextIfChanged(b.ovInfo, fmt.Sprintf("%d categories (%d collected) · %s listings in the database, %s for sale · %.0f MB in %s",
-			cats, on, groupDigits(fmt.Sprint(totalRec), false), groupDigits(fmt.Sprint(totalAct), false), float64(size)/1e6, b.k.Root))
+		setTextIfChanged(b.ovInfo, fmt.Sprintf("%d categories (%d collected) · %s listings in the database, %s for sale · %s in %s",
+			cats, on, groupDigits(fmt.Sprint(totalRec), false), groupDigits(fmt.Sprint(totalAct), false), fileSize(size), b.k.Root))
 	case bpCollect:
 		b.k.mu.Lock()
 		note, running, p := b.k.Note, b.k.Running, b.k.Progress
@@ -790,13 +790,15 @@ func (a *App) updateBuilderStatus() {
 	if running != "" {
 		left = fmt.Sprintf("Collecting %s: %s listings read", name, groupDigits(fmt.Sprint(p.Listings), false))
 	}
-	setTextIfChanged(a.statusL, left)
+	c1 := setTextIfChanged(a.statusL, left)
 	rec := 0
 	for _, r := range b.rows {
 		rec += r.Records
 	}
-	setTextIfChanged(a.statusM, fmt.Sprintf("Database: %s listings", groupDigits(fmt.Sprint(rec), false)))
-	setTextIfChanged(a.statusR, "Data Builder "+appVersion)
+	c2 := setTextIfChanged(a.statusM, fmt.Sprintf("Database: %s listings", groupDigits(fmt.Sprint(rec), false)))
+	if setTextIfChanged(a.statusR, "Data Builder "+appVersion) || c1 || c2 {
+		a.layoutStatus()
+	}
 	tip := "Kuppjeger Data Builder – " + left
 	a.setTrayTip(tip)
 }
@@ -1124,5 +1126,19 @@ func (a *App) builderTrayMenu() {
 		exec.Command(currentExe()).Start()
 	case 5:
 		a.exit()
+	}
+}
+
+// fileSize writes a byte count the way Explorer does: KB, MB or GB.
+func fileSize(n int64) string {
+	switch {
+	case n >= 1<<30:
+		return fmt.Sprintf("%.1f GB", float64(n)/(1<<30))
+	case n >= 10<<20:
+		return fmt.Sprintf("%.0f MB", float64(n)/(1<<20))
+	case n >= 1<<20:
+		return fmt.Sprintf("%.1f MB", float64(n)/(1<<20))
+	default:
+		return fmt.Sprintf("%d KB", (n+1023)/1024)
 	}
 }

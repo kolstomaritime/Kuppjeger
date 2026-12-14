@@ -80,7 +80,7 @@ jobs:
             git checkout --orphan ci-results
             git rm -rf -q .
           fi
-          git clean -fdq -e dist
+          git clean -fdq -e dist -e ci-out
           rm -rf "${{ github.ref_name }}"
           mkdir -p "${{ github.ref_name }}"
           cp -r /tmp/ci-out/. "${{ github.ref_name }}/"
@@ -91,5 +91,5 @@ jobs:
       - name: Fail if a window test failed
         shell: pwsh
         run: |
-          $s = Get-Content ci-out\summary.txt -Raw
+          $s = Get-Content -Raw -ErrorAction SilentlyContinue ci-out\summary.txt
           if ($s -notmatch "Kuppjeger window test exit code: 0" -or $s -notmatch "Data Builder window test exit code: 0") { Write-Error "Window test failed:`n$s"; exit 1 }

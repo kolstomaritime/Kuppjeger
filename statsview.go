@@ -318,14 +318,27 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			}
 			n := len(vals)
 			slotW := w / n
+			// show every label if they fit, otherwise every 2nd, 3rd … (always the last one)
+			widest := 0
+			for _, l := range labels {
+				widest = max(widest, a.textW(l, a.font))
+			}
+			step := 1
+			for step < n && widest+px(6) > slotW*step {
+				step++
+			}
 			var out []func()
 			for b, cnt := range vals {
+				last := b == n-1 && b%step != 0 && (b%step)*slotW >= widest+px(6)
+				showLbl := b%step == 0 || last
 				bh := int(float64(h-px(20)) * cnt / hi)
 				bx := x + b*slotW + slotW/8
 				p.rect(bx, y+h-bh, max(1, slotW*3/4), bh, color, 220)
 				lbl, num, bxx, sw, top := labels[b], valFmt(cnt), x+b*slotW, slotW, y+h-bh
 				out = append(out, func() {
-					text(lbl, bxx-px(6), y+h+px(4), sw+px(12), px(18), t.Muted, a.font, DT_CENTER|DT_SINGLELINE)
+					if showLbl {
+						text(lbl, bxx-px(30), y+h+px(4), sw+px(60), px(18), t.Muted, a.font, DT_CENTER|DT_SINGLELINE)
+					}
 					if cnt > 0 && sw >= px(26) {
 						text(num, bxx-px(10), top-px(18), sw+px(20), px(18), t.Text, a.font, DT_CENTER|DT_SINGLELINE)
 					}
@@ -380,7 +393,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 
 	// price spread around the median
 	var pEdges []float64
-	pLabels := []string{"<50%", "50–75", "75–90", "±10%", "110–125", "125–150", ">150%"}
+	pLabels := []string{"−50", "−25", "−10", "±10", "+10", "+25", "+50"}
 	if len(v.Prices) > 0 {
 		m := median(v.Prices)
 		for _, f := range []float64{0, 0.5, 0.75, 0.9, 1.1, 1.25, 1.5} {
@@ -394,7 +407,12 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	if v.MedianNow > 0 {
 		medianVal = kr(v.MedianNow)
 		if v.MedianStart > 0 {
-			medianSub = fmt.Sprintf("%+.0f%% in the period", (v.MedianNow-v.MedianStart)/v.MedianStart*100)
+			ch := (v.MedianNow - v.MedianStart) / v.MedianStart * 100
+			if math.Abs(ch) < 0.5 {
+				medianSub = "unchanged in the period"
+			} else {
+				medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
+			}
 		}
 	}
 	avg := "–"
@@ -414,13 +432,22 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{"Sold or removed", groupDigits(fmt.Sprint(v.GoneSum), false), "in the period"},
 			{"Median price", medianVal, medianSub},
 			{"Time on FINN", avg, "average before gone"},
-			{"In the database", groupDigits(fmt.Sprint(sv.TotalRecs), false), sv.LastRun},
+			{"In the database", groupDigits(fmt.Sprint(sv.TotalRecs), false), "listings stored, sold ones too"},
 		}
 		var yv []float64
 		var yl []string
 		for _, yp := range sv.ByYear {
 			yv = append(yv, yp.Median)
 			yl = append(yl, fmt.Sprintf("'%02d", yp.Year%100))
+		}
+		fifth := chartDef{title: "Median price by model year", note: "listings for sale, 3 or more per year", draw: labelledBars(yv, yl, green, shortKr, "No model years in this data.")}
+		if len(yv) == 0 {
+			wd := sv.Weekday[:]
+			if sv.NewSum == 0 {
+				wd = nil
+			}
+			fifth = chartDef{title: "New listings by weekday", note: "which days sellers post", draw: labelledBars(wd, []string{"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}, green,
+				func(f float64) string { return fmt.Sprintf("%.0f", f) }, "No new listings in the period yet.")}
 		}
 		sixth := chartDef{title: "Price and kilometres", note: "each dot is a listing for sale", draw: scatter(sv.Scatter, purple)}
 		if len(sv.Scatter) < 3 {
@@ -432,8 +459,8 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{title: "Median price", note: "of listings for sale", draw: lineChart(v.Median, green, true)},
 			{title: "New and sold", note: "", draw: barChart(v.New, v.Gone, t.Accent, orange),
 				legend: [][2]any{{"new", t.Accent}, {"sold/removed", orange}}},
-			{title: "Price spread now", note: "compared with the median", draw: histogram(v.Prices, pEdges, pLabels, purple, "No prices yet.")},
-			{title: "Median price by model year", note: "listings for sale, 3 or more per year", draw: labelledBars(yv, yl, green, shortKr, "No model years in this data.")},
+			{title: "Price spread now", note: "% under / over the median", draw: histogram(v.Prices, pEdges, pLabels, purple, "No prices yet.")},
+			fifth,
 			sixth,
 		}
 	} else {
@@ -475,7 +502,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{title: "Listings for sale", note: "per day", draw: lineChart(v.Active, t.Accent, false)},
 			{title: "Median price", note: "of listings for sale", draw: pick},
 			{title: "New and sold per day", draw: barChart(v.New, v.Gone, t.Accent, orange), legend: [][2]any{{"new", t.Accent}, {"sold/removed", orange}}},
-			{title: "Price spread now", note: "compared with the median", draw: pick},
+			{title: "Price spread now", note: "% under / over the median", draw: pick},
 			{title: "Time on FINN", note: "for listings that went in the period", draw: histogram(v.DaysOnMkt, domEdges, domLabels, t.Accent, "Nothing has sold or been removed in this period yet.")},
 			{title: "Good buys and price cuts", draw: barChart(deals, drops, green, orange), legend: [][2]any{{"good buys", green}, {"price cuts", orange}}},
 		}
@@ -512,18 +539,27 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 		card(x, y, cw, ch)
 		title, note, legend := cd.title, cd.note, cd.legend
 		later = append(later, func() {
+			legW := 0
+			for _, l := range legend {
+				legW += a.textW(l[0].(string), a.font) + px(28)
+			}
+			ly, noteW := y+px(10), cw-px(28)
+			if len(legend) > 0 && a.textW(title, a.bold)+legW+px(12) > cw-px(28) {
+				ly = y + px(30) // no room beside the title: legend goes on the second line
+				noteW -= legW
+			}
 			text(title, x+px(14), y+px(10), cw-px(28), px(20), t.Text, a.bold, DT_SINGLELINE|DT_END_ELLIPSIS)
-			if note != "" {
-				text(note, x+px(14), y+px(30), cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+			if note != "" && noteW > px(40) {
+				text(note, x+px(14), y+px(30), noteW, px(18), t.Muted, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
 			}
 			xx := x + cw - px(14)
 			for j := len(legend) - 1; j >= 0; j-- {
 				s, col := legend[j][0].(string), legend[j][1].(uint32)
 				w := a.textW(s, a.font)
 				xx -= w
-				text(s, xx, y+px(10), w+px(4), px(20), t.Muted, a.font, DT_SINGLELINE)
+				text(s, xx, ly, w+px(4), px(20), t.Muted, a.font, DT_SINGLELINE)
 				xx -= px(16)
-				fillRect(hdc, RECT{int32(xx), int32(y + px(15)), int32(xx + px(10)), int32(y + px(25))}, col)
+				fillRect(hdc, RECT{int32(xx), int32(ly + px(5)), int32(xx + px(10)), int32(ly + px(15))}, col)
 				xx -= px(12)
 			}
 		})

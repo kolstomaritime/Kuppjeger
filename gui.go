@@ -232,6 +232,9 @@ func (a *App) id(fn func()) uint16 {
 
 // ctl creates a child control. page -1 = always visible; sec = settings section or -1.
 func (a *App) ctl(page, sec, kind int, class, text string, style, ex uint32, id uint16) uintptr {
+	if class == "STATIC" {
+		style |= SS_NOPREFIX // show "&" as it is (addresses, category names)
+	}
 	h, _, _ := pCreateWindowExW.Call(uintptr(ex), uintptr(unsafe.Pointer(u16(class))), uintptr(unsafe.Pointer(u16(text))),
 		uintptr(WS_CHILD|style), 0, 0, 10, 10, a.hwnd, uintptr(id), hInstance, 0)
 	sendMsg(h, WM_SETFONT, a.font, 1)
@@ -820,14 +823,34 @@ func (a *App) layout() {
 		moveWin(b, x, 0, bw, nh)
 		x += bw
 	}
-	sy := h - sh
-	moveWin(a.statusL, a.px(12), sy, w-a.px(560), sh)
-	moveWin(a.statusM, w-a.px(540), sy, a.px(400), sh)
-	moveWin(a.statusR, w-a.px(140), sy, a.px(128), sh)
+	a.layoutStatus()
 	if f := a.layouts[a.cur]; f != nil {
 		f(w, h-sh)
 	}
 	pInvalidateRect.Call(a.hwnd, 0, 1)
+}
+
+// layoutStatus sizes the three status-bar texts to what they say, so nothing
+// gets cut off at large text sizes. Called on resize and when the texts change.
+func (a *App) layoutStatus() {
+	r := clientRect(a.hwnd)
+	w, h := int(r.Right), int(r.Bottom)
+	sh := a.statusH()
+	sy := h - sh
+	rw := a.textW(getText(a.statusR), a.font) + a.px(16)
+	mw := a.textW(getText(a.statusM), a.font) + a.px(16)
+	lw := a.textW(getText(a.statusL), a.font) + a.px(16)
+	avail := w - a.px(24) - rw
+	if lw+mw > avail { // narrow window or big text: the middle gives way first
+		mw = max(0, min(mw, avail-lw))
+		lw = avail - mw
+	} else {
+		lw = avail - mw - max(0, (avail-lw-mw)/2)
+	}
+	moveWin(a.statusL, a.px(12), sy, lw, sh)
+	moveWin(a.statusM, a.px(12)+lw, sy, mw, sh)
+	moveWin(a.statusR, w-a.px(12)-rw, sy, rw, sh)
+	pInvalidateRect.Call(a.hwnd, uintptr(unsafe.Pointer(&RECT{0, int32(sy), int32(w), int32(h)})), 1)
 }
 
 func (a *App) textW(s string, font uintptr) int {

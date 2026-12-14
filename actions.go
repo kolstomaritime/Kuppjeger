@@ -322,10 +322,12 @@ func (a *App) refresh() {
 	}
 }
 
-func setTextIfChanged(h uintptr, s string) {
+func setTextIfChanged(h uintptr, s string) bool {
 	if getText(h) != s {
 		setText(h, s)
+		return true
 	}
+	return false
 }
 
 func (a *App) refreshListings() {
@@ -440,9 +442,11 @@ func (a *App) updateStatus() {
 			mid += fmt.Sprintf(" · next in %d min", mins)
 		}
 	}
-	setTextIfChanged(a.statusL, left)
-	setTextIfChanged(a.statusM, mid)
-	setTextIfChanged(a.statusR, "Version "+appVersion)
+	c1 := setTextIfChanged(a.statusL, left)
+	c2 := setTextIfChanged(a.statusM, mid)
+	if setTextIfChanged(a.statusR, "Version "+appVersion) || c1 || c2 {
+		a.layoutStatus()
+	}
 	a.setTrayTip(fmt.Sprintf("Kuppjeger – %d good %s", nDeals, plural(nDeals, "buy", "buys")))
 }
 

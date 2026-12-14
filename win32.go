@@ -172,6 +172,7 @@ const (
 	EM_SETSEL       = 0x00B1
 	EM_SCROLLCARET  = 0x00B7
 
+	SS_NOPREFIX    = 0x80
 	SS_LEFT        = 0x0
 	SS_NOTIFY      = 0x100
 	SS_ENDELLIPSIS = 0x4000

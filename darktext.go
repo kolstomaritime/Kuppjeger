@@ -3,6 +3,7 @@
 package main
 
 import (
+	"strings"
 	"syscall"
 	"unsafe"
 )
@@ -175,7 +176,11 @@ func drawComboItem(d *DRAWITEMSTRUCT, t *Theme) {
 	f := sendMsg(d.HwndItem, WM_GETFONT, 0, 0)
 	old, _, _ := pSelectObject.Call(d.Hdc, f)
 	r.Left += 6
-	drawText(d.Hdc, syscall.UTF16ToString(buf), r, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
+	s := syscall.UTF16ToString(buf)
+	if d.ItemState&ODS_COMBOBOXEDIT != 0 {
+		s = strings.TrimLeft(s, " ") // indentation is for the open list only
+	}
+	drawText(d.Hdc, s, r, DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS)
 	pSelectObject.Call(d.Hdc, old)
 }
 
