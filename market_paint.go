@@ -159,7 +159,7 @@ func (c *StatsCanvas) numberTiles(all bool) []numTile {
 		return fmt.Sprintf("%.0f %%", 100*float64(n)/float64(of))
 	}
 	return append(tiles,
-		numTile{"n:register", "Checked against the register", val(func(v *SweepView) string { return pct(v.Reg.Checked(), v.Reg.Checkable()) }), "Statens vegvesen"},
+		numTile{"n:register", "Register checked", val(func(v *SweepView) string { return pct(v.Reg.Checked(), v.Reg.Checkable()) }), "Statens vegvesen"},
 		numTile{"n:private", "Sold by private sellers", val(func(v *SweepView) string {
 			return pct(int(v.Mix[2]), int(v.Mix[0]+v.Mix[1]+v.Mix[2]))
 		}), "of those for sale now"},

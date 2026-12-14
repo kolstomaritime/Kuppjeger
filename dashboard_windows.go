@@ -281,7 +281,7 @@ func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 			labels = append(labels, s.Label)
 		}
 		shows = c.title
-		if len(c.series) > 1 || labels[0] != "All" {
+		if len(c.series) > 1 || labels[0] != "All" && labels[0] != c.title {
 			shows += " – " + strings.Join(labels, " vs ")
 		}
 	}
