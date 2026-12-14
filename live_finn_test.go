@@ -115,3 +115,32 @@ func TestLiveAdPages(t *testing.T) {
 		time.Sleep(time.Second)
 	}
 }
+
+// KJ_LIVE=<dir> go test -run TestLiveDetails – reads 10 real used-MC ad pages.
+func TestLiveDetails(t *testing.T) {
+	out := os.Getenv("KJ_LIVE")
+	if out == "" {
+		t.Skip()
+	}
+	res, err := RunSearch("https://www.finn.no/mobility/search/mc?mc_condition=2&sort=PUBLISHED_DESC", 1, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	db.merge(res.Docs, res.TotalCount, false, time.Now(), 1)
+	for _, r := range db.Recs {
+		r.Sale = "used"
+	}
+	old := detailBudget["mc"]
+	detailBudget["mc"] = 10
+	defer func() { detailBudget["mc"] = old }()
+	n, err := readDetails("mc", db, 800*time.Millisecond, nil, func(string) {}, func() {})
+	var b strings.Builder
+	fmt.Fprintf(&b, "read %d, err %v\n", n, err)
+	for id, r := range db.Recs {
+		if r.DetDay != 0 {
+			fmt.Fprintf(&b, "%s %s: owners %d, price ex fee %.0f (total %.0f), condition report %v, plate set %v\n", id, r.Title, r.Owners, r.PriceEx, r.Price, r.CondRep, db.Plates[id] != "")
+		}
+	}
+	os.WriteFile(filepath.Join(out, "mc-live-details.txt"), []byte(b.String()), 0o644)
+}

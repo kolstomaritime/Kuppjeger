@@ -67,7 +67,8 @@ type BuilderSettings struct {
 	ToHour       int             `json:"toHour"`
 	RefreshHours int             `json:"refreshHours"`
 	Paused       bool            `json:"paused"`
-	Off          map[string]bool `json:"off"` // categories switched off (everything else is collected)
+	ReadDetails  bool            `json:"readDetails"` // read each used listing's ad page once
+	Off          map[string]bool `json:"off"`         // categories switched off (everything else is collected)
 
 	// statistics page
 	StatFilter    StatFilter                   `json:"statFilter"`
@@ -93,7 +94,7 @@ type StatView struct {
 }
 
 func defaultBuilderSettings() BuilderSettings {
-	return BuilderSettings{PaceMs: 2000, AnyTime: true, FromHour: 22, ToHour: 7, RefreshHours: 24, Off: map[string]bool{}}
+	return BuilderSettings{PaceMs: 2000, AnyTime: true, FromHour: 22, ToHour: 7, RefreshHours: 24, Off: map[string]bool{}, ReadDetails: true}
 }
 
 type DaySummary struct {
@@ -462,6 +463,21 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 				sh.Tags = done
 			}
 			k.mu.Unlock()
+		}
+		if complete && err == nil && k.Set.ReadDetails && detailBudget[market] > 0 {
+			db.saveFile(k.shardFile(id)) // the sweep is safe before the long part starts
+			n, derr := readDetails(market, db, pace, stop, func(s string) {
+				k.mu.Lock()
+				k.Note = name + ": " + s
+				k.mu.Unlock()
+				k.changed()
+			}, func() { db.saveFile(k.shardFile(id)) })
+			if n > 0 {
+				k.logf("%s: read %d ad pages (owners, EU-kontroll, registration numbers)", name, n)
+			}
+			if derr != nil && derr.Error() != "stopped" {
+				k.logf("%s: reading ad pages paused: %v", name, derr)
+			}
 		}
 		if serr := db.saveFile(k.shardFile(id)); serr != nil {
 			k.logf("Could not save %s: %v", name, serr)

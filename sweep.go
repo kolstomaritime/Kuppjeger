@@ -59,6 +59,17 @@ type MarketRec struct {
 	Len   float64 `json:"ln,omitempty"` // feet
 	Motor string  `json:"mt,omitempty"`
 	IDH   string  `json:"ih,omitempty"` // fingerprint of the registration/chassis number
+
+	// from the ad page (read once, see details.go)
+	Owners   int     `json:"ow,omitempty"` // number of owners so far
+	PriceEx  float64 `json:"px,omitempty"` // price without the re-registration fee
+	CondRep  bool    `json:"cr,omitempty"` // has a condition report (tilstandsrapport)
+	Service  string  `json:"sv,omitempty"` // what the ad says about service ("" = nothing)
+	DetDay   int     `json:"dd,omitempty"` // day the ad page was read (0 = not yet)
+	EULast   int     `json:"el,omitempty"` // day of the last approved EU-kontroll
+	EUNext   int     `json:"en,omitempty"` // day the next EU-kontroll is due
+	FirstReg int     `json:"fr,omitempty"` // day first registered
+	Warranty string  `json:"wa,omitempty"`
 }
 
 // saleOf reads FINN's sales form for a listing ("" when FINN doesn't say).
@@ -108,7 +119,13 @@ type MarketDB struct {
 	FirstDay int                   `json:"firstDay"`
 	Runs     []SweepRun            `json:"runs"`
 	Recs     map[string]*MarketRec `json:"recs"`
+
+	// registration/chassis numbers by listing id, kept in their own file next
+	// to the category (<shard>.plates.json) so they are easy to remove
+	Plates map[string]string `json:"-"`
 }
+
+func platesPath(p string) string { return strings.TrimSuffix(p, ".json.gz") + ".plates.json" }
 
 var dayEpoch = time.Date(2020, 1, 1, 0, 0, 0, 0, time.Local)
 
@@ -300,6 +317,10 @@ func loadMarketDBFile(path string) (*MarketDB, error) {
 	if db.Recs == nil {
 		db.Recs = map[string]*MarketRec{}
 	}
+	db.Plates = map[string]string{}
+	if b, err := os.ReadFile(platesPath(path)); err == nil {
+		json.Unmarshal(b, &db.Plates)
+	}
 	return &db, nil
 }
 
@@ -325,7 +346,17 @@ func (db *MarketDB) saveFile(p string) error {
 		return err
 	}
 	os.Remove(p)
-	return os.Rename(p+".tmp", p)
+	if err := os.Rename(p+".tmp", p); err != nil {
+		return err
+	}
+	if len(db.Plates) > 0 {
+		if b, err := json.Marshal(db.Plates); err == nil {
+			os.WriteFile(platesPath(p)+".tmp", b, 0o644)
+			os.Remove(platesPath(p))
+			os.Rename(platesPath(p)+".tmp", platesPath(p))
+		}
+	}
+	return nil
 }
 
 // merge adds a sweep's results. When the sweep was complete, listings it no
@@ -369,6 +400,15 @@ func (db *MarketDB) merge(docs []Doc, total int, complete bool, now time.Time, s
 		}
 		if d.IDHash != "" {
 			r.IDH = d.IDHash
+		}
+		if d.Service != "" {
+			r.Service = d.Service
+		}
+		if d.Plate != "" {
+			if db.Plates == nil {
+				db.Plates = map[string]string{}
+			}
+			db.Plates[d.ID] = d.Plate
 		}
 		if n := len(r.Hist); n == 0 || r.Hist[n-1][1] != int64(d.Price) {
 			if n > 0 && r.Hist[n-1][0] == int64(today) {
