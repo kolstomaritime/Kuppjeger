@@ -242,7 +242,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, purple), med})
 		}
 	case "heat":
-		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price map: model year × kilometres", "median price, darker = dearer, grey = too few", true, shortKr
+		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price map: model year × kilometres", "median price · stronger colour = dearer · grey = too few", true, shortKr
 		ds.Forms, ds.Empty, ds.Labels = []string{fHeat, fTable}, "Needs model years and kilometres.", v0.KmLabels
 		if !one {
 			ds.Note = "for " + ss[0].Label + " (the first in the comparison)"
@@ -1022,13 +1022,15 @@ func (d *drawCtx) heatForm(ds *dataset, x, y, w, h int) {
 		d.message(ds.Empty, x, y, w, h)
 		return
 	}
-	labW := d.px(34)
+	labW := d.px(38)
 	cellW := (w - labW) / cols
-	cellH := max(d.px(6), (h+d.px(14))/rows)
-	if cellH*rows > h+d.px(14) { // too many years: show the newest that fit
-		over := rows - (h+d.px(14))/cellH
+	avail := h - d.px(4) // room above the km labels
+	minH := d.px(15)
+	if rows*minH > avail { // too many model years: show the newest that fit
+		over := rows - max(1, avail/minH)
 		ds.HeatRows, ds.Heat, rows = ds.HeatRows[over:], ds.Heat[over:], rows-over
 	}
+	cellH := min(d.px(34), avail/max(1, rows))
 	base := ds.Series[0].Color
 	for ri := 0; ri < rows; ri++ {
 		yy := y + ri*cellH
@@ -1061,7 +1063,17 @@ func (d *drawCtx) heatForm(ds *dataset, x, y, w, h int) {
 			d.hover(cx, yy, cellW, cellH, tip, click)
 		}
 	}
+	// km labels: on two staggered lines when they don't fit side by side
+	widest := 0
+	for _, l := range ds.Labels {
+		widest = max(widest, d.a.textW(l, d.a.font))
+	}
+	stagger := widest+d.px(4) > cellW
 	for ci, l := range ds.Labels {
-		d.later(l, x+labW+ci*cellW, y+rows*cellH+d.px(2), cellW, d.px(18), d.t.Muted, d.a.font, DT_SINGLELINE|DT_CENTER)
+		ly := y + rows*cellH + d.px(2)
+		if stagger && ci%2 == 1 {
+			ly += d.px(15)
+		}
+		d.later(l, x+labW+ci*cellW-cellW/2, ly, 2*cellW, d.px(16), d.t.Muted, d.a.font, DT_SINGLELINE|DT_CENTER)
 	}
 }
