@@ -1,0 +1,260 @@
+//go:build windows
+
+package main
+
+import (
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"time"
+	"unicode/utf16"
+	"unsafe"
+)
+
+const (
+	runKey       = `Software\Microsoft\Windows\CurrentVersion\Run`
+	uninstallKey = `Software\Microsoft\Windows\CurrentVersion\Uninstall\Kuppjeger`
+	appKey       = `Software\Kuppjeger`
+)
+
+func installDir() string {
+	base := knownFolder(folderLocalApp)
+	if base == "" {
+		base = os.Getenv("LOCALAPPDATA")
+	}
+	return filepath.Join(base, "Programs", "Kuppjeger")
+}
+
+func installedExe() string { return filepath.Join(installDir(), "Kuppjeger.exe") }
+
+func currentExe() string {
+	p, _ := os.Executable()
+	if r, err := filepath.EvalSymlinks(p); err == nil {
+		p = r
+	}
+	return p
+}
+
+func isInstalledCopy() bool {
+	return strings.EqualFold(filepath.Clean(currentExe()), filepath.Clean(installedExe()))
+}
+
+func dataDirWin() string {
+	docs := knownFolder(folderDocuments)
+	if docs == "" {
+		home, _ := os.UserHomeDir()
+		docs = home
+	}
+	d := filepath.Join(docs, "Kuppjeger")
+	os.MkdirAll(d, 0o755)
+	return d
+}
+
+func hiddenCmd(name string, args ...string) *exec.Cmd {
+	c := exec.Command(name, args...)
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
+	return c
+}
+
+func runPowerShell(script string) error {
+	u := utf16.Encode([]rune(script))
+	b := make([]byte, len(u)*2)
+	for i, v := range u {
+		b[i*2], b[i*2+1] = byte(v), byte(v>>8)
+	}
+	return hiddenCmd("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+		"-EncodedCommand", base64.StdEncoding.EncodeToString(b)).Run()
+}
+
+func psQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
+
+func makeShortcut(lnk, target, args, icon string) error {
+	os.MkdirAll(filepath.Dir(lnk), 0o755)
+	script := `$s = (New-Object -ComObject WScript.Shell).CreateShortcut(` + psQuote(lnk) + `)
+$s.TargetPath = ` + psQuote(target) + `
+$s.Arguments = ` + psQuote(args) + `
+$s.WorkingDirectory = ` + psQuote(filepath.Dir(target)) + `
+$s.IconLocation = ` + psQuote(icon) + `
+$s.Description = 'Kuppjeger - FINN bargain tracker'
+$s.Save()`
+	return runPowerShell(script)
+}
+
+func startMenuShortcut() string { return filepath.Join(knownFolder(folderPrograms), "Kuppjeger.lnk") }
+func desktopShortcut() string   { return filepath.Join(knownFolder(folderDesktop), "Kuppjeger.lnk") }
+
+func copyFile(src, dst string) error {
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.Create(dst + ".tmp")
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		return err
+	}
+	if err := out.Close(); err != nil {
+		return err
+	}
+	os.Remove(dst)
+	return os.Rename(dst+".tmp", dst)
+}
+
+func writeIconFile() string {
+	p := filepath.Join(installDir(), "Kuppjeger.ico")
+	os.MkdirAll(installDir(), 0o755)
+	os.WriteFile(p, iconFile(), 0o644)
+	return p
+}
+
+// registerApp writes the Apps & features entry and shortcuts for the installed copy.
+func registerApp(desktop bool) {
+	exe := installedExe()
+	ico := writeIconFile()
+	makeShortcut(startMenuShortcut(), exe, "", ico)
+	if desktop {
+		makeShortcut(desktopShortcut(), exe, "", ico)
+	}
+	regSetString(uninstallKey, "DisplayName", "Kuppjeger – FINN bargain tracker")
+	regSetString(uninstallKey, "DisplayVersion", appVersion)
+	regSetString(uninstallKey, "Publisher", "Kuppjeger")
+	regSetString(uninstallKey, "DisplayIcon", ico)
+	regSetString(uninstallKey, "InstallLocation", installDir())
+	regSetString(uninstallKey, "UninstallString", `"`+exe+`" --uninstall`)
+	regSetDWORD(uninstallKey, "NoModify", 1)
+	regSetDWORD(uninstallKey, "NoRepair", 1)
+	regSetString(appKey, "Version", appVersion)
+}
+
+// install copies the running program into the install folder.
+func install(desktop, autostart bool) error {
+	if err := os.MkdirAll(installDir(), 0o755); err != nil {
+		return err
+	}
+	if err := copyFile(currentExe(), installedExe()); err != nil {
+		return fmt.Errorf("could not copy the program: %v", err)
+	}
+	registerApp(desktop)
+	setAutostart(autostart)
+	return nil
+}
+
+func autostartEnabled() bool { return regGetString(runKey, "Kuppjeger") != "" }
+
+func setAutostart(on bool) error {
+	if !on {
+		regDeleteValue(runKey, "Kuppjeger")
+		return nil
+	}
+	exe := currentExe()
+	if fileExists(installedExe()) {
+		exe = installedExe()
+	}
+	return regSetString(runKey, "Kuppjeger", `"`+exe+`" --background`)
+}
+
+func fileExists(p string) bool {
+	_, err := os.Stat(p)
+	return err == nil
+}
+
+// uninstall removes the program, shortcuts and registry entries. The data
+// folder (searches and history) is kept unless removeData is true.
+func uninstall(removeData bool, dataDir string) {
+	regDeleteValue(runKey, "Kuppjeger")
+	regDeleteKey(uninstallKey)
+	regDeleteKey(appKey)
+	os.Remove(startMenuShortcut())
+	os.Remove(desktopShortcut())
+	dir := installDir()
+	// The program folder is deleted a few seconds after this process exits.
+	cmd := `ping 127.0.0.1 -n 5 >nul & rmdir /s /q "` + dir + `"`
+	if removeData && dataDir != "" {
+		cmd += ` & rmdir /s /q "` + dataDir + `"`
+	}
+	hiddenCmd("cmd.exe", "/c", cmd).Start()
+}
+
+// applyUpdate swaps in the new program and starts it. The old version is kept
+// as Kuppjeger.previous.exe so it can be rolled back.
+func applyUpdate(p *UpdatePackage) error {
+	exe := currentExe()
+	dir := filepath.Dir(exe)
+	newPath := filepath.Join(dir, "Kuppjeger.new.exe")
+	prev := filepath.Join(dir, "Kuppjeger.previous.exe")
+	if err := os.WriteFile(newPath, p.exe, 0o755); err != nil {
+		return fmt.Errorf("could not write the new version: %v", err)
+	}
+	os.Remove(prev)
+	if err := os.Rename(exe, prev); err != nil {
+		os.Remove(newPath)
+		return fmt.Errorf("could not move the old version aside: %v", err)
+	}
+	if err := os.Rename(newPath, exe); err != nil {
+		os.Rename(prev, exe)
+		return fmt.Errorf("could not put the new version in place: %v", err)
+	}
+	if err := exec.Command(exe, "--after-update", appVersion).Start(); err != nil {
+		os.Rename(exe, newPath)
+		os.Rename(prev, exe)
+		return fmt.Errorf("could not start the new version: %v", err)
+	}
+	return nil
+}
+
+// rollback restores Kuppjeger.previous.exe.
+func rollback() error {
+	exe := currentExe()
+	prev := filepath.Join(filepath.Dir(exe), "Kuppjeger.previous.exe")
+	if !fileExists(prev) {
+		return errors.New("there is no previous version to go back to")
+	}
+	bad := filepath.Join(filepath.Dir(exe), "Kuppjeger.rolledback.exe")
+	os.Remove(bad)
+	if err := os.Rename(exe, bad); err != nil {
+		return err
+	}
+	if err := os.Rename(prev, exe); err != nil {
+		os.Rename(bad, exe)
+		return err
+	}
+	return exec.Command(exe, "--after-update", appVersion).Start()
+}
+
+// Single instance --------------------------------------------------------
+
+var instanceMutex uintptr
+
+// acquireInstance returns true if this is the only running Kuppjeger.
+// waitFor lets a freshly updated copy wait for the old one to exit.
+func acquireInstance(waitFor time.Duration) bool {
+	h, _, err := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(u16("Local\\Kuppjeger.SingleInstance"))))
+	if h == 0 {
+		return true
+	}
+	instanceMutex = h
+	if errno, ok := err.(syscall.Errno); !ok || errno != 183 /*ERROR_ALREADY_EXISTS*/ {
+		pWaitForSingleObj.Call(h, 0)
+		return true
+	}
+	r, _, _ := pWaitForSingleObj.Call(h, uintptr(waitFor/time.Millisecond))
+	return r == 0 || r == 0x80 // signalled or abandoned
+}
+
+func releaseInstance() {
+	if instanceMutex != 0 {
+		pReleaseMutex.Call(instanceMutex)
+		pCloseHandle.Call(instanceMutex)
+		instanceMutex = 0
+	}
+}
