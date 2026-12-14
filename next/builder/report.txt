@@ -1,50 +1,58 @@
-13:48:19  start: 47 steps, mode data builder, version 0.0.3
-13:48:22  step 1: theme light
-13:48:23  step 2: page Overview
-13:48:25  captured builder-light-0-overview (1044x780)
-13:48:26  step 4: page Collect
-13:48:28  captured builder-light-1-collect (1044x780)
-13:48:29  step 6: page Statistics
-13:48:31  captured builder-light-2-statistics (1044x780)
-13:48:32  step 8: stats shard:car
-13:48:36  step 9: stats wait
-13:48:38  captured builder-light-2-statistics-shard-car (1044x780)
-13:48:39  step 11: stats shard:torget-1.93.3217
-13:48:43  step 12: stats wait
-13:48:45  captured builder-light-2-statistics-shard-torget-1.93.3217 (1044x780)
-13:48:46  step 14: stats make
-13:48:49  captured builder-light-2-statistics-car-make (1044x780)
-13:48:50  step 16: page Settings
-13:48:52  captured builder-light-3-settings (1044x780)
-13:48:53  step 18: section
-13:48:54  captured builder-light-3-settings-1 (1044x780)
-13:48:55  step 20: section 0
-13:48:56  step 21: page Log
-13:48:58  captured builder-light-4-log (1044x780)
-13:48:59  step 23: theme dark
-13:49:01  step 24: page Overview
-13:49:03  captured builder-dark-0-overview (1044x780)
-13:49:04  step 26: page Collect
-13:49:06  captured builder-dark-1-collect (1044x780)
-13:49:07  step 28: page Statistics
-13:49:09  captured builder-dark-2-statistics (1044x780)
-13:49:10  step 30: stats shard:car
-13:49:13  step 31: stats wait
-13:49:16  captured builder-dark-2-statistics-shard-car (1044x780)
-13:49:17  step 33: stats shard:torget-1.93.3217
-13:49:20  step 34: stats wait
-13:49:23  captured builder-dark-2-statistics-shard-torget-1.93.3217 (1044x780)
-13:49:24  step 36: stats make
-13:49:26  captured builder-dark-2-statistics-car-make (1044x780)
-13:49:27  step 38: page Settings
-13:49:29  captured builder-dark-3-settings (1044x780)
-13:49:30  step 40: section
-13:49:32  captured builder-dark-3-settings-1 (1044x780)
-13:49:33  step 42: section 0
-13:49:34  step 43: page Log
-13:49:36  captured builder-dark-4-log (1044x780)
-13:49:37  step 45: text size 125%
-13:49:39  captured builder-dark-textsize-125 (1044x780)
-13:49:40  step 47: done
-13:49:40  walkthrough finished; caught errors: 0
-13:49:40  exit code 0
+14:33:52  start: 53 steps, mode data builder, version 0.0.5
+14:33:54  step 1: theme light
+14:33:56  step 2: page Overview
+14:33:58  captured builder-light-0-overview (1044x780)
+14:33:59  step 4: page Collect
+14:34:01  captured builder-light-1-collect (1044x780)
+14:34:02  step 6: page Statistics
+14:34:04  captured builder-light-2-statistics (1044x780)
+14:34:05  step 8: stats shard:car
+14:34:08  step 9: stats wait
+14:34:11  captured builder-light-2-statistics-shard-car (1044x780)
+14:34:12  step 11: stats shard:torget-1.93.3217
+14:34:15  step 12: stats wait
+14:34:18  captured builder-light-2-statistics-shard-torget-1.93.3217 (1044x780)
+14:34:19  step 14: stats make
+14:34:21  captured builder-light-2-statistics-car-make (1044x780)
+14:34:22  step 16: stats model
+14:34:22  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|, v:v70|crosscountry
+14:34:24  step 17: open model list
+14:34:26  captured builder-light-2-statistics-model-list (1024x768)
+14:34:27  step 19: page Settings
+14:34:29  captured builder-light-3-settings (1044x780)
+14:34:30  step 21: section
+14:34:31  captured builder-light-3-settings-1 (1044x780)
+14:34:32  step 23: section 0
+14:34:33  step 24: page Log
+14:34:35  captured builder-light-4-log (1044x780)
+14:34:36  step 26: theme dark
+14:34:38  step 27: page Overview
+14:34:40  captured builder-dark-0-overview (1044x780)
+14:34:41  step 29: page Collect
+14:34:43  captured builder-dark-1-collect (1044x780)
+14:34:44  step 31: page Statistics
+14:34:46  captured builder-dark-2-statistics (1044x780)
+14:34:47  step 33: stats shard:car
+14:34:50  step 34: stats wait
+14:34:53  captured builder-dark-2-statistics-shard-car (1044x780)
+14:34:54  step 36: stats shard:torget-1.93.3217
+14:34:57  step 37: stats wait
+14:35:00  captured builder-dark-2-statistics-shard-torget-1.93.3217 (1044x780)
+14:35:01  step 39: stats make
+14:35:04  captured builder-dark-2-statistics-car-make (1044x780)
+14:35:04  step 41: stats model
+14:35:04  model list: , f:xc60, v:xc60|, v:xc60|d4, f:v70, v:v70|24d5, v:v70|, v:v70|crosscountry
+14:35:06  step 42: open model list
+14:35:08  captured builder-dark-2-statistics-model-list (1024x768)
+14:35:09  step 44: page Settings
+14:35:11  captured builder-dark-3-settings (1044x780)
+14:35:12  step 46: section
+14:35:14  captured builder-dark-3-settings-1 (1044x780)
+14:35:15  step 48: section 0
+14:35:16  step 49: page Log
+14:35:18  captured builder-dark-4-log (1044x780)
+14:35:19  step 51: text size 125%
+14:35:21  captured builder-dark-textsize-125 (1044x780)
+14:35:22  step 53: done
+14:35:22  walkthrough finished; caught errors: 0
+14:35:22  exit code 0
