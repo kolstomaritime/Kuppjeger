@@ -177,8 +177,8 @@ func (e *Engine) updateLoop() {
 		uc := e.st.Config.Update
 		e.st.mu.Unlock()
 
-		// GitHub: at most every 6 hours (or when asked).
-		if uc.GitHubRepo != "" && time.Since(uc.LastGitHub) > 6*time.Hour {
+		// GitHub: at most once an hour (or when asked).
+		if uc.GitHubRepo != "" && time.Since(uc.LastGitHub) > time.Hour {
 			path, tag, err := checkGitHub(uc.GitHubRepo, e.updatesDir())
 			e.st.mu.Lock()
 			e.st.Config.Update.LastGitHub = time.Now()

@@ -5,13 +5,17 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
 
 // currentDataVersion is bumped whenever the saved file format changes.
 // migrate() upgrades older files so every later version keeps all data.
-const currentDataVersion = 1
+const currentDataVersion = 2
+
+// defaultRepo is where updates are published.
+const defaultRepo = "kolstomaritime/Kuppjeger"
 
 type EmailConfig struct {
 	Enabled bool   `json:"enabled"`
@@ -46,7 +50,7 @@ type Config struct {
 func defaultConfig() Config {
 	return Config{DataVersion: currentDataVersion, IntervalMin: 15, MaxPages: 3, BelowPct: 25, DropPct: 5, MinSamples: 6,
 		Popups: true, Email: EmailConfig{Host: "smtp.gmail.com", Port: 587},
-		Update: UpdateConfig{AutoInstall: true, WatchDownload: true}}
+		Update: UpdateConfig{AutoInstall: true, WatchDownload: true, GitHubRepo: defaultRepo}}
 }
 
 type Search struct {
@@ -196,6 +200,13 @@ func (s *Store) migrate() {
 		if s.Config.IntervalMin == 30 {
 			s.Config.IntervalMin = 15
 		}
+	}
+	if from < 2 {
+		// 1.0.1: updates come from the Kuppjeger GitHub repository by default.
+		if strings.TrimSpace(s.Config.Update.GitHubRepo) == "" {
+			s.Config.Update.GitHubRepo = defaultRepo
+		}
+		s.Config.Update.LastGitHub = time.Time{}
 	}
 	s.logf("Data upgraded from format %d to %d", from, currentDataVersion)
 	s.Config.DataVersion = currentDataVersion

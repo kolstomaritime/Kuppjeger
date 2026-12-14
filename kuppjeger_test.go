@@ -22,8 +22,8 @@ func fakeDocs(page int, priceOf func(i int) float64, ts func(i int) int64) []map
 		out = append(out, map[string]any{
 			"id": fmt.Sprint(id), "ad_id": id, "heading": fmt.Sprintf("Volvo V70 #%d", id), "location": "Bergen",
 			"canonical_url": fmt.Sprintf("https://www.finn.no/mobility/item/%d", id),
-			"price": map[string]any{"amount": priceOf(id), "currency_code": "NOK", "price_unit": "kr"},
-			"year": 2014, "mileage": 190000 + i*1000, "dealer_segment": "Privat", "timestamp": ts(id),
+			"price":         map[string]any{"amount": priceOf(id), "currency_code": "NOK", "price_unit": "kr"},
+			"year":          2014, "mileage": 190000 + i*1000, "dealer_segment": "Privat", "timestamp": ts(id),
 		})
 	}
 	return out
@@ -188,4 +188,46 @@ func TestOpenBuiltPackage(t *testing.T) {
 		t.Fatalf("built package not accepted: %v", err)
 	}
 	t.Logf("ok: %s signed=%v", u.Manifest.Version, u.Signed)
+}
+
+func TestGitHubFolderUpdate(t *testing.T) {
+	kb, err := os.ReadFile("keys/kuppjeger-signing.key")
+	if err != nil {
+		t.Skip("no key")
+	}
+	lines := strings.Split(strings.TrimSpace(string(kb)), "\n")
+	seed, _ := base64.StdEncoding.DecodeString(lines[len(lines)-1])
+	src := t.TempDir()
+	BuildUpdate(filepath.Join(src, "Kuppjeger-9.0.0.kjup"), []byte("MZ new"), "9.0.0", "n", seed)
+	pkg, _ := os.ReadFile(filepath.Join(src, "Kuppjeger-9.0.0.kjup"))
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/kolstomaritime/Kuppjeger/HEAD/updates/latest.json":
+			w.Write([]byte(`{"version":"9.0.0","file":"Kuppjeger-9.0.0.kjup"}`))
+		case "/kolstomaritime/Kuppjeger/HEAD/updates/Kuppjeger-9.0.0.kjup":
+			w.Write(pkg)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	old := rawBase
+	rawBase = srv.URL + "/"
+	defer func() { rawBase = old }()
+	dir := t.TempDir()
+	path, ver, err := checkGitHubFolder("kolstomaritime/Kuppjeger", dir)
+	if err != nil || ver != "9.0.0" || path == "" {
+		t.Fatalf("folder update: %v %s %s", err, ver, path)
+	}
+	best, _ := findLocalUpdates([]string{dir})
+	if best == nil || !best.Signed {
+		t.Fatal("downloaded update not accepted")
+	}
+	if _, v, err := checkGitHubFolder("someone/else", dir); err == nil || v != "" {
+		t.Fatal("missing folder should be an error")
+	}
+	st := newStore(t.TempDir())
+	if st.Config.Update.GitHubRepo != defaultRepo {
+		t.Fatal("default repo not set")
+	}
 }

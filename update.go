@@ -165,11 +165,86 @@ func findLocalUpdates(dirs []string) (*UpdatePackage, []string) {
 	return best, rejected
 }
 
-// checkGitHub downloads the newest .kjup from a GitHub repository's latest release
-// into dir, if it is newer than this version. Returns the saved path or "".
+// rawBase is where files in the GitHub repository are read from (a variable for tests).
+var rawBase = "https://raw.githubusercontent.com/"
+
+// checkGitHub looks for a newer version in the repository's "updates" folder
+// (updates/latest.json + the .kjup it names), then in its latest release.
+// A newer update is downloaded into dir. Returns the saved path or "".
 func checkGitHub(repo, dir string) (string, string, error) {
-	repo = strings.Trim(strings.TrimSpace(repo), "/")
-	repo = strings.TrimPrefix(repo, "https://github.com/")
+	repo = strings.Trim(strings.TrimPrefix(strings.TrimSpace(repo), "https://github.com/"), "/")
+	path, ver, err := checkGitHubFolder(repo, dir)
+	if path != "" || (err == nil && ver != "") {
+		return path, ver, err
+	}
+	p2, v2, err2 := checkGitHubRelease(repo, dir)
+	if p2 != "" || err2 == nil {
+		return p2, v2, nil
+	}
+	if err != nil {
+		return "", "", err
+	}
+	return "", "", err2
+}
+
+func checkGitHubFolder(repo, dir string) (string, string, error) {
+	if strings.Count(repo, "/") != 1 {
+		return "", "", errors.New("GitHub repository should look like owner/name")
+	}
+	get := func(name string) (*http.Response, error) {
+		req, _ := http.NewRequest("GET", rawBase+repo+"/HEAD/updates/"+name, nil)
+		req.Header.Set("User-Agent", "Kuppjeger/"+appVersion)
+		return (&http.Client{Timeout: 10 * time.Minute}).Do(req)
+	}
+	resp, err := get("latest.json")
+	if err != nil {
+		return "", "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == 404 {
+		return "", "", errors.New("no updates folder in " + repo)
+	}
+	if resp.StatusCode != 200 {
+		return "", "", fmt.Errorf("GitHub answered %d", resp.StatusCode)
+	}
+	var latest struct {
+		Version string `json:"version"`
+		File    string `json:"file"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<16)).Decode(&latest); err != nil || latest.Version == "" || latest.File == "" {
+		return "", "", errors.New("updates/latest.json is not valid")
+	}
+	if compareVersions(latest.Version, appVersion) <= 0 {
+		return "", latest.Version, nil
+	}
+	name := filepath.Base(latest.File)
+	if !strings.HasSuffix(strings.ToLower(name), updateExt) {
+		return "", latest.Version, errors.New("updates/latest.json does not name a " + updateExt + " file")
+	}
+	dst := filepath.Join(dir, name)
+	if _, err := os.Stat(dst); err == nil {
+		return dst, latest.Version, nil
+	}
+	dl, err := get(name)
+	if err != nil {
+		return "", latest.Version, err
+	}
+	defer dl.Body.Close()
+	if dl.StatusCode != 200 {
+		return "", latest.Version, fmt.Errorf("download answered %d", dl.StatusCode)
+	}
+	b, err := io.ReadAll(io.LimitReader(dl.Body, 200<<20))
+	if err != nil {
+		return "", latest.Version, err
+	}
+	if err := os.WriteFile(dst+".part", b, 0o644); err != nil {
+		return "", latest.Version, err
+	}
+	return dst, latest.Version, os.Rename(dst+".part", dst)
+}
+
+// checkGitHubRelease downloads the newest .kjup attached to the repository's latest release.
+func checkGitHubRelease(repo, dir string) (string, string, error) {
 	if strings.Count(repo, "/") != 1 {
 		return "", "", errors.New("GitHub repository should look like owner/name")
 	}

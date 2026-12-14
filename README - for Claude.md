@@ -4,8 +4,11 @@ Source for Kuppjeger, a native Windows desktop program (Go, pure Win32 via sysca
 that watches FINN.no searches and flags good buys, price cuts and sold listings.
 
 - Build: `./build.sh <version> "notes"` (needs Go 1.22+ and Python 3) -> `dist/Kuppjeger.exe` + signed `dist/Kuppjeger-<version>.kjup`.
-- **Always ship updates as the signed .kjup** from build.sh. The installed program picks it up from the user's
-  Downloads folder (or from GitHub releases if a repo is set) and replaces itself. Bump the version every time.
+- **Always ship updates as the signed .kjup** from build.sh, and bump the version every time.
+- Publishing: GitHub repo `kolstomaritime/Kuppjeger`. Run `./publish.sh <version> <repo-clone>`, then commit and push.
+  That writes `updates/latest.json` + the .kjup (Kuppjeger checks it hourly) and `download/Kuppjeger.exe` (for fresh installs).
+  Claude sessions cannot create GitHub releases, so releases are not used. Kuppjeger also installs a .kjup saved to
+  the user's Downloads folder, which works as a backup route.
 - `keys/kuppjeger-signing.key` is the private signing key. The matching public key is `trustedPublicKey` in update.go.
   Never print, commit or upload the key.
 - Saved data format: bump `currentDataVersion` in store.go and add a step to `migrate()` whenever the JSON format changes,
