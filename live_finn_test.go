@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // KJ_LIVE=<out dir> go test -run TestLiveFinnShape – runs on the Windows test
@@ -63,4 +64,37 @@ func TestLiveFinnShape(t *testing.T) {
 			}
 		}
 	}
+}
+
+// KJ_LIVE=<dir> go test -run TestLiveMCSort – a real MC collection with sorting by type and new/used.
+func TestLiveMCSort(t *testing.T) {
+	out := os.Getenv("KJ_LIVE")
+	if out == "" {
+		t.Skip()
+	}
+	u := "https://www.finn.no/mobility/search/mc"
+	start := time.Now()
+	docs, total, complete, err := RunSweep(u, 700*time.Millisecond, nil, func(SweepProgress) {})
+	var b strings.Builder
+	fmt.Fprintf(&b, "sweep: %d of %d listings, complete %v, err %v, %s\n", len(docs), total, complete, err, time.Since(start).Round(time.Second))
+	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{}}
+	db.merge(docs, total, complete, time.Now(), 1)
+	done := tagState{}
+	start = time.Now()
+	n, err := tagMarket("mc", u, db, done, 700*time.Millisecond, nil, func(s string) { fmt.Fprintf(&b, "  %s\n", s) })
+	fmt.Fprintf(&b, "sorted %d, err %v, done %v, %s\n", n, err, done, time.Since(start).Round(time.Second))
+	cls, sale := map[string]int{}, map[string]int{}
+	for _, r := range db.Recs {
+		cls[orStr(r.Cls, "(none)")]++
+		sale[orStr(r.Sale, "(none)")]++
+	}
+	fmt.Fprintf(&b, "types %v\nnew/used %v\n", cls, sale)
+	// second pass: should only read the newest page of each value
+	start = time.Now()
+	n, err = tagMarket("mc", u, db, done, 700*time.Millisecond, nil, func(string) {})
+	fmt.Fprintf(&b, "second pass sorted %d, err %v, %s\n", n, err, time.Since(start).Round(time.Second))
+	v := db.View("", "", StatFilter{Segment: "used"}, 30, time.Now())
+	fmt.Fprintf(&b, "used for sale %d median %.0f, left out %v, types %d\n", v.ActiveNow, v.MedianNow, v.Excluded, len(v.Types))
+	os.WriteFile(filepath.Join(out, "mc-live-sort.txt"), []byte(b.String()), 0o644)
+	t.Log(b.String())
 }

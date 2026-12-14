@@ -39,7 +39,7 @@ jobs:
       - name: What FINN sends (filters and sample listings per vehicle market)
         continue-on-error: true
         shell: bash
-        run: KJ_LIVE="$PWD/ci-out/finn" go test -run TestLiveFinnShape -v . 2>&1 | tail -20
+        run: KJ_LIVE="$PWD/ci-out/finn" go test -run 'TestLiveFinnShape|TestLiveMCSort' -timeout 20m -v . 2>&1 | tail -40
 
       - name: Build
         shell: bash
