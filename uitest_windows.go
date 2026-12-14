@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 	"unsafe"
@@ -219,8 +220,7 @@ func seedKDB(k *KDB) {
 			db.merge(docs, len(docs), true, t, 60)
 			// what FINN's filters would have sorted out
 			for _, r := range db.Recs {
-				var i int
-				fmt.Sscan(r.ID[1:], &i)
+				i, _ := strconv.Atoi(r.ID[1:]) // not Sscan: it reads "00012" as octal
 				switch sh.Market {
 				case "car":
 					r.Body = bodies[i%len(bodies)]

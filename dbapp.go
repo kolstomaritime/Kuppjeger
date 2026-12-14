@@ -100,8 +100,8 @@ func (a *App) buildBuilder() {
 	bExp := a.button(bpOverview, "Export to CSV", func() { a.exportShard(b.ov.Selected()) })
 	bFolder := a.button(bpOverview, "Open data folder", func() { shellOpen(b.k.Root) })
 	bCols := a.button(bpOverview, "Columns…", func() { a.columnsMenu(b.ov) })
-	b.ov = a.newListView(bpOverview, "builder", []Col{{"Category", 230, false}, {"Group", 170, false}, {"For sale", 80, true}, {"New 7 d", 70, true},
-		{"Sold 7 d", 70, true}, {"Median", 90, true}, {"Days on FINN", 90, true}, {"Collected", 120, false}, {"Time", 60, true}, {"Size", 70, true}, {"Register checked", 130, true}, {"Status", 180, false}}, 2, true)
+	b.ov = a.newListView(bpOverview, "builder", []Col{{"Category", 230, false}, {"Group", 170, false}, {"For sale", 80, true}, {"Register checked", 150, true}, {"New 7 d", 70, true},
+		{"Sold 7 d", 70, true}, {"Median", 90, true}, {"Days on FINN", 90, true}, {"Collected", 120, false}, {"Time", 60, true}, {"Size", 70, true}, {"Status", 180, false}}, 2, true)
 	a.layouts[bpOverview] = func(w, h int) {
 		y := row(w, []uintptr{bStat, bNow, bExp}, []uintptr{bFolder, bCols}, 130)
 		moveWin(b.ovInfo, a.px(14), y+a.px(8), w-a.px(28), a.px(22))
@@ -779,8 +779,8 @@ func (a *App) refreshBuilder() {
 				regTot.N[regNoPlate] += c.N[regNoPlate]
 			}
 			row := Row{Key: r.ID, Gray: r.Off,
-				Cells: []string{r.Name, r.Group, groupDigits(fmt.Sprint(r.Active), false), fmt.Sprint(r.New7), fmt.Sprint(r.Gone7), krs(r.Median), days, collected, mins, sizeS, regS, status},
-				Sort:  []float64{nan(), nan(), float64(r.Active), float64(r.New7), float64(r.Gone7), r.Median, r.AvgDays, tnum(r.LastSweep), float64(r.Secs), float64(r.Bytes), regF, nan()}}
+				Cells: []string{r.Name, r.Group, groupDigits(fmt.Sprint(r.Active), false), regS, fmt.Sprint(r.New7), fmt.Sprint(r.Gone7), krs(r.Median), days, collected, mins, sizeS, status},
+				Sort:  []float64{nan(), nan(), float64(r.Active), regF, float64(r.New7), float64(r.Gone7), r.Median, r.AvgDays, tnum(r.LastSweep), float64(r.Secs), float64(r.Bytes), nan()}}
 			if r.ID == running {
 				row.Bg = a.theme.Deal
 			} else if r.Error != "" {

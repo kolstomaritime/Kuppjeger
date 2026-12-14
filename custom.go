@@ -112,7 +112,12 @@ func customUnit(measure string) string {
 func customFmt(measure string) func(float64) string {
 	switch customUnit(measure) {
 	case "kr":
-		return func(f float64) string { return shortKr(f) }
+		return func(f float64) string {
+			if math.Abs(f) < 10000 {
+				return groupDigits(fmt.Sprintf("%.0f", f), false) + " kr"
+			}
+			return shortKr(f)
+		}
 	case "%":
 		return func(f float64) string { return strings.Replace(fmt.Sprintf("%.1f %%", f), ".", ",", 1) }
 	case "km":

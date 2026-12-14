@@ -229,8 +229,8 @@ const (
 	regKinds
 )
 
-var regLabels = [regKinds]string{"Checked – found in the register", "Checked – not found", "Plate known – waiting for lookup",
-	"Ad page not read yet", "No plate in the ad", "New, leasing or rent – not checked"}
+var regLabels = [regKinds]string{"Found in register", "Not in register", "Waiting for lookup",
+	"Ad page not read", "No plate in ad", "New/leasing (skipped)"}
 
 // RegCover counts listings by register-check status.
 type RegCover struct {
