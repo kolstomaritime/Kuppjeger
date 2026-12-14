@@ -1,5 +1,57 @@
 [
   {
+    "ad_id": 482890994,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482890994",
+    "chassis_number": "WB10545A7WZD40129",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.14757,
+      "lon": 11.16932
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "BMW K 1200 LT",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "BMW K 1200 LT",
+    "id": "482890994",
+    "image": {
+      "aspect_ratio": 1.114792899408284,
+      "height": 845,
+      "path": "item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
+      "url": "https://images.finncdn.no/dynamic/default/item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
+      "width": 942
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482890994/6fce9efe-228a-4e4e-89ff-4906e646e3de",
+      "https://images.finncdn.no/dynamic/default/item/482890994/8bdc002b-4eb9-42eb-aa5d-e6aa5954675b",
+      "https://images.finncdn.no/dynamic/default/item/482890994/a5d75427-5b27-443b-8435-87dcd8636f6e",
+      "https://images.finncdn.no/dynamic/default/item/482890994/4ee3070b-0b75-4a34-8367-d33970f2be7f",
+      "https://images.finncdn.no/dynamic/default/item/482890994/e3f8cb6b-ab64-4a3c-bcf3-4303a512c860"
+    ],
+    "labels": [],
+    "location": "Jessheim",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "BMW",
+    "mileage": 58000,
+    "mileage_unit": "KILOMETER",
+    "model": "K 1200 LT",
+    "org_id": "864726266",
+    "price": {
+      "amount": 26645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "DL4216",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797272429000,
+    "type": "motor",
+    "volume": 1171,
+    "year": 1999
+  },
+  {
     "ad_id": 481629361,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/481629361",
@@ -74,63 +126,5 @@
     "type": "motor",
     "volume": 865,
     "year": 2015
-  },
-  {
-    "ad_id": 482886196,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482886196",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.1975,
-      "lon": 10.71696
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
-    "id": "482886196",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 5712,
-      "path": "item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
-      "url": "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
-      "width": 4284
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
-      "https://images.finncdn.no/dynamic/default/item/482886196/3cb47245-4a72-4fb6-a28b-64c3df49c118",
-      "https://images.finncdn.no/dynamic/default/item/482886196/990299fb-0dca-4480-baac-5d95e2800dbc",
-      "https://images.finncdn.no/dynamic/default/item/482886196/59c4ae85-a305-409f-a184-b370d1a20824",
-      "https://images.finncdn.no/dynamic/default/item/482886196/a982fe44-8543-4dc2-980d-b54b87809eb3",
-      "https://images.finncdn.no/dynamic/default/item/482886196/660a5884-50cb-4cb8-a226-2b4f085dfcd0",
-      "https://images.finncdn.no/dynamic/default/item/482886196/2df35261-299e-4bac-9ce3-a00c29e58196",
-      "https://images.finncdn.no/dynamic/default/item/482886196/236cb0e4-2555-46ac-964f-c422c5b5c5ca",
-      "https://images.finncdn.no/dynamic/default/item/482886196/de4fa0b3-275f-46c5-903d-39debbc36a0d",
-      "https://images.finncdn.no/dynamic/default/item/482886196/8cf8eb94-d9b8-4d2d-8469-2b08b4acb241",
-      "https://images.finncdn.no/dynamic/default/item/482886196/97ef2c8e-53ba-4ad0-904e-3dd9c6a442b6",
-      "https://images.finncdn.no/dynamic/default/item/482886196/66aa3d77-c6f4-4c74-8874-03f95a2c27e7",
-      "https://images.finncdn.no/dynamic/default/item/482886196/19547a98-30e9-4297-93e2-137650d7167b"
-    ],
-    "labels": [],
-    "location": "Harestua",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Husqvarna",
-    "mileage": 14,
-    "mileage_unit": "KILOMETER",
-    "model": "TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
-    "org_id": "559316161",
-    "price": {
-      "amount": 85000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797272010000,
-    "type": "motor",
-    "volume": 250,
-    "year": 2026
   }
 ]

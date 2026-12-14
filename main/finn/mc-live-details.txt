@@ -1,0 +1,11 @@
+read 10, err <nil>
+482890994 BMW K 1200 LT: owners 4, price ex fee 26000 (total 26645), condition report false, plate set true
+482876017 Honda CMX 500 Rebel: owners 2, price ex fee 78355 (total 79000), condition report false, plate set false
+482890004 Husqvarna TC125: owners 0, price ex fee 0 (total 45000), condition report false, plate set false
+482881031 Yamaha Tenere 700: owners 1, price ex fee 119255 (total 119900), condition report false, plate set true
+482874838 Triumph Tiger 1200 Desert Edition // Parti kjøp- Spar 40 000kr//: owners 0, price ex fee 0 (total 244900), condition report false, plate set false
+482886196 Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.: owners 1, price ex fee 0 (total 85000), condition report false, plate set false
+482878117 BMW F 450 GS!: owners 1, price ex fee 0 (total 85000), condition report false, plate set true
+482890139 Piaggio MP3 300 Yourban LT: owners 0, price ex fee 1000 (total 1568), condition report false, plate set true
+482882814 KTM 890 SMT: owners 1, price ex fee 155900 (total 156545), condition report false, plate set true
+482874991 Triumph Tiger 1200 Desert Edition // Parti kjøp- Spar 40 000kr//: owners 0, price ex fee 0 (total 244900), condition report false, plate set false

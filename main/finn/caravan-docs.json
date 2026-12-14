@@ -1,5 +1,83 @@
 [
   {
+    "ad_id": 437536384,
+    "ad_type": 26,
+    "canonical_url": "https://www.finn.no/mobility/item/437536384",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.8346,
+      "lon": 9.5794
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Dethleffs",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "heading": "Dethleffs",
+    "id": "437536384",
+    "image": {
+      "aspect_ratio": 0.4625,
+      "height": 1600,
+      "path": "item/437536384/f833c9da-5600-4ce9-8187-ab5e20e360d0",
+      "url": "https://images.finncdn.no/dynamic/default/item/437536384/f833c9da-5600-4ce9-8187-ab5e20e360d0",
+      "width": 740
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/437536384/f833c9da-5600-4ce9-8187-ab5e20e360d0",
+      "https://images.finncdn.no/dynamic/default/item/437536384/d0f1f170-d539-4db9-aede-b1b9665608b1",
+      "https://images.finncdn.no/dynamic/default/item/437536384/276561c2-64d3-417a-96d1-da8d8583d431",
+      "https://images.finncdn.no/dynamic/default/item/437536384/5540aa95-e364-4184-bd57-789e8d698545",
+      "https://images.finncdn.no/dynamic/default/item/437536384/133ecea6-94af-4602-be79-a6b8f6792cbb",
+      "https://images.finncdn.no/dynamic/default/item/437536384/1ffab148-7d5e-4987-8a80-dac79bc545f6",
+      "https://images.finncdn.no/dynamic/default/item/437536384/aa2cbfb8-42a0-462f-b806-7e6e592dcf2d",
+      "https://images.finncdn.no/dynamic/default/item/437536384/87586cdc-1c07-4795-816f-fece6542c9ac",
+      "https://images.finncdn.no/dynamic/default/item/437536384/6440a3f1-ba84-4d6c-a289-c08fb48c3244",
+      "https://images.finncdn.no/dynamic/default/item/437536384/314af6e7-138b-4473-9320-781e26ece8af",
+      "https://images.finncdn.no/dynamic/default/item/437536384/f92eeea0-9341-4083-8563-d1b39cbaaab9",
+      "https://images.finncdn.no/dynamic/default/item/437536384/504e6b52-cf01-445f-8466-b79df41db6f9",
+      "https://images.finncdn.no/dynamic/default/item/437536384/eff5007a-06f8-4a28-a7bf-7add68f44c02",
+      "https://images.finncdn.no/dynamic/default/item/437536384/4ba70172-a16d-44c1-a65c-5b1f82b47023",
+      "https://images.finncdn.no/dynamic/default/item/437536384/66d1ecea-6a3f-4c14-a456-958796adeebf",
+      "https://images.finncdn.no/dynamic/default/item/437536384/0fa997e0-8807-45c9-8ac5-c8c1a226af5a",
+      "https://images.finncdn.no/dynamic/default/item/437536384/6bc5f1b4-ce12-4f91-a38c-91e47fb50faf",
+      "https://images.finncdn.no/dynamic/default/item/437536384/56a380ce-746d-4a07-8f26-71b70cbf4bf7",
+      "https://images.finncdn.no/dynamic/default/item/437536384/906f8aff-6299-4b91-825f-a5196843b2bd",
+      "https://images.finncdn.no/dynamic/default/item/437536384/66ff9eaf-7c2f-4930-b7d3-0a5bedb2a036",
+      "https://images.finncdn.no/dynamic/default/item/437536384/0fa46397-bbd0-41b6-9d48-bf83af48d81b",
+      "https://images.finncdn.no/dynamic/default/item/437536384/5c66c31b-4b36-4fa5-8c50-fffb92945f8a",
+      "https://images.finncdn.no/dynamic/default/item/437536384/93002e39-c3dc-4de2-9229-3a1559d0c174"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Lampeland",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Dethleffs",
+    "mileage_unit": "KILOMETER",
+    "org_id": "1059180819",
+    "price": {
+      "amount": 375000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797273236000,
+    "type": "motor",
+    "year": 2018
+  },
+  {
     "ad_id": 481622266,
     "ad_type": 26,
     "canonical_url": "https://www.finn.no/mobility/item/481622266",
@@ -64,78 +142,5 @@
     "timestamp": 1797268942000,
     "type": "motor",
     "year": 2002
-  },
-  {
-    "ad_id": 482881668,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/482881668",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 60.22477,
-      "lon": 10.24705
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Adria ALTEA 562 PK – Familievogn | Køyer | Mover | Sommerfortelt | Dusj",
-    "flags": [],
-    "heading": "Adria ALTEA 562 PK – Familievogn | Køyer | Mover | Sommerfortelt | Dusj",
-    "id": "482881668",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1080,
-      "path": "item/482881668/16c6f308-8827-4bfc-b77d-913c7458fe52",
-      "url": "https://images.finncdn.no/dynamic/default/item/482881668/16c6f308-8827-4bfc-b77d-913c7458fe52",
-      "width": 1440
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482881668/16c6f308-8827-4bfc-b77d-913c7458fe52",
-      "https://images.finncdn.no/dynamic/default/item/482881668/db3ea897-93a6-47a5-8996-db539ddbc24f",
-      "https://images.finncdn.no/dynamic/default/item/482881668/bca81315-af19-4d92-be25-a9b98e2b8ec3",
-      "https://images.finncdn.no/dynamic/default/item/482881668/6c4c8f63-b40b-4d5d-a940-b7d188586401",
-      "https://images.finncdn.no/dynamic/default/item/482881668/3fe37d83-60bf-464e-b358-bce2e03e2ec1",
-      "https://images.finncdn.no/dynamic/default/item/482881668/2827f7d3-6ba5-4407-9d36-8814cb0d5e81",
-      "https://images.finncdn.no/dynamic/default/item/482881668/e31517ae-8876-49a5-b114-a8966db81591",
-      "https://images.finncdn.no/dynamic/default/item/482881668/3451dd87-ad18-4f67-bee7-5c016da86b1b",
-      "https://images.finncdn.no/dynamic/default/item/482881668/123aa808-1677-47de-9d2a-bfa81003a469",
-      "https://images.finncdn.no/dynamic/default/item/482881668/d665acc6-54d4-43c8-8a68-3c619eef337b",
-      "https://images.finncdn.no/dynamic/default/item/482881668/e531138a-f0e9-41d8-9078-3bac8558c825",
-      "https://images.finncdn.no/dynamic/default/item/482881668/58c59f20-4e3d-4b72-8f57-8af7a42cd0b1",
-      "https://images.finncdn.no/dynamic/default/item/482881668/9c990bb7-5354-4656-a5fa-b6dff1bd2538",
-      "https://images.finncdn.no/dynamic/default/item/482881668/8c590f01-92c3-4978-b453-4f41a33069bd",
-      "https://images.finncdn.no/dynamic/default/item/482881668/601ffeed-ca2d-438a-b798-efdc448e61be",
-      "https://images.finncdn.no/dynamic/default/item/482881668/8453aaaa-5497-441f-bcab-e43e5a830ebf",
-      "https://images.finncdn.no/dynamic/default/item/482881668/fdc1f72f-0060-4aa9-b145-587a1f4b8a33",
-      "https://images.finncdn.no/dynamic/default/item/482881668/26b58a53-dab4-495c-bdde-ad2eb2e503f7",
-      "https://images.finncdn.no/dynamic/default/item/482881668/6699a7ac-7921-4105-9518-fcbd274a1169",
-      "https://images.finncdn.no/dynamic/default/item/482881668/65c3dadc-f1a7-4dfe-9974-340221ac2d77",
-      "https://images.finncdn.no/dynamic/default/item/482881668/a3b3554e-6500-4b55-963c-4f1bdd4088e7",
-      "https://images.finncdn.no/dynamic/default/item/482881668/d37dd307-1ed0-4882-a8bc-ee7287c36ddc",
-      "https://images.finncdn.no/dynamic/default/item/482881668/4738ce15-07c6-480e-81ba-b379c09ff5c8",
-      "https://images.finncdn.no/dynamic/default/item/482881668/2095c20f-0291-453c-98dd-af505041f54f",
-      "https://images.finncdn.no/dynamic/default/item/482881668/3db10db8-346a-4065-ac20-bb50ad2502bc",
-      "https://images.finncdn.no/dynamic/default/item/482881668/7fe739de-3bd1-4b2d-956d-275d7048fdc7",
-      "https://images.finncdn.no/dynamic/default/item/482881668/b09e05f2-5716-4e8f-bc77-e64b08a575b1",
-      "https://images.finncdn.no/dynamic/default/item/482881668/414ccd84-630e-4503-b907-54cd910c70ef",
-      "https://images.finncdn.no/dynamic/default/item/482881668/9bfeb940-c17f-4c40-95a5-1798ac29e40a",
-      "https://images.finncdn.no/dynamic/default/item/482881668/fd408a89-a6ce-4eb5-b052-7efba6df8cc9"
-    ],
-    "labels": [],
-    "location": "Hønefoss",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Adria",
-    "mileage_unit": "KILOMETER",
-    "model": "ALTEA 562 PK – Familievogn | Køyer | Mover | Sommerfortelt | Dusj",
-    "org_id": "3748374",
-    "organisation_name": "RING BIL \u0026 CARAVAN AS",
-    "price": {
-      "amount": 179000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797261624000,
-    "type": "motor",
-    "year": 2012
   }
 ]
