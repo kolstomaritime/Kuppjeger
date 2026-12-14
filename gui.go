@@ -27,6 +27,7 @@ const (
 	msgTray        = WM_APP + 10
 
 	timerStatus = 1
+	timerBeat   = 2
 )
 
 const (
@@ -412,6 +413,8 @@ func runApp(st *Store, eng *Engine, startHidden bool, afterUpdateFrom string) {
 	}
 	a.showPage(a.cur)
 	pSetTimer.Call(a.hwnd, timerStatus, 20000, 0)
+	pSetTimer.Call(a.hwnd, timerBeat, 2000, 0)
+	startWatchdog()
 	if afterUpdateFrom != "" {
 		a.balloon("Kuppjeger updated to "+appVersion, "Your searches and price history are all kept.", "")
 	}
@@ -1044,6 +1047,10 @@ func (a *App) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) {
 			a.applyLook()
 		}
 	case WM_TIMER:
+		heartbeat()
+		if w == timerBeat {
+			return 0, true
+		}
 		a.updateStatus()
 		if a.cur == pgStats {
 			a.refreshStats()

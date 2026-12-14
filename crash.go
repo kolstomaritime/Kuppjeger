@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"runtime/debug"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -133,5 +135,47 @@ func safeGo(where string, fn func()) {
 			}
 		}()
 		fn()
+	}()
+}
+
+// ---------------------------------------------------------------- freeze watchdog
+
+var uiBeat atomic.Int64
+
+// heartbeat is called by the window's timer; the watchdog notices when it stops.
+func heartbeat() { uiBeat.Store(time.Now().UnixNano()) }
+
+// startWatchdog writes all goroutine stacks to crash.log if the window stops
+// responding for 20 seconds, so freezes can be diagnosed too.
+func startWatchdog() {
+	heartbeat()
+	go func() {
+		reported := false
+		for {
+			time.Sleep(5 * time.Second)
+			stuck := time.Since(time.Unix(0, uiBeat.Load()))
+			if stuck > 20*time.Second && !reported {
+				reported = true
+				buf := make([]byte, 1<<20)
+				n := runtime.Stack(buf, true)
+				crashMu.Lock()
+				recent := append([]string(nil), trail...)
+				crashMu.Unlock()
+				if len(recent) > 25 {
+					recent = recent[len(recent)-25:]
+				}
+				report := fmt.Sprintf("\r\n--- %s  WINDOW NOT RESPONDING for %s (version %s)\r\nRecent actions:\r\n%s\r\nAll goroutines:\r\n%s\r\n",
+					time.Now().Format("2006-01-02 15:04:05"), stuck.Round(time.Second), appVersion, strings.Join(recent, "\r\n"), strings.ReplaceAll(string(buf[:n]), "\n", "\r\n"))
+				for _, d := range crashDirs {
+					if f, err := os.OpenFile(crashPath(d), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); err == nil {
+						f.WriteString(report)
+						f.Close()
+					}
+				}
+			}
+			if stuck < 10*time.Second {
+				reported = false
+			}
+		}
 	}()
 }

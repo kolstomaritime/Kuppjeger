@@ -438,7 +438,12 @@ func orStr(s, d string) string {
 }
 
 func (a *App) updatePauseLabel() {
-	a.st.mu.Lock()
+	// This runs from a list notification, which can arrive while the data is
+	// already locked by a refresh on this same thread. Never wait for the lock
+	// here (that froze version 1.1.0); refresh() updates the label anyway.
+	if !a.st.mu.TryLock() {
+		return
+	}
 	a.updatePauseLabelLocked()
 	a.st.mu.Unlock()
 }
