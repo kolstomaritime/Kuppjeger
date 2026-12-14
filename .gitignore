@@ -1,3 +1,4 @@
 keys/
 dist/
 *.kjup
+!updates/*.kjup
