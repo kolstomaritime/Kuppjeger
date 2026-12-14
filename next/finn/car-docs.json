@@ -1,127 +1,51 @@
 [
   {
-    "ad_id": 482892308,
+    "ad_id": 482892228,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482892308",
-    "chassis_number": "5YJXCCE20JF131031",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 60.26635,
-      "lon": 11.19
-    },
-    "dealer_segment": "Forhandler",
-    "driving_range": 565,
-    "extras": [],
-    "facade_title": "Tesla Model X",
-    "flags": [],
-    "fuel": "El",
-    "heading": "Tesla Model X",
-    "id": "482892308",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/482892308/a11e60f4-24b4-4fb2-a504-7b7e85155fd2",
-      "url": "https://images.finncdn.no/dynamic/default/item/482892308/a11e60f4-24b4-4fb2-a504-7b7e85155fd2",
-      "width": 1600
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482892308/a11e60f4-24b4-4fb2-a504-7b7e85155fd2",
-      "https://images.finncdn.no/dynamic/default/item/482892308/25e93552-0cc4-4d7a-8477-c23209b19349",
-      "https://images.finncdn.no/dynamic/default/item/482892308/f42a9622-a8b7-46d2-9828-ec5de220de2d",
-      "https://images.finncdn.no/dynamic/default/item/482892308/e4bb6e42-60ee-4139-9ea3-3a6daa54c6f6",
-      "https://images.finncdn.no/dynamic/default/item/482892308/7b31ef5e-6b0b-40b7-a59b-20649d1752a7",
-      "https://images.finncdn.no/dynamic/default/item/482892308/936a1fff-7479-428b-a616-bbf5ae0d992a",
-      "https://images.finncdn.no/dynamic/default/item/482892308/7879ca05-8298-4de2-b324-631eec844855",
-      "https://images.finncdn.no/dynamic/default/item/482892308/4c85571f-ccdc-4891-89cb-80d9a6c31262",
-      "https://images.finncdn.no/dynamic/default/item/482892308/26d09b50-2b6c-4c76-8b66-6b8440724a79",
-      "https://images.finncdn.no/dynamic/default/item/482892308/4eccdb0c-6a0a-418f-84a0-ca0841cd469a",
-      "https://images.finncdn.no/dynamic/default/item/482892308/5b737c8d-6b41-42af-b19e-1e95bab70f5b",
-      "https://images.finncdn.no/dynamic/default/item/482892308/0414cd10-1672-4c80-ae86-9140b47abc36",
-      "https://images.finncdn.no/dynamic/default/item/482892308/744e52e5-5025-4991-b656-561565106ef8",
-      "https://images.finncdn.no/dynamic/default/item/482892308/729e7913-187c-4024-9d4d-a11a58b4082f"
-    ],
-    "labels": [],
-    "location": "Råholt",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Tesla",
-    "mileage": 112000,
-    "mileage_unit": "KILOMETER",
-    "model": "Model X",
-    "model_specification": "100D 565km Skinn Panorama CCS Premium Krok Euok 12/28",
-    "org_id": "1072815",
-    "organisation_name": "Oslo Bil Auto Avd Råholt",
-    "price": {
-      "amount": 258900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797272935000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "warranty_duration": 12,
-    "year": 2018
-  },
-  {
-    "ad_id": 482890732,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482890732",
-    "chassis_number": "WAUZZZ4F36N115748",
+    "canonical_url": "https://www.finn.no/mobility/item/482892228",
+    "chassis_number": "WP0ZZZ97ZAL080855",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.4802,
-      "lon": 11.6602
+      "lat": 59.4017,
+      "lon": 5.28483
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Audi A6",
+    "facade_title": "Porsche Panamera 4",
     "flags": [],
-    "fuel": "Diesel",
-    "heading": "Audi A6",
-    "id": "482890732",
+    "fuel": "Bensin",
+    "heading": "Porsche Panamera 4",
+    "id": "482892228",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/482890732/70eb0916-9d86-44e3-aa80-b72a66f101e4",
-      "url": "https://images.finncdn.no/dynamic/default/item/482890732/70eb0916-9d86-44e3-aa80-b72a66f101e4",
-      "width": 1200
+      "aspect_ratio": 1.328125,
+      "height": 1536,
+      "path": "item/482892228/738bf2eb-e124-4410-8e59-cc597b679a2d",
+      "url": "https://images.finncdn.no/dynamic/default/item/482892228/738bf2eb-e124-4410-8e59-cc597b679a2d",
+      "width": 2040
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482890732/70eb0916-9d86-44e3-aa80-b72a66f101e4",
-      "https://images.finncdn.no/dynamic/default/item/482890732/5325e8f9-0850-4e72-9b62-d861f19143c8",
-      "https://images.finncdn.no/dynamic/default/item/482890732/8872a8d0-e77c-4d48-8925-b7a18e37475b",
-      "https://images.finncdn.no/dynamic/default/item/482890732/0d001cb8-cbb6-4904-8e38-7895e47af2fd",
-      "https://images.finncdn.no/dynamic/default/item/482890732/8c31e614-97da-4a62-8fdc-6021d2f91542",
-      "https://images.finncdn.no/dynamic/default/item/482890732/defc1593-2d34-4c49-8a9d-281a016fd6ed",
-      "https://images.finncdn.no/dynamic/default/item/482890732/b9b946d3-5ec1-417a-b678-310bbc47a113",
-      "https://images.finncdn.no/dynamic/default/item/482890732/7bc7757b-a09e-4368-9231-d5a577e67598",
-      "https://images.finncdn.no/dynamic/default/item/482890732/53682925-cdae-438b-8488-3d6b43def724",
-      "https://images.finncdn.no/dynamic/default/item/482890732/4d87571b-f0df-4814-bb3f-f5ff9379f282",
-      "https://images.finncdn.no/dynamic/default/item/482890732/b76fd860-8904-4ef3-8274-8efe2d616fd8",
-      "https://images.finncdn.no/dynamic/default/item/482890732/6b7acacf-ed67-40af-ac3e-55c35900652a",
-      "https://images.finncdn.no/dynamic/default/item/482890732/06343dab-b51a-4ed2-a6ca-8e48cd60d35f",
-      "https://images.finncdn.no/dynamic/default/item/482890732/6bf5c097-6f8a-43f9-8621-5cd72a91a9bb",
-      "https://images.finncdn.no/dynamic/default/item/482890732/a4a2710b-8791-4232-8f57-947dc47b94ab"
+      "https://images.finncdn.no/dynamic/default/item/482892228/738bf2eb-e124-4410-8e59-cc597b679a2d",
+      "https://images.finncdn.no/dynamic/default/item/482892228/12cdb332-0e48-4747-89b2-8b78dd5411b5",
+      "https://images.finncdn.no/dynamic/default/item/482892228/d0a57195-89db-43bd-9f61-54ff01acff06",
+      "https://images.finncdn.no/dynamic/default/item/482892228/5959065b-697c-4fbc-a171-0301803e6e9a",
+      "https://images.finncdn.no/dynamic/default/item/482892228/45793b7f-8c9c-4165-baf9-63b554bf1463",
+      "https://images.finncdn.no/dynamic/default/item/482892228/474804dd-74d9-45fe-9e56-4ed5feba2a6a",
+      "https://images.finncdn.no/dynamic/default/item/482892228/fd7c72fd-e5e2-4e80-bc0e-3d1349e9b7ec",
+      "https://images.finncdn.no/dynamic/default/item/482892228/c96f43d2-abe0-4e02-b9d3-da45860ab005",
+      "https://images.finncdn.no/dynamic/default/item/482892228/becb6015-afe7-4f8b-8128-1d3533cb4546",
+      "https://images.finncdn.no/dynamic/default/item/482892228/05581b6c-5d4f-495c-8bd8-7ddff2f9d37c"
     ],
     "labels": [],
-    "location": "Ørje",
+    "location": "Haugesund",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Audi",
-    "mileage": 232500,
+    "make": "Porsche",
+    "mileage": 279000,
     "mileage_unit": "KILOMETER",
-    "model": "A6",
-    "model_specification": "2,7 TDI Tiptronic quattro",
-    "org_id": "962043491",
+    "model": "Panamera 4",
+    "model_specification": "Turbo PDK",
+    "org_id": "1879579436",
     "price": {
-      "amount": 39942,
+      "amount": 231442,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -129,14 +53,78 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "Br69618",
+    "regno": "BT24342",
     "sales_form": 1,
-    "series": "A6-Serie",
-    "service_documents": [],
-    "timestamp": 1797272934000,
+    "series": "Panamera-Serie",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797273743000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2006
+    "year": 2010
+  },
+  {
+    "ad_id": 478562662,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/478562662",
+    "chassis_number": "VF17RLA0H49973447",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.69956,
+      "lon": 10.25847
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Renault Clio IV",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Renault Clio IV",
+    "id": "478562662",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 1200,
+      "path": "item/478562662/c79f44b8-3def-41a5-b210-af5a80396c3a",
+      "url": "https://images.finncdn.no/dynamic/default/item/478562662/c79f44b8-3def-41a5-b210-af5a80396c3a",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/478562662/c79f44b8-3def-41a5-b210-af5a80396c3a",
+      "https://images.finncdn.no/dynamic/default/item/478562662/2ec96dc3-52de-4592-abc5-6c434d4ba63a",
+      "https://images.finncdn.no/dynamic/default/item/478562662/72f6d281-70ba-467d-8bac-1d616f57230d",
+      "https://images.finncdn.no/dynamic/default/item/478562662/bc24456d-81fa-4cbe-8d0b-79df19f7966b",
+      "https://images.finncdn.no/dynamic/default/item/478562662/75713642-6033-4e65-b787-1e8b4fd330f3",
+      "https://images.finncdn.no/dynamic/default/item/478562662/2c7d9e0b-7d30-4e27-b123-8493705bcf62",
+      "https://images.finncdn.no/dynamic/default/item/478562662/8097f0cc-57a5-4c51-89c8-7200089c84dd",
+      "https://images.finncdn.no/dynamic/default/item/478562662/efc47283-c5ef-4ecc-b71e-a3cbb392d41d",
+      "https://images.finncdn.no/dynamic/default/item/478562662/51b3de2c-841d-4c31-be4e-01096c1fc50f"
+    ],
+    "labels": [],
+    "location": "Drammen",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Renault",
+    "mileage": 101500,
+    "mileage_unit": "KILOMETER",
+    "model": "Clio IV",
+    "org_id": "1024889715",
+    "price": {
+      "amount": 56842,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "Nv67351",
+    "sales_form": 1,
+    "series": "Clio-Serie",
+    "service_documents": [],
+    "timestamp": 1797273703000,
+    "transmission": "Manuell",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2014
   }
 ]
