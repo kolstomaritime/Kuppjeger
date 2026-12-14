@@ -2,10 +2,10 @@ mc: 4098 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=311
-  - Akershus  name=location value=0.20003 hits=400
+  - Akershus  name=location value=0.20003 hits=401
   - Buskerud  name=location value=0.20007 hits=175
   - Finnmark  name=location value=0.20020 hits=34
-  - Innlandet  name=location value=0.22034 hits=290
+  - Innlandet  name=location value=0.22034 hits=289
   - Møre og Romsdal  name=location value=0.20015 hits=151
   - Nordland  name=location value=0.20018 hits=94
   - Oslo  name=location value=0.20061 hits=521
@@ -45,7 +45,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Harley-Davidson  name=make value=1486 hits=366
   - Honda  name=make value=1487 hits=640
   - Husaberg  name=make value=7356 hits=2
-  - Husqvarna  name=make value=7357 hits=110
+  - Husqvarna  name=make value=7357 hits=111
   - Hyosung  name=make value=6725 hits=1
   - INDIAN  name=make value=8313 hits=45
   - Jawa/CZ  name=make value=1488 hits=2
@@ -99,7 +99,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - VMoto  name=make value=3849 hits=2
   - VOGE  name=make value=8390 hits=52
   - X-PRO  name=make value=8404 hits=11
-  - Yamaha  name=make value=1502 hits=630
+  - Yamaha  name=make value=1502 hits=629
   - Zero  name=make value=8351 hits=5
   - Andre  name=make value=2045 hits=19
 
@@ -108,10 +108,10 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
   - Classic/Nakne  name=type value=2 hits=1071
-  - Cross/Enduro/Trial  name=type value=3 hits=344
+  - Cross/Enduro/Trial  name=type value=3 hits=345
   - Cruiser  name=type value=16 hits=332
   - Custom  name=type value=4 hits=78
-  - Lett MC  name=type value=5 hits=198
+  - Lett MC  name=type value=5 hits=197
   - MC Scooter  name=type value=18 hits=90
   - Moped  name=type value=6 hits=1
   - Offroad/Motard  name=type value=7 hits=144
@@ -140,11 +140,11 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig MC-handel  name=smooth_trade value=true hits=399
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3177
-  - Privat  name=dealer_segment value=1 hits=921
+  - Forhandler  name=dealer_segment value=0 hits=3176
+  - Privat  name=dealer_segment value=1 hits=922
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=76
+  - Nye i dag  name=published value=1 hits=78
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2382

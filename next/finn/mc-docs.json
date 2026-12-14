@@ -1,39 +1,47 @@
 [
   {
-    "ad_id": 268923028,
+    "ad_id": 481629361,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/268923028",
+    "canonical_url": "https://www.finn.no/mobility/item/481629361",
+    "chassis_number": "SMTTJ9147GE640565",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.5936,
-      "lon": 11.1923
+      "lat": 58.5531,
+      "lon": 7.77161
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Ducati monster+",
+    "facade_title": "Triumph Thruxton 865",
     "flags": [
       "user_verified",
       "smooth_trade"
     ],
     "fuel": "Bensin",
-    "heading": "Ducati monster+",
-    "id": "268923028",
+    "heading": "Triumph Thruxton 865",
+    "id": "481629361",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
-      "url": "https://images.finncdn.no/dynamic/default/item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
-      "width": 1600
+      "aspect_ratio": 0.75,
+      "height": 4080,
+      "path": "item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "url": "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "width": 3060
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/268923028/9509385a-f9ed-40d0-be7b-fbb03ae72893",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_380965159.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_790478719.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_2020469998.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1434240386.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1886076939.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_670422521.jpg",
-      "https://images.finncdn.no/dynamic/default/2022/8/vertical-0/13/8/268/923/028_1892169809.jpg"
+      "https://images.finncdn.no/dynamic/default/item/481629361/59b33008-05be-496d-946d-4f15edf1d442",
+      "https://images.finncdn.no/dynamic/default/item/481629361/f50becd2-261f-439c-9f90-0b1bc2dd3f74",
+      "https://images.finncdn.no/dynamic/default/item/481629361/c80e9a30-6249-4e63-82b9-917c34a99051",
+      "https://images.finncdn.no/dynamic/default/item/481629361/997f3abb-85b9-434c-a4df-c742789b5f53",
+      "https://images.finncdn.no/dynamic/default/item/481629361/4dde739d-e60a-42df-9b58-1afe1b38bc45",
+      "https://images.finncdn.no/dynamic/default/item/481629361/936e77c6-ae2a-4fe7-a1f7-7967c103abb9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/11a6b699-e4e2-41da-9270-c88c380fb9b9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/2f876b1b-d08e-4e45-aaa5-96ee8db977c8",
+      "https://images.finncdn.no/dynamic/default/item/481629361/42d31bde-7758-4590-9203-f3a7d53dec32",
+      "https://images.finncdn.no/dynamic/default/item/481629361/9179e262-a927-4c62-a99c-13e7f2206029",
+      "https://images.finncdn.no/dynamic/default/item/481629361/d64c62a6-1a75-4169-b33d-5155fdda3a14",
+      "https://images.finncdn.no/dynamic/default/item/481629361/6251dfa1-6cbe-40fc-b797-6d7dae7a37a9",
+      "https://images.finncdn.no/dynamic/default/item/481629361/46155b4b-9c70-4e67-b11c-67ceca850f74",
+      "https://images.finncdn.no/dynamic/default/item/481629361/4e275953-636c-41a4-960f-15b0fd1cef15",
+      "https://images.finncdn.no/dynamic/default/item/481629361/391457e6-3973-4969-9914-dd42cce555f9"
     ],
     "labels": [
       {
@@ -47,61 +55,82 @@
         "type": "PRIMARY"
       }
     ],
-    "location": "Askim",
+    "location": "Hornnes",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Ducati",
-    "mileage": 2918,
+    "make": "Triumph",
+    "mileage": 27100,
     "mileage_unit": "KILOMETER",
-    "model": "monster+",
-    "org_id": "1319523010",
+    "model": "Thruxton 865",
+    "org_id": "118137308",
     "price": {
-      "amount": 145575,
+      "amount": 90000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "LC4326",
+    "regno": "LD1003",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797271452000,
+    "timestamp": 1797272076000,
     "type": "motor",
-    "volume": 937,
-    "year": 2021
+    "volume": 865,
+    "year": 2015
   },
   {
-    "ad_id": 482890004,
+    "ad_id": 482886196,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482890004",
+    "canonical_url": "https://www.finn.no/mobility/item/482886196",
     "coordinates": {
       "accuracy": 5,
-      "lat": 58.81964,
-      "lon": 5.77564
+      "lat": 60.1975,
+      "lon": 10.71696
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Husqvarna TC125",
+    "facade_title": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Husqvarna TC125",
-    "id": "482890004",
-    "image_urls": [],
+    "heading": "Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
+    "id": "482886196",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 5712,
+      "path": "item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "url": "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "width": 4284
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482886196/b85b329a-330a-4dc2-ad95-50ed32f690ad",
+      "https://images.finncdn.no/dynamic/default/item/482886196/3cb47245-4a72-4fb6-a28b-64c3df49c118",
+      "https://images.finncdn.no/dynamic/default/item/482886196/990299fb-0dca-4480-baac-5d95e2800dbc",
+      "https://images.finncdn.no/dynamic/default/item/482886196/59c4ae85-a305-409f-a184-b370d1a20824",
+      "https://images.finncdn.no/dynamic/default/item/482886196/a982fe44-8543-4dc2-980d-b54b87809eb3",
+      "https://images.finncdn.no/dynamic/default/item/482886196/660a5884-50cb-4cb8-a226-2b4f085dfcd0",
+      "https://images.finncdn.no/dynamic/default/item/482886196/2df35261-299e-4bac-9ce3-a00c29e58196",
+      "https://images.finncdn.no/dynamic/default/item/482886196/236cb0e4-2555-46ac-964f-c422c5b5c5ca",
+      "https://images.finncdn.no/dynamic/default/item/482886196/de4fa0b3-275f-46c5-903d-39debbc36a0d",
+      "https://images.finncdn.no/dynamic/default/item/482886196/8cf8eb94-d9b8-4d2d-8469-2b08b4acb241",
+      "https://images.finncdn.no/dynamic/default/item/482886196/97ef2c8e-53ba-4ad0-904e-3dd9c6a442b6",
+      "https://images.finncdn.no/dynamic/default/item/482886196/66aa3d77-c6f4-4c74-8874-03f95a2c27e7",
+      "https://images.finncdn.no/dynamic/default/item/482886196/19547a98-30e9-4297-93e2-137650d7167b"
+    ],
     "labels": [],
-    "location": "Sandnes",
+    "location": "Harestua",
     "main_search_key": "SEARCH_ID_MC_USED",
     "make": "Husqvarna",
-    "mileage": 140,
+    "mileage": 14,
     "mileage_unit": "KILOMETER",
-    "model": "TC125",
-    "org_id": "1995317195",
+    "model": "TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.",
+    "org_id": "559316161",
     "price": {
-      "amount": 45000,
+      "amount": 85000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797270955000,
+    "timestamp": 1797272010000,
     "type": "motor",
-    "volume": 125,
-    "year": 2022
+    "volume": 250,
+    "year": 2026
   }
 ]
