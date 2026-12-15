@@ -125,8 +125,9 @@ type KDB struct {
 	Cat  Catalog
 	Set  BuilderSettings
 
-	Running  string // shard being swept
-	Hold     bool   // an update is waiting: start no new category
+	Running  string               // shard being swept
+	Hold     bool                 // an update is waiting: start no new category
+	idleRest map[string]time.Time // idle work: categories with nothing to do until then
 	Note     string
 	Progress SweepProgress
 	stop     chan struct{}
@@ -397,6 +398,9 @@ func (k *KDB) Loop() {
 				k.sweepShard(id)
 				continue
 			}
+			if k.idleWork() {
+				continue
+			}
 			k.setNote(fmt.Sprintf("All chosen categories are up to date (refreshed every %d hours).", k.Set.RefreshHours))
 		}
 		select {
@@ -508,6 +512,11 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			}
 			if derr != nil && derr.Error() != "stopped" {
 				k.logf("%s: reading ad pages paused: %v", name, derr)
+				if strings.Contains(derr.Error(), "429") || strings.Contains(derr.Error(), "403") {
+					k.mu.Lock()
+					k.backoff = time.Now().Add(30 * time.Minute)
+					k.mu.Unlock()
+				}
 			}
 		}
 		k.mu.Lock()
@@ -840,4 +849,122 @@ func (k *KDB) holding() bool {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	return k.Hold
+}
+
+// ---------------------------------------------------------------- idle work
+
+// idleBatch is how many ad pages are read in one go while nothing else is due
+// (about 10 minutes at 2 seconds a page); then the loop checks again.
+const idleBatch = 300
+
+// idleWork uses the time between passes: while every category is up to date
+// it reads ad pages that are still unread (newest first) and looks up the
+// plates found at Statens vegvesen. True if it did something.
+func (k *KDB) idleWork() bool {
+	now := time.Now()
+	k.mu.Lock()
+	if !k.Set.ReadDetails && k.Set.VegvesenKey == "" {
+		k.mu.Unlock()
+		return false
+	}
+	if k.idleRest == nil {
+		k.idleRest = map[string]time.Time{}
+	}
+	var sh *Shard
+	best := -1
+	for i := range k.Cat.Shards {
+		s := k.Cat.Shards[i]
+		if s.hidden() || k.Set.Off[s.ID] || s.LastSweep.IsZero() || detailBudget[s.Market] == 0 || now.Before(k.idleRest[s.ID]) || now.Before(s.SkipUntil) {
+			continue
+		}
+		waiting := 1 << 20 // not counted yet: worth a look
+		if s.Reg != nil {
+			waiting = s.Reg.N[regNoAdYet]
+			if k.Set.VegvesenKey != "" {
+				waiting += s.Reg.N[regWaiting]
+			}
+		}
+		if waiting > best {
+			best, sh = waiting, s
+		}
+	}
+	if sh == nil || best == 0 {
+		k.mu.Unlock()
+		return false
+	}
+	id, market, pace, key, readAds := sh.ID, sh.Market, time.Duration(k.Set.PaceMs)*time.Millisecond, k.Set.VegvesenKey, k.Set.ReadDetails
+	name := sh.Name
+	stop := make(chan struct{})
+	k.Running, k.stop, k.Progress = id, stop, SweepProgress{}
+	k.Note = name + ": reading ad pages while nothing else is due"
+	k.mu.Unlock()
+	k.changed()
+
+	note := func(s string) {
+		k.mu.Lock()
+		k.Note = name + " (between passes): " + s
+		k.mu.Unlock()
+		k.changed()
+	}
+	db, lerr := k.LoadShard(id)
+	var read, looked int
+	var err error
+	if db != nil && lerr == nil {
+		save := func() { db.saveFile(k.shardFile(id)) }
+		if readAds {
+			read, err = readDetailsN(db, idleBatch, pace, stop, note, save)
+		}
+		stopped := err != nil && err.Error() == "stopped"
+		if !stopped && key != "" && len(db.Plates) > 0 {
+			var verr error
+			looked, verr = lookUpVehicles(key, db, stop, note, save)
+			if verr != nil && verr.Error() != "stopped" {
+				k.logf("%s: Statens vegvesen lookups paused: %v", name, verr)
+			} else if verr != nil {
+				err = verr
+			}
+		}
+		save()
+	}
+	var forSale []*MarketRec
+	if db != nil {
+		for _, r := range db.Recs {
+			if r.Gone == 0 {
+				forSale = append(forSale, r)
+			}
+		}
+	}
+	k.mu.Lock()
+	if s := k.shardByID(id); s != nil && db != nil && market != "boat" {
+		rc := regCover(forSale, db.Plates)
+		s.Reg = &rc
+	}
+	if read == 0 && looked == 0 { // nothing left that can be read here now
+		k.idleRest[id] = now.Add(6 * time.Hour)
+	}
+	if k.skipping { // "Skip this category" while it was reading between passes
+		k.idleRest[id] = now.Add(time.Duration(k.Set.RefreshHours) * time.Hour)
+		k.skipping = false
+	}
+	if err != nil && (strings.Contains(err.Error(), "429") || strings.Contains(err.Error(), "403")) {
+		k.backoff = time.Now().Add(30 * time.Minute)
+	}
+	k.Running, k.stop = "", nil
+	k.Save()
+	k.mu.Unlock()
+	if read > 0 || looked > 0 {
+		left := 0
+		if db != nil {
+			left = unreadDetails(db)
+		}
+		k.logf("%s (between passes): read %d ad pages, looked up %d vehicles – %d ad pages still to read", name, read, looked, left)
+	}
+	if err != nil && err.Error() != "stopped" && !strings.Contains(err.Error(), "429") && lerr == nil {
+		k.logf("%s: reading ad pages paused: %v", name, err)
+		k.mu.Lock()
+		k.idleRest[id] = time.Now().Add(30 * time.Minute)
+		k.mu.Unlock()
+	}
+	k.changed()
+	return read > 0 || looked > 0
 }

@@ -114,7 +114,27 @@ var detailBudget = map[string]int{"mc": 3000, "caravan": 1500, "car": 800}
 
 // readDetails reads ad pages for listings that haven't been read yet.
 func readDetails(market string, db *MarketDB, pace time.Duration, cancel <-chan struct{}, note func(string), save func()) (int, error) {
-	budget := detailBudget[market]
+	return readDetailsN(db, detailBudget[market], pace, cancel, note, save)
+}
+
+// unreadDetails counts the listings whose ad page is still to be read.
+func unreadDetails(db *MarketDB) int {
+	n := 0
+	thisYear := time.Now().Year()
+	for _, r := range db.Recs {
+		if r.Gone != 0 || r.DetDay != 0 || r.Sale == "new" || r.Sale == "wanted" || r.Sale == "rent" {
+			continue
+		}
+		if r.Sale == "" && r.Year >= thisYear && r.Km <= 500 {
+			continue
+		}
+		n++
+	}
+	return n
+}
+
+// readDetailsN reads up to budget ad pages, newest listings first.
+func readDetailsN(db *MarketDB, budget int, pace time.Duration, cancel <-chan struct{}, note func(string), save func()) (int, error) {
 	if budget == 0 {
 		return 0, nil
 	}

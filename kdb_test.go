@@ -154,3 +154,39 @@ func TestAllowedHours(t *testing.T) {
 		t.Fatal("night window wrong")
 	}
 }
+
+func TestIdleWork(t *testing.T) {
+	srv := fakeFinnSite(t, map[int]bool{})
+	defer srv.Close()
+	old := finnBase
+	finnBase = srv.URL
+	defer func() { finnBase = old }()
+	k, err := OpenKDB(t.TempDir(), func(string, ...any) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	k.Set.PaceMs = 1
+	if err := k.Discover(); err != nil {
+		t.Fatal(err)
+	}
+	k.Set.Off["mc"], k.Set.Off["boat"], k.Set.Off["caravan"] = true, true, true
+	k.Set.ReadDetails = false // the pass itself reads no ad pages
+	k.sweepShardPace("car", time.Millisecond)
+	if idle := k.idleWork(); idle {
+		t.Fatal("ad pages are switched off: nothing to do between passes")
+	}
+	k.Set.ReadDetails = true
+	if !k.idleWork() {
+		t.Fatal("80 unread ad pages: should read them between passes")
+	}
+	db, _ := k.LoadShard("car")
+	if left := unreadDetails(db); left != 0 {
+		t.Fatalf("%d ad pages left", left)
+	}
+	if sh := k.shardByID("car"); sh.Reg == nil || sh.Reg.N[regNoAdYet] != 0 || k.Running != "" {
+		t.Fatalf("after idle work: reg %+v running %q", sh.Reg, k.Running)
+	}
+	if k.idleWork() {
+		t.Fatal("nothing left: should rest")
+	}
+}

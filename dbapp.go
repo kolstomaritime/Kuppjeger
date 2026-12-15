@@ -155,7 +155,7 @@ func (a *App) buildBuilder() {
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lRef := a.label(bpCollect, "Read each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
-	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Reading ad pages adds one page per used listing, once (MC: about an hour the first time; cars: 800 a day, newest first). Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
+	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Ad pages are read once per used listing, newest first – after each pass, and between passes whenever nothing else is due. Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
