@@ -20,64 +20,63 @@
  12  Type motor                               Innenbords
   4  Vekt                                     950 kg
 == mc: 12 ad pages
-  8  Chassis nr.                              9AA9AAA999A999999
+  8  Chassis nr.                              AA9AAA99999999999
  11  Drivstoff                                Bensin
- 10  Effekt                                   67 hk
+ 10  Effekt                                   8 hk
   7  Eiere                                    1
- 10  Farge                                    Svart
-  3  Garanti                                  Fabrikksgaranti
+ 10  Farge                                    Grå
+  4  Garanti                                  Fabrikksgaranti
   1  Garanti inntil                           1 000 km
   2  Garantiens varighet                      21 måneder
- 10  Kilometerstand                           115 km
+ 10  Kilometerstand                           6 km
  12  Merke                                    Yamaha
- 12  Modell                                   Yz 250
- 12  Modellår                                 2004
- 12  Omregistrering                           Fritatt ( avgifter )
-  8  Pris ekskl. omreg.                       158 355 kr
+ 12  Modell                                   RayZR
+ 12  Modellår                                 2026
+ 12  Omregistrering                           645 kr ( avgifter )
+  8  Pris ekskl. omreg.                       29 000 kr
   9  Registreringsnummer                      AA9999
- 12  Slagvolum                                250 cc
+ 12  Slagvolum                                125 cc
  12  Tilstand                                 Brukt
   2  Tilstandsrapport                         Nei
- 12  Type                                     Cross/Enduro/Trial
- 10  Vekt                                     345 kg
+ 12  Type                                     MC Scooter
+ 10  Vekt                                     100 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       07.11.2017
+ 12  1. gang registrert                       05.06.2009
  12  Avgiftsklasse                            Personbil
-  3  Batterikapasitet                         67 kWh
+  2  Batterikapasitet                         8 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              119 g/km
- 12  Chassis nr.                              AAAAAAAA9AA999999
- 12  Drivstoff                                Bensin
-  3  Drivstofforbruk                          9 L / 100 km
-  9  Dører                                    4
- 12  Effekt                                   149 hk
+  4  CO₂-utslipp                              137 g/km
+ 12  Chassis nr.                              AAAAA99A999999999
+ 12  Drivstoff                                Diesel
+  3  Drivstofforbruk                          5 L / 100 km
+ 11  Dører                                    4
+ 11  Effekt                                   105 hk
   4  Eiere                                    7
  12  Farge                                    Grå
-  3  Fargebeskrivelse                         Daytona Grey Pearl Effect
-  6  Garanti                                  Bruktbilgaranti
+  2  Fargebeskrivelse                         Midnight Black Metallic
+  5  Garanti                                  Nybilgaranti fra 1. gang reg.
   4  Garanti inntil                           200 000 km
-  6  Garantiens varighet                      12 måneder
- 12  Girkasse                                 Automat
-  1  Girkassebetegnelse                       AUTOMATIC
+  4  Garantiens varighet                      11 måneder
+ 12  Girkasse                                 Manuell
  12  Hjuldrift                                Forhjulsdrift
-  4  Interiørfarge                            Sort delskinn
- 12  Karosseri                                Annet
- 12  Kilometerstand                           74 400 km
- 10  Maksimal tilhengervekt                   1 500 kg
- 12  Merke                                    Audi
- 12  Modell                                   Q2
- 12  Modellår                                 2018
-  4  Neste frist for EU-kontroll              22.09.2028
- 12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       215 368 kr
+  4  Interiørfarge                            Sportsseter i sort skinn
+ 12  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           171 000 km
+  8  Maksimal tilhengervekt                   1 400 kg
+ 12  Merke                                    Skoda
+ 12  Modell                                   Octavia
+ 12  Modellår                                 2008
+  7  Neste frist for EU-kontroll              21.09.2028
+ 12  Omregistrering                           Fritatt ( avgifter )
+  7  Pris ekskl. omreg.                       379 000 kr
  11  Registreringsnummer                      AA99999
-  5  Rekkevidde                               418 km
+  5  Rekkevidde                               505 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         11.09.2025
-  8  Slagvolum                                1,4 L
-  5  Størrelse på bagasjerom                  355 L
-  2  Tilstandsrapport                         Nei
- 12  Vekt                                     1 280 kg
+  4  Sist EU-godkjent                         21.09.2026
+  8  Slagvolum                                1,9 L
+  4  Størrelse på bagasjerom                  335 L
+  1  Tilstandsrapport                         Nei
+ 10  Vekt                                     1 400 kg
  12  Årsavgift                                Les mer

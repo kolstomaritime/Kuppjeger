@@ -1,115 +1,102 @@
 [
   {
-    "ad_id": 482939509,
+    "ad_id": 482134764,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482939509",
+    "canonical_url": "https://www.finn.no/mobility/item/482134764",
+    "chassis_number": "ME1SEK81000034389",
     "coordinates": {
       "accuracy": 5,
-      "lat": 69.2407,
-      "lon": 19.2344
+      "lat": 66.2885,
+      "lon": 14.07401
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Kawasaki KX450F",
+    "facade_title": "Yamaha RayZR",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Kawasaki KX450F",
-    "id": "482939509",
+    "heading": "Yamaha RayZR",
+    "id": "482134764",
     "image": {
-      "aspect_ratio": 0.5625,
-      "height": 1600,
-      "path": "item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
-      "url": "https://images.finncdn.no/dynamic/default/item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
-      "width": 900
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3000,
+      "path": "item/482134764/c689b9e5-f6f4-4d91-ac9b-dd0f4520539c",
+      "url": "https://images.finncdn.no/dynamic/default/item/482134764/c689b9e5-f6f4-4d91-ac9b-dd0f4520539c",
+      "width": 4000
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
-      "https://images.finncdn.no/dynamic/default/item/482939509/81e62b74-3d64-4b36-bc9c-60ec09e798fd"
+      "https://images.finncdn.no/dynamic/default/item/482134764/c689b9e5-f6f4-4d91-ac9b-dd0f4520539c",
+      "https://images.finncdn.no/dynamic/default/item/482134764/480fc4b3-761b-45ed-93db-937cfbc88039",
+      "https://images.finncdn.no/dynamic/default/item/482134764/5cd7701a-4a9c-459b-a2bd-41fbe28b610d",
+      "https://images.finncdn.no/dynamic/default/item/482134764/8751f862-53b8-4b59-b815-f4a9685101a8"
     ],
     "labels": [],
-    "location": "Storsteinnes",
+    "location": "Mo i Rana",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Kawasaki",
-    "mileage": 115,
+    "make": "Yamaha",
+    "mileage": 6,
     "mileage_unit": "KILOMETER",
-    "model": "KX450F",
-    "org_id": "1312037339",
+    "model": "RayZR",
+    "org_id": "161836321",
     "price": {
-      "amount": 30000,
+      "amount": 29645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797354951000,
-    "type": "motor",
-    "volume": 450,
-    "year": 2014
-  },
-  {
-    "ad_id": 482940167,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482940167",
-    "chassis_number": "1HD1FRW131Y601119",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.41949,
-      "lon": 10.69548
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Harley-Davidson Road King Cholo",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Harley-Davidson Road King Cholo",
-    "id": "482940167",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
-      "url": "https://images.finncdn.no/dynamic/default/item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
-      "https://images.finncdn.no/dynamic/default/item/482940167/e8eac2d1-1ade-4c22-9ea0-e636d4b0a986",
-      "https://images.finncdn.no/dynamic/default/item/482940167/14ce42f1-76b9-4991-aa83-3a1497fd4c00",
-      "https://images.finncdn.no/dynamic/default/item/482940167/ff7287c4-182b-4b13-9aed-5129bbcb273f",
-      "https://images.finncdn.no/dynamic/default/item/482940167/5933d23d-c260-4454-a2e2-ed1f9eccdbfb",
-      "https://images.finncdn.no/dynamic/default/item/482940167/0d0ea42c-f28d-452b-bd8e-2ea3bc6b29ad",
-      "https://images.finncdn.no/dynamic/default/item/482940167/32d8a6cc-b669-42d4-83f4-de99bea22345",
-      "https://images.finncdn.no/dynamic/default/item/482940167/c3ad5546-e2d8-44ad-bc32-d24a243bb250",
-      "https://images.finncdn.no/dynamic/default/item/482940167/44c9dcd8-dd8f-4dc9-a02e-310daf884b03",
-      "https://images.finncdn.no/dynamic/default/item/482940167/f0476945-dde8-4cd0-bbcf-478f2611065c",
-      "https://images.finncdn.no/dynamic/default/item/482940167/a3b58d7d-54c9-4585-9871-72079ec5bc56",
-      "https://images.finncdn.no/dynamic/default/item/482940167/03b64d56-a32a-4a39-95a5-153d48b561ff",
-      "https://images.finncdn.no/dynamic/default/item/482940167/07f25c85-2511-42b0-8b52-f8eaf264fcd3",
-      "https://images.finncdn.no/dynamic/default/item/482940167/c868b648-98fc-4fd5-b15c-f64a5026dfb3",
-      "https://images.finncdn.no/dynamic/default/item/482940167/101d00ec-e3c6-451b-8830-0b7ce5a01387",
-      "https://images.finncdn.no/dynamic/default/item/482940167/6517fb93-19ac-4b09-8e5d-0b0d3cfd2133"
-    ],
-    "labels": [],
-    "location": "Moss",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Harley-Davidson",
-    "mileage": 64280,
-    "mileage_unit": "KILOMETER",
-    "model": "Road King Cholo",
-    "org_id": "8763732",
-    "organisation_name": "Street Bikes As",
-    "price": {
-      "amount": 159000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "NR6183",
+    "regno": "YL9163",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797354946000,
+    "timestamp": 1797356949000,
     "type": "motor",
-    "volume": 1449,
-    "year": 2001
+    "volume": 125,
+    "year": 2026
+  },
+  {
+    "ad_id": 358719223,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/358719223",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.65254,
+      "lon": 10.93565
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Yamaha Yz 250 (nyoverhalt)",
+    "flags": [],
+    "heading": "Yamaha Yz 250 (nyoverhalt)",
+    "id": "358719223",
+    "image": {
+      "aspect_ratio": 0.461875,
+      "height": 1600,
+      "path": "item/358719223/32093daa-dad4-4e18-ae9d-90a98d366101",
+      "url": "https://images.finncdn.no/dynamic/default/item/358719223/32093daa-dad4-4e18-ae9d-90a98d366101",
+      "width": 739
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/358719223/32093daa-dad4-4e18-ae9d-90a98d366101",
+      "https://images.finncdn.no/dynamic/default/item/358719223/2a62b191-99b0-4827-a43a-aac12de35c81",
+      "https://images.finncdn.no/dynamic/default/item/358719223/6ee6acd3-72c6-492f-a2b7-afce7516ed8d",
+      "https://images.finncdn.no/dynamic/default/item/358719223/45a2501e-25ef-4c53-80a1-71836ca9910b",
+      "https://images.finncdn.no/dynamic/default/item/358719223/189a9863-c9a5-4d95-ad15-b5a9a48fab52",
+      "https://images.finncdn.no/dynamic/default/item/358719223/389f596c-c463-42d4-93b7-db858dbfb84e"
+    ],
+    "labels": [],
+    "location": "Skreia",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Yamaha",
+    "mileage_unit": "KILOMETER",
+    "model": "Yz 250 (nyoverhalt)",
+    "org_id": "597127648",
+    "price": {
+      "amount": 37000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797356373000,
+    "type": "motor",
+    "volume": 250,
+    "year": 2004
   }
 ]
