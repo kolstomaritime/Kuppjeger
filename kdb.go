@@ -144,6 +144,7 @@ func OpenKDB(root string, logf func(string, ...any)) (*KDB, error) {
 		return nil, err
 	}
 	os.MkdirAll(filepath.Join(root, "summary"), 0o755)
+	vegvesenLoadCount(filepath.Join(root, "vegvesen-count.json"))
 	k := &KDB{Root: root, Set: defaultBuilderSettings(), poke: make(chan struct{}, 1), logf: logf}
 	readJSON(filepath.Join(root, "catalog.json"), &k.Cat)
 	readJSON(filepath.Join(root, "builder.json"), &k.Set)

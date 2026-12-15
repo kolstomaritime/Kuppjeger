@@ -23,6 +23,8 @@ func TestVegvesenLookup(t *testing.T) {
 			w.Write([]byte(sampleRegister))
 		case "ZZ00000":
 			w.WriteHeader(204)
+		case "D-AB12":
+			w.WriteHeader(400)
 		default:
 			w.WriteHeader(403)
 		}
@@ -49,9 +51,17 @@ func TestVegvesenLookup(t *testing.T) {
 	db := &MarketDB{Path: "/mobility/search/mc", Recs: map[string]*MarketRec{
 		"1": {ID: "1", Make: "KTM", Model: "Enduro R", Year: 2017, Price: 90000, First: 3},
 		"2": {ID: "2", Make: "KTM", Model: "690 Enduro R", Year: 2018, Price: 95000, First: 3},
-	}, Plates: map[string]string{"1": "BV3520"}}
+		"3": {ID: "3", Make: "BMW", Model: "R 1250", Year: 2020, Price: 150000, First: 9},
+	}, Plates: map[string]string{"1": "BV3520", "3": "D-AB12"}}
+	before := VegvesenCallsToday()
 	n, err := lookUpVehicles("key123", db, nil, func(string) {}, func() {})
-	if err != nil || n != 1 || db.Recs["1"].VVModel != "690 ENDURO R" || db.Recs["1"].OwnerSince == 0 {
+	if VegvesenCallsToday()-before != 2 {
+		t.Fatalf("calls counted: %d", VegvesenCallsToday()-before)
+	}
+	if db.Recs["3"].VVDay == 0 { // a refused plate is checked and passed over, it doesn't stop the rest
+		t.Fatalf("refused plate not passed over: %+v", db.Recs["3"])
+	}
+	if err != nil || n != 2 || db.Recs["1"].VVModel != "690 ENDURO R" || db.Recs["1"].OwnerSince == 0 {
 		t.Fatalf("lookups: %d %v %+v", n, err, db.Recs["1"])
 	}
 	v := db.View("ktm", "", StatFilter{Segment: "all"}, 30, time.Now())

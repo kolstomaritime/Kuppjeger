@@ -14,8 +14,10 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 )
@@ -29,6 +31,7 @@ type VehicleInfo struct {
 	RegToOwner     int
 	EULast, EUNext int
 	NotFound       bool
+	BadPlate       bool // the register did not accept the number as a plate or chassis number
 	Raw            map[string]any `json:"-"`
 }
 
@@ -51,6 +54,9 @@ func vegvesenLookup(key, plate string) (VehicleInfo, error) {
 	switch {
 	case resp.StatusCode == 204 || resp.StatusCode == 404:
 		vi.NotFound = true
+		return vi, nil
+	case resp.StatusCode == 400: // the register won't take this number (a foreign plate, a typo in the ad…)
+		vi.NotFound, vi.BadPlate = true, true
 		return vi, nil
 	case resp.StatusCode == 401 || resp.StatusCode == 403:
 		return vi, fmt.Errorf("Statens vegvesen refused the API key (%d) – check it in Settings", resp.StatusCode)
@@ -168,7 +174,13 @@ func lookUpVehicles(key string, db *MarketDB, cancel <-chan struct{}, note func(
 	if len(todo) > vegvesenBudget {
 		todo = todo[:vegvesenBudget]
 	}
-	done := 0
+	if left := vegvesenCallsLeft(); len(todo) > left {
+		todo = todo[:left]
+		if left == 0 {
+			return 0, nil // today's share is used; tomorrow carries on
+		}
+	}
+	done, bad := 0, 0
 	for i, r := range todo {
 		select {
 		case <-cancel:
@@ -179,8 +191,14 @@ func lookUpVehicles(key string, db *MarketDB, cancel <-chan struct{}, note func(
 			note(fmt.Sprintf("Looking up vehicles at Statens vegvesen: %d of %d", i, len(todo)))
 		}
 		vi, err := vegvesenLookup(key, db.Plates[r.ID])
+		vegvesenCalled()
 		if err != nil {
 			return done, err
+		}
+		if vi.BadPlate {
+			if bad++; bad > 50 && bad > done { // nearly everything refused: something is wrong, not the plates
+				return done, fmt.Errorf("Statens vegvesen refuses the numbers (400) – lookups paused")
+			}
 		}
 		applyVehicleInfo(r, vi, today)
 		done++
@@ -301,4 +319,61 @@ func nameDiffers(seller, reg string) bool {
 		return false
 	}
 	return !strings.Contains(a, b) && !strings.Contains(b, a)
+}
+
+// ---------------------------------------------------------------- daily limit
+
+// Statens vegvesen allows 50 000 lookups a day per key; we stay below that.
+const vegvesenDaily = 45000
+
+var vv struct {
+	sync.Mutex
+	day   string
+	calls int
+	path  string // where the count is kept between restarts ("" = memory only)
+}
+
+func vegvesenLoadCount(path string) {
+	vv.Lock()
+	defer vv.Unlock()
+	vv.path = path
+	var c struct {
+		Day   string `json:"day"`
+		Calls int    `json:"calls"`
+	}
+	if b, err := os.ReadFile(path); err == nil && json.Unmarshal(b, &c) == nil {
+		vv.day, vv.calls = c.Day, c.Calls
+	}
+}
+
+func vegvesenCallsLeft() int {
+	vv.Lock()
+	defer vv.Unlock()
+	if today := time.Now().Format("2006-01-02"); vv.day != today {
+		vv.day, vv.calls = today, 0
+	}
+	return max(0, vegvesenDaily-vv.calls)
+}
+
+// VegvesenCallsToday is how many lookups were made today.
+func VegvesenCallsToday() int {
+	vv.Lock()
+	defer vv.Unlock()
+	if vv.day != time.Now().Format("2006-01-02") {
+		return 0
+	}
+	return vv.calls
+}
+
+func vegvesenCalled() {
+	vv.Lock()
+	defer vv.Unlock()
+	if today := time.Now().Format("2006-01-02"); vv.day != today {
+		vv.day, vv.calls = today, 0
+	}
+	vv.calls++
+	if vv.path != "" && vv.calls%50 == 0 {
+		b, _ := json.Marshal(map[string]any{"day": vv.day, "calls": vv.calls})
+		os.WriteFile(vv.path, b, 0o644)
+	}
 }
