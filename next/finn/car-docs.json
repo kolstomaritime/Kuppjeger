@@ -1,119 +1,69 @@
 [
   {
-    "ad_id": 482909064,
+    "ad_id": 482909333,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482909064",
-    "chassis_number": "WBALS0104G0T84331",
+    "association_memberships": [
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482909333",
+    "chassis_number": "TMBRJ9NY4SF118799",
     "coordinates": {
       "accuracy": 8,
-      "lat": 60.08025,
-      "lon": 10.28116
+      "lat": 59.91955,
+      "lon": 10.6319
     },
-    "dealer_segment": "Forhandler",
+    "dealer_group_id": "7ae83894-07cf-347a-8ba7-fa7499870648",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 524,
     "extras": [],
-    "facade_title": "BMW X5",
-    "flags": [],
-    "fuel": "Diesel",
-    "heading": "BMW X5",
-    "id": "482909064",
-    "image_urls": [],
-    "labels": [],
-    "location": "Røyse",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "BMW",
-    "mileage": 162500,
-    "mileage_unit": "KILOMETER",
-    "model": "X5",
-    "model_specification": "xDrive25d HermanKardon/Krok/R.Kamera/Komfortseter ++",
-    "org_id": "3916506",
-    "organisation_name": "BILIKER AS",
-    "price": {
-      "amount": 269000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "PR37093",
-    "sales_form": 1,
-    "series": "X-Serie",
-    "service_documents": [],
-    "timestamp": 1797318216000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2016
-  },
-  {
-    "ad_id": 482909045,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482909045",
-    "chassis_number": "WBAKT0100H0U33387",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.80132,
-      "lon": 11.12237
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "BMW X5",
-    "flags": [],
-    "fuel": "Hybrid bensin",
-    "heading": "BMW X5",
-    "id": "482909045",
+    "facade_title": "Skoda Elroq",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "El",
+    "heading": "Skoda Elroq",
+    "id": "482909333",
     "image": {
-      "aspect_ratio": 1.499531396438613,
-      "height": 1067,
-      "path": "item/482909045/61fe64e5-0543-4dc5-89d3-31e44184fab5",
-      "url": "https://images.finncdn.no/dynamic/default/item/482909045/61fe64e5-0543-4dc5-89d3-31e44184fab5",
+      "aspect_ratio": 1.5009380863039399,
+      "height": 1066,
+      "path": "item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
+      "url": "https://images.finncdn.no/dynamic/default/item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
       "width": 1600
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482909045/61fe64e5-0543-4dc5-89d3-31e44184fab5",
-      "https://images.finncdn.no/dynamic/default/item/482909045/ac91f96a-0868-4a3c-9f2b-c27756670eb5",
-      "https://images.finncdn.no/dynamic/default/item/482909045/2167d9b5-fb31-411d-858c-6248aa314ac3",
-      "https://images.finncdn.no/dynamic/default/item/482909045/f46f1662-8d2d-4b15-a805-7399cb709a8b",
-      "https://images.finncdn.no/dynamic/default/item/482909045/b4818e4f-69cd-4265-ba7f-0815dbb248be",
-      "https://images.finncdn.no/dynamic/default/item/482909045/e49c8a8c-1afb-4208-b313-b0ab19a68ee9",
-      "https://images.finncdn.no/dynamic/default/item/482909045/74c728ed-9d24-427e-91c2-bc18bf3e9105",
-      "https://images.finncdn.no/dynamic/default/item/482909045/8eb388e8-e33b-4cc8-af0c-87e0d8e5c3b0",
-      "https://images.finncdn.no/dynamic/default/item/482909045/c38b3a51-2cef-4d90-aa8f-a690ddea652d",
-      "https://images.finncdn.no/dynamic/default/item/482909045/4093cdfc-14a5-48f3-bb94-284f006d441a",
-      "https://images.finncdn.no/dynamic/default/item/482909045/c0d2c776-a9ab-4016-b5dc-baa246a00322",
-      "https://images.finncdn.no/dynamic/default/item/482909045/975855d3-b180-47a0-bf7e-44e6d07d25e8",
-      "https://images.finncdn.no/dynamic/default/item/482909045/e2b1fd55-7689-4042-bf2e-99ab91f6dd8a",
-      "https://images.finncdn.no/dynamic/default/item/482909045/9e4670eb-34e8-43eb-b983-0c0f89b56b21",
-      "https://images.finncdn.no/dynamic/default/item/482909045/da01c1c6-83f1-482c-99ae-dd20777ac738",
-      "https://images.finncdn.no/dynamic/default/item/482909045/e57b0de6-3077-47fa-a56f-1b9a25f10d2c",
-      "https://images.finncdn.no/dynamic/default/item/482909045/bcee276c-58ea-475b-8a8e-7a6bcf77c744",
-      "https://images.finncdn.no/dynamic/default/item/482909045/3e0e619a-e242-48e8-a8bb-b0f22b96686f",
-      "https://images.finncdn.no/dynamic/default/item/482909045/a7194881-99d1-4421-bd82-9369507f3e40",
-      "https://images.finncdn.no/dynamic/default/item/482909045/97599575-c245-4d29-91ca-d4fe27b20bfe",
-      "https://images.finncdn.no/dynamic/default/item/482909045/f0efd30c-00a3-475a-8f3b-a5b0f0dca715",
-      "https://images.finncdn.no/dynamic/default/item/482909045/c824391b-42b7-4412-87ac-6eef9fdc361b",
-      "https://images.finncdn.no/dynamic/default/item/482909045/5ba9a567-63a8-4b6a-9bf0-53c6a4de4b34",
-      "https://images.finncdn.no/dynamic/default/item/482909045/6b408710-7eef-42c5-8bbd-3f7db094186c",
-      "https://images.finncdn.no/dynamic/default/item/482909045/fd7f402b-81cd-42cb-a3bb-2e10f27fbb99",
-      "https://images.finncdn.no/dynamic/default/item/482909045/ec6af860-3556-42d3-8b1e-6be19c4adce1",
-      "https://images.finncdn.no/dynamic/default/item/482909045/6a49c018-0624-4ed2-9493-db22ed0af966",
-      "https://images.finncdn.no/dynamic/default/item/482909045/bf4c2f79-c3f5-43f4-91cb-35cac804f16d",
-      "https://images.finncdn.no/dynamic/default/item/482909045/14f5cb87-adcb-4b4c-8f5c-9ff9931d26a3",
-      "https://images.finncdn.no/dynamic/default/item/482909045/269fdafe-a6e7-4242-ae19-a74c94408a05"
+      "https://images.finncdn.no/dynamic/default/item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
+      "https://images.finncdn.no/dynamic/default/item/482909333/f248d97f-11dd-4931-8fa0-0bd6548e05ae",
+      "https://images.finncdn.no/dynamic/default/item/482909333/2053dbd5-347b-4fb1-83d4-d071d50dbb00",
+      "https://images.finncdn.no/dynamic/default/item/482909333/9c909842-435d-44ef-9071-13edf0f09957",
+      "https://images.finncdn.no/dynamic/default/item/482909333/c760d8b1-1d57-4205-a917-4bba5a19b392",
+      "https://images.finncdn.no/dynamic/default/item/482909333/14cbd47d-7369-4401-93da-4637651f0dbc",
+      "https://images.finncdn.no/dynamic/default/item/482909333/4e574ed7-d5e7-4e60-8815-07aaa1cf3c0e",
+      "https://images.finncdn.no/dynamic/default/item/482909333/aea39ef3-e658-4fcc-8123-6fa078ee31d6",
+      "https://images.finncdn.no/dynamic/default/item/482909333/211b9baa-6806-4912-affa-f96239640627",
+      "https://images.finncdn.no/dynamic/default/item/482909333/fd3171b4-49e7-4187-9e65-32b8668e2926",
+      "https://images.finncdn.no/dynamic/default/item/482909333/b9b33dc2-e47c-42d9-b63a-7b8f2fa54832",
+      "https://images.finncdn.no/dynamic/default/item/482909333/ec007c9e-da78-4fc7-a9bf-dfcc0d3631fa",
+      "https://images.finncdn.no/dynamic/default/item/482909333/d3ef7e0d-37b6-4da5-ac10-e25fd8230a1d",
+      "https://images.finncdn.no/dynamic/default/item/482909333/6db90470-8b5a-43b8-8515-467dfbe72e9d",
+      "https://images.finncdn.no/dynamic/default/item/482909333/0493dd21-cda4-48f9-b4c1-cc07c9044481",
+      "https://images.finncdn.no/dynamic/default/item/482909333/b854779e-20ee-4af4-bcf5-a4e1bd24f05b",
+      "https://images.finncdn.no/dynamic/default/item/482909333/bb1df9ae-b79b-4d8e-b7a2-ef60412ad718",
+      "https://images.finncdn.no/dynamic/default/item/482909333/6d207016-e41d-4081-a776-717f9286fc14",
+      "https://images.finncdn.no/dynamic/default/item/482909333/ee31f6c9-4236-47ba-96cc-5da99aaf0223",
+      "https://images.finncdn.no/dynamic/default/item/482909333/f6a43698-069e-4698-ad22-0d0040f70d94"
     ],
     "labels": [],
-    "location": "Ridabu",
+    "location": "Oslo",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "BMW",
-    "mileage": 149689,
+    "make": "Skoda",
+    "mileage": 24930,
     "mileage_unit": "KILOMETER",
-    "model": "X5",
-    "model_specification": "xDrive40e/Ny Eu/12Mnd Garanti.",
-    "org_id": "1195166852",
-    "organisation_name": "Wangen Auto AS",
+    "model": "Elroq",
+    "model_specification": "RS - 360kam, Matrix, Canton, HUD, Skinn, Krok",
+    "org_id": "726068891",
+    "organisation_name": "Møller Bil Oslo Vest",
     "price": {
-      "amount": 279900,
+      "amount": 510000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -121,15 +71,100 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "KJ28343",
+    "regno": "EN83705",
     "sales_form": 1,
-    "series": "X-Serie",
-    "service_documents": [],
-    "timestamp": 1797318126000,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797319120000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "warranty_duration": 12,
-    "year": 2017
+    "warranty_duration": 43,
+    "year": 2025
+  },
+  {
+    "ad_id": 480064638,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/480064638",
+    "chassis_number": "JTMGBRFV30D016380",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 67.2804,
+      "lon": 14.40041
+    },
+    "dealer_segment": "Privat",
+    "driving_range": 75,
+    "extras": [],
+    "facade_title": "Toyota RAV4",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Plug-in Bensin",
+    "heading": "Toyota RAV4",
+    "id": "480064638",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 1152,
+      "path": "item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
+      "url": "https://images.finncdn.no/dynamic/default/item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
+      "width": 1536
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
+      "https://images.finncdn.no/dynamic/default/item/480064638/cb6312ca-9219-43d4-9112-81a65ad5dd75",
+      "https://images.finncdn.no/dynamic/default/item/480064638/5dd841f5-6ee3-4ef6-99e9-a374b85f55ac",
+      "https://images.finncdn.no/dynamic/default/item/480064638/415d0c5e-05b1-464a-8817-265b4b98288d",
+      "https://images.finncdn.no/dynamic/default/item/480064638/742b45e5-979f-42a3-afd7-bd2fa39cab3f",
+      "https://images.finncdn.no/dynamic/default/item/480064638/287009ff-a1f5-4149-978e-a6bf1d4c61db",
+      "https://images.finncdn.no/dynamic/default/item/480064638/7e8a5907-d34c-40d5-a462-87a5706d9a7c",
+      "https://images.finncdn.no/dynamic/default/item/480064638/2a70a4bb-e615-4c30-8326-d8084b4f8212",
+      "https://images.finncdn.no/dynamic/default/item/480064638/aaabb26b-7999-4307-b437-e40b7c7838ee",
+      "https://images.finncdn.no/dynamic/default/item/480064638/53b50e65-ef46-4f9f-a60f-e05c27249c26",
+      "https://images.finncdn.no/dynamic/default/item/480064638/d32954cc-940e-4087-b2dc-d5266a27d316",
+      "https://images.finncdn.no/dynamic/default/item/480064638/1dae7fd7-b34f-4679-b465-fef8bb133e70",
+      "https://images.finncdn.no/dynamic/default/item/480064638/b55ce7d9-e92b-406e-830c-c4d2e363add5",
+      "https://images.finncdn.no/dynamic/default/item/480064638/8534e0cb-85d8-4930-b273-94949782ee2f"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Bodø",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Toyota",
+    "mileage": 68800,
+    "mileage_unit": "KILOMETER",
+    "model": "RAV4",
+    "model_specification": "PHEV AWD-i Active Tech",
+    "org_id": "105961699",
+    "price": {
+      "amount": 389532,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "ft68732",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797318989000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2021
   }
 ]

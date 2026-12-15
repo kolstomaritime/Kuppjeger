@@ -1,11 +1,11 @@
 read 10, err <nil>
-482903232 Honda CBR 125 R: owners 4, price ex fee 12000 (total 12645), condition report false, plate set true
-482882814 KTM 890 SMT: owners 1, price ex fee 155900 (total 156545), condition report false, plate set true
-482908102 Piaggio POPPOLINO: owners 2, price ex fee 0 (total 50000), condition report false, plate set true
-482892582 BMW F 700 GS: owners 2, price ex fee 69000 (total 69645), condition report false, plate set true
-482890994 BMW K 1200 LT: owners 4, price ex fee 26000 (total 26645), condition report false, plate set true
-482886196 Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.: owners 1, price ex fee 0 (total 85000), condition report false, plate set false
-482890139 Piaggio MP3 300 Yourban LT: owners 0, price ex fee 2000 (total 2568), condition report false, plate set true
 482900814 Andre DKW R.T175: owners 0, price ex fee 100 (total 99), condition report false, plate set true
+482892582 BMW F 700 GS: owners 2, price ex fee 69000 (total 69645), condition report false, plate set true
+482886196 Husqvarna TC 250. HGS Eksos- Powerflow Kit- Tunet hos Power by JJ.: owners 1, price ex fee 0 (total 85000), condition report false, plate set false
+482882814 KTM 890 SMT: owners 1, price ex fee 155900 (total 156545), condition report false, plate set true
+482890994 BMW K 1200 LT: owners 4, price ex fee 26000 (total 26645), condition report false, plate set true
+482890139 Piaggio MP3 300 Yourban LT: owners 0, price ex fee 2000 (total 2568), condition report false, plate set true
 482890004 Husqvarna TC125: owners 0, price ex fee 0 (total 45000), condition report false, plate set false
+482908102 Piaggio POPPOLINO: owners 2, price ex fee 0 (total 50000), condition report false, plate set true
+482903232 Honda CBR 125 R: owners 4, price ex fee 12000 (total 12645), condition report false, plate set true
 482881031 Yamaha Tenere 700: owners 1, price ex fee 119255 (total 119900), condition report false, plate set true

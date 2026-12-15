@@ -1,60 +1,60 @@
-07:04:37  start: 57 steps, mode kuppjeger, version 0.0.42
-07:04:39  step 1: theme light
-07:04:41  step 2: page Good buys
-07:04:43  captured kuppjeger-light-0-good-buys (1044x780)
-07:04:44  step 4: page Searches
-07:04:46  captured kuppjeger-light-1-searches (1044x780)
-07:04:47  step 6: page All listings
-07:04:49  captured kuppjeger-light-2-all-listings (1044x780)
-07:04:50  step 8: page Statistics
-07:04:52  captured kuppjeger-light-3-statistics (1044x780)
-07:04:53  step 10: page Settings
-07:04:55  captured kuppjeger-light-4-settings (1044x780)
-07:04:56  step 12: section
-07:04:57  captured kuppjeger-light-4-settings-1 (1044x780)
-07:04:58  step 14: section
-07:05:00  captured kuppjeger-light-4-settings-2 (1044x780)
-07:05:01  step 16: section
-07:05:02  captured kuppjeger-light-4-settings-3 (1044x780)
-07:05:03  step 18: section
-07:05:05  captured kuppjeger-light-4-settings-4 (1044x780)
-07:05:06  step 20: section 0
-07:05:07  step 21: page Log
-07:05:09  captured kuppjeger-light-5-log (1044x780)
-07:05:10  step 23: open search window
-07:05:16  captured kuppjeger-light-search-window (1000x720)
-07:05:17  step 25: pick a filter
-07:05:20  captured kuppjeger-light-search-window-filter (1000x720)
-07:05:21  step 27: close search window
-07:05:22  step 28: theme dark
-07:05:24  step 29: page Good buys
-07:05:26  captured kuppjeger-dark-0-good-buys (1044x780)
-07:05:27  step 31: page Searches
-07:05:29  captured kuppjeger-dark-1-searches (1044x780)
-07:05:30  step 33: page All listings
-07:05:32  captured kuppjeger-dark-2-all-listings (1044x780)
-07:05:33  step 35: page Statistics
-07:05:35  captured kuppjeger-dark-3-statistics (1044x780)
-07:05:36  step 37: page Settings
-07:05:38  captured kuppjeger-dark-4-settings (1044x780)
-07:05:39  step 39: section
-07:05:40  captured kuppjeger-dark-4-settings-1 (1044x780)
-07:05:41  step 41: section
-07:05:43  captured kuppjeger-dark-4-settings-2 (1044x780)
-07:05:44  step 43: section
-07:05:45  captured kuppjeger-dark-4-settings-3 (1044x780)
-07:05:46  step 45: section
-07:05:48  captured kuppjeger-dark-4-settings-4 (1044x780)
-07:05:49  step 47: section 0
-07:05:50  step 48: page Log
-07:05:52  captured kuppjeger-dark-5-log (1044x780)
-07:05:53  step 50: open search window
-07:05:59  captured kuppjeger-dark-search-window (1000x720)
-07:06:00  step 52: pick a filter
-07:06:03  captured kuppjeger-dark-search-window-filter (1000x720)
-07:06:04  step 54: close search window
-07:06:05  step 55: text size 125%
-07:06:07  captured kuppjeger-dark-textsize-125 (1044x780)
-07:06:08  step 57: done
-07:06:08  walkthrough finished; caught errors: 0
-07:06:08  exit code 0
+07:19:56  start: 57 steps, mode kuppjeger, version 0.0.44
+07:19:58  step 1: theme light
+07:20:00  step 2: page Good buys
+07:20:02  captured kuppjeger-light-0-good-buys (1044x780)
+07:20:03  step 4: page Searches
+07:20:05  captured kuppjeger-light-1-searches (1044x780)
+07:20:06  step 6: page All listings
+07:20:08  captured kuppjeger-light-2-all-listings (1044x780)
+07:20:09  step 8: page Statistics
+07:20:11  captured kuppjeger-light-3-statistics (1044x780)
+07:20:12  step 10: page Settings
+07:20:14  captured kuppjeger-light-4-settings (1044x780)
+07:20:15  step 12: section
+07:20:16  captured kuppjeger-light-4-settings-1 (1044x780)
+07:20:17  step 14: section
+07:20:19  captured kuppjeger-light-4-settings-2 (1044x780)
+07:20:20  step 16: section
+07:20:21  captured kuppjeger-light-4-settings-3 (1044x780)
+07:20:22  step 18: section
+07:20:24  captured kuppjeger-light-4-settings-4 (1044x780)
+07:20:25  step 20: section 0
+07:20:26  step 21: page Log
+07:20:28  captured kuppjeger-light-5-log (1044x780)
+07:20:29  step 23: open search window
+07:20:35  captured kuppjeger-light-search-window (1000x720)
+07:20:36  step 25: pick a filter
+07:20:39  captured kuppjeger-light-search-window-filter (1000x720)
+07:20:40  step 27: close search window
+07:20:41  step 28: theme dark
+07:20:43  step 29: page Good buys
+07:20:45  captured kuppjeger-dark-0-good-buys (1044x780)
+07:20:46  step 31: page Searches
+07:20:48  captured kuppjeger-dark-1-searches (1044x780)
+07:20:49  step 33: page All listings
+07:20:51  captured kuppjeger-dark-2-all-listings (1044x780)
+07:20:52  step 35: page Statistics
+07:20:54  captured kuppjeger-dark-3-statistics (1044x780)
+07:20:55  step 37: page Settings
+07:20:57  captured kuppjeger-dark-4-settings (1044x780)
+07:20:58  step 39: section
+07:20:59  captured kuppjeger-dark-4-settings-1 (1044x780)
+07:21:00  step 41: section
+07:21:02  captured kuppjeger-dark-4-settings-2 (1044x780)
+07:21:03  step 43: section
+07:21:04  captured kuppjeger-dark-4-settings-3 (1044x780)
+07:21:05  step 45: section
+07:21:07  captured kuppjeger-dark-4-settings-4 (1044x780)
+07:21:08  step 47: section 0
+07:21:09  step 48: page Log
+07:21:11  captured kuppjeger-dark-5-log (1044x780)
+07:21:12  step 50: open search window
+07:21:18  captured kuppjeger-dark-search-window (1000x720)
+07:21:19  step 52: pick a filter
+07:21:22  captured kuppjeger-dark-search-window-filter (1000x720)
+07:21:23  step 54: close search window
+07:21:24  step 55: text size 125%
+07:21:26  captured kuppjeger-dark-textsize-125 (1044x780)
+07:21:27  step 57: done
+07:21:27  walkthrough finished; caught errors: 0
+07:21:27  exit code 0

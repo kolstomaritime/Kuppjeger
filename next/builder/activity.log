@@ -1,17 +1,17 @@
-2026-12-15 07:06:09  start data builder 0.0.42 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
-2026-12-15 07:06:09  categories [] on=false
-2026-12-15 07:06:09  open tab Overview
-2026-12-15 07:06:12  appearance: theme=light accent=000000 text=100% density=normal
-2026-12-15 07:06:13  open tab Overview
-2026-12-15 07:06:16  open tab Collect
-2026-12-15 07:06:19  open tab Statistics
-2026-12-15 07:08:11  open tab Settings
-2026-12-15 07:08:21  open tab Log
-2026-12-15 07:08:24  appearance: theme=dark accent=000000 text=100% density=normal
-2026-12-15 07:08:25  open tab Overview
-2026-12-15 07:08:28  open tab Collect
-2026-12-15 07:08:31  open tab Statistics
-2026-12-15 07:10:23  open tab Settings
-2026-12-15 07:10:32  open tab Log
-2026-12-15 07:10:35  appearance: theme=dark accent=000000 text=125% density=roomy
-2026-12-15 07:10:35  open tab Overview
+2026-12-15 07:21:28  start data builder 0.0.44 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
+2026-12-15 07:21:28  categories [] on=false
+2026-12-15 07:21:28  open tab Overview
+2026-12-15 07:21:31  appearance: theme=light accent=000000 text=100% density=normal
+2026-12-15 07:21:32  open tab Overview
+2026-12-15 07:21:35  open tab Collect
+2026-12-15 07:21:38  open tab Statistics
+2026-12-15 07:23:30  open tab Settings
+2026-12-15 07:23:39  open tab Log
+2026-12-15 07:23:42  appearance: theme=dark accent=000000 text=100% density=normal
+2026-12-15 07:23:44  open tab Overview
+2026-12-15 07:23:47  open tab Collect
+2026-12-15 07:23:50  open tab Statistics
+2026-12-15 07:25:42  open tab Settings
+2026-12-15 07:25:51  open tab Log
+2026-12-15 07:25:54  appearance: theme=dark accent=000000 text=125% density=roomy
+2026-12-15 07:25:54  open tab Overview
