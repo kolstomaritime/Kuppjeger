@@ -43,6 +43,7 @@ type builderUI struct {
 	colProg     uintptr
 	colNext     uintptr
 	regInfo     uintptr
+	awake       uintptr
 	btnPause    uintptr
 	pace        uintptr
 	anyTime     uintptr
@@ -142,6 +143,8 @@ func (a *App) buildBuilder() {
 	b.anyTime, anyLbl = a.checkbox(bpCollect, -1, "Collect at any time of day", func() { a.builderSettingsChanged() })
 	var detLbl uintptr
 	b.details, detLbl = a.checkbox(bpCollect, -1, "Also read each used listing's ad page once (owners, EU-kontroll, registration number)", func() { a.builderSettingsChanged() })
+	var awakeLbl uintptr
+	b.awake, awakeLbl = a.checkbox(bpCollect, -1, "Keep the PC awake while collecting (the screen may still turn off; closing a laptop lid still sleeps it)", func() { a.builderSettingsChanged() })
 	lFrom := a.label(bpCollect, "Otherwise only from", false)
 	var hours []string
 	for h := 0; h < 24; h++ {
@@ -182,9 +185,11 @@ func (a *App) buildBuilder() {
 		moveWin(lRef, x, sy+a.px(120), a.px(200), a.px(22))
 		moveWin(b.refreshH, x+a.px(210), sy+a.px(116), a.px(220), a.px(300))
 		moveWin(b.details, x, sy+a.px(156), a.px(18), a.px(20))
-		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(560)), a.px(20))
-		moveWin(setHint, x, sy+a.px(192), min(rw, a.px(620)), a.px(80))
-		moveWin(b.regInfo, x, sy+a.px(282), min(rw, a.px(620)), a.px(66))
+		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(620)), a.px(20))
+		moveWin(b.awake, x, sy+a.px(184), a.px(18), a.px(20))
+		moveWin(awakeLbl, x+a.px(24), sy+a.px(185), min(rw-a.px(24), a.px(620)), a.px(20))
+		moveWin(setHint, x, sy+a.px(220), min(rw, a.px(620)), a.px(80))
+		moveWin(b.regInfo, x, sy+a.px(310), min(rw, a.px(620)), a.px(66))
 	}
 
 	// Statistics
@@ -392,6 +397,7 @@ func (a *App) loadBuilderControls() {
 	sendMsg(b.pace, CB_SETCURSEL, uintptr(indexOf(paceChoices, set.PaceMs, 1)), 0)
 	setChecked(b.anyTime, set.AnyTime)
 	setChecked(b.details, set.ReadDetails)
+	setChecked(b.awake, !set.LetSleep)
 	sendMsg(b.fromH, CB_SETCURSEL, uintptr(set.FromHour), 0)
 	sendMsg(b.toH, CB_SETCURSEL, uintptr(set.ToHour), 0)
 	sendMsg(b.refreshH, CB_SETCURSEL, uintptr(indexOf(refreshChoices, set.RefreshHours, 1)), 0)
@@ -413,6 +419,7 @@ func (a *App) builderSettingsChanged() {
 	}
 	s.AnyTime = isChecked(b.anyTime)
 	s.ReadDetails = isChecked(b.details)
+	s.LetSleep = !isChecked(b.awake)
 	if i := cbSel(b.fromH); i >= 0 {
 		s.FromHour = i
 	}

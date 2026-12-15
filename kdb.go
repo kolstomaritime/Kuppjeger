@@ -76,6 +76,7 @@ type BuilderSettings struct {
 	RefreshHours int             `json:"refreshHours"`
 	Paused       bool            `json:"paused"`
 	ReadDetails  bool            `json:"readDetails"`           // read each used listing's ad page once
+	LetSleep     bool            `json:"letSleep,omitempty"`    // let the PC sleep while collecting (default: keep it awake)
 	VegvesenKey  string          `json:"vegvesenKey,omitempty"` // the user's own API key for Statens vegvesen's register
 	Off          map[string]bool `json:"off"`                   // categories switched off (everything else is collected)
 
@@ -492,7 +493,9 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			}
 			k.mu.Unlock()
 		}
-		if complete && err == nil && k.Set.ReadDetails && detailBudget[market] > 0 {
+		stoppedNow := err != nil && err.Error() == "stopped"
+		finnTrouble := err != nil && !stoppedNow // FINN pushed back or the network went: leave FINN alone for now
+		if !stoppedNow && !finnTrouble && k.Set.ReadDetails && detailBudget[market] > 0 {
 			db.saveFile(k.shardFile(id)) // the sweep is safe before the long part starts
 			n, derr := readDetails(market, db, pace, stop, func(s string) {
 				k.mu.Lock()
@@ -510,7 +513,7 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		k.mu.Lock()
 		vkey := k.Set.VegvesenKey
 		k.mu.Unlock()
-		if complete && err == nil && vkey != "" && len(db.Plates) > 0 {
+		if !stoppedNow && vkey != "" && len(db.Plates) > 0 {
 			db.saveFile(k.shardFile(id))
 			n, verr := lookUpVehicles(vkey, db, stop, func(s string) {
 				k.mu.Lock()
