@@ -330,6 +330,42 @@ func (a *App) uiSteps() []uiStep {
 			add("capture", 1, func(a *App) {
 				captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-%s", prefix, theme, p, strings.ReplaceAll(strings.ToLower(pageNames[p]), " ", "-")))
 			})
+			if a.b != nil && p == bpTools { // a valuation from the sample cars
+				add("value", 1, func(a *App) {
+					db, err := loadMarketDBFile(a.b.k.shardFile("car"))
+					if err != nil {
+						uiNote("ERROR: no sample cars: %v", err)
+						caughtErrors.Add(1)
+						return
+					}
+					count := map[string]int{}
+					var pick *MarketRec
+					for _, r := range db.Recs { // the most listed make and model
+						k := r.Make + "|" + r.Model
+						if count[k]++; pick == nil || count[k] > count[pick.Make+"|"+pick.Model] {
+							pick = r
+						}
+					}
+					setText(a.b.val.make_, pick.Make)
+					setText(a.b.val.model, pick.Model)
+					setText(a.b.val.year, fmt.Sprint(pick.Year))
+					setText(a.b.val.km, fmt.Sprint(pick.Km))
+					a.valueEstimate()
+				})
+				add("capture", 4, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-tools-value", prefix, theme, p))
+					if r := a.b.val.res; r == nil || r.Err != "" || r.Asking <= 0 {
+						msg := "no result"
+						if r != nil {
+							msg = r.Err
+						}
+						uiNote("ERROR: valuation failed: %s", msg)
+						caughtErrors.Add(1)
+					} else {
+						uiNote("valuation: %s %s %d %d km → list at %.0f, sale %.0f, %d comparables, %d other makes", a.b.val.res.Q.Make, a.b.val.res.Q.Model, a.b.val.res.Q.Year, a.b.val.res.Q.Km, r.Asking, r.Sale, r.N, len(r.Others))
+					}
+				})
+			}
 			if a.b != nil && p == bpCollect { // the three jobs at work
 				add("jobs busy", 1, func(a *App) {
 					a.b.k.mu.Lock()

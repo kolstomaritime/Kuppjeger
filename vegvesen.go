@@ -34,6 +34,8 @@ type VehicleInfo struct {
 	Weight         int     // kerb weight, kg (egenvekt)
 	Fuel           string  // e.g. "Diesel", "Bensin + Elektrisitet"
 	CC             int     // engine volume, cm³
+	Class          string  // technical class: "M1" car, "N1" van, "L3e" motorcycle …
+	ModelYear      int     // if the register gives one
 	NotFound       bool
 	BadPlate       bool           // the register did not accept the number as a plate or chassis number
 	Raw            map[string]any `json:"-"`
@@ -171,6 +173,18 @@ func vehicleInfoFrom(doc map[string]any) VehicleInfo {
 		}
 	}
 	vi.Fuel = strings.Join(fuels, " + ")
+	for _, v := range found["tekniskKode"] {
+		if m, ok := v.(map[string]any); ok && vi.Class == "" {
+			vi.Class = str(m["kodeVerdi"])
+		}
+	}
+	for k := range found { // the model year, under whatever name the register uses
+		if lk := strings.ToLower(k); strings.Contains(lk, "arsmodell") || strings.Contains(lk, "modellar") {
+			if y := int(num(k)); y > 1900 {
+				vi.ModelYear = y
+			}
+		}
+	}
 	// the date the vehicle came to its current owner (name differs between versions)
 	for k := range found {
 		lk := strings.ToLower(k)

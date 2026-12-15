@@ -20,15 +20,17 @@ const (
 	bpOverview = iota
 	bpCollect
 	bpStats
+	bpTools
 	bpSettings
 	bpLog
 )
 
-var builderPages = []string{"Overview", "Collect", "Statistics", "Settings", "Log"}
+var builderPages = []string{"Overview", "Collect", "Statistics", "Tools", "Settings", "Log"}
 
 type builderUI struct {
 	k       *KDB
 	updWait *UpdatePackage // an update waiting for the category being collected
+	val     *valueUI       // Tools › Value
 
 	ov     *ListView
 	ovInfo uintptr
@@ -231,6 +233,7 @@ func (a *App) buildBuilder() {
 		y := row(w, []uintptr{bF}, nil, 150)
 		moveWin(a.logEdit, a.px(14), y+a.px(10), w-a.px(28), h-y-a.px(20))
 	}
+	a.buildTools()
 	a.fillTree()
 	a.loadBuilderControls()
 	if st, err := os.Stat(currentExe()); err == nil {
