@@ -103,6 +103,7 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 	type seg struct {
 		frac  float64
 		color uint32
+		key   string // shown with a colour square after the bar label ("" = none)
 	}
 	row := func(name string, busy bool, state string, segs []seg, barLabel string, batch float64, batchLabel, foot string) {
 		fillRect(hdc, RECT{0, int32(y), int32(W), int32(y + rowH)}, t.Line)
@@ -132,6 +133,19 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 			}
 		}
 		d.text(barLabel, x0, by+bh+px(2), w, px(20), t.Text, a.font, DT_SINGLELINE|DT_END_ELLIPSIS)
+		lx := x0 + a.textW(barLabel, a.font) + px(16)
+		for _, s := range segs { // a colour key, when the bar has parts
+			if s.key == "" {
+				continue
+			}
+			kw := a.textW(s.key, a.font)
+			if lx+px(16)+kw > x0+w {
+				break
+			}
+			fillRect(hdc, RECT{int32(lx), int32(by + bh + px(7)), int32(lx + px(10)), int32(by + bh + px(17))}, s.color)
+			d.text(s.key, lx+px(14), by+bh+px(2), kw+px(4), px(20), t.Muted, a.font, DT_SINGLELINE)
+			lx += px(14) + kw + px(14)
+		}
 		fy := by + bh + px(24)
 		if busy && batch >= 0 { // the batch it is working on: a thin bar with its own label
 			lw := min(w/2, a.textW(batchLabel, a.font)+px(16))
@@ -182,7 +196,7 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 			batch = pct(j.Done, j.Of)
 			bl = fmt.Sprintf("Now: %s of %s listings · %s", g(j.Done), g(j.Of), minutesLeft(time.Duration(max(j.Of-j.Done, 0)/50)*v.pace))
 		}
-		row("Scan", j.Cat != "", state, []seg{{pct(fresh, len(v.shards)), t.Accent}}, label, batch, bl, "Last scanned: "+strings.Join(parts, " · "))
+		row("Scan", j.Cat != "", state, []seg{{pct(fresh, len(v.shards)), t.Accent, ""}}, label, batch, bl, "Last scanned: "+strings.Join(parts, " · "))
 	}
 
 	// ---- Details: each used listing's ad page, once
@@ -228,7 +242,7 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 		if foot == "" {
 			foot = "Owners, EU-kontroll and the plate number come from the ad page."
 		}
-		row("Details", j.Cat != "", state, []seg{{pct(tot.Read, all), t.Accent}}, label, batch, bl, foot)
+		row("Details", j.Cat != "", state, []seg{{pct(tot.Read, all), t.Accent, ""}}, label, batch, bl, foot)
 	}
 
 	// ---- Register check: Statens vegvesen
@@ -261,21 +275,23 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 		case all == 0:
 			state = "Counted after the next scan"
 		}
-		label := fmt.Sprintf("%s of %s checked (%.0f %%) – found %s, not in register %s · %s plates waiting · %s need their ad page first",
-			g(tot.Checked()), g(all), 100*pct(tot.Checked(), all), g(tot.N[regFound]), g(tot.N[regNotFound]), g(tot.N[regWaiting]), g(tot.N[regNoAdYet]))
+		label := fmt.Sprintf("%s of %s checked (%.0f %%)", g(tot.Checked()), g(all), 100*pct(tot.Checked(), all))
 		batch, bl := -1.0, ""
 		if j.Cat != "" && j.Of > 0 {
 			batch = pct(j.Done, j.Of)
 			bl = fmt.Sprintf("Now: %s of %s · %s", g(j.Done), g(j.Of), minutesLeft(time.Duration(j.Of-j.Done)*450*time.Millisecond))
 		}
 		foot := fmt.Sprintf("Today: %s of %s lookups", g(v.callsToday), g(vegvesenDaily))
+		if n := tot.N[regNoAdYet]; n > 0 {
+			foot += fmt.Sprintf(" · %s need their ad page first", g(n))
+		}
 		if len(parts) > 0 {
 			foot += " · " + strings.Join(parts, " · ")
 		}
 		row("Register check", j.Cat != "", state, []seg{
-			{pct(tot.N[regFound], all), t.Accent},
-			{pct(tot.N[regNotFound], all), t.Warn},
-			{pct(tot.N[regWaiting], all), mix(t.Accent, t.Panel, 0.7)},
+			{pct(tot.N[regFound], all), t.Accent, "found " + g(tot.N[regFound])},
+			{pct(tot.N[regNotFound], all), t.Warn, "not in register " + g(tot.N[regNotFound])},
+			{pct(tot.N[regWaiting], all), mix(t.Accent, t.Panel, 0.6), "plate waiting " + g(tot.N[regWaiting])},
 		}, label, batch, bl, foot)
 	}
 	p.close()

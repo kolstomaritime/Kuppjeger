@@ -283,6 +283,8 @@ func seedKDB(k *KDB) {
 			}
 			rc := regCover(forSale, db.Plates)
 			sh.Reg = &rc
+			dc := detailsCover(db)
+			sh.Det = &dc
 		}
 		st, _ := os.Stat(k.shardFile(sh.ID))
 		sh.LastSweep, sh.LastTry, sh.Secs, sh.Count, sh.Active, sh.Records, sh.Complete = now, now, 300+si*60, active, active, len(db.Recs), true
@@ -327,6 +329,22 @@ func (a *App) uiSteps() []uiStep {
 			add("capture", 1, func(a *App) {
 				captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-%s", prefix, theme, p, strings.ReplaceAll(strings.ToLower(pageNames[p]), " ", "-")))
 			})
+			if a.b != nil && p == bpCollect { // the three jobs at work
+				add("jobs busy", 1, func(a *App) {
+					a.b.k.mu.Lock()
+					a.b.k.Jobs[jobDetails] = JobNow{Cat: "Cars", Done: 120, Of: 300}
+					a.b.k.Jobs[jobRegister] = JobNow{Cat: "Cars", Done: 1200, Of: 3000}
+					a.b.k.mu.Unlock()
+					a.refreshBuilder()
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-collect-busy", prefix, theme, p))
+					a.b.k.mu.Lock()
+					a.b.k.Jobs = [3]JobNow{}
+					a.b.k.mu.Unlock()
+					a.refreshBuilder()
+				})
+			}
 			if (a.b == nil && p == pgSettings) || (a.b != nil && p == bpSettings) {
 				for s := 1; s < len(a.secNav); s++ {
 					s := s

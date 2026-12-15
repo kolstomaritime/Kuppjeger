@@ -153,7 +153,6 @@ func (a *App) buildBuilder() {
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lRef := a.label(bpCollect, "Scan each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
-	setHint := a.label(bpCollect, "Scan reads FINN's search pages for a whole category. Details reads each used listing's ad page once. Register check looks the plates up at Statens vegvesen. Details and register checks run after each scan and whenever nothing else is due.", true)
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
@@ -186,7 +185,6 @@ func (a *App) buildBuilder() {
 		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(620)), a.px(20))
 		moveWin(b.awake, x, sy+a.px(184), a.px(18), a.px(20))
 		moveWin(awakeLbl, x+a.px(24), sy+a.px(185), min(rw-a.px(24), a.px(620)), a.px(20))
-		moveWin(setHint, x, sy+a.px(216), min(rw, a.px(620)), a.px(60))
 	}
 
 	// Statistics
