@@ -110,9 +110,46 @@ func expectedPrices(ma *marketAnalysis) map[*MarketRec]float64 {
 				a, b, c = fit3(keep, 0.10, -0.02)
 			}
 		}
+		// each model year against its neighbours (±2 years): old vehicles lose
+		// value more slowly than new, so one line for all years would make
+		// the oldest look cheap
+		byYear := map[int][]*MarketRec{}
 		for _, r := range rs {
-			p := pt(r)
-			out[r] = math.Exp(a + b*p.x1 + c*p.x2)
+			byYear[r.Year] = append(byYear[r.Year], r)
+		}
+		for y, own := range byYear {
+			var near []fitPt
+			for _, r := range rs {
+				if abs(r.Year-y) <= 2 {
+					p := pt(r)
+					p.x1 = float64(r.Year - y)
+					near = append(near, p)
+				}
+			}
+			la, lb, lc := a+b*(float64(y)-y0), b, c // the family's line, if too few nearby
+			if len(near) >= 8 {
+				la, lb, lc = fit3(near, b, c)
+				var res []float64
+				for _, p := range near {
+					res = append(res, math.Abs(p.y-(la+lb*p.x1+lc*p.x2)))
+				}
+				if mad := median(res) * 1.4826; mad > 0 {
+					var keep []fitPt
+					for i, p := range near {
+						if res[i] <= 3*mad {
+							keep = append(keep, p)
+						}
+					}
+					if len(keep) >= 8 {
+						la, lb, lc = fit3(keep, b, c)
+					}
+				}
+			}
+			for _, r := range own {
+				p := pt(r)
+				out[r] = math.Exp(la + lc*p.x2)
+			}
+			_ = lb
 		}
 	}
 	return out

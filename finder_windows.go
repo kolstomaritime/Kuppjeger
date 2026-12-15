@@ -347,7 +347,7 @@ func (a *App) paintFinder(hdc uintptr, W, H int) {
 		xName = "model year"
 	}
 	d.text("Where the top 10 sit among all that fit", px(14), px(8), cw-px(28), px(22), t.Text, a.bold, DT_SINGLELINE)
-	d.text("grey: all that fit · numbers: the top 10 · price against "+xName, px(14), px(30), cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE)
+	d.text("grey: all that fit · blue: the top 10 · price against "+xName, px(14), px(30), cw-px(28), px(18), t.Muted, a.font, DT_SINGLELINE)
 	var top []ScatterPoint
 	for i, row := range r.Rows {
 		if i >= 10 {
@@ -371,7 +371,7 @@ func (a *App) paintFinder(hdc uintptr, W, H int) {
 		title string
 		w     float64
 		right bool
-	}{{"#", 0.04, false}, {"Listing", 0.34, false}, {"Year", 0.07, true}, {"Km", 0.09, true}, {"Price", 0.1, true}, {"Expected", 0.1, true}, {"", 0.14, false}, {"Why", 0.12, true}}
+	}{{"#", 0.04, false}, {"Listing", 0.34, false}, {"Year", 0.07, true}, {"Km", 0.09, true}, {"Price", 0.1, true}, {"Expected", 0.1, true}, {"under ← → over", 0.14, false}, {map[string]string{"drop": "Dropped", "days": "On FINN"}[f.q.Rank], 0.12, true}}
 	drawRow := func(cells []string, color uint32, font uintptr, ry int) {
 		x := 0
 		for i, s := range cells {
@@ -387,6 +387,9 @@ func (a *App) paintFinder(hdc uintptr, W, H int) {
 	var head []string
 	for _, col := range cols {
 		head = append(head, col.title)
+	}
+	if head[7] == "" {
+		head[7] = "vs expected"
 	}
 	drawRow(head, t.Muted, a.font, y)
 	y += px(24)
@@ -431,9 +434,13 @@ func (a *App) paintFinder(hdc uintptr, W, H int) {
 			mid := barX + barW/2
 			fillRect(hdc, RECT{int32(barX), int32(y + px(11)), int32(barX + barW), int32(y + px(13))}, t.Line)
 			span := int(math.Min(1, math.Abs(row.Diff)/0.4) * float64(barW/2))
-			col := t.Deal
+			green, red := rgb(30, 150, 70), rgb(200, 60, 50)
+			if t.Dark {
+				green, red = rgb(90, 200, 120), rgb(240, 110, 100)
+			}
+			col := green
 			if row.Diff > 0 {
-				col = t.Drop
+				col = red
 				fillRect(hdc, RECT{int32(mid), int32(y + px(7)), int32(mid + span), int32(y + px(17))}, col)
 			} else {
 				fillRect(hdc, RECT{int32(mid - span), int32(y + px(7)), int32(mid), int32(y + px(17))}, col)
