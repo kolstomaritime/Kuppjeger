@@ -1,131 +1,104 @@
 [
   {
-    "ad_id": 482908102,
+    "ad_id": 482921753,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482908102",
-    "chassis_number": "1958151Y2666",
+    "canonical_url": "https://www.finn.no/mobility/item/482921753",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.546,
-      "lon": 10.3103
+      "lat": 60.4617,
+      "lon": 5.30871
     },
-    "dealer_segment": "Privat",
+    "dealer_group_id": "a3536452-98a8-3de0-b59a-070160870f04",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Piaggio POPPOLINO",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
+    "facade_title": "Honda GL1800 Tour DCT",
+    "flags": [],
     "fuel": "Bensin",
-    "heading": "Piaggio POPPOLINO",
-    "id": "482908102",
+    "heading": "Honda GL1800 Tour DCT",
+    "id": "482921753",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 2016,
-      "path": "item/482908102/f4364e7b-5372-4fb5-aa60-8156064da018",
-      "url": "https://images.finncdn.no/dynamic/default/item/482908102/f4364e7b-5372-4fb5-aa60-8156064da018",
-      "width": 1512
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "url": "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482908102/f4364e7b-5372-4fb5-aa60-8156064da018",
-      "https://images.finncdn.no/dynamic/default/item/482908102/37b06105-ccb0-4351-a8bf-4db0683a6459",
-      "https://images.finncdn.no/dynamic/default/item/482908102/322f96d0-382b-48bc-9dd1-e13d774efc21",
-      "https://images.finncdn.no/dynamic/default/item/482908102/918e1b46-86ae-4f3d-a903-a9e229f8248e",
-      "https://images.finncdn.no/dynamic/default/item/482908102/54f0461e-d3eb-48c7-b45f-b01a2da55332",
-      "https://images.finncdn.no/dynamic/default/item/482908102/b8714600-8bba-46c4-8e89-6b0c15bad520",
-      "https://images.finncdn.no/dynamic/default/item/482908102/2e5c1d39-7b2e-4f72-8fed-4eeddd85fdd5",
-      "https://images.finncdn.no/dynamic/default/item/482908102/e311a544-2874-4b8a-a607-3f56014d377c",
-      "https://images.finncdn.no/dynamic/default/item/482908102/952a2880-6203-4a85-a4de-820a7dfdc814",
-      "https://images.finncdn.no/dynamic/default/item/482908102/c283f38e-7301-4729-9a06-574d37775341",
-      "https://images.finncdn.no/dynamic/default/item/482908102/21fa46b7-6ed3-4f4d-b153-0ba9e4001452",
-      "https://images.finncdn.no/dynamic/default/item/482908102/545525a9-7e79-4e16-927a-8c31fbf69f11"
+      "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "https://images.finncdn.no/dynamic/default/item/482921753/03a2963d-1047-4d2c-acd7-eac354542beb",
+      "https://images.finncdn.no/dynamic/default/item/482921753/d5904776-568c-4813-8bab-8b7b10adb7ee",
+      "https://images.finncdn.no/dynamic/default/item/482921753/fe03ee15-8e7f-4af1-b7ac-00fc93e9354a"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Sande i Vestfold",
+    "labels": [],
+    "location": "Ulset",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Piaggio",
-    "mileage": 1706,
+    "make": "Honda",
     "mileage_unit": "KILOMETER",
-    "model": "POPPOLINO",
-    "org_id": "2035561914",
+    "model": "GL1800 Tour DCT",
+    "org_id": "718965318",
+    "organisation_name": "MC Marine AS",
     "price": {
-      "amount": 50000,
+      "amount": 619990,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "Y-2666",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797316145000,
+    "timestamp": 1797335685000,
     "type": "motor",
-    "volume": 123,
-    "year": 1958
+    "volume": 1833,
+    "warranty_duration": 60,
+    "year": 2027
   },
   {
-    "ad_id": 478914508,
+    "ad_id": 478668249,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/478914508",
-    "chassis_number": "WB10K5107S6L25876",
+    "canonical_url": "https://www.finn.no/mobility/item/478668249",
+    "chassis_number": "JYARM042000019707",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.491,
-      "lon": 10.87421
+      "lat": 60.17301,
+      "lon": 10.23714
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "BMW F 800 GS",
+    "facade_title": "Yamaha MT-07",
     "flags": [
       "user_verified",
       "smooth_trade"
     ],
     "fuel": "Bensin",
-    "heading": "BMW F 800 GS",
-    "id": "478914508",
+    "heading": "Yamaha MT-07",
+    "id": "478668249",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 6120,
-      "path": "item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "url": "https://images.finncdn.no/dynamic/default/item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "width": 8160
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "url": "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "https://images.finncdn.no/dynamic/default/item/478914508/87367a4f-dd9b-4e32-b67b-1043462fdd14",
-      "https://images.finncdn.no/dynamic/default/item/478914508/d0873d0b-53c6-426c-a3f1-70f052b4eb8a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/4878864a-ff4f-4e46-ab24-5768a183f80a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/e0c671d8-9e84-4556-954b-b5e3d1a69fa9",
-      "https://images.finncdn.no/dynamic/default/item/478914508/5fb64a95-3374-4de4-866e-5dff26f8bfcd",
-      "https://images.finncdn.no/dynamic/default/item/478914508/a948a3e8-563d-41fe-9b96-730c8fca7b33",
-      "https://images.finncdn.no/dynamic/default/item/478914508/772da711-2a62-49be-a627-0e0892556749",
-      "https://images.finncdn.no/dynamic/default/item/478914508/97c257dc-bb17-4518-af3a-471fb7edbaa5",
-      "https://images.finncdn.no/dynamic/default/item/478914508/397e2e62-0236-47ec-ac36-26cdf583d0ba",
-      "https://images.finncdn.no/dynamic/default/item/478914508/29f0222a-d586-417b-bfff-e8bf34fc7a2f",
-      "https://images.finncdn.no/dynamic/default/item/478914508/826a2fea-0349-43dc-9ef4-49e9b2f40d61",
-      "https://images.finncdn.no/dynamic/default/item/478914508/c09fd824-1b95-415e-8873-2c338f4c8e1a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0c5b15bc-e0bb-46f6-af22-2e1be13cb2a8",
-      "https://images.finncdn.no/dynamic/default/item/478914508/b1d68c95-f80d-45ab-aa95-af31bfb74c3a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/a0077f4f-5fbd-4297-bdaf-e44c302277c3",
-      "https://images.finncdn.no/dynamic/default/item/478914508/54dae56f-b5c0-4384-b704-be1d6e4fc13c",
-      "https://images.finncdn.no/dynamic/default/item/478914508/827fb8cf-ed6a-45df-92c9-2775f129a66e",
-      "https://images.finncdn.no/dynamic/default/item/478914508/1b48251b-7105-4a0a-b089-5edea0ad22eb",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0284e3ba-105e-4e13-8882-14cb337eefed",
-      "https://images.finncdn.no/dynamic/default/item/478914508/799121dc-139e-4805-8d0c-85e0a329afab",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0dc63deb-a96f-4c49-a3dd-b2b74f5c72f5",
-      "https://images.finncdn.no/dynamic/default/item/478914508/2d2ba7ef-8d89-4f6c-85b5-ebc724a1eb24",
-      "https://images.finncdn.no/dynamic/default/item/478914508/d1b03936-b7ab-44af-8809-b03a3af1b303",
-      "https://images.finncdn.no/dynamic/default/item/478914508/535081b6-94e6-4892-b728-161736a9b53c",
-      "https://images.finncdn.no/dynamic/default/item/478914508/c8f8913f-27ed-442c-929b-33e819991a47"
+      "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "https://images.finncdn.no/dynamic/default/item/478668249/6900f2b9-2ee1-4044-b893-0babec05e530",
+      "https://images.finncdn.no/dynamic/default/item/478668249/4143450f-0313-4239-8d9c-8278f939e9d0",
+      "https://images.finncdn.no/dynamic/default/item/478668249/36b7712b-4a25-4fe8-9a0c-4d54541db7c1",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1bbf4270-eeec-4ba4-bfbd-5c9fdf76835b",
+      "https://images.finncdn.no/dynamic/default/item/478668249/2a2ca357-196d-41ae-a684-831af0c15972",
+      "https://images.finncdn.no/dynamic/default/item/478668249/117e178b-84b6-4950-89ca-e5b30d789036",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9c3ab6ea-9967-401f-bcdc-c252119c7958",
+      "https://images.finncdn.no/dynamic/default/item/478668249/ca450d7a-1d25-4e6b-b9ab-ec6a4646ee9d",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9ef035cc-db7d-42b3-9120-71279b95e517",
+      "https://images.finncdn.no/dynamic/default/item/478668249/ecbc40d0-e7e8-4553-946f-10586877130b",
+      "https://images.finncdn.no/dynamic/default/item/478668249/45ca3093-7e72-416e-8092-7084cf78f3ea",
+      "https://images.finncdn.no/dynamic/default/item/478668249/59d3af50-0473-4b1f-92a1-54babce55845",
+      "https://images.finncdn.no/dynamic/default/item/478668249/64aeecad-9b90-44c6-ba58-9023cdd8dd8c",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1731a392-8a9f-459f-a859-119ff8adeb03",
+      "https://images.finncdn.no/dynamic/default/item/478668249/84eb0c75-3ad0-46f3-bda9-043f874cea76",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1d6a769a-1cda-4600-8414-cb584731461f",
+      "https://images.finncdn.no/dynamic/default/item/478668249/273ecb65-9020-48c9-b1f2-e7b70a54189d",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9734edbe-1511-463c-97e2-d30ec7a577be",
+      "https://images.finncdn.no/dynamic/default/item/478668249/5770c692-73bf-4ded-bb33-711a8b957f11",
+      "https://images.finncdn.no/dynamic/default/item/478668249/a95ead8b-35cc-42ae-a320-25ee6d7b30b2"
     ],
     "labels": [
       {
@@ -139,26 +112,26 @@
         "type": "PRIMARY"
       }
     ],
-    "location": "Våler i Østfold",
+    "location": "Hønefoss",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "BMW",
-    "mileage": 11300,
+    "make": "Yamaha",
+    "mileage": 26000,
     "mileage_unit": "KILOMETER",
-    "model": "F 800 GS",
-    "org_id": "905902410",
+    "model": "MT-07",
+    "org_id": "2110317373",
     "price": {
-      "amount": 160645,
+      "amount": 64645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "VA2095",
+    "regno": "RX9616",
     "sales_form": 1,
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797311628000,
+    "timestamp": 1797335420000,
     "type": "motor",
-    "volume": 895,
-    "year": 2025
+    "volume": 689,
+    "year": 2015
   }
 ]
