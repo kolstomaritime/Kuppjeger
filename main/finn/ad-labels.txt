@@ -1,83 +1,84 @@
 == boat: 12 ad pages
-  9  Bredde                                   295 cm
-  9  Byggemateriale                           Glassfiber
+  9  Bredde                                   230 cm
+ 10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 10  Drivstoff                                Diesel
-  5  Dybde                                    60 cm
-  8  Farge                                    Kremgul
- 12  Lengde i fot                             35 fot
- 12  Merke                                    Cobra
-  9  Modell                                   35 Offshore
- 12  Modellår                                 1985
+ 11  Drivstoff                                Bensin
+  5  Dybde                                    70 cm
+  9  Farge                                    Hvit
+ 12  Lengde i fot                             19 fot
+ 12  Merke                                    Finnmaster
+ 10  Modell                                   BR57
+ 12  Modellår                                 2011
  11  Motor inkludert                          Ja
- 10  Motorfabrikant                           Volvo Penta MD2B
- 11  Motorstørrelse                           1020 hk
-  6  Registreringsnummer                      AAA999
-  6  Sitteplasser                             7
-  4  Soveplasser                              5
-  6  Topphastighet                            7 knop
- 12  Type                                     Daycruiser
- 11  Type motor                               Innenbords
-  3  Vekt                                     1 600 kg
+ 11  Motorfabrikant                           Yamaha
+ 12  Motorstørrelse                           115 hk
+  5  Registreringsnummer                      AA9999
+  7  Sitteplasser                             6
+  5  Soveplasser                              2
+  7  Topphastighet                            36 knop
+ 12  Type                                     Bowrider
+ 12  Type motor                               Utenbords
+  4  Vekt                                     950 kg
 == mc: 12 ad pages
- 11  Chassis nr.                              AAAAA999999999999
+ 10  Chassis nr.                              AA9AA99AAA9999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   41 hk
-  7  Eiere                                    3
- 12  Farge                                    Blå
-  3  Garanti                                  Bruktgaranti
+ 12  Effekt                                   15 hk
+  8  Eiere                                    1
+ 12  Farge                                    Svart
+  5  Garanti                                  Fabrikksgaranti
   2  Garanti inntil                           1 000 km
-  3  Garantiens varighet                      3 måneder
- 11  Kilometerstand                           57 747 km
- 12  Merke                                    Yamaha
- 12  Modell                                   Yzf 250
- 12  Modellår                                 2022
- 12  Omregistrering                           Ikke oppgitt ( avgifter )
-  8  Pris ekskl. omreg.                       65 000 kr
+  4  Garantiens varighet                      21 måneder
+ 11  Kilometerstand                           15 960 km
+ 12  Merke                                    Honda
+ 12  Modell                                   CB 125 R
+ 12  Modellår                                 2023
+ 12  Omregistrering                           645 kr ( avgifter )
+  8  Pris ekskl. omreg.                       47 000 kr
  11  Registreringsnummer                      AA9999
- 12  Slagvolum                                250 cc
+ 12  Slagvolum                                125 cc
  12  Tilstand                                 Brukt
-  5  Tilstandsrapport                         Nei
- 12  Type                                     Cross/Enduro/Trial
- 12  Vekt                                     115 kg
+  4  Tilstandsrapport                         Nei
+ 12  Type                                     Classic/Nakne
+ 12  Vekt                                     130 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 11  1. gang registrert                       15.07.2021
+ 12  1. gang registrert                       21.12.2020
  12  Avgiftsklasse                            Personbil
-  2  Batterikapasitet                         12 kWh
+  6  Batterikapasitet                         95 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              135 g/km
- 11  Chassis nr.                              AA9A9AAAAAA999999
- 12  Drivstoff                                Plug-in Bensin
-  3  Drivstofforbruk                          4,9 L / 100 km
- 12  Dører                                    5
- 12  Effekt                                   225 hk
-  7  Eiere                                    6
+  4  CO₂-utslipp                              147 g/km
+ 12  Chassis nr.                              AAAAAAAA9AA999999
+ 12  Drivstoff                                El
+  3  Drivstofforbruk                          5,4 L / 100 km
+ 10  Dører                                    5
+ 12  Effekt                                   408 hk
+  8  Eiere                                    1
+  2  Energiforbruk                            24,5 kWh / 100 km
  12  Farge                                    Grå
-  2  Fargebeskrivelse                         Metallic
-  5  Garanti                                  Bruktbilgaranti
-  5  Garanti inntil                           3 000 km
-  5  Garantiens varighet                      3 måneder
+  3  Fargebeskrivelse                         Stealth Grey
+  4  Garanti                                  Nybilgaranti fra 1. gang reg.
+  3  Garanti inntil                           100 000 km
+  3  Garantiens varighet                      60 måneder
  12  Girkasse                                 Automat
   1  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Forhjulsdrift
-  1  Interiørfarge                            skinn
- 12  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           66 700 km
- 10  Maksimal tilhengervekt                   1 340 kg
- 12  Merke                                    Peugeot
- 12  Modell                                   508
+ 12  Hjuldrift                                Firehjulsdrift
+  2  Interiørfarge                            Sort
+ 11  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           94 300 km
+ 10  Maksimal tilhengervekt                   1 800 kg
+ 12  Merke                                    Audi
+ 12  Modell                                   e-tron
  12  Modellår                                 2021
-  8  Neste frist for EU-kontroll              15.07.2027
+  6  Neste frist for EU-kontroll              21.12.2028
  12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       234 468 kr
+ 12  Pris ekskl. omreg.                       309 000 kr
  12  Registreringsnummer                      AA99999
-  2  Rekkevidde                               449 km
+  7  Rekkevidde                               415 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         19.06.2025
- 10  Slagvolum                                1,6 L
-  7  Størrelse på bagasjerom                  530 L
-  2  Tilstandsrapport                         Ja
- 12  Vekt                                     1 827 kg
+  1  Sist EU-godkjent                         30.10.2025
+  5  Slagvolum                                2,7 L
+  6  Størrelse på bagasjerom                  660 L
+  1  Tilstandsrapport                         Ja
+ 12  Vekt                                     2 509 kg
  12  Årsavgift                                Les mer

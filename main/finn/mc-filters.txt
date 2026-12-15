@@ -3,19 +3,19 @@ mc: 4129 hits
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=316
   - Akershus  name=location value=0.20003 hits=394
-  - Buskerud  name=location value=0.20007 hits=178
+  - Buskerud  name=location value=0.20007 hits=179
   - Finnmark  name=location value=0.20020 hits=36
   - Innlandet  name=location value=0.22034 hits=291
   - Møre og Romsdal  name=location value=0.20015 hits=148
   - Nordland  name=location value=0.20018 hits=94
   - Oslo  name=location value=0.20061 hits=524
-  - Rogaland  name=location value=0.20012 hits=413
+  - Rogaland  name=location value=0.20012 hits=414
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=205
   - Troms  name=location value=0.20019 hits=40
   - Trøndelag  name=location value=0.20016 hits=303
-  - Vestfold  name=location value=0.20008 hits=183
-  - Vestland  name=location value=0.22046 hits=481
+  - Vestfold  name=location value=0.20008 hits=182
+  - Vestland  name=location value=0.22046 hits=480
   - Østfold  name=location value=0.20002 hits=496
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -41,7 +41,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Fantic  name=make value=1522 hits=30
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=20
-  - Harley-Davidson  name=make value=1486 hits=363
+  - Harley-Davidson  name=make value=1486 hits=362
   - Honda  name=make value=1487 hits=661
   - Husaberg  name=make value=7356 hits=2
   - Husqvarna  name=make value=7357 hits=113
@@ -79,7 +79,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Stark  name=make value=1192 hits=46
   - Super Soco  name=make value=8388 hits=3
   - Sur Ron  name=make value=8379 hits=11
-  - Suzuki  name=make value=1497 hits=216
+  - Suzuki  name=make value=1497 hits=217
   - Swipp  name=make value=3178 hits=9
   - SYM  name=make value=7915 hits=2
   - Talaria  name=make value=8519 hits=1
@@ -106,7 +106,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Chopper  name=type value=17 hits=11
   - Classic/Nakne  name=type value=2 hits=1082
   - Cross/Enduro/Trial  name=type value=3 hits=351
-  - Cruiser  name=type value=16 hits=332
+  - Cruiser  name=type value=16 hits=331
   - Custom  name=type value=4 hits=77
   - Lett MC  name=type value=5 hits=196
   - MC Scooter  name=type value=18 hits=91
@@ -115,7 +115,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Scooter  name=type value=8 hits=17
   - Sidevogn  name=type value=9 hits=1
   - Snøscooter  name=type value=10 hits=1
-  - Sport  name=type value=11 hits=347
+  - Sport  name=type value=11 hits=348
   - Supermoto  name=type value=1547 hits=83
   - Touring  name=type value=12 hits=561
   - Trehjuling  name=type value=1549 hits=14
@@ -134,14 +134,14 @@ FILTER "Hestekrefter" name="engine_effect" type=RANGE_FILTER
 FILTER "Kilometerstand" name="mileage" type=RANGE_FILTER
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig MC-handel  name=smooth_trade value=true hits=399
+  - Smidig MC-handel  name=smooth_trade value=true hits=400
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3216
-  - Privat  name=dealer_segment value=1 hits=913
+  - Forhandler  name=dealer_segment value=0 hits=3215
+  - Privat  name=dealer_segment value=1 hits=914
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=111
+  - Nye i dag  name=published value=1 hits=109
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2381
