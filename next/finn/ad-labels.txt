@@ -20,59 +20,64 @@
  12  Type motor                               Utenbords
   4  Vekt                                     950 kg
 == mc: 12 ad pages
- 10  Chassis nr.                              AA9AA99AAA9999999
+  9  Chassis nr.                              9AA9AAA999A999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   15 hk
+ 11  Effekt                                   67 hk
   8  Eiere                                    1
- 12  Farge                                    Svart
-  5  Garanti                                  Fabrikksgaranti
-  2  Garanti inntil                           1 000 km
-  4  Garantiens varighet                      21 måneder
- 11  Kilometerstand                           15 960 km
- 12  Merke                                    Honda
- 12  Modell                                   CB 125 R
- 12  Modellår                                 2023
- 12  Omregistrering                           645 kr ( avgifter )
-  8  Pris ekskl. omreg.                       47 000 kr
- 11  Registreringsnummer                      AA9999
- 12  Slagvolum                                125 cc
+ 11  Farge                                    Svart
+  3  Garanti                                  Fabrikksgaranti
+  1  Garanti inntil                           1 000 km
+  2  Garantiens varighet                      21 måneder
+ 11  Kilometerstand                           115 km
+ 12  Merke                                    Kawasaki
+ 12  Modell                                   KX450F
+ 12  Modellår                                 2014
+ 12  Omregistrering                           Fritatt ( avgifter )
+  8  Pris ekskl. omreg.                       158 355 kr
+ 10  Registreringsnummer                      AA9999
+ 12  Slagvolum                                450 cc
  12  Tilstand                                 Brukt
-  4  Tilstandsrapport                         Nei
- 12  Type                                     Classic/Nakne
- 12  Vekt                                     130 kg
+  2  Tilstandsrapport                         Nei
+ 12  Type                                     Cross/Enduro/Trial
+ 11  Vekt                                     345 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       29.02.2016
+ 12  1. gang registrert                       25.11.2003
  12  Avgiftsklasse                            Personbil
-  4  Batterikapasitet                         64 kWh
+  4  Batterikapasitet                         86 kWh
  12  Bilen står i                             Norge
-  9  CO₂-utslipp                              139 g/km
- 12  Chassis nr.                              AA9AAAAAAAAA99999
+  9  CO₂-utslipp                              179 g/km
+ 12  Chassis nr.                              AAA9999999A999999
  12  Drivstoff                                Diesel
- 12  Dører                                    5
- 12  Effekt                                   150 hk
- 12  Farge                                    Blå
-  4  Garanti                                  Bruktbilgaranti
-  4  Garanti inntil                           6 000 km
-  4  Garantiens varighet                      6 måneder
- 12  Girkasse                                 Manuell
- 12  Hjuldrift                                Firehjulsdrift
- 12  Karosseri                                Flerbruksbil
- 12  Kilometerstand                           146 752 km
- 10  Maksimal tilhengervekt                   2 000 kg
- 12  Merke                                    Ford
- 12  Modell                                   S-MAX
- 12  Modellår                                 2016
- 12  Neste frist for EU-kontroll              26.11.2028
- 12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       135 368 kr
+  3  Drivstofforbruk                          4,3 L / 100 km
+ 11  Dører                                    5
+ 12  Effekt                                   143 hk
+  9  Eiere                                    4
+  1  Energiforbruk                            17 kWh / 100 km
+ 12  Farge                                    Svart
+  4  Fargebeskrivelse                         Mineralgrå Metallic
+  6  Garanti                                  Bruktbilgaranti 50/50
+  6  Garanti inntil                           3 000 km
+  6  Garantiens varighet                      3 måneder
+ 12  Girkasse                                 Automat
+ 12  Hjuldrift                                Bakhjulsdrift
+  4  Interiørfarge                            Sportsseter i Alcantara/Hexagon
+ 11  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           356 600 km
+ 11  Maksimal tilhengervekt                   1 500 kg
+ 12  Merke                                    Mercedes-Benz
+ 12  Modell                                   C-Klasse
+ 12  Modellår                                 2003
+  9  Neste frist for EU-kontroll              03.10.2027
+ 12  Omregistrering                           1 942 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       13 058 kr
  12  Registreringsnummer                      AA99999
-  2  Rekkevidde                               452 km
+  4  Rekkevidde                               393 km
  12  Salgsform                                Bruktbil til salgs
- 12  Seter                                    7
- 12  Sist EU-godkjent                         26.11.2026
-  9  Slagvolum                                2 L
- 12  Størrelse på bagasjerom                  285 L
- 12  Tilstandsrapport                         Nei
- 12  Vekt                                     1 709 kg
+ 12  Seter                                    5
+  2  Sist EU-godkjent                         19.09.2025
+ 10  Slagvolum                                2,1 L
+  8  Størrelse på bagasjerom                  430 L
+  2  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 520 kg
  12  Årsavgift                                Les mer
