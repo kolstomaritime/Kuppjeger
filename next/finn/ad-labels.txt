@@ -1,24 +1,24 @@
 == boat: 12 ad pages
-  8  Bredde                                   295 cm
-  9  Byggemateriale                           Aluminium
+  9  Bredde                                   230 cm
+ 10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 10  Drivstoff                                Diesel
-  4  Dybde                                    60 cm
-  8  Farge                                    Blå
- 12  Lengde i fot                             28 fot
- 12  Merke                                    Sjark
-  9  Modell                                   35 Offshore
- 12  Modellår                                 1969
- 10  Motor inkludert                          Ja
- 10  Motorfabrikant                           Yanmar
- 11  Motorstørrelse                           400 hk
-  5  Registreringsnummer                      AAA999
-  6  Sitteplasser                             7
-  4  Soveplasser                              5
-  7  Topphastighet                            25 knop
- 12  Type                                     Yrkesbåt/Sjark/Skøyte
- 11  Type motor                               Innenbords
-  3  Vekt                                     1 600 kg
+ 11  Drivstoff                                Bensin
+  5  Dybde                                    70 cm
+  9  Farge                                    Hvit
+ 12  Lengde i fot                             19 fot
+ 12  Merke                                    Finnmaster
+ 10  Modell                                   BR57
+ 12  Modellår                                 2011
+ 11  Motor inkludert                          Ja
+ 11  Motorfabrikant                           Yamaha
+ 12  Motorstørrelse                           115 hk
+  5  Registreringsnummer                      AA9999
+  7  Sitteplasser                             6
+  5  Soveplasser                              2
+  7  Topphastighet                            36 knop
+ 12  Type                                     Bowrider
+ 12  Type motor                               Utenbords
+  4  Vekt                                     950 kg
 == mc: 12 ad pages
  10  Chassis nr.                              AA9AA99AAA9999999
  12  Drivstoff                                Bensin
@@ -42,39 +42,43 @@
  12  Vekt                                     130 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       27.08.2012
+ 12  1. gang registrert                       09.05.2012
  12  Avgiftsklasse                            Personbil
-  3  Batterikapasitet                         24 kWh
+  7  Batterikapasitet                         75 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              135 g/km
- 12  Chassis nr.                              AAAAAAA9AAA999999
- 12  Drivstoff                                Bensin
-  2  Drivstofforbruk                          5,9 L / 100 km
-  8  Dører                                    5
- 12  Effekt                                   116 hk
-  6  Eiere                                    1
-  3  Energiforbruk                            15 kWh / 100 km
- 11  Farge                                    Sølv
-  6  Garanti                                  Bruktbilgaranti
-  4  Garanti inntil                           8 000 km
-  4  Garantiens varighet                      6 måneder
- 12  Girkasse                                 Manuell
- 12  Hjuldrift                                Forhjulsdrift
- 11  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           110 000 km
- 11  Maksimal tilhengervekt                   1 200 kg
- 12  Merke                                    Mitsubishi
- 12  Modell                                   ASX
+  6  CO₂-utslipp                              147 g/km
+ 12  Chassis nr.                              AAAAA99999AA99999
+ 12  Drivstoff                                Diesel
+  3  Drivstofforbruk                          5,4 L / 100 km
+ 11  Dører                                    5
+ 12  Effekt                                   218 hk
+  7  Eiere                                    3
+  1  Energiforbruk                            15,9 kWh / 100 km
+ 12  Farge                                    Svart
+  4  Fargebeskrivelse                         Stealth Grey
+  3  Garanti                                  Nybilgaranti
+  2  Garanti inntil                           150 000 km
+  2  Garantiens varighet                      84 måneder
+ 12  Girkasse                                 Automat
+  2  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  2  Interiørfarge                            Sort
+ 12  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           210 000 km
+  9  Maksimal tilhengervekt                   2 000 kg
+ 12  Merke                                    BMW
+ 12  Modell                                   525d
  12  Modellår                                 2012
-  6  Neste frist for EU-kontroll              19.08.2028
+  6  Neste frist for EU-kontroll              11.11.2028
  12  Omregistrering                           1 942 kr ( avgifter )
- 11  Pris ekskl. omreg.                       67 058 kr
-  9  Registreringsnummer                      AA99999
-  5  Rekkevidde                               93 km
+ 12  Pris ekskl. omreg.                       137 948 kr
+ 12  Registreringsnummer                      AA99999
+  7  Rekkevidde                               600 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         20.08.2026
-  7  Slagvolum                                1,6 L
-  5  Størrelse på bagasjerom                  442 L
- 12  Vekt                                     1 270 kg
+  1  Sist EU-godkjent                         11.12.2026
+  6  Slagvolum                                2 L
+  8  Størrelse på bagasjerom                  560 L
+  1  Tilstandsrapport                         Ja
+ 12  Vekt                                     1 820 kg
  12  Årsavgift                                Les mer

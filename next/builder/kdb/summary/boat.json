@@ -1,0 +1,233 @@
+[
+  {
+    "day": 2520,
+    "active": 584,
+    "records": 584,
+    "new": 0,
+    "gone": 0,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 0
+  },
+  {
+    "day": 2521,
+    "active": 584,
+    "records": 603,
+    "new": 19,
+    "gone": 19,
+    "median": 214500,
+    "p25": 150000,
+    "p75": 283000,
+    "avgDays": 0
+  },
+  {
+    "day": 2522,
+    "active": 584,
+    "records": 606,
+    "new": 3,
+    "gone": 19,
+    "median": 214000,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 0
+  },
+  {
+    "day": 2523,
+    "active": 584,
+    "records": 609,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 0
+  },
+  {
+    "day": 2524,
+    "active": 584,
+    "records": 612,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 282000,
+    "avgDays": 0
+  },
+  {
+    "day": 2525,
+    "active": 584,
+    "records": 615,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 150000,
+    "p75": 283000,
+    "avgDays": 0
+  },
+  {
+    "day": 2526,
+    "active": 584,
+    "records": 618,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 5
+  },
+  {
+    "day": 2527,
+    "active": 584,
+    "records": 621,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 5.5
+  },
+  {
+    "day": 2528,
+    "active": 584,
+    "records": 624,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 150000,
+    "p75": 283000,
+    "avgDays": 5.5
+  },
+  {
+    "day": 2529,
+    "active": 584,
+    "records": 627,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 5.5
+  },
+  {
+    "day": 2530,
+    "active": 584,
+    "records": 630,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 150000,
+    "p75": 283000,
+    "avgDays": 5
+  },
+  {
+    "day": 2531,
+    "active": 584,
+    "records": 633,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 5
+  },
+  {
+    "day": 2532,
+    "active": 584,
+    "records": 636,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 5
+  },
+  {
+    "day": 2533,
+    "active": 584,
+    "records": 639,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 150000,
+    "p75": 284000,
+    "avgDays": 4.5
+  },
+  {
+    "day": 2534,
+    "active": 584,
+    "records": 642,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 150000,
+    "p75": 283000,
+    "avgDays": 4.5
+  },
+  {
+    "day": 2535,
+    "active": 584,
+    "records": 645,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 4.5
+  },
+  {
+    "day": 2536,
+    "active": 584,
+    "records": 648,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 4
+  },
+  {
+    "day": 2537,
+    "active": 584,
+    "records": 651,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 7.666666666666667
+  },
+  {
+    "day": 2538,
+    "active": 584,
+    "records": 654,
+    "new": 3,
+    "gone": 19,
+    "median": 214500,
+    "p25": 149000,
+    "p75": 284000,
+    "avgDays": 7.666666666666667
+  },
+  {
+    "day": 2539,
+    "active": 584,
+    "records": 657,
+    "new": 3,
+    "gone": 19,
+    "median": 215000,
+    "p25": 150000,
+    "p75": 284000,
+    "avgDays": 10
+  },
+  {
+    "day": 2540,
+    "active": 583,
+    "records": 660,
+    "new": 3,
+    "gone": 20,
+    "median": 215000,
+    "p25": 149000,
+    "p75": 283000,
+    "avgDays": 9.75
+  }
+]

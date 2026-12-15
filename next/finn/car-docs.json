@@ -1,124 +1,47 @@
 [
   {
-    "ad_id": 482939090,
+    "ad_id": 482938652,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482939090",
-    "chassis_number": "W1N1671171A430167",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 59.22911,
-      "lon": 10.29185
-    },
-    "dealer_segment": "Forhandler",
-    "driving_range": 93,
-    "extras": [],
-    "facade_title": "Mercedes-Benz GLE 350 de",
-    "flags": [],
-    "fuel": "Plug-in Diesel",
-    "heading": "Mercedes-Benz GLE 350 de",
-    "id": "482939090",
-    "image": {
-      "aspect_ratio": 1.5023474178403755,
-      "height": 1065,
-      "path": "item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
-      "url": "https://images.finncdn.no/dynamic/default/item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
-      "width": 1600
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
-      "https://images.finncdn.no/dynamic/default/item/482939090/adfd3e96-6028-4539-8d90-25fb7025d170",
-      "https://images.finncdn.no/dynamic/default/item/482939090/b40f72b4-09a6-482f-9d55-43a22e07e47b",
-      "https://images.finncdn.no/dynamic/default/item/482939090/2cc563a3-4da1-499a-9a5f-f4788a725bfd",
-      "https://images.finncdn.no/dynamic/default/item/482939090/982280d0-1ac2-4457-9464-293009ec876c",
-      "https://images.finncdn.no/dynamic/default/item/482939090/b5bb003d-c10f-492b-aa38-b1a99e9474f1",
-      "https://images.finncdn.no/dynamic/default/item/482939090/bc9fe730-9d7e-4e59-8116-79339fd7203f",
-      "https://images.finncdn.no/dynamic/default/item/482939090/45eef292-4b2d-49c0-aa7f-07a239863e1b",
-      "https://images.finncdn.no/dynamic/default/item/482939090/1ec83758-d3fa-4b38-82d9-499d60137321",
-      "https://images.finncdn.no/dynamic/default/item/482939090/83dea659-0a93-4ac3-a005-925c65f3852c",
-      "https://images.finncdn.no/dynamic/default/item/482939090/4ecd3d5e-0029-4be8-bc33-908fbd1daa76",
-      "https://images.finncdn.no/dynamic/default/item/482939090/a7a2026c-61e4-40eb-9e95-c61c9d309c69",
-      "https://images.finncdn.no/dynamic/default/item/482939090/81d52038-8708-4770-b5c6-3fae14d7534c",
-      "https://images.finncdn.no/dynamic/default/item/482939090/2e5aecb5-8998-48ad-8ade-4a76bd1b0b69",
-      "https://images.finncdn.no/dynamic/default/item/482939090/4d3c25ad-f55c-4730-a09b-35724e19f6ca",
-      "https://images.finncdn.no/dynamic/default/item/482939090/3184fef1-f32b-4992-8c1f-61cc67398334",
-      "https://images.finncdn.no/dynamic/default/item/482939090/efdf7ea8-c730-4570-8621-9d2b5af7a2b2",
-      "https://images.finncdn.no/dynamic/default/item/482939090/fea471d1-293a-472c-a412-0e13d67a522e",
-      "https://images.finncdn.no/dynamic/default/item/482939090/2c4fe176-f4bb-4a80-88a9-c34fd3f5d00f",
-      "https://images.finncdn.no/dynamic/default/item/482939090/188ef337-3f91-4f9d-93ca-5d985edfc6e1",
-      "https://images.finncdn.no/dynamic/default/item/482939090/567960bc-0994-41a1-9772-27a69cbf2688",
-      "https://images.finncdn.no/dynamic/default/item/482939090/3171297d-0bef-4d9e-8287-6a15207423ff",
-      "https://images.finncdn.no/dynamic/default/item/482939090/07fe7b43-05b4-4707-88fd-ae4e46072271",
-      "https://images.finncdn.no/dynamic/default/item/482939090/ece0e2c2-0f16-465c-b834-95264a4c01e4",
-      "https://images.finncdn.no/dynamic/default/item/482939090/cc6d385d-9ebc-411d-8029-8ea37418afb4",
-      "https://images.finncdn.no/dynamic/default/item/482939090/3572ea6e-c3ce-4549-81d2-393d1cc39abd",
-      "https://images.finncdn.no/dynamic/default/item/482939090/d22c3b72-6ef3-4c42-b403-296e083be430",
-      "https://images.finncdn.no/dynamic/default/item/482939090/f65f4bae-9807-44a2-898d-178607c59ae7",
-      "https://images.finncdn.no/dynamic/default/item/482939090/80e0c479-3cdf-4bf3-84db-395f9cc88f8c"
-    ],
-    "labels": [],
-    "location": "Stokke",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Mercedes-Benz",
-    "mileage": 88991,
-    "mileage_unit": "KILOMETER",
-    "model": "GLE 350 de",
-    "model_specification": "AMG/4MATIC/ACC/BURMESTER/PANO/360KAM/KROK/AMBIENT++",
-    "org_id": "8164781",
-    "organisation_name": "SWITCH BIL AS",
-    "price": {
-      "amount": 659990,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "DR93525",
-    "sales_form": 1,
-    "series": "GLE-Klasse",
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797353799000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2021
-  },
-  {
-    "ad_id": 482938439,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482938439",
-    "chassis_number": "SJNFAAZE0U6007955",
+    "canonical_url": "https://www.finn.no/mobility/item/482938652",
+    "chassis_number": "ZAR94000007087776",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.26478,
-      "lon": 5.35503
+      "lat": 60.41347,
+      "lon": 5.21999
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Nissan Leaf",
+    "facade_title": "Alfa Romeo Giulietta",
     "flags": [
       "user_verified",
       "smooth_trade"
     ],
-    "fuel": "El",
-    "heading": "Nissan Leaf",
-    "id": "482938439",
+    "fuel": "Bensin",
+    "heading": "Alfa Romeo Giulietta",
+    "id": "482938652",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
-      "url": "https://images.finncdn.no/dynamic/default/item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
-      "width": 1200
+      "aspect_ratio": 1.5724815724815724,
+      "height": 814,
+      "path": "item/482938652/ac8baa23-10b0-4560-aaaf-118c29ee7fe8",
+      "url": "https://images.finncdn.no/dynamic/default/item/482938652/ac8baa23-10b0-4560-aaaf-118c29ee7fe8",
+      "width": 1280
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
-      "https://images.finncdn.no/dynamic/default/item/482938439/24c2e207-4402-47ed-ba46-2f2cf0356e09",
-      "https://images.finncdn.no/dynamic/default/item/482938439/fcfd138e-3d9c-4b3c-9d78-068726e54b03",
-      "https://images.finncdn.no/dynamic/default/item/482938439/126deb52-0950-4c8a-a8fb-701c0cf68f21",
-      "https://images.finncdn.no/dynamic/default/item/482938439/1745f2e9-7caf-4a45-b65c-fac1a82ad981"
+      "https://images.finncdn.no/dynamic/default/item/482938652/ac8baa23-10b0-4560-aaaf-118c29ee7fe8",
+      "https://images.finncdn.no/dynamic/default/item/482938652/e3b588a8-f346-4145-b472-67d6fe4694e8",
+      "https://images.finncdn.no/dynamic/default/item/482938652/3512944b-cb18-418b-aef6-68678d5367c8",
+      "https://images.finncdn.no/dynamic/default/item/482938652/867be8c4-7bfa-4fe8-9da1-3ff7d2ec2b9b",
+      "https://images.finncdn.no/dynamic/default/item/482938652/3ef63948-b158-49dd-be3a-07550d7b989a",
+      "https://images.finncdn.no/dynamic/default/item/482938652/c75cfd78-e228-4bf4-b065-9380c7bbfb0e",
+      "https://images.finncdn.no/dynamic/default/item/482938652/4bf65188-0721-4a0a-992a-1503dcfc46b8",
+      "https://images.finncdn.no/dynamic/default/item/482938652/5ce8efe8-fc3a-48ad-a527-ec7bc283f7eb",
+      "https://images.finncdn.no/dynamic/default/item/482938652/d70d8942-6bdf-46b1-9a3f-e13dcaf92a55",
+      "https://images.finncdn.no/dynamic/default/item/482938652/c71bc7e2-28d7-46f3-a5d3-9029cfad1af4",
+      "https://images.finncdn.no/dynamic/default/item/482938652/e15107e6-412d-4f72-988f-a473f539937a",
+      "https://images.finncdn.no/dynamic/default/item/482938652/45bde233-3c31-4f5b-8da6-110529f72a11",
+      "https://images.finncdn.no/dynamic/default/item/482938652/fce67886-a6f1-4ada-9ca8-79c67198878e",
+      "https://images.finncdn.no/dynamic/default/item/482938652/5238c181-e81c-4774-b883-8ede5cc56647",
+      "https://images.finncdn.no/dynamic/default/item/482938652/bf1b1236-2bee-4989-88e9-52a06ecf7c44"
     ],
     "labels": [
       {
@@ -132,16 +55,16 @@
         "type": "PRIMARY"
       }
     ],
-    "location": "Fana",
+    "location": "Kleppestø",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Nissan",
-    "mileage": 166000,
+    "make": "Alfa Romeo",
+    "mileage": 138000,
     "mileage_unit": "KILOMETER",
-    "model": "Leaf",
-    "model_specification": "Tekna",
-    "org_id": "1378478635",
+    "model": "Giulietta",
+    "model_specification": "1,4 TBI 120HK Sport",
+    "org_id": "1912938186",
     "price": {
-      "amount": 39842,
+      "amount": 59990,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -149,13 +72,82 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "EL47135",
+    "regno": "CF61240",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797353798000,
+    "timestamp": 1797354193000,
+    "transmission": "Manuell",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2012
+  },
+  {
+    "ad_id": 465009155,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/465009155",
+    "chassis_number": "LRWYGCEK3TC507727",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.35394,
+      "lon": 5.36614
+    },
+    "dealer_segment": "Privat",
+    "driving_range": 600,
+    "extras": [],
+    "facade_title": "Tesla Model Y",
+    "flags": [],
+    "fuel": "El",
+    "heading": "Tesla Model Y",
+    "id": "465009155",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 1280,
+      "path": "item/465009155/2d3fabfa-fe00-4f05-984f-d08b9f6ec843",
+      "url": "https://images.finncdn.no/dynamic/default/item/465009155/2d3fabfa-fe00-4f05-984f-d08b9f6ec843",
+      "width": 960
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/465009155/2d3fabfa-fe00-4f05-984f-d08b9f6ec843",
+      "https://images.finncdn.no/dynamic/default/item/465009155/a3a80460-3b54-4539-9dea-a39be2d9cace",
+      "https://images.finncdn.no/dynamic/default/item/465009155/ea1d27b2-203f-4f2e-ad2a-34c7c9e87236",
+      "https://images.finncdn.no/dynamic/default/item/465009155/79d87900-86e2-4ba9-a570-cafe5faa8431",
+      "https://images.finncdn.no/dynamic/default/item/465009155/29568714-0092-46f5-9876-a35d809ec7a5",
+      "https://images.finncdn.no/dynamic/default/item/465009155/4bb7acad-f88f-474a-a9a2-1682585f4e26",
+      "https://images.finncdn.no/dynamic/default/item/465009155/763349a4-e215-4bd3-a513-562e72e44972",
+      "https://images.finncdn.no/dynamic/default/item/465009155/a105aae2-c569-46ea-a981-c6756f51fff7",
+      "https://images.finncdn.no/dynamic/default/item/465009155/76cda11c-f78b-4533-a5ba-6841960d9193",
+      "https://images.finncdn.no/dynamic/default/item/465009155/2b99e64e-42fc-4cf8-87ea-89f872e26e05",
+      "https://images.finncdn.no/dynamic/default/item/465009155/0bd52a72-e7d8-42d0-9e93-f158ff1f7b39",
+      "https://images.finncdn.no/dynamic/default/item/465009155/adbdc6bc-1c24-4d30-bfdf-e85f08c6c96e",
+      "https://images.finncdn.no/dynamic/default/item/465009155/13e6d58f-11de-4e4e-9af8-d0a789c8da01",
+      "https://images.finncdn.no/dynamic/default/item/465009155/f2233ece-32f3-4391-9667-1a52a40f9a8d",
+      "https://images.finncdn.no/dynamic/default/item/465009155/e8f3cb60-0626-446e-8b4e-4c464aa0d823"
+    ],
+    "labels": [],
+    "location": "Bergen",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Tesla",
+    "mileage": 10600,
+    "mileage_unit": "KILOMETER",
+    "model": "Model Y",
+    "model_specification": "Premium Long Range AWD/ Sort taktrekk / Coating",
+    "org_id": "1850813038",
+    "price": {
+      "amount": 547505,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "Ep76430",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797354160000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2014
+    "year": 2026
   }
 ]

@@ -1,0 +1,36 @@
+{
+  "dashCur": "My dashboard",
+  "dashPlace": [
+    60,
+    60,
+    1044,
+    788,
+    0
+  ],
+  "dashOpen": true,
+  "paceMs": 2000,
+  "anyTime": true,
+  "fromHour": 22,
+  "toHour": 7,
+  "refreshHours": 24,
+  "paused": true,
+  "readDetails": true,
+  "off": {
+    "caravan": true
+  },
+  "statFilter": {
+    "segment": "used"
+  },
+  "forms": {
+    "kept": "",
+    "mix": "",
+    "year": ""
+  },
+  "modelMerges": {
+    "volvo": {}
+  },
+  "mergeNames": {
+    "volvo|v70": "V70",
+    "volvo|xc60": "XC60"
+  }
+}

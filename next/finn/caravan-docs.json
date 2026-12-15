@@ -1,5 +1,58 @@
 [
   {
+    "ad_id": 459471951,
+    "ad_type": 26,
+    "canonical_url": "https://www.finn.no/mobility/item/459471951",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.13769,
+      "lon": 7.06752
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Adria Altea",
+    "flags": [],
+    "heading": "Adria Altea",
+    "id": "459471951",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3024,
+      "path": "item/459471951/7cc4e527-86e8-42d2-94e9-24c309ef8208",
+      "url": "https://images.finncdn.no/dynamic/default/item/459471951/7cc4e527-86e8-42d2-94e9-24c309ef8208",
+      "width": 4032
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/459471951/7cc4e527-86e8-42d2-94e9-24c309ef8208",
+      "https://images.finncdn.no/dynamic/default/item/459471951/195f8125-4758-4b02-b760-1cd13a4817cc",
+      "https://images.finncdn.no/dynamic/default/item/459471951/f401117e-3908-4ab9-a4e3-5e56b49f3ab7",
+      "https://images.finncdn.no/dynamic/default/item/459471951/3b18c4cd-b594-4b16-bb4c-9afc2e346850",
+      "https://images.finncdn.no/dynamic/default/item/459471951/0b46ef60-e2be-4853-ad47-b896b0d194e7",
+      "https://images.finncdn.no/dynamic/default/item/459471951/3fb6dbfb-25af-46f0-8a42-a491d8cb08cf",
+      "https://images.finncdn.no/dynamic/default/item/459471951/592e5745-5ef3-412b-ab3f-21792ce39f05",
+      "https://images.finncdn.no/dynamic/default/item/459471951/8a098c18-a15c-45e3-914a-5019945051b5",
+      "https://images.finncdn.no/dynamic/default/item/459471951/10c33d28-055a-430b-82e2-6f3d9b91a7b5",
+      "https://images.finncdn.no/dynamic/default/item/459471951/b40f7345-5cbd-464b-b905-3147bfa0d48f",
+      "https://images.finncdn.no/dynamic/default/item/459471951/54846646-c3ce-4044-b5a6-0960c891818c"
+    ],
+    "labels": [],
+    "location": "Lyngdal",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Adria",
+    "mileage_unit": "KILOMETER",
+    "model": "Altea",
+    "org_id": "199230808",
+    "price": {
+      "amount": 6000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 2,
+    "service_documents": [],
+    "timestamp": 1797354210000,
+    "type": "motor",
+    "year": 2019
+  },
+  {
     "ad_id": 464254805,
     "ad_type": 26,
     "canonical_url": "https://www.finn.no/mobility/item/464254805",
@@ -54,79 +107,5 @@
     "timestamp": 1797351590000,
     "type": "motor",
     "year": 2002
-  },
-  {
-    "ad_id": 482932870,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/482932870",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 62.4669,
-      "lon": 6.3474
-    },
-    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Adria Astella 704HP",
-    "flags": [],
-    "heading": "Adria Astella 704HP",
-    "id": "482932870",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 900,
-      "path": "item/482932870/7b8d4be2-f15b-4c41-bdd2-fa1c88f79c55",
-      "url": "https://images.finncdn.no/dynamic/default/item/482932870/7b8d4be2-f15b-4c41-bdd2-fa1c88f79c55",
-      "width": 1200
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482932870/7b8d4be2-f15b-4c41-bdd2-fa1c88f79c55",
-      "https://images.finncdn.no/dynamic/default/item/482932870/6f088781-ade1-49d5-920c-8935a5e17842",
-      "https://images.finncdn.no/dynamic/default/item/482932870/4139a18e-b2e0-4ec8-951e-a29a004a5431",
-      "https://images.finncdn.no/dynamic/default/item/482932870/44a255f4-7bfa-46af-af05-422570fa64f2",
-      "https://images.finncdn.no/dynamic/default/item/482932870/9677c98c-52cb-467a-aa90-7f985444e80b",
-      "https://images.finncdn.no/dynamic/default/item/482932870/ec6519e4-e8cd-44b8-9135-fb10af47046f",
-      "https://images.finncdn.no/dynamic/default/item/482932870/c3c2710d-cf7e-49e8-a32a-4370e1b84c16",
-      "https://images.finncdn.no/dynamic/default/item/482932870/aab07bf7-c825-4cf4-9e7f-8c388eaa3401",
-      "https://images.finncdn.no/dynamic/default/item/482932870/65847072-e4e5-48e1-a4f6-33ba325d1151",
-      "https://images.finncdn.no/dynamic/default/item/482932870/357696b4-6514-4793-b9bc-15b1968bc688",
-      "https://images.finncdn.no/dynamic/default/item/482932870/f2b57369-5f21-48c7-9e38-ef34e324555d",
-      "https://images.finncdn.no/dynamic/default/item/482932870/c1b9691f-963a-46b1-87eb-7a0d2b7b06ad",
-      "https://images.finncdn.no/dynamic/default/item/482932870/32f478b3-d1e0-4e5b-9d89-4bf2f4b98b1a",
-      "https://images.finncdn.no/dynamic/default/item/482932870/001097da-cf5a-4605-aa6a-6ee2355881b8",
-      "https://images.finncdn.no/dynamic/default/item/482932870/603ca14b-0fc9-4911-948d-8b4423f3500f",
-      "https://images.finncdn.no/dynamic/default/item/482932870/ec189cbd-9ff8-46a7-a4ca-8b8a008c9446",
-      "https://images.finncdn.no/dynamic/default/item/482932870/f6bea320-9d51-4f04-8410-097d3af5a7b2",
-      "https://images.finncdn.no/dynamic/default/item/482932870/c5bc206a-3359-4ff6-95c4-cf340121c5e7",
-      "https://images.finncdn.no/dynamic/default/item/482932870/c5bf5590-fff7-47fe-b4d0-82f88e4583b2",
-      "https://images.finncdn.no/dynamic/default/item/482932870/39fe1f44-310b-4c38-aed0-af5af0a2eef5",
-      "https://images.finncdn.no/dynamic/default/item/482932870/40d56806-56c4-4378-8b62-a694f69ed956",
-      "https://images.finncdn.no/dynamic/default/item/482932870/e3367028-8375-4360-8a1b-fd2b1a7ca46d",
-      "https://images.finncdn.no/dynamic/default/item/482932870/d3317629-5144-44f4-8294-791f4e4da3ea",
-      "https://images.finncdn.no/dynamic/default/item/482932870/a9eb115e-6e82-4a8b-8504-3f7d373d4c3c",
-      "https://images.finncdn.no/dynamic/default/item/482932870/b30b0454-f101-4e01-a2ba-d600884473e2",
-      "https://images.finncdn.no/dynamic/default/item/482932870/ed879605-50fb-4056-b001-befe46c32b0a",
-      "https://images.finncdn.no/dynamic/default/item/482932870/03073e09-2425-4805-a0e8-b1d0060cb581",
-      "https://images.finncdn.no/dynamic/default/item/482932870/cedd8ee2-5110-42a6-96e4-4b2217534f8d",
-      "https://images.finncdn.no/dynamic/default/item/482932870/2085b173-9287-446a-bd12-79a5ba482a9d",
-      "https://images.finncdn.no/dynamic/default/item/482932870/f50a15db-5f33-4e8e-bbf5-ce47959dfe3a"
-    ],
-    "labels": [],
-    "location": "Ålesund",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Adria",
-    "mileage_unit": "KILOMETER",
-    "model": "Astella 704HP",
-    "org_id": "376400426",
-    "organisation_name": "Auksjonen",
-    "price": {
-      "amount": 584999,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797346814000,
-    "type": "motor",
-    "year": 2025
   }
 ]
