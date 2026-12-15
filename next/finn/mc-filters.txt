@@ -1,11 +1,11 @@
-mc: 4130 hits
+mc: 4127 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=316
   - Akershus  name=location value=0.20003 hits=394
   - Buskerud  name=location value=0.20007 hits=179
   - Finnmark  name=location value=0.20020 hits=36
-  - Innlandet  name=location value=0.22034 hits=290
+  - Innlandet  name=location value=0.22034 hits=288
   - Møre og Romsdal  name=location value=0.20015 hits=148
   - Nordland  name=location value=0.20018 hits=94
   - Oslo  name=location value=0.20061 hits=524
@@ -16,7 +16,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Trøndelag  name=location value=0.20016 hits=303
   - Vestfold  name=location value=0.20008 hits=182
   - Vestland  name=location value=0.22046 hits=480
-  - Østfold  name=location value=0.20002 hits=497
+  - Østfold  name=location value=0.20002 hits=496
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - Aixam  name=make value=8257 hits=1
@@ -42,7 +42,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=20
   - Harley-Davidson  name=make value=1486 hits=363
-  - Honda  name=make value=1487 hits=661
+  - Honda  name=make value=1487 hits=660
   - Husaberg  name=make value=7356 hits=2
   - Husqvarna  name=make value=7357 hits=113
   - Hyosung  name=make value=6725 hits=1
@@ -51,7 +51,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Kawasaki  name=make value=1489 hits=156
   - Kaxa Motos  name=make value=3573 hits=1
   - Keeway  name=make value=8136 hits=1
-  - KTM  name=make value=7771 hits=407
+  - KTM  name=make value=7771 hits=406
   - Kymco  name=make value=7363 hits=4
   - Lifan  name=make value=8357 hits=1
   - Linktour  name=make value=3695 hits=13
@@ -86,7 +86,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Tempo  name=make value=4330 hits=5
   - Ten7  name=make value=8502 hits=1
   - TM  name=make value=1516 hits=1
-  - Triumph  name=make value=1500 hits=312
+  - Triumph  name=make value=1500 hits=311
   - TRS Motorcycles  name=make value=8371 hits=1
   - TRXION  name=make value=4123 hits=5
   - V8 Choppers  name=make value=8397 hits=1
@@ -105,13 +105,13 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
   - Classic/Nakne  name=type value=2 hits=1082
-  - Cross/Enduro/Trial  name=type value=3 hits=352
+  - Cross/Enduro/Trial  name=type value=3 hits=350
   - Cruiser  name=type value=16 hits=331
   - Custom  name=type value=4 hits=77
   - Lett MC  name=type value=5 hits=196
   - MC Scooter  name=type value=18 hits=91
   - Moped  name=type value=6 hits=2
-  - Offroad/Motard  name=type value=7 hits=143
+  - Offroad/Motard  name=type value=7 hits=142
   - Scooter  name=type value=8 hits=17
   - Sidevogn  name=type value=9 hits=1
   - Snøscooter  name=type value=10 hits=1
@@ -137,17 +137,17 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig MC-handel  name=smooth_trade value=true hits=400
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3215
-  - Privat  name=dealer_segment value=1 hits=915
+  - Forhandler  name=dealer_segment value=0 hits=3214
+  - Privat  name=dealer_segment value=1 hits=913
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=111
+  - Nye i dag  name=published value=1 hits=109
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
-  - Brukt MC  name=mc_condition value=2 hits=2382
-  - Ny MC  name=mc_condition value=1 hits=1728
+  - Brukt MC  name=mc_condition value=2 hits=2380
+  - Ny MC  name=mc_condition value=1 hits=1727
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
-  - Bensin  name=engine_fuel value=1 hits=3717
+  - Bensin  name=engine_fuel value=1 hits=3716
   - Diesel  name=engine_fuel value=2 hits=1
   - El  name=engine_fuel value=4 hits=172

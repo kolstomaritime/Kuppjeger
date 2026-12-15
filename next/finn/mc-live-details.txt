@@ -1,11 +1,11 @@
 read 10, err <nil>
-482937162 Yamaha MT-07: owners 3, price ex fee 65000 (total 65645), condition report false, plate set true
+482931289 Suzuki GSX-R 1000: owners 0, price ex fee 179345 (total 179990), condition report false, plate set true
 482931460 Kawasaki Ninja ZX-6R *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 69000), condition report true, plate set true
+482939509 Kawasaki KX450F: owners 0, price ex fee 0 (total 30000), condition report false, plate set false
+482926257 Buell XB9S Lightning: owners 0, price ex fee 79345 (total 79990), condition report false, plate set true
+482928897 KTM Brabus 1300 R Edition - 1 av 145: owners 1, price ex fee 449255 (total 449900), condition report false, plate set true
 482932387 Ducati Multistrada 1260 Enduro *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 189000), condition report true, plate set true
 482932140 Honda CBR 650 R: owners 1, price ex fee 0 (total 39500), condition report false, plate set true
 482928892 Yamaha YBR 125: owners 6, price ex fee 12000 (total 12645), condition report false, plate set true
-482928897 KTM Brabus 1300 R Edition - 1 av 145: owners 1, price ex fee 449255 (total 449900), condition report false, plate set true
 482940167 Harley-Davidson Road King Cholo: owners 0, price ex fee 158355 (total 159000), condition report false, plate set true
-482931289 Suzuki GSX-R 1000: owners 0, price ex fee 179345 (total 179990), condition report false, plate set true
-482939509 Kawasaki KX450F: owners 0, price ex fee 0 (total 30000), condition report false, plate set false
-482926257 Buell XB9S Lightning: owners 0, price ex fee 79345 (total 79990), condition report false, plate set true
+482937162 Yamaha MT-07: owners 3, price ex fee 65000 (total 65645), condition report false, plate set true
