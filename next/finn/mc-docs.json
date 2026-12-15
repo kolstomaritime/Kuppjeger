@@ -1,13 +1,96 @@
 [
   {
-    "ad_id": 459367853,
+    "ad_id": 478668249,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/478668249",
+    "chassis_number": "JYARM042000019707",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.17301,
+      "lon": 10.23714
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Yamaha MT-07",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Bensin",
+    "heading": "Yamaha MT-07",
+    "id": "478668249",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "url": "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "width": 1200
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
+      "https://images.finncdn.no/dynamic/default/item/478668249/6900f2b9-2ee1-4044-b893-0babec05e530",
+      "https://images.finncdn.no/dynamic/default/item/478668249/4143450f-0313-4239-8d9c-8278f939e9d0",
+      "https://images.finncdn.no/dynamic/default/item/478668249/36b7712b-4a25-4fe8-9a0c-4d54541db7c1",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1bbf4270-eeec-4ba4-bfbd-5c9fdf76835b",
+      "https://images.finncdn.no/dynamic/default/item/478668249/2a2ca357-196d-41ae-a684-831af0c15972",
+      "https://images.finncdn.no/dynamic/default/item/478668249/117e178b-84b6-4950-89ca-e5b30d789036",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9c3ab6ea-9967-401f-bcdc-c252119c7958",
+      "https://images.finncdn.no/dynamic/default/item/478668249/ca450d7a-1d25-4e6b-b9ab-ec6a4646ee9d",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9ef035cc-db7d-42b3-9120-71279b95e517",
+      "https://images.finncdn.no/dynamic/default/item/478668249/ecbc40d0-e7e8-4553-946f-10586877130b",
+      "https://images.finncdn.no/dynamic/default/item/478668249/45ca3093-7e72-416e-8092-7084cf78f3ea",
+      "https://images.finncdn.no/dynamic/default/item/478668249/59d3af50-0473-4b1f-92a1-54babce55845",
+      "https://images.finncdn.no/dynamic/default/item/478668249/64aeecad-9b90-44c6-ba58-9023cdd8dd8c",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1731a392-8a9f-459f-a859-119ff8adeb03",
+      "https://images.finncdn.no/dynamic/default/item/478668249/84eb0c75-3ad0-46f3-bda9-043f874cea76",
+      "https://images.finncdn.no/dynamic/default/item/478668249/1d6a769a-1cda-4600-8414-cb584731461f",
+      "https://images.finncdn.no/dynamic/default/item/478668249/273ecb65-9020-48c9-b1f2-e7b70a54189d",
+      "https://images.finncdn.no/dynamic/default/item/478668249/9734edbe-1511-463c-97e2-d30ec7a577be",
+      "https://images.finncdn.no/dynamic/default/item/478668249/5770c692-73bf-4ded-bb33-711a8b957f11",
+      "https://images.finncdn.no/dynamic/default/item/478668249/a95ead8b-35cc-42ae-a320-25ee6d7b30b2"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Hønefoss",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Yamaha",
+    "mileage": 26000,
+    "mileage_unit": "KILOMETER",
+    "model": "MT-07",
+    "org_id": "2110317373",
+    "price": {
+      "amount": 64645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "RX9616",
+    "sales_form": 1,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797335420000,
+    "type": "motor",
+    "volume": 689,
+    "year": 2015
+  },
+  {
+    "ad_id": 482921203,
     "ad_type": 21,
     "association_memberships": [
       "NBAS",
       "NMCF_MC"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/459367853",
-    "chassis_number": "VBKV59402PM976742",
+    "canonical_url": "https://www.finn.no/mobility/item/482921203",
     "coordinates": {
       "accuracy": 5,
       "lat": 59.22437,
@@ -15,107 +98,39 @@
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "KTM 1290 Super Adventure R",
+    "facade_title": "KTM 390 Adventure R",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "KTM 1290 Super Adventure R",
-    "id": "459367853",
+    "heading": "KTM 390 Adventure R",
+    "id": "482921203",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
-      "url": "https://images.finncdn.no/dynamic/default/item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
+      "path": "item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
+      "url": "https://images.finncdn.no/dynamic/default/item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
-      "https://images.finncdn.no/dynamic/default/item/459367853/ec533b0b-5185-424a-b969-6a193bdf76e9",
-      "https://images.finncdn.no/dynamic/default/item/459367853/c459d888-471a-4651-9049-5789fc210a8c",
-      "https://images.finncdn.no/dynamic/default/item/459367853/6a2ef497-cb56-4da9-90f0-d89b2481de6f",
-      "https://images.finncdn.no/dynamic/default/item/459367853/0162f714-4122-4052-8120-a69022b62047",
-      "https://images.finncdn.no/dynamic/default/item/459367853/9e04b89a-2ba3-4e0e-9df8-ea92275293ba",
-      "https://images.finncdn.no/dynamic/default/item/459367853/eace52d1-df7f-4ac7-ae27-c7bb88517d9d",
-      "https://images.finncdn.no/dynamic/default/item/459367853/c5e21afb-d8df-4782-84df-6e5ac0b6a97a",
-      "https://images.finncdn.no/dynamic/default/item/459367853/43c4a338-a31e-45ab-b952-30f717a0f526",
-      "https://images.finncdn.no/dynamic/default/item/459367853/cce00b15-27c4-4932-ab43-4c1ed5f2560d",
-      "https://images.finncdn.no/dynamic/default/item/459367853/5e1f5419-1cb8-4548-847e-be86b350f768",
-      "https://images.finncdn.no/dynamic/default/item/459367853/153768f1-a502-4fdd-8108-df3a418988cf"
+      "https://images.finncdn.no/dynamic/default/item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
+      "https://images.finncdn.no/dynamic/default/item/482921203/3fd1b86e-15eb-4109-8261-8d8e6cea39b5"
     ],
     "labels": [],
     "location": "Skien",
     "main_search_key": "SEARCH_ID_MC_USED",
     "make": "KTM",
-    "mileage": 18000,
     "mileage_unit": "KILOMETER",
-    "model": "1290 Super Adventure R",
+    "model": "390 Adventure R",
     "org_id": "568560177",
     "organisation_name": "CBP AS",
     "price": {
-      "amount": 239900,
+      "amount": 82900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "TK5492",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797333317000,
+    "timestamp": 1797335159000,
     "type": "motor",
-    "volume": 1301,
-    "year": 2023
-  },
-  {
-    "ad_id": 482919049,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482919049",
-    "chassis_number": "JS1CL211100100130",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.9355,
-      "lon": 10.873
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Suzuki GSX-R 1000",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Suzuki GSX-R 1000",
-    "id": "482919049",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
-      "url": "https://images.finncdn.no/dynamic/default/item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
-      "https://images.finncdn.no/dynamic/default/item/482919049/0fde2eec-7516-49e8-8034-0f20448e2d15",
-      "https://images.finncdn.no/dynamic/default/item/482919049/0b328c94-1774-4252-8ce1-5c881c25adfe",
-      "https://images.finncdn.no/dynamic/default/item/482919049/7ae09b00-71eb-47b4-8bd3-a9462c8c1133",
-      "https://images.finncdn.no/dynamic/default/item/482919049/090660cb-d400-4575-90b5-96a631b308bc",
-      "https://images.finncdn.no/dynamic/default/item/482919049/b6976674-8a59-4974-9f32-3bc89ddc5100",
-      "https://images.finncdn.no/dynamic/default/item/482919049/a5823127-940d-45dd-bfd4-068bed205b43"
-    ],
-    "labels": [],
-    "location": "Oslo",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 40303,
-    "mileage_unit": "KILOMETER",
-    "model": "GSX-R 1000",
-    "org_id": "3408848",
-    "organisation_name": "MCO Yamaha Center Oslo AS",
-    "price": {
-      "amount": 99900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "TA03142",
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797332875000,
-    "type": "motor",
-    "volume": 999,
-    "year": 2007
+    "year": 2027
   }
 ]

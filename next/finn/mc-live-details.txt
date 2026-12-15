@@ -1,11 +1,11 @@
 read 10, err <nil>
+482915450 Suzuki GSX-S 125: owners 1, price ex fee 43269 (total 43900), condition report false, plate set true
+482903232 Honda CBR 125 R: owners 4, price ex fee 12000 (total 12645), condition report false, plate set true
+482911387 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 269900), condition report false, plate set true
+482919049 Suzuki GSX-R 1000: owners 6, price ex fee 99255 (total 99900), condition report false, plate set true
 482916024 Kawasaki Z 650 RS: owners 1, price ex fee 109255 (total 109900), condition report false, plate set true
 482908102 Piaggio POPPOLINO: owners 2, price ex fee 0 (total 50000), condition report false, plate set true
-482911460 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 174900), condition report false, plate set true
-482919049 Suzuki GSX-R 1000: owners 6, price ex fee 99255 (total 99900), condition report false, plate set true
-482915450 Suzuki GSX-S 125: owners 1, price ex fee 43269 (total 43900), condition report false, plate set true
-482912076 Suzuki GSX 1300 R Hayabusa: owners 0, price ex fee 114269 (total 114900), condition report false, plate set true
-482911387 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 269900), condition report false, plate set true
-482903232 Honda CBR 125 R: owners 4, price ex fee 12000 (total 12645), condition report false, plate set true
 482916593 Kawasaki Ninja ZX-10R: owners 2, price ex fee 0 (total 110000), condition report false, plate set true
+482911460 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 174900), condition report false, plate set true
 482915028 BMW M 1000 XR: owners 0, price ex fee 0 (total 383700), condition report false, plate set false
+482912076 Suzuki GSX 1300 R Hayabusa: owners 0, price ex fee 114269 (total 114900), condition report false, plate set true

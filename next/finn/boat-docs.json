@@ -1,5 +1,58 @@
 [
   {
+    "ad_id": 482920873,
+    "ad_type": 120,
+    "boat_class": "RIB",
+    "canonical_url": "https://www.finn.no/mobility/item/482920873",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 66.1429,
+      "lon": 12.70131
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "flags": [],
+    "heading": "Arctic Thunder 900 RIB med Suzuki 250 hk",
+    "id": "482920873",
+    "image": {
+      "aspect_ratio": 1.3324450366422385,
+      "height": 1501,
+      "path": "item/482920873/6bb70368-b01e-4e35-b6eb-b09c0178f350",
+      "url": "https://images.finncdn.no/dynamic/default/item/482920873/6bb70368-b01e-4e35-b6eb-b09c0178f350",
+      "width": 2000
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482920873/6bb70368-b01e-4e35-b6eb-b09c0178f350",
+      "https://images.finncdn.no/dynamic/default/item/482920873/065ea197-44a7-4f58-a6ba-afab0525df4e",
+      "https://images.finncdn.no/dynamic/default/item/482920873/f8c3a052-607e-4bce-bc28-4a92d0e692d9",
+      "https://images.finncdn.no/dynamic/default/item/482920873/69dd515b-57f1-49a8-8b3a-3cb102b45efe",
+      "https://images.finncdn.no/dynamic/default/item/482920873/fc4275a7-b238-43e2-9d69-203a65aa453c",
+      "https://images.finncdn.no/dynamic/default/item/482920873/27e52973-e7db-4d6d-93d8-04008055735b",
+      "https://images.finncdn.no/dynamic/default/item/482920873/e3b83dd8-0202-4ec5-ab9d-3d945026eeb0",
+      "https://images.finncdn.no/dynamic/default/item/482920873/10840e2d-ffe1-4069-8366-dca927505f8f",
+      "https://images.finncdn.no/dynamic/default/item/482920873/455b2994-ed0f-4cda-aa4d-5ac2c454172b",
+      "https://images.finncdn.no/dynamic/default/item/482920873/240128a1-6c9b-4e33-a7ed-4d178eb1c1d7",
+      "https://images.finncdn.no/dynamic/default/item/482920873/2e1aa64a-2899-431c-a2fa-a290666b008f",
+      "https://images.finncdn.no/dynamic/default/item/482920873/10d4bd88-a072-4613-9117-7c40f9c5786e",
+      "https://images.finncdn.no/dynamic/default/item/482920873/0c0e3222-9195-465a-b642-eff79b7c2055"
+    ],
+    "labels": [],
+    "length": 9,
+    "location": "Løkta",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Andre",
+    "organisation_name": "LANDBRUKSSALG.NO AS",
+    "price": {
+      "amount": 199000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797334819000,
+    "type": "boat",
+    "width": 0,
+    "year": 1900
+  },
+  {
     "ad_id": 482920397,
     "ad_type": 121,
     "boat_class": "Skjærgårdsjeep/Landstedsbåt",
@@ -44,58 +97,5 @@
     "type": "boat",
     "width": 173,
     "year": 2025
-  },
-  {
-    "ad_id": 371977376,
-    "ad_type": 121,
-    "boat_class": "Gummibåt/Jolle",
-    "canonical_url": "https://www.finn.no/mobility/item/371977376",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 58.622,
-      "lon": 8.92661
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "flags": [],
-    "heading": "PIONER GO MED YAMAHA F9,9 HEL SPORT -2027 MOD. -EL.START, SUPER UNGDOMSBÅT!",
-    "id": "371977376",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
-      "url": "https://images.finncdn.no/dynamic/default/item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
-      "https://images.finncdn.no/dynamic/default/item/371977376/9fb39acc-0938-43c1-99b2-36dd2cae5ef0",
-      "https://images.finncdn.no/dynamic/default/item/371977376/4e575665-d2b2-4efe-93f3-2ca30378548e",
-      "https://images.finncdn.no/dynamic/default/item/371977376/46bdb133-ed3e-498a-a66b-0a8f012cf5ce",
-      "https://images.finncdn.no/dynamic/default/item/371977376/da277b21-f757-450a-837b-84124819a3a1",
-      "https://images.finncdn.no/dynamic/default/item/371977376/c793f434-1597-44fc-ab17-70e90aea7571",
-      "https://images.finncdn.no/dynamic/default/item/371977376/c0d1f5c2-63cf-4744-b520-b1822bc00506",
-      "https://images.finncdn.no/dynamic/default/item/371977376/ef2e520c-8247-4d0e-a76b-70cb45711db2",
-      "https://images.finncdn.no/dynamic/default/item/371977376/4db69e63-1765-4d2a-ac25-5e9416fa24e1",
-      "https://images.finncdn.no/dynamic/default/item/371977376/b7a3114a-9dfa-4724-8599-3ae49f4cd23c"
-    ],
-    "labels": [],
-    "length": 12,
-    "location": "Tvedestrand",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Pioner",
-    "motor_fuel": "Bensin",
-    "motor_size": 10,
-    "motor_type": "Utenbords",
-    "organisation_name": "Fjord Senteret AS",
-    "price": {
-      "amount": 89000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797334077000,
-    "type": "boat",
-    "width": 160,
-    "year": 2027
   }
 ]
