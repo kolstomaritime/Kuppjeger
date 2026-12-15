@@ -330,7 +330,6 @@ func sameClass(ma *marketAnalysis, q ValueQuery, mk, fam string, b, c, yours flo
 	return out
 }
 
-
 // marketOfClass: which category a technical class belongs to ("" = unknown).
 func marketOfClass(class string) string {
 	c := strings.ToUpper(class)

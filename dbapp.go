@@ -31,6 +31,7 @@ type builderUI struct {
 	k       *KDB
 	updWait *UpdatePackage // an update waiting for the category being collected
 	val     *valueUI       // Tools › Value
+	find    *finderUI      // Tools › Best value finder
 
 	ov     *ListView
 	ovInfo uintptr

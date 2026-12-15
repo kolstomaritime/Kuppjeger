@@ -332,6 +332,7 @@ func (a *App) uiSteps() []uiStep {
 			})
 			if a.b != nil && p == bpTools { // a valuation from the sample cars
 				add("value", 1, func(a *App) {
+					a.showTool(0)
 					db, err := loadMarketDBFile(a.b.k.shardFile("car"))
 					if err != nil {
 						uiNote("ERROR: no sample cars: %v", err)
@@ -364,6 +365,27 @@ func (a *App) uiSteps() []uiStep {
 					} else {
 						uiNote("valuation: %s %s %d %d km → list at %.0f, sale %.0f, %d comparables, %d other makes", a.b.val.res.Q.Make, a.b.val.res.Q.Model, a.b.val.res.Q.Year, a.b.val.res.Q.Km, r.Asking, r.Sale, r.N, len(r.Others))
 					}
+					// the finder: best value among used cars under 300 000
+					a.showTool(1)
+					a.finderShow(FinderQuery{Market: "car", PriceTo: 300000, Rank: "value"})
+					a.finderRun()
+				})
+				add("capture", 4, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-tools-finder", prefix, theme, p))
+					if r := a.b.find.res; r == nil || r.Err != "" || len(r.Rows) == 0 {
+						uiNote("ERROR: finder found nothing")
+						caughtErrors.Add(1)
+					} else {
+						for _, row := range r.Rows {
+							if row.Rec.Price > 300000 || row.Expected <= 0 {
+								uiNote("ERROR: finder row outside the criteria: %+v", row.Rec)
+								caughtErrors.Add(1)
+								break
+							}
+						}
+						uiNote("finder: %d fit, top %s at %.0f (%+.0f %%)", r.Matched, r.Rows[0].Rec.Title, r.Rows[0].Rec.Price, r.Rows[0].Diff*100)
+					}
+					a.showTool(0)
 				})
 			}
 			if a.b != nil && p == bpCollect { // the three jobs at work

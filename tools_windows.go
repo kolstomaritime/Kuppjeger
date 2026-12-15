@@ -24,31 +24,72 @@ type valueUI struct {
 	busy                          bool
 }
 
+// tool controls: label, edit, button and canvas in a section of the Tools page
+func (a *App) tLabel(sec int, text string, hint bool) uintptr {
+	h := a.ctl(bpTools, sec, kStatic, "STATIC", text, SS_LEFT|SS_NOTIFY, 0, 0)
+	if hint {
+		a.role(h, roleHint)
+	}
+	return h
+}
+
+func (a *App) tEdit(sec int, style uint32) uintptr {
+	return a.ctl(bpTools, sec, kEdit, "EDIT", "", WS_TABSTOP|ES_AUTOHSCROLL|style, WS_EX_CLIENTEDGE, 0)
+}
+
+func (a *App) tButton(sec int, text string, fn func()) uintptr {
+	return a.ctl(bpTools, sec, kButton, "BUTTON", text, WS_TABSTOP|BS_PUSHBUTTON, 0, a.id(fn))
+}
+
+func (a *App) tCanvas(sec int) *StatsCanvas {
+	c := a.newCanvas(bpTools)
+	a.info[c.h].sec = sec
+	return c
+}
+
+func (a *App) showTool(i int) {
+	a.toolSec = i
+	a.applyVisibility()
+	a.layout()
+}
+
 func (a *App) buildTools() {
 	v := &valueUI{}
 	a.b.val = v
-	p := bpTools
-	head := a.label(p, "Value of a vehicle", false)
+	bVal := a.tButton(-1, "Value of a vehicle", func() { a.showTool(0) })
+	bFind := a.tButton(-1, "Best value finder", func() { a.showTool(1) })
+	a.buildFinder()
+	head := a.tLabel(0, "Value of a vehicle", false)
 	a.role(head, roleHeading)
-	sub := a.label(p, "Type a registration number and the kilometres, and press Look up. Or type make, model and model year yourself.", true)
-	lPlate := a.label(p, "Registration number", false)
-	v.plate = a.edit(p, -1, ES_UPPERCASE)
-	lKm := a.label(p, "Kilometres", false)
-	v.km = a.edit(p, -1, 0)
-	v.lookup = a.button(p, "Look up", func() { a.valueLookup() })
-	lMake := a.label(p, "Make", false)
-	v.make_ = a.edit(p, -1, 0)
-	lModel := a.label(p, "Model", false)
-	v.model = a.edit(p, -1, 0)
-	lYear := a.label(p, "Model year", false)
-	v.year = a.edit(p, -1, ES_NUMBER)
-	v.estimate = a.button(p, "Estimate value", func() { a.valueEstimate() })
-	v.info = a.label(p, "", true)
-	v.canvas = a.newCanvas(p)
+	sub := a.tLabel(0, "Type a registration number and the kilometres, and press Look up. Or type make, model and model year yourself.", true)
+	lPlate := a.tLabel(0, "Registration number", false)
+	v.plate = a.tEdit(0, ES_UPPERCASE)
+	lKm := a.tLabel(0, "Kilometres", false)
+	v.km = a.tEdit(0, 0)
+	v.lookup = a.tButton(0, "Look up", func() { a.valueLookup() })
+	lMake := a.tLabel(0, "Make", false)
+	v.make_ = a.tEdit(0, 0)
+	lModel := a.tLabel(0, "Model", false)
+	v.model = a.tEdit(0, 0)
+	lYear := a.tLabel(0, "Model year", false)
+	v.year = a.tEdit(0, ES_NUMBER)
+	v.estimate = a.tButton(0, "Estimate value", func() { a.valueEstimate() })
+	v.info = a.tLabel(0, "", true)
+	v.canvas = a.tCanvas(0)
 	v.canvas.custom = a.paintValue
-	a.layouts[p] = func(w, h int) {
+	a.layouts[bpTools] = func(w, h int) {
 		px := a.px
 		x, y := px(18), a.top()
+		// the switch between the two tools: the one shown is marked
+		moveWin(bVal, x, y, px(170), px(30))
+		moveWin(bFind, x+px(178), y, px(170), px(30))
+		setTextIfChanged(bVal, map[bool]string{true: "● Value of a vehicle", false: "Value of a vehicle"}[a.toolSec == 0])
+		setTextIfChanged(bFind, map[bool]string{true: "● Best value finder", false: "Best value finder"}[a.toolSec == 1])
+		y += px(42)
+		if a.toolSec == 1 {
+			a.layoutFinder(x, y, w, h)
+			return
+		}
 		moveWin(head, x, y, w-2*x, px(26))
 		moveWin(sub, x, y+px(28), w-2*x, px(20))
 		y += px(60)

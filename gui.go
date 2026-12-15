@@ -204,6 +204,7 @@ type App struct {
 	uiTick    func()      // window test mode
 	chartWins []*chartWin // charts opened in their own windows
 	dash      *dashWin    // the dashboard window, when open
+	toolSec   int         // Tools: 0 Value, 1 Finder
 }
 
 func (a *App) px(v int) int { return int(math.Round(float64(v) * a.scale)) }
@@ -271,7 +272,11 @@ func (a *App) visible(ci *ctlInfo) bool {
 	if ci.page < 0 {
 		return true
 	}
-	return ci.page == a.cur && (ci.sec < 0 || ci.sec == a.sec)
+	sec := a.sec
+	if a.b != nil && ci.page == bpTools {
+		sec = a.toolSec // Value or Finder
+	}
+	return ci.page == a.cur && (ci.sec < 0 || ci.sec == sec)
 }
 
 func (a *App) setHidden(h uintptr, hidden bool) {

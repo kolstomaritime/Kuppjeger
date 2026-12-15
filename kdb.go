@@ -71,6 +71,7 @@ type Catalog struct {
 
 type BuilderSettings struct {
 	CustomStats  []CustomStat    `json:"customStats,omitempty"` // the user's own statistics
+	Finders      []FinderQuery   `json:"finders,omitempty"`     // saved Finder searches
 	Dashboards   []Dashboard     `json:"dashboards,omitempty"`
 	DashCur      string          `json:"dashCur,omitempty"`   // the dashboard shown
 	DashPlace    [5]int          `json:"dashPlace,omitempty"` // window x, y, w, h, maximized
