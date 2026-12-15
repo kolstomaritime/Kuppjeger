@@ -1,0 +1,81 @@
+== boat: 12 ad pages
+  8  Bredde                                   220 cm
+ 10  Byggemateriale                           Glassfiber
+ 12  Båtens beliggenhet                       Norge
+ 11  Drivstoff                                Diesel
+  5  Dybde                                    60 cm
+  9  Farge                                    Kremgul
+ 12  Lengde i fot                             23 fot
+ 12  Merke                                    Skilsø
+  9  Modell                                   23
+ 12  Modellår                                 1975
+ 10  Motor inkludert                          Ja
+ 11  Motorfabrikant                           Volvo Penta MD2B
+ 11  Motorstørrelse                           25 hk
+  5  Registreringsnummer                      A999999A
+  7  Sitteplasser                             7
+  5  Soveplasser                              5
+  6  Topphastighet                            7 knop
+ 12  Type                                     Trebåt/Snekke
+ 11  Type motor                               Innenbords
+  3  Vekt                                     1 600 kg
+== mc: 12 ad pages
+ 12  Chassis nr.                              AA9AA99AAAA999999
+ 12  Drivstoff                                Bensin
+ 12  Effekt                                   15 hk
+  7  Eiere                                    2
+ 12  Farge                                    Blå
+  4  Garanti                                  Bruktgaranti
+  2  Garanti inntil                           1 000 km
+  4  Garantiens varighet                      3 måneder
+ 12  Kilometerstand                           16 524 km
+ 12  Merke                                    Suzuki
+ 12  Modell                                   GSX-R 125
+ 12  Modellår                                 2022
+ 12  Omregistrering                           645 kr ( avgifter )
+  9  Pris ekskl. omreg.                       34 000 kr
+ 12  Registreringsnummer                      AA9999
+ 12  Slagvolum                                124 cc
+ 12  Tilstand                                 Brukt
+  6  Tilstandsrapport                         Ja
+ 12  Type                                     Sport
+ 12  Vekt                                     137 kg
+ 12  Årsavgift                                Les mer
+== car: 12 ad pages
+ 12  1. gang registrert                       18.09.2019
+ 12  Avgiftsklasse                            Personbil
+  8  Batterikapasitet                         10 kWh
+ 12  Bilen står i                             Norge
+  7  CO₂-utslipp                              46 g/km
+ 12  Chassis nr.                              AA9AAAAAAA9999999
+ 12  Drivstoff                                Plug-in Bensin
+ 12  Dører                                    5
+ 12  Effekt                                   392 hk
+ 12  Farge                                    Sølv
+  4  Fargebeskrivelse                         711 Bright Silver metallic
+  2  Garanti                                  Bruktbilgaranti 6mnd/6.000km
+  2  Garanti inntil                           6 000 km
+  2  Garantiens varighet                      6 måneder
+ 12  Girkasse                                 Automat
+  2  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  1  Interiørfarge                            R-Design Nubuck tekstil/Fine Nappa Perforated Leather Charco…
+ 12  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           127 999 km
+ 11  Maksimal tilhengervekt                   2 100 kg
+ 12  Merke                                    Volvo
+ 12  Modell                                   V90
+ 12  Modellår                                 2020
+ 10  Neste frist for EU-kontroll              18.07.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       294 468 kr
+ 12  Registreringsnummer                      AA99999
+  4  Rekkevidde                               53 km
+ 12  Salgsform                                Bruktbil til salgs
+ 12  Seter                                    5
+ 10  Sist EU-godkjent                         18.07.2026
+  9  Slagvolum                                2 L
+ 11  Størrelse på bagasjerom                  560 L
+  9  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 975 kg
+ 12  Årsavgift                                Les mer

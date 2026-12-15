@@ -1,30 +1,30 @@
-2026-12-15 16:04:24  start 0.0.51 (args [--kuppjeger --ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\kuppjeger])
-2026-12-15 16:04:24  open tab Good buys
-2026-12-15 16:04:27  appearance: theme=light accent=000000 text=100% density=normal
-2026-12-15 16:04:28  open tab Good buys
-2026-12-15 16:04:31  open tab Searches
-2026-12-15 16:04:34  open tab All listings
-2026-12-15 16:04:37  open tab Statistics
-2026-12-15 16:04:40  open tab Settings
-2026-12-15 16:04:54  open tab Log
-2026-12-15 16:04:57  open tab Searches
-2026-12-15 16:04:57  open builder (id "t1", sweep false)
-2026-12-15 16:04:57  builder: show filter ""
-2026-12-15 16:04:57  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
-2026-12-15 16:04:58  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
-2026-12-15 16:05:05  builder: show filter "variant"
-2026-12-15 16:05:10  appearance: theme=dark accent=000000 text=100% density=normal
-2026-12-15 16:05:11  open tab Good buys
-2026-12-15 16:05:14  open tab Searches
-2026-12-15 16:05:17  open tab All listings
-2026-12-15 16:05:20  open tab Statistics
-2026-12-15 16:05:23  open tab Settings
-2026-12-15 16:05:37  open tab Log
-2026-12-15 16:05:41  open tab Searches
-2026-12-15 16:05:41  open builder (id "t1", sweep false)
-2026-12-15 16:05:41  builder: show filter ""
-2026-12-15 16:05:41  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
-2026-12-15 16:05:41  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
-2026-12-15 16:05:48  builder: show filter "variant"
-2026-12-15 16:05:53  appearance: theme=dark accent=000000 text=125% density=roomy
-2026-12-15 16:05:53  open tab Good buys
+2026-12-15 16:14:05  start 0.0.52 (args [--kuppjeger --ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\kuppjeger])
+2026-12-15 16:14:05  open tab Good buys
+2026-12-15 16:14:07  appearance: theme=light accent=000000 text=100% density=normal
+2026-12-15 16:14:09  open tab Good buys
+2026-12-15 16:14:12  open tab Searches
+2026-12-15 16:14:15  open tab All listings
+2026-12-15 16:14:18  open tab Statistics
+2026-12-15 16:14:21  open tab Settings
+2026-12-15 16:14:35  open tab Log
+2026-12-15 16:14:38  open tab Searches
+2026-12-15 16:14:38  open builder (id "t1", sweep false)
+2026-12-15 16:14:38  builder: show filter ""
+2026-12-15 16:14:38  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
+2026-12-15 16:14:39  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
+2026-12-15 16:14:45  builder: show filter "variant"
+2026-12-15 16:14:50  appearance: theme=dark accent=000000 text=100% density=normal
+2026-12-15 16:14:52  open tab Good buys
+2026-12-15 16:14:55  open tab Searches
+2026-12-15 16:14:58  open tab All listings
+2026-12-15 16:15:01  open tab Statistics
+2026-12-15 16:15:04  open tab Settings
+2026-12-15 16:15:18  open tab Log
+2026-12-15 16:15:21  open tab Searches
+2026-12-15 16:15:21  open builder (id "t1", sweep false)
+2026-12-15 16:15:21  builder: show filter ""
+2026-12-15 16:15:21  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
+2026-12-15 16:15:22  builder: ask FINN https://www.finn.no/mobility/search/car?sort=PUBLISHED_DESC&variant=0.818
+2026-12-15 16:15:28  builder: show filter "variant"
+2026-12-15 16:15:33  appearance: theme=dark accent=000000 text=125% density=roomy
+2026-12-15 16:15:33  open tab Good buys
