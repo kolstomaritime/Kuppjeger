@@ -1,5 +1,56 @@
 [
   {
+    "ad_id": 482147662,
+    "ad_type": 120,
+    "boat_class": "Bowrider",
+    "canonical_url": "https://www.finn.no/mobility/item/482147662",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.0278,
+      "lon": 7.4033
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "flags": [],
+    "heading": "Finnmaster BR 57 med 115 HK Yamaha motor selges",
+    "id": "482147662",
+    "image": {
+      "aspect_ratio": 0.46125,
+      "height": 1600,
+      "path": "item/482147662/be105fc2-7b53-45a3-b439-b7c0aa9ec018",
+      "url": "https://images.finncdn.no/dynamic/default/item/482147662/be105fc2-7b53-45a3-b439-b7c0aa9ec018",
+      "width": 738
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482147662/be105fc2-7b53-45a3-b439-b7c0aa9ec018",
+      "https://images.finncdn.no/dynamic/default/item/482147662/8192fd4e-0d54-46e0-81f7-347d86ec448c",
+      "https://images.finncdn.no/dynamic/default/item/482147662/f909c169-d849-45a2-9c2a-be895b2aef5d",
+      "https://images.finncdn.no/dynamic/default/item/482147662/73c59ec3-9bc8-46c8-ab97-610b5a450edf",
+      "https://images.finncdn.no/dynamic/default/item/482147662/06cba9a2-0568-4b5a-b370-f5b9a00c9a9c",
+      "https://images.finncdn.no/dynamic/default/item/482147662/a5dda3e8-0446-4a6f-aee1-dbe135d3509e",
+      "https://images.finncdn.no/dynamic/default/item/482147662/ea7e4ed1-0e91-4faf-966e-408951f80f25",
+      "https://images.finncdn.no/dynamic/default/item/482147662/88d337af-3636-45c9-9ccb-01bcb9c72004"
+    ],
+    "labels": [],
+    "length": 19,
+    "location": "Mandal",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Finnmaster",
+    "max_speed": 36,
+    "motor_fuel": "Bensin",
+    "motor_size": 115,
+    "motor_type": "Utenbords",
+    "price": {
+      "amount": 159000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797354325000,
+    "type": "boat",
+    "width": 230,
+    "year": 2011
+  },
+  {
     "ad_id": 392095372,
     "ad_type": 120,
     "boat_class": "Yrkesbåt/Sjark/Skøyte",
@@ -70,60 +121,5 @@
     "type": "boat",
     "width": 346,
     "year": 1988
-  },
-  {
-    "ad_id": 482938235,
-    "ad_type": 120,
-    "boat_class": "Yrkesbåt/Sjark/Skøyte",
-    "canonical_url": "https://www.finn.no/mobility/item/482938235",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.1139,
-      "lon": 5.15411
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "flags": [],
-    "heading": "28 fots sjark – rigget for lysfiske, teine og not",
-    "id": "482938235",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/482938235/f0e5bf17-141a-4b5e-bbfb-840828920eed",
-      "url": "https://images.finncdn.no/dynamic/default/item/482938235/f0e5bf17-141a-4b5e-bbfb-840828920eed",
-      "width": 1200
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482938235/f0e5bf17-141a-4b5e-bbfb-840828920eed",
-      "https://images.finncdn.no/dynamic/default/item/482938235/4dfb0d67-cb2c-4c95-9e72-a149fe75ef36",
-      "https://images.finncdn.no/dynamic/default/item/482938235/3116e514-ae7d-4f4c-bcdb-d23c72efbb41",
-      "https://images.finncdn.no/dynamic/default/item/482938235/c0116116-4250-48c9-8229-54b0b6fb5d80",
-      "https://images.finncdn.no/dynamic/default/item/482938235/2fb93578-cd20-4fa3-b795-a784ecfb4de9",
-      "https://images.finncdn.no/dynamic/default/item/482938235/b53b3add-a695-4076-88eb-92bb26b3635d",
-      "https://images.finncdn.no/dynamic/default/item/482938235/046dea93-be38-4eb3-b582-e1c06fc2a47e",
-      "https://images.finncdn.no/dynamic/default/item/482938235/81a7144b-9f4e-4ec0-a646-3dbf5562c7bb",
-      "https://images.finncdn.no/dynamic/default/item/482938235/f6f3d182-676c-4d9e-afcd-fe882314395a",
-      "https://images.finncdn.no/dynamic/default/item/482938235/4ed863d2-729c-48e9-8ab2-3b39d0491da4",
-      "https://images.finncdn.no/dynamic/default/item/482938235/1329cdcd-1094-4075-b1b5-b1ed05793f83",
-      "https://images.finncdn.no/dynamic/default/item/482938235/c0aeee64-79cf-41b6-b160-c1e2874f1eb1"
-    ],
-    "labels": [],
-    "length": 28,
-    "location": "Torangsvåg",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Sjark",
-    "max_speed": 25,
-    "motor_fuel": "Diesel",
-    "motor_size": 400,
-    "motor_type": "Innenbords",
-    "price": {
-      "amount": 999000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797353470000,
-    "type": "boat",
-    "width": 0,
-    "year": 1969
   }
 ]

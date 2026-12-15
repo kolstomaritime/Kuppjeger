@@ -1,144 +1,115 @@
 [
   {
-    "ad_id": 480365080,
+    "ad_id": 482939509,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/480365080",
+    "canonical_url": "https://www.finn.no/mobility/item/482939509",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.332,
-      "lon": 5.48972
+      "lat": 69.2407,
+      "lon": 19.2344
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Honda CB 125 R",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "Honda CB 125 R",
-    "id": "480365080",
-    "image": {
-      "aspect_ratio": 0.77,
-      "height": 1600,
-      "path": "item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
-      "url": "https://images.finncdn.no/dynamic/default/item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
-      "width": 1232
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
-      "https://images.finncdn.no/dynamic/default/item/480365080/2ce834ab-1a15-47f8-9bb1-5abf7a02d1a7",
-      "https://images.finncdn.no/dynamic/default/item/480365080/d66cb74e-1546-4b15-91fe-145417dc799b",
-      "https://images.finncdn.no/dynamic/default/item/480365080/83102167-0c6d-46d4-bb21-4b0c4c372a85",
-      "https://images.finncdn.no/dynamic/default/item/480365080/426edb82-58a7-4407-ba3d-520b0c7c6437",
-      "https://images.finncdn.no/dynamic/default/item/480365080/3981b300-a5af-4ee9-92a0-32b8f563ef6e",
-      "https://images.finncdn.no/dynamic/default/item/480365080/d21c83aa-a9d2-459b-80ad-954f723a255f",
-      "https://images.finncdn.no/dynamic/default/item/480365080/a804a40a-27ed-4465-a445-cfd4b4f3c535",
-      "https://images.finncdn.no/dynamic/default/item/480365080/455fac92-a308-4bb1-9145-05a4c3457275",
-      "https://images.finncdn.no/dynamic/default/item/480365080/a5ba28cb-e955-473e-a107-358e34bc1cad",
-      "https://images.finncdn.no/dynamic/default/item/480365080/b12137f8-7825-4bc8-babf-f60253b2ad89"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Tysværvåg",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage": 15960,
-    "mileage_unit": "KILOMETER",
-    "model": "CB 125 R",
-    "org_id": "355692177",
-    "price": {
-      "amount": 47645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "Tn9416",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797352863000,
-    "type": "motor",
-    "volume": 125,
-    "warranty_duration": 21,
-    "year": 2023
-  },
-  {
-    "ad_id": 475952585,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/475952585",
-    "chassis_number": "JS1EM13AZR7101548",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.66066,
-      "lon": 9.64325
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Suzuki GSX-8R",
+    "facade_title": "Kawasaki KX450F",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Suzuki GSX-8R",
-    "id": "475952585",
+    "heading": "Kawasaki KX450F",
+    "id": "482939509",
     "image": {
-      "aspect_ratio": 0.75,
+      "aspect_ratio": 0.5625,
       "height": 1600,
-      "path": "item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
-      "url": "https://images.finncdn.no/dynamic/default/item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
-      "width": 1200
+      "path": "item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
+      "url": "https://images.finncdn.no/dynamic/default/item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
+      "width": 900
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
-      "https://images.finncdn.no/dynamic/default/item/475952585/3af29229-b8e0-4a1a-8c73-10b5c8d62fa4",
-      "https://images.finncdn.no/dynamic/default/item/475952585/8e109f51-dfd8-443a-95f2-d923de78693c",
-      "https://images.finncdn.no/dynamic/default/item/475952585/732bea2e-82a0-4e60-9a20-1235401d082e",
-      "https://images.finncdn.no/dynamic/default/item/475952585/8f32148d-7d67-4379-9868-ab860c3508c3",
-      "https://images.finncdn.no/dynamic/default/item/475952585/bf7d1249-c545-4e35-8cd6-46f9bc8f7b55",
-      "https://images.finncdn.no/dynamic/default/item/475952585/3d9569b4-1583-47df-8ae7-fdfb2cb3c52a",
-      "https://images.finncdn.no/dynamic/default/item/475952585/575b1029-d59d-424f-979f-69803c727d79",
-      "https://images.finncdn.no/dynamic/default/item/475952585/3181c53a-1d4b-4c7a-ad06-f13dd3a4b05b",
-      "https://images.finncdn.no/dynamic/default/item/475952585/c99d8dff-29dd-45ff-812f-d9c543ba500d",
-      "https://images.finncdn.no/dynamic/default/item/475952585/7860ea74-dbe8-4a24-b541-2911d9aa1dd1",
-      "https://images.finncdn.no/dynamic/default/item/475952585/074b4107-f176-4097-b9f5-31aa036cc863",
-      "https://images.finncdn.no/dynamic/default/item/475952585/959f123b-d5fc-4719-ba67-562a4b37c807",
-      "https://images.finncdn.no/dynamic/default/item/475952585/45510e9c-7914-493b-b8be-696341a61f74",
-      "https://images.finncdn.no/dynamic/default/item/475952585/915a3662-031e-4f1a-8e81-a62349ee2407",
-      "https://images.finncdn.no/dynamic/default/item/475952585/d7a3a63c-a846-40c1-9008-d8443db1250a",
-      "https://images.finncdn.no/dynamic/default/item/475952585/86700a54-ae71-4716-9f01-b2eb73dc4077",
-      "https://images.finncdn.no/dynamic/default/item/475952585/a37071bf-54f6-4d10-ab93-1b330b984f8c",
-      "https://images.finncdn.no/dynamic/default/item/475952585/ae299d30-b820-46c1-a0a5-c5229b5499a7"
+      "https://images.finncdn.no/dynamic/default/item/482939509/f7fc5c1b-9b5e-4159-bc8d-ae265c30f12f",
+      "https://images.finncdn.no/dynamic/default/item/482939509/81e62b74-3d64-4b36-bc9c-60ec09e798fd"
     ],
     "labels": [],
-    "location": "Kongsberg",
+    "location": "Storsteinnes",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 9297,
+    "make": "Kawasaki",
+    "mileage": 115,
     "mileage_unit": "KILOMETER",
-    "model": "GSX-8R",
-    "org_id": "338861000",
+    "model": "KX450F",
+    "org_id": "1312037339",
     "price": {
-      "amount": 130645,
+      "amount": 30000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "TK2712",
     "sales_form": 1,
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797352795000,
+    "timestamp": 1797354951000,
     "type": "motor",
-    "volume": 776,
-    "year": 2024
+    "volume": 450,
+    "year": 2014
+  },
+  {
+    "ad_id": 482940167,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482940167",
+    "chassis_number": "1HD1FRW131Y601119",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.41949,
+      "lon": 10.69548
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Harley-Davidson Road King Cholo",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Harley-Davidson Road King Cholo",
+    "id": "482940167",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
+      "url": "https://images.finncdn.no/dynamic/default/item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482940167/ba81265c-9c72-4197-ad63-8d13d79d656e",
+      "https://images.finncdn.no/dynamic/default/item/482940167/e8eac2d1-1ade-4c22-9ea0-e636d4b0a986",
+      "https://images.finncdn.no/dynamic/default/item/482940167/14ce42f1-76b9-4991-aa83-3a1497fd4c00",
+      "https://images.finncdn.no/dynamic/default/item/482940167/ff7287c4-182b-4b13-9aed-5129bbcb273f",
+      "https://images.finncdn.no/dynamic/default/item/482940167/5933d23d-c260-4454-a2e2-ed1f9eccdbfb",
+      "https://images.finncdn.no/dynamic/default/item/482940167/0d0ea42c-f28d-452b-bd8e-2ea3bc6b29ad",
+      "https://images.finncdn.no/dynamic/default/item/482940167/32d8a6cc-b669-42d4-83f4-de99bea22345",
+      "https://images.finncdn.no/dynamic/default/item/482940167/c3ad5546-e2d8-44ad-bc32-d24a243bb250",
+      "https://images.finncdn.no/dynamic/default/item/482940167/44c9dcd8-dd8f-4dc9-a02e-310daf884b03",
+      "https://images.finncdn.no/dynamic/default/item/482940167/f0476945-dde8-4cd0-bbcf-478f2611065c",
+      "https://images.finncdn.no/dynamic/default/item/482940167/a3b58d7d-54c9-4585-9871-72079ec5bc56",
+      "https://images.finncdn.no/dynamic/default/item/482940167/03b64d56-a32a-4a39-95a5-153d48b561ff",
+      "https://images.finncdn.no/dynamic/default/item/482940167/07f25c85-2511-42b0-8b52-f8eaf264fcd3",
+      "https://images.finncdn.no/dynamic/default/item/482940167/c868b648-98fc-4fd5-b15c-f64a5026dfb3",
+      "https://images.finncdn.no/dynamic/default/item/482940167/101d00ec-e3c6-451b-8830-0b7ce5a01387",
+      "https://images.finncdn.no/dynamic/default/item/482940167/6517fb93-19ac-4b09-8e5d-0b0d3cfd2133"
+    ],
+    "labels": [],
+    "location": "Moss",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Harley-Davidson",
+    "mileage": 64280,
+    "mileage_unit": "KILOMETER",
+    "model": "Road King Cholo",
+    "org_id": "8763732",
+    "organisation_name": "Street Bikes As",
+    "price": {
+      "amount": 159000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "NR6183",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797354946000,
+    "type": "motor",
+    "volume": 1449,
+    "year": 2001
   }
 ]
