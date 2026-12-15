@@ -33,6 +33,7 @@ var customMeasures = []statChoice{
 	{"power", "Horsepower", "Median engine power (hp), from the ad or Statens vegvesen."},
 	{"weight", "Weight", "Median kerb weight (kg) from Statens vegvesen."},
 	{"kgperhp", "Weight per horsepower", "Kerb weight divided by horsepower (median) – lower is livelier."},
+	{"perft", "Price per foot (boats)", "Asking price divided by length in feet (median), boats sold with an engine."},
 	{"owners", "Number of owners", "Median number of owners, from the ad pages."},
 	{"private", "Share sold privately", "Share of the listings for sale that private sellers have (%)."},
 }
@@ -49,6 +50,9 @@ var customSplits = []statChoice{
 	{"owners", "Number of owners", ""},
 	{"month", "Month listed", ""},
 	{"power", "Horsepower", ""},
+	{"engine", "Engine make (boats)", ""},
+	{"material", "Hull material (boats)", ""},
+	{"enginetype", "Engine type (boats)", ""},
 	{"none", "Nothing (one number)", ""},
 }
 
@@ -100,7 +104,7 @@ func defaultStatName(measure, split string) string {
 // customUnit is the unit of a measure.
 func customUnit(measure string) string {
 	switch measure {
-	case "perkm", "price", "perhp":
+	case "perkm", "price", "perhp", "perft":
 		return "kr"
 	case "peryear", "private":
 		return "%"
@@ -275,6 +279,25 @@ func splitter(split string, ma *marketAnalysis, now time.Time, bandEdges []int, 
 				name = fmt.Sprintf("%d–%d hp", edges[b], edges[b+1]-1)
 			}
 			return splitGroup{fmt.Sprint(b), name, float64(b)}, true
+		case "engine":
+			if r.Engine == "" {
+				return splitGroup{}, false
+			}
+			m := engineMake(r.Engine)
+			return splitGroup{strings.ToLower(m), m, 0}, true
+		case "material":
+			if r.Material == "" {
+				return splitGroup{}, false
+			}
+			return splitGroup{strings.ToLower(r.Material), calmCaps(r.Material), 0}, true
+		case "enginetype":
+			switch {
+			case r.NoEngine:
+				return splitGroup{"none", "No engine included", 0}, true
+			case r.Motor == "":
+				return splitGroup{}, false
+			}
+			return splitGroup{strings.ToLower(r.Motor), calmCaps(r.Motor), 0}, true
 		case "month":
 			t := dayTime(r.First)
 			return splitGroup{t.Format("2006-01"), t.Format("Jan 06"), float64(t.Year()*12 + int(t.Month()))}, true
@@ -362,6 +385,8 @@ func measureOf(measure string, rs []*MarketRec, ma *marketAnalysis, now time.Tim
 		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.VVKg), r.VVKg > 0 }))
 	case "kgperhp":
 		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.VVKg) / float64(r.HP), r.VVKg > 0 && r.HP > 5 }))
+	case "perft":
+		return med(collect(func(r *MarketRec) (float64, bool) { return r.Price / r.Len, r.Len >= 8 && r.Price > 0 && !r.NoEngine }))
 	case "private":
 		if len(rs) < 3 {
 			return nan
@@ -441,4 +466,26 @@ func pooledSlope(rs []*MarketRec, ma *marketAnalysis, groupKey func(*MarketRec) 
 		return 0, 0
 	}
 	return sxy / sxx, n
+}
+
+// engineMake: the make of a boat engine, without the model ("Volvo Penta
+// MD2B" → "Volvo Penta", "Yamaha F100" → "Yamaha").
+func engineMake(s string) string {
+	var out []string
+	for _, w := range strings.Fields(s) {
+		if strings.ContainsAny(w, "0123456789") {
+			break
+		}
+		out = append(out, w)
+		if len(out) == 2 {
+			break
+		}
+	}
+	if len(out) == 2 && !strings.EqualFold(out[0], "Volvo") && !strings.EqualFold(out[0], "Mercury") {
+		out = out[:1] // "Mercury Mercruiser" and "Volvo Penta" keep two words
+	}
+	if len(out) == 0 {
+		return calmCaps(s)
+	}
+	return calmCaps(strings.Join(out, " "))
 }

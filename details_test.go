@@ -65,3 +65,24 @@ func TestReadDetails(t *testing.T) {
 		t.Fatal("boats have nothing to read")
 	}
 }
+
+func TestBoatAdFields(t *testing.T) {
+	db := &MarketDB{Recs: map[string]*MarketRec{}}
+	r := &MarketRec{ID: "1"}
+	applyAdFields(db, r, map[string]string{"Motorfabrikant": "Volvo Penta MD2B", "Motorstørrelse": "25 hk", "Byggemateriale": "Glassfiber",
+		"Motor inkludert": "Nei", "Vekt": "1 600 kg", "Registreringsnummer": "ABC 123"}, 10)
+	if r.Engine != "Volvo Penta MD2B" || r.HP != 25 || r.Material != "Glassfiber" || !r.NoEngine || r.AdKg != 1600 || db.Plates["1"] != "ABC123" || r.IDH == "" {
+		t.Fatalf("%+v plates %v", r, db.Plates)
+	}
+	if m := engineMake("Volvo Penta MD2B"); m != "Volvo Penta" {
+		t.Fatal(m)
+	}
+	if m := engineMake("Yamaha F100 BETL"); m != "Yamaha" {
+		t.Fatal(m)
+	}
+	r2 := &MarketRec{ID: "2"}
+	applyAdFields(db, r2, map[string]string{"Chassis nr.": "JS1DM11B000123456"}, 10)
+	if db.Plates["2"] != "JS1DM11B000123456" {
+		t.Fatal("chassis number not kept")
+	}
+}

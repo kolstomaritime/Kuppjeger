@@ -92,9 +92,28 @@ func applyAdFields(db *MarketDB, r *MarketRec, f map[string]string, today int) {
 	if v := f["Garanti"]; v != "" {
 		r.Warranty = v
 	}
+	// the weight the seller gives (the register's own comes later, for cars and MC)
+	if v := f["Vekt"]; v != "" {
+		r.AdKg = int(numberIn(v))
+	}
+	if r.HP == 0 {
+		if v := orStr(f["Effekt"], f["Motorstørrelse"]); strings.Contains(strings.ToLower(v), "hk") {
+			r.HP = int(numberIn(v))
+		}
+	}
+	// boats
+	if v := f["Motorfabrikant"]; v != "" {
+		r.Engine = v
+	}
+	if v := f["Byggemateriale"]; v != "" {
+		r.Material = v
+	}
+	if v := f["Motor inkludert"]; v != "" {
+		r.NoEngine = strings.EqualFold(strings.TrimSpace(v), "Nei")
+	}
 	plate := strings.ToUpper(strings.ReplaceAll(f["Registreringsnummer"], " ", ""))
 	if plate == "" {
-		plate = strings.ToUpper(strings.TrimSpace(f["Chassis nr. (VIN)"]))
+		plate = strings.ToUpper(strings.TrimSpace(orStr(f["Chassis nr."], f["Chassis nr. (VIN)"]))) // FINN says "Chassis nr." on MC and cars
 	}
 	if plate != "" {
 		if db.Plates == nil {
@@ -110,7 +129,7 @@ func applyAdFields(db *MarketDB, r *MarketRec, f map[string]string, today int) {
 
 // detailBudget is how many ad pages a market's run may read (the rest wait
 // for the next run, newest listings first).
-var detailBudget = map[string]int{"mc": 3000, "caravan": 1500, "car": 800}
+var detailBudget = map[string]int{"mc": 3000, "caravan": 1500, "car": 800, "boat": 1500}
 
 // readDetails reads ad pages for listings that haven't been read yet.
 func readDetails(market string, db *MarketDB, pace time.Duration, cancel <-chan struct{}, prog func(done, of int), save func()) (int, error) {
@@ -213,4 +232,21 @@ func readDetailsN(db *MarketDB, budget int, pace time.Duration, cancel <-chan st
 		time.Sleep(pace)
 	}
 	return done, nil
+}
+
+// detailsVersion goes up when reading ad pages learns something new; pages
+// read before that are read once more. 2: "Chassis nr." (MC and cars), and
+// the boat facts.
+const detailsVersion = 2
+
+func (db *MarketDB) upgradeDetails() {
+	if db.DetVer >= detailsVersion {
+		return
+	}
+	for id, r := range db.Recs {
+		if r.Gone == 0 && r.DetDay != 0 && db.Plates[id] == "" { // read, but no plate or chassis number found
+			r.DetDay = 0
+		}
+	}
+	db.DetVer = detailsVersion
 }

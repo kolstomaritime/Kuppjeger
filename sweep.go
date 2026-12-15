@@ -80,6 +80,10 @@ type MarketRec struct {
 	VVKW       float64 `json:"vk,omitempty"` // engine power from the register, kW
 	VVKg       int     `json:"vw,omitempty"` // kerb weight from the register, kg
 	VVFuel     string  `json:"vf,omitempty"` // fuel from the register
+	AdKg       int     `json:"aw,omitempty"` // weight the ad gives, kg
+	Engine     string  `json:"em,omitempty"` // boats: engine make and model ("Volvo Penta MD2B")
+	Material   string  `json:"bm,omitempty"` // boats: hull material
+	NoEngine   bool    `json:"ne,omitempty"` // boats: the price is without an engine
 }
 
 // saleOf reads FINN's sales form for a listing ("" when FINN doesn't say).
@@ -129,6 +133,7 @@ type MarketDB struct {
 	FirstDay int                   `json:"firstDay"`
 	Runs     []SweepRun            `json:"runs"`
 	Recs     map[string]*MarketRec `json:"recs"`
+	DetVer   int                   `json:"detVer,omitempty"` // which version of the ad-page reading the listings were read with
 
 	// registration/chassis numbers by listing id, kept in their own file next
 	// to the category (<shard>.plates.json) so they are easy to remove
@@ -388,6 +393,7 @@ func loadMarketDBFile(path string) (*MarketDB, error) {
 		json.Unmarshal(b, &db.Plates)
 	}
 	regCacheFor(path).applyTo(&db) // what the register check has found since
+	db.upgradeDetails()
 	return &db, nil
 }
 
