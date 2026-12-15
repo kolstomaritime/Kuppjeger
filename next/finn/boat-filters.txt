@@ -436,7 +436,7 @@ FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_F
   - Utlandet  name=motor_ad_location value=2 hits=130
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=84
+  - Nye i dag  name=published value=1 hits=82
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
   - Bensin  name=fuel value=1 hits=2539

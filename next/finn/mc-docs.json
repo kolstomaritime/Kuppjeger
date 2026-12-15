@@ -1,5 +1,56 @@
 [
   {
+    "ad_id": 482921753,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/482921753",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.4617,
+      "lon": 5.30871
+    },
+    "dealer_group_id": "a3536452-98a8-3de0-b59a-070160870f04",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Honda GL1800 Tour DCT",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Honda GL1800 Tour DCT",
+    "id": "482921753",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "url": "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "https://images.finncdn.no/dynamic/default/item/482921753/03a2963d-1047-4d2c-acd7-eac354542beb",
+      "https://images.finncdn.no/dynamic/default/item/482921753/d5904776-568c-4813-8bab-8b7b10adb7ee",
+      "https://images.finncdn.no/dynamic/default/item/482921753/fe03ee15-8e7f-4af1-b7ac-00fc93e9354a"
+    ],
+    "labels": [],
+    "location": "Ulset",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Honda",
+    "mileage_unit": "KILOMETER",
+    "model": "GL1800 Tour DCT",
+    "org_id": "718965318",
+    "organisation_name": "MC Marine AS",
+    "price": {
+      "amount": 619990,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797335685000,
+    "type": "motor",
+    "volume": 1833,
+    "warranty_duration": 60,
+    "year": 2027
+  },
+  {
     "ad_id": 478668249,
     "ad_type": 21,
     "canonical_url": "https://www.finn.no/mobility/item/478668249",
@@ -82,55 +133,5 @@
     "type": "motor",
     "volume": 689,
     "year": 2015
-  },
-  {
-    "ad_id": 482921203,
-    "ad_type": 21,
-    "association_memberships": [
-      "NBAS",
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/482921203",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.22437,
-      "lon": 9.59605
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "KTM 390 Adventure R",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "KTM 390 Adventure R",
-    "id": "482921203",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
-      "url": "https://images.finncdn.no/dynamic/default/item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482921203/1f4baa36-8e26-4efd-90f5-2881460e1f72",
-      "https://images.finncdn.no/dynamic/default/item/482921203/3fd1b86e-15eb-4109-8261-8d8e6cea39b5"
-    ],
-    "labels": [],
-    "location": "Skien",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "KTM",
-    "mileage_unit": "KILOMETER",
-    "model": "390 Adventure R",
-    "org_id": "568560177",
-    "organisation_name": "CBP AS",
-    "price": {
-      "amount": 82900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797335159000,
-    "type": "motor",
-    "year": 2027
   }
 ]

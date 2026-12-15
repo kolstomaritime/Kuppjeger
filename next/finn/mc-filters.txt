@@ -1,4 +1,4 @@
-mc: 4116 hits
+mc: 4117 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=313
@@ -15,7 +15,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Troms  name=location value=0.20019 hits=40
   - Trøndelag  name=location value=0.20016 hits=301
   - Vestfold  name=location value=0.20008 hits=183
-  - Vestland  name=location value=0.22046 hits=481
+  - Vestland  name=location value=0.22046 hits=482
   - Østfold  name=location value=0.20002 hits=487
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -43,7 +43,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=20
   - Harley-Davidson  name=make value=1486 hits=363
-  - Honda  name=make value=1487 hits=650
+  - Honda  name=make value=1487 hits=651
   - Husaberg  name=make value=7356 hits=2
   - Husqvarna  name=make value=7357 hits=113
   - Hyosung  name=make value=6725 hits=1
@@ -118,7 +118,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Snøscooter  name=type value=10 hits=1
   - Sport  name=type value=11 hits=345
   - Supermoto  name=type value=1547 hits=83
-  - Touring  name=type value=12 hits=562
+  - Touring  name=type value=12 hits=563
   - Trehjuling  name=type value=1549 hits=14
   - Trike  name=type value=13 hits=3
   - Veteran  name=type value=14 hits=31
@@ -138,17 +138,17 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig MC-handel  name=smooth_trade value=true hits=397
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3200
+  - Forhandler  name=dealer_segment value=0 hits=3201
   - Privat  name=dealer_segment value=1 hits=916
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=102
+  - Nye i dag  name=published value=1 hits=100
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2381
-  - Ny MC  name=mc_condition value=1 hits=1715
+  - Ny MC  name=mc_condition value=1 hits=1716
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
-  - Bensin  name=engine_fuel value=1 hits=3708
+  - Bensin  name=engine_fuel value=1 hits=3709
   - Diesel  name=engine_fuel value=2 hits=1
   - El  name=engine_fuel value=4 hits=169
