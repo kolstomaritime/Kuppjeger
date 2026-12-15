@@ -5,9 +5,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 	"time"
+	"unicode"
 )
 
 // KJ_LIVE=<out dir> go test -run TestLiveFinnShape – runs on the Windows test
@@ -143,4 +145,77 @@ func TestLiveDetails(t *testing.T) {
 		}
 	}
 	os.WriteFile(filepath.Join(out, "mc-live-details.txt"), []byte(b.String()), 0o644)
+}
+
+// KJ_LIVE=<dir> go test -run TestLiveAdLabels – which facts the ad pages of
+// used boats, MC and cars hold (labels, and example values; numbers that
+// identify a vehicle are written only as their pattern, e.g. "AAA999").
+func TestLiveAdLabels(t *testing.T) {
+	out := os.Getenv("KJ_LIVE")
+	if out == "" {
+		t.Skip()
+	}
+	pattern := func(s string) string {
+		var b strings.Builder
+		for _, c := range s {
+			switch {
+			case c >= '0' && c <= '9':
+				b.WriteRune('9')
+			case unicode.IsLetter(c):
+				b.WriteRune('A')
+			default:
+				b.WriteRune(c)
+			}
+		}
+		return b.String()
+	}
+	var b strings.Builder
+	for _, m := range []struct{ name, url string }{
+		{"boat", "https://www.finn.no/mobility/search/boat?sales_form=120&sort=PUBLISHED_DESC"},
+		{"mc", "https://www.finn.no/mobility/search/mc?mc_condition=2&sort=PUBLISHED_DESC"},
+		{"car", "https://www.finn.no/mobility/search/car?registration_class=1&sales_form=1&sort=PUBLISHED_DESC"},
+	} {
+		res, err := RunSearch(m.url, 1, time.Second)
+		if err != nil {
+			fmt.Fprintf(&b, "%s: %v\n", m.name, err)
+			continue
+		}
+		count := map[string]int{}
+		example := map[string]string{}
+		n := 0
+		for _, d := range res.Docs {
+			if n >= 12 {
+				break
+			}
+			html, err := fetchPage("https://www.finn.no/mobility/item/" + d.ID)
+			time.Sleep(1500 * time.Millisecond)
+			if err != nil {
+				continue
+			}
+			n++
+			for k, v := range adFields(html) {
+				count[k]++
+				lk := strings.ToLower(k)
+				if strings.Contains(lk, "regist") && strings.Contains(lk, "nummer") || strings.Contains(lk, "chassis") || strings.Contains(lk, "understell") || strings.Contains(lk, "vin") || strings.Contains(lk, "kallesignal") || strings.Contains(lk, "skrog") {
+					v = pattern(v)
+				}
+				if len(v) > 60 {
+					v = v[:60] + "…"
+				}
+				if example[k] == "" {
+					example[k] = v
+				}
+			}
+		}
+		keys := make([]string, 0, len(count))
+		for k := range count {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		fmt.Fprintf(&b, "== %s: %d ad pages\n", m.name, n)
+		for _, k := range keys {
+			fmt.Fprintf(&b, "%3d  %-40s %s\n", count[k], k, example[k])
+		}
+	}
+	os.WriteFile(filepath.Join(out, "ad-labels.txt"), []byte(b.String()), 0o644)
 }
