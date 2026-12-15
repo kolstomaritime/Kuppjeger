@@ -1,11 +1,11 @@
 read 10, err <nil>
-482915450 Suzuki GSX-S 125: owners 1, price ex fee 43269 (total 43900), condition report false, plate set true
-482912076 Suzuki GSX 1300 R Hayabusa: owners 0, price ex fee 114269 (total 114900), condition report false, plate set true
+482928897 KTM Brabus 1300 R Edition - 1 av 145: owners 1, price ex fee 449255 (total 449900), condition report false, plate set true
 482916593 Kawasaki Ninja ZX-10R: owners 2, price ex fee 0 (total 110000), condition report false, plate set true
-482916024 Kawasaki Z 650 RS: owners 1, price ex fee 109255 (total 109900), condition report false, plate set true
+482932387 Ducati Multistrada 1260 Enduro *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 189000), condition report true, plate set true
+482932140 Honda CBR 650 R: owners 1, price ex fee 0 (total 39500), condition report false, plate set true
+482928892 Yamaha YBR 125: owners 6, price ex fee 12000 (total 12645), condition report false, plate set true
+482923451 Honda GL 1500 Goldwing: owners 0, price ex fee 35000 (total 35645), condition report false, plate set true
+482926257 Buell XB9S Lightning: owners 0, price ex fee 79345 (total 79990), condition report false, plate set true
 482919049 Suzuki GSX-R 1000: owners 6, price ex fee 99255 (total 99900), condition report false, plate set true
-482911387 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 269900), condition report false, plate set true
-482915028 BMW M 1000 XR: owners 0, price ex fee 0 (total 383700), condition report false, plate set false
-482911460 Kawasaki Versys 1000: owners 1, price ex fee 0 (total 174900), condition report false, plate set true
-482908102 Piaggio POPPOLINO: owners 2, price ex fee 0 (total 50000), condition report false, plate set true
-482903232 Honda CBR 125 R: owners 4, price ex fee 12000 (total 12645), condition report false, plate set true
+482931289 Suzuki GSX-R 1000: owners 0, price ex fee 179345 (total 179990), condition report false, plate set true
+482931460 Kawasaki Ninja ZX-6R *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 69000), condition report true, plate set true

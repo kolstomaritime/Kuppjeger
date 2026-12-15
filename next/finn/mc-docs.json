@@ -1,137 +1,119 @@
 [
   {
-    "ad_id": 482921753,
+    "ad_id": 478686848,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482921753",
+    "canonical_url": "https://www.finn.no/mobility/item/478686848",
+    "chassis_number": "MLHJC50A2C5001821",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.4617,
-      "lon": 5.30871
+      "lat": 60.4786,
+      "lon": 5.21362
     },
-    "dealer_group_id": "a3536452-98a8-3de0-b59a-070160870f04",
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Honda GL1800 Tour DCT",
+    "facade_title": "Honda CBR 125 R",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Honda GL1800 Tour DCT",
-    "id": "482921753",
+    "heading": "Honda CBR 125 R",
+    "id": "478686848",
+    "image": {
+      "aspect_ratio": 0.5625,
+      "height": 1600,
+      "path": "item/478686848/2000473a-73b5-4dfe-b5b3-9b9945256647",
+      "url": "https://images.finncdn.no/dynamic/default/item/478686848/2000473a-73b5-4dfe-b5b3-9b9945256647",
+      "width": 900
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/478686848/2000473a-73b5-4dfe-b5b3-9b9945256647",
+      "https://images.finncdn.no/dynamic/default/item/478686848/01a51e03-46da-4df1-b028-c1943450088e",
+      "https://images.finncdn.no/dynamic/default/item/478686848/60c733c0-dab3-4183-9954-ff990e2f0962",
+      "https://images.finncdn.no/dynamic/default/item/478686848/1a5b67c8-8c52-4bff-b0fa-aeb2cb75e357",
+      "https://images.finncdn.no/dynamic/default/item/478686848/d0d56399-8363-4c5e-adf3-7910a6432b94",
+      "https://images.finncdn.no/dynamic/default/item/478686848/be2a0a8f-f959-4149-9825-4acc319e4ba6",
+      "https://images.finncdn.no/dynamic/default/item/478686848/68936012-aeb0-4fbf-81d6-aa190b4d227f",
+      "https://images.finncdn.no/dynamic/default/item/478686848/f158a0d4-5381-4441-bee6-b62178981d62",
+      "https://images.finncdn.no/dynamic/default/item/478686848/bd93ca5b-1ee8-4d23-a842-a42751b2428d",
+      "https://images.finncdn.no/dynamic/default/item/478686848/7c59038c-a6e4-4e2c-bc73-94db9d77f971"
+    ],
+    "labels": [],
+    "location": "Ask",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Honda",
+    "mileage": 39500,
+    "mileage_unit": "KILOMETER",
+    "model": "CBR 125 R",
+    "org_id": "890969746",
+    "price": {
+      "amount": 9999,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "Ub2371",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797348533000,
+    "type": "motor",
+    "volume": 125,
+    "year": 2013
+  },
+  {
+    "ad_id": 482933265,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482933265",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 63.37659,
+      "lon": 10.3861
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Triumph Tiger 900 GT PRO - Nyhet !",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Triumph Tiger 900 GT PRO - Nyhet !",
+    "id": "482933265",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
-      "url": "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
+      "path": "item/482933265/6f7efd93-b0f6-4d57-abf3-bc61dbd71fdc",
+      "url": "https://images.finncdn.no/dynamic/default/item/482933265/6f7efd93-b0f6-4d57-abf3-bc61dbd71fdc",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482921753/b15c9adc-06f3-4e5f-bae0-783e09898367",
-      "https://images.finncdn.no/dynamic/default/item/482921753/03a2963d-1047-4d2c-acd7-eac354542beb",
-      "https://images.finncdn.no/dynamic/default/item/482921753/d5904776-568c-4813-8bab-8b7b10adb7ee",
-      "https://images.finncdn.no/dynamic/default/item/482921753/fe03ee15-8e7f-4af1-b7ac-00fc93e9354a"
+      "https://images.finncdn.no/dynamic/default/item/482933265/6f7efd93-b0f6-4d57-abf3-bc61dbd71fdc",
+      "https://images.finncdn.no/dynamic/default/item/482933265/a6fca365-d472-49fb-be50-d697699c8df1",
+      "https://images.finncdn.no/dynamic/default/item/482933265/969f66e4-4527-4787-8ffb-5037e9bf142c",
+      "https://images.finncdn.no/dynamic/default/item/482933265/652bc78d-5a81-47c6-80c3-ee5b84743de9",
+      "https://images.finncdn.no/dynamic/default/item/482933265/f96adb9c-9d73-4a29-ab03-b75fe2395f90",
+      "https://images.finncdn.no/dynamic/default/item/482933265/2a221b52-456b-4e92-8fb3-61c1bd37e5fa",
+      "https://images.finncdn.no/dynamic/default/item/482933265/d5ff0298-8af1-4a1e-b306-3d8bf3d0bd2a",
+      "https://images.finncdn.no/dynamic/default/item/482933265/49d63e1d-1f5d-4f16-b3f8-08ea70c773d3",
+      "https://images.finncdn.no/dynamic/default/item/482933265/edb093b9-8243-40d7-b76e-8baf7b9bda09",
+      "https://images.finncdn.no/dynamic/default/item/482933265/e064cfa3-06dd-4d2c-aa30-267e43c8f0b0",
+      "https://images.finncdn.no/dynamic/default/item/482933265/f91232f4-303b-423b-9d74-f51f66790a2c"
     ],
     "labels": [],
-    "location": "Ulset",
+    "location": "Tiller",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
+    "make": "Triumph",
     "mileage_unit": "KILOMETER",
-    "model": "GL1800 Tour DCT",
-    "org_id": "718965318",
-    "organisation_name": "MC Marine AS",
+    "model": "Tiger 900 GT PRO - Nyhet !",
+    "org_id": "778426448",
+    "organisation_name": "MC Tuning AS",
     "price": {
-      "amount": 619990,
+      "amount": 229900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797335685000,
+    "timestamp": 1797347247000,
     "type": "motor",
-    "volume": 1833,
+    "volume": 888,
     "warranty_duration": 60,
     "year": 2027
-  },
-  {
-    "ad_id": 478668249,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/478668249",
-    "chassis_number": "JYARM042000019707",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.17301,
-      "lon": 10.23714
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Yamaha MT-07",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "Yamaha MT-07",
-    "id": "478668249",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
-      "url": "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
-      "width": 1200
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478668249/ab674624-834c-4fb9-bc8b-965f25932c60",
-      "https://images.finncdn.no/dynamic/default/item/478668249/6900f2b9-2ee1-4044-b893-0babec05e530",
-      "https://images.finncdn.no/dynamic/default/item/478668249/4143450f-0313-4239-8d9c-8278f939e9d0",
-      "https://images.finncdn.no/dynamic/default/item/478668249/36b7712b-4a25-4fe8-9a0c-4d54541db7c1",
-      "https://images.finncdn.no/dynamic/default/item/478668249/1bbf4270-eeec-4ba4-bfbd-5c9fdf76835b",
-      "https://images.finncdn.no/dynamic/default/item/478668249/2a2ca357-196d-41ae-a684-831af0c15972",
-      "https://images.finncdn.no/dynamic/default/item/478668249/117e178b-84b6-4950-89ca-e5b30d789036",
-      "https://images.finncdn.no/dynamic/default/item/478668249/9c3ab6ea-9967-401f-bcdc-c252119c7958",
-      "https://images.finncdn.no/dynamic/default/item/478668249/ca450d7a-1d25-4e6b-b9ab-ec6a4646ee9d",
-      "https://images.finncdn.no/dynamic/default/item/478668249/9ef035cc-db7d-42b3-9120-71279b95e517",
-      "https://images.finncdn.no/dynamic/default/item/478668249/ecbc40d0-e7e8-4553-946f-10586877130b",
-      "https://images.finncdn.no/dynamic/default/item/478668249/45ca3093-7e72-416e-8092-7084cf78f3ea",
-      "https://images.finncdn.no/dynamic/default/item/478668249/59d3af50-0473-4b1f-92a1-54babce55845",
-      "https://images.finncdn.no/dynamic/default/item/478668249/64aeecad-9b90-44c6-ba58-9023cdd8dd8c",
-      "https://images.finncdn.no/dynamic/default/item/478668249/1731a392-8a9f-459f-a859-119ff8adeb03",
-      "https://images.finncdn.no/dynamic/default/item/478668249/84eb0c75-3ad0-46f3-bda9-043f874cea76",
-      "https://images.finncdn.no/dynamic/default/item/478668249/1d6a769a-1cda-4600-8414-cb584731461f",
-      "https://images.finncdn.no/dynamic/default/item/478668249/273ecb65-9020-48c9-b1f2-e7b70a54189d",
-      "https://images.finncdn.no/dynamic/default/item/478668249/9734edbe-1511-463c-97e2-d30ec7a577be",
-      "https://images.finncdn.no/dynamic/default/item/478668249/5770c692-73bf-4ded-bb33-711a8b957f11",
-      "https://images.finncdn.no/dynamic/default/item/478668249/a95ead8b-35cc-42ae-a320-25ee6d7b30b2"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Hønefoss",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Yamaha",
-    "mileage": 26000,
-    "mileage_unit": "KILOMETER",
-    "model": "MT-07",
-    "org_id": "2110317373",
-    "price": {
-      "amount": 64645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "RX9616",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797335420000,
-    "type": "motor",
-    "volume": 689,
-    "year": 2015
   }
 ]
