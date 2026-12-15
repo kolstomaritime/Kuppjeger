@@ -113,8 +113,30 @@ func applyAdFields(db *MarketDB, r *MarketRec, f map[string]string, today int) {
 var detailBudget = map[string]int{"mc": 3000, "caravan": 1500, "car": 800}
 
 // readDetails reads ad pages for listings that haven't been read yet.
-func readDetails(market string, db *MarketDB, pace time.Duration, cancel <-chan struct{}, note func(string), save func()) (int, error) {
-	return readDetailsN(db, detailBudget[market], pace, cancel, note, save)
+func readDetails(market string, db *MarketDB, pace time.Duration, cancel <-chan struct{}, prog func(done, of int), save func()) (int, error) {
+	return readDetailsN(db, detailBudget[market], pace, cancel, prog, save)
+}
+
+// DetCover: ad pages read and still to read, of the listings for sale.
+type DetCover struct {
+	Read int `json:"read"`
+	Left int `json:"left"`
+}
+
+func detailsCover(db *MarketDB) DetCover {
+	var c DetCover
+	thisYear := time.Now().Year()
+	for _, r := range db.Recs {
+		if r.Gone != 0 || r.Sale == "new" || r.Sale == "wanted" || r.Sale == "rent" || r.Sale == "" && r.Year >= thisYear && r.Km <= 500 {
+			continue
+		}
+		if r.DetDay != 0 {
+			c.Read++
+		} else {
+			c.Left++
+		}
+	}
+	return c
 }
 
 // unreadDetails counts the listings whose ad page is still to be read.
@@ -134,7 +156,7 @@ func unreadDetails(db *MarketDB) int {
 }
 
 // readDetailsN reads up to budget ad pages, newest listings first.
-func readDetailsN(db *MarketDB, budget int, pace time.Duration, cancel <-chan struct{}, note func(string), save func()) (int, error) {
+func readDetailsN(db *MarketDB, budget int, pace time.Duration, cancel <-chan struct{}, prog func(done, of int), save func()) (int, error) {
 	if budget == 0 {
 		return 0, nil
 	}
@@ -166,8 +188,8 @@ func readDetailsN(db *MarketDB, budget int, pace time.Duration, cancel <-chan st
 			return done, fmt.Errorf("stopped")
 		default:
 		}
-		if i%10 == 0 {
-			note(fmt.Sprintf("Reading ad details: %d of %d", i, len(todo)))
+		if i%5 == 0 {
+			prog(i, len(todo))
 		}
 		page, err := fetchPage(finnBase + "/mobility/item/" + r.ID)
 		if err != nil {

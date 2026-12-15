@@ -49,6 +49,7 @@ type Shard struct {
 	SkipUntil time.Time `json:"skipUntil"`      // skipped by hand
 	Tags      tagState  `json:"tags,omitempty"` // FINN filters read in full once (see tags.go)
 	Reg       *RegCover `json:"reg,omitempty"`  // register check of the listings for sale, after the last pass
+	Det       *DetCover `json:"det,omitempty"`  // ad pages read / still to read, of the listings for sale
 }
 
 // torgetEnabled: Torget (everything that isn't a vehicle) is switched off for
@@ -127,6 +128,7 @@ type KDB struct {
 
 	Running  string               // shard being swept
 	Hold     bool                 // an update is waiting: start no new category
+	Jobs     [3]JobNow            // what scan, details and register check are doing now
 	idleRest map[string]time.Time // idle work: categories with nothing to do until then
 	Note     string
 	Progress SweepProgress
@@ -402,7 +404,7 @@ func (k *KDB) Loop() {
 			if k.idleWork() {
 				continue
 			}
-			k.setNote(fmt.Sprintf("All chosen categories are up to date (refreshed every %d hours).", k.Set.RefreshHours))
+			k.setNote("Scans are up to date. Details and register checks are done for now.")
 		}
 		select {
 		case <-time.After(30 * time.Second):
@@ -430,9 +432,11 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	}
 	stop := make(chan struct{})
 	k.Running, k.stop, k.Progress = id, stop, SweepProgress{}
-	k.Note = "Collecting " + name
+	k.Note = "Scanning " + name
+	k.Jobs[jobScan] = JobNow{Cat: name, Of: sh.Expected}
 	k.mu.Unlock()
 	k.changed()
+	defer k.clearJobs()
 	started := time.Now()
 	lastPing := time.Time{}
 	// carry on from an unfinished pass (an update or a restart stopped it)
@@ -440,13 +444,14 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	var cp *SweepCheckpoint
 	if c, ok := loadCheckpoint(cpPath); ok && c.URL == u && time.Since(c.Started) < 12*time.Hour {
 		cp = c
-		k.logf("%s: carrying on from where the last pass stopped (%d listings already read)", name, len(c.Docs))
+		k.logf("Scan of %s: carrying on from where it stopped (%d listings already read)", name, len(c.Docs))
 	} else if ok {
 		os.Remove(cpPath) // too old: listings may have changed, start over
 	}
 	docs, total, complete, err := RunSweepResume(u, pace, stop, func(p SweepProgress) {
 		k.mu.Lock()
 		k.Progress = p
+		k.Jobs[jobScan].Done, k.Jobs[jobScan].Of = p.Listings, max(p.Total, k.Jobs[jobScan].Of)
 		k.mu.Unlock()
 		if time.Since(lastPing) > 2*time.Second {
 			lastPing = time.Now()
@@ -461,6 +466,7 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	now := time.Now()
 	var added, gone, active, records int
 	var regNow *RegCover
+	var detNow *DetCover
 	var size int64
 	if len(docs) > 0 || (complete && err == nil) {
 		db, lerr := k.LoadShard(id)
@@ -484,13 +490,14 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			n, terr := tagMarket(market, u, db, done, pace, stop, func(s string) {
 				k.mu.Lock()
 				k.Note = s
+				k.Jobs[jobScan].Text = s
 				k.mu.Unlock()
 				k.changed()
 			})
 			if terr != nil && terr.Error() != "stopped" {
-				k.logf("%s: sorting by FINN's filters went wrong: %v", name, terr)
+				k.logf("Scan of %s: sorting by FINN's filters went wrong: %v", name, terr)
 			} else if n > 0 {
-				k.logf("%s: sorted %d listings by type / new-used", name, n)
+				k.logf("Scan of %s: sorted %d listings by type / new-used", name, n)
 			}
 			k.mu.Lock()
 			if sh := k.shardByID(id); sh != nil {
@@ -500,19 +507,18 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		}
 		stoppedNow := err != nil && err.Error() == "stopped"
 		finnTrouble := err != nil && !stoppedNow // FINN pushed back or the network went: leave FINN alone for now
+		k.mu.Lock()
+		k.Jobs[jobScan] = JobNow{}
+		k.mu.Unlock()
 		if !stoppedNow && !finnTrouble && k.Set.ReadDetails && detailBudget[market] > 0 {
 			db.saveFile(k.shardFile(id)) // the sweep is safe before the long part starts
-			n, derr := readDetails(market, db, pace, stop, func(s string) {
-				k.mu.Lock()
-				k.Note = name + ": " + s
-				k.mu.Unlock()
-				k.changed()
-			}, func() { db.saveFile(k.shardFile(id)) })
+			n, derr := readDetails(market, db, pace, stop, k.jobProgress(jobDetails, name, "Details"), func() { db.saveFile(k.shardFile(id)) })
+			k.endJob(jobDetails)
 			if n > 0 {
-				k.logf("%s: read %d ad pages (owners, EU-kontroll, registration numbers)", name, n)
+				k.logf("Details for %s: read %d ad pages (owners, EU-kontroll, registration numbers)", name, n)
 			}
 			if derr != nil && derr.Error() != "stopped" {
-				k.logf("%s: reading ad pages paused: %v", name, derr)
+				k.logf("Details for %s paused: %v", name, derr)
 				if strings.Contains(derr.Error(), "429") || strings.Contains(derr.Error(), "403") {
 					k.mu.Lock()
 					k.backoff = time.Now().Add(30 * time.Minute)
@@ -525,17 +531,13 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		k.mu.Unlock()
 		if !stoppedNow && vkey != "" && len(db.Plates) > 0 {
 			db.saveFile(k.shardFile(id))
-			n, verr := lookUpVehicles(vkey, db, stop, func(s string) {
-				k.mu.Lock()
-				k.Note = name + ": " + s
-				k.mu.Unlock()
-				k.changed()
-			}, func() { db.saveFile(k.shardFile(id)) })
+			n, verr := lookUpVehicles(vkey, db, stop, k.jobProgress(jobRegister, name, "Register check"), func() { db.saveFile(k.shardFile(id)) })
+			k.endJob(jobRegister)
 			if n > 0 {
-				k.logf("%s: looked up %d vehicles at Statens vegvesen", name, n)
+				k.logf("Register check for %s: looked up %d vehicles at Statens vegvesen", name, n)
 			}
 			if verr != nil && verr.Error() != "stopped" {
-				k.logf("%s: Statens vegvesen lookups paused: %v", name, verr)
+				k.logf("Register check for %s paused: %v", name, verr)
 			}
 		}
 		if serr := db.saveFile(k.shardFile(id)); serr != nil {
@@ -555,6 +557,10 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 			rc := regCover(forSale, db.Plates)
 			regNow = &rc
 		}
+		if detailBudget[market] > 0 {
+			dc := detailsCover(db)
+			detNow = &dc
+		}
 		records = len(db.Recs)
 		if st, e := os.Stat(k.shardFile(id)); e == nil {
 			size = st.Size()
@@ -568,6 +574,9 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 		}
 		if regNow != nil {
 			sh.Reg = regNow
+		}
+		if detNow != nil {
+			sh.Det = detNow
 		}
 		sh.Error = ""
 		if err != nil && !stopped {
@@ -590,11 +599,11 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 	k.mu.Unlock()
 	switch {
 	case stopped:
-		k.logf("%s: stopped after %d listings (kept; it will be read again)", name, len(docs))
+		k.logf("Scan of %s stopped after %d listings (kept; it carries on next time)", name, len(docs))
 	case err != nil:
-		k.logf("%s: problem after %d listings: %v", name, len(docs), err)
+		k.logf("Scan of %s: problem after %d listings: %v", name, len(docs), err)
 	default:
-		k.logf("%s: %d listings in %d min – %d new, %d gone, %d in the database", name, len(docs), (secs+59)/60, added, gone, records)
+		k.logf("Scan of %s done: %d listings in %d min – %d new, %d gone, %d in the database", name, len(docs), (secs+59)/60, added, gone, records)
 	}
 	k.changed()
 }
@@ -897,30 +906,26 @@ func (k *KDB) idleWork() bool {
 	name := sh.Name
 	stop := make(chan struct{})
 	k.Running, k.stop, k.Progress = id, stop, SweepProgress{}
-	k.Note = name + ": reading ad pages while nothing else is due"
+	k.Note = "Details: " + name
 	k.mu.Unlock()
 	k.changed()
-
-	note := func(s string) {
-		k.mu.Lock()
-		k.Note = name + " (between passes): " + s
-		k.mu.Unlock()
-		k.changed()
-	}
+	defer k.clearJobs()
 	db, lerr := k.LoadShard(id)
 	var read, looked int
 	var err error
 	if db != nil && lerr == nil {
 		save := func() { db.saveFile(k.shardFile(id)) }
 		if readAds {
-			read, err = readDetailsN(db, idleBatch, pace, stop, note, save)
+			read, err = readDetailsN(db, idleBatch, pace, stop, k.jobProgress(jobDetails, name, "Details"), save)
+			k.endJob(jobDetails)
 		}
 		stopped := err != nil && err.Error() == "stopped"
 		if !stopped && key != "" && len(db.Plates) > 0 {
 			var verr error
-			looked, verr = lookUpVehicles(key, db, stop, note, save)
+			looked, verr = lookUpVehicles(key, db, stop, k.jobProgress(jobRegister, name, "Register check"), save)
+			k.endJob(jobRegister)
 			if verr != nil && verr.Error() != "stopped" {
-				k.logf("%s: Statens vegvesen lookups paused: %v", name, verr)
+				k.logf("Register check for %s paused: %v", name, verr)
 			} else if verr != nil {
 				err = verr
 			}
@@ -936,9 +941,13 @@ func (k *KDB) idleWork() bool {
 		}
 	}
 	k.mu.Lock()
-	if s := k.shardByID(id); s != nil && db != nil && market != "boat" {
-		rc := regCover(forSale, db.Plates)
-		s.Reg = &rc
+	if s := k.shardByID(id); s != nil && db != nil {
+		if market != "boat" {
+			rc := regCover(forSale, db.Plates)
+			s.Reg = &rc
+		}
+		dc := detailsCover(db)
+		s.Det = &dc
 	}
 	if read == 0 && looked == 0 { // nothing left that can be read here now
 		k.idleRest[id] = now.Add(6 * time.Hour)
@@ -953,19 +962,73 @@ func (k *KDB) idleWork() bool {
 	k.Running, k.stop = "", nil
 	k.Save()
 	k.mu.Unlock()
-	if read > 0 || looked > 0 {
+	if read > 0 {
 		left := 0
 		if db != nil {
 			left = unreadDetails(db)
 		}
-		k.logf("%s (between passes): read %d ad pages, looked up %d vehicles – %d ad pages still to read", name, read, looked, left)
+		k.logf("Details for %s: read %d ad pages – %d still to read", name, read, left)
+	}
+	if looked > 0 {
+		k.logf("Register check for %s: looked up %d vehicles at Statens vegvesen", name, looked)
 	}
 	if err != nil && err.Error() != "stopped" && !strings.Contains(err.Error(), "429") && lerr == nil {
-		k.logf("%s: reading ad pages paused: %v", name, err)
+		k.logf("Details for %s paused: %v", name, err)
 		k.mu.Lock()
 		k.idleRest[id] = time.Now().Add(30 * time.Minute)
 		k.mu.Unlock()
 	}
 	k.changed()
 	return read > 0 || looked > 0
+}
+
+// ---------------------------------------------------------------- the three jobs
+
+// The three jobs of collecting: scan (FINN's search pages for a whole
+// category), details (each listing's ad page, once) and register check
+// (Statens vegvesen).
+const (
+	jobScan = iota
+	jobDetails
+	jobRegister
+)
+
+// JobNow is what one job is doing right now (Cat "" = nothing).
+type JobNow struct {
+	Cat      string
+	Done, Of int
+	Text     string // e.g. "sorting by type"
+	Started  time.Time
+}
+
+// jobProgress gives a progress callback that shows on the Collect page.
+func (k *KDB) jobProgress(job int, cat, label string) func(done, of int) {
+	k.mu.Lock()
+	k.Jobs[job] = JobNow{Cat: cat, Started: time.Now()}
+	k.Note = label + ": " + cat
+	k.mu.Unlock()
+	k.changed()
+	last := time.Time{}
+	return func(done, of int) {
+		k.mu.Lock()
+		k.Jobs[job].Done, k.Jobs[job].Of = done, of
+		k.mu.Unlock()
+		if time.Since(last) > time.Second {
+			last = time.Now()
+			k.changed()
+		}
+	}
+}
+
+func (k *KDB) endJob(job int) {
+	k.mu.Lock()
+	k.Jobs[job] = JobNow{}
+	k.mu.Unlock()
+}
+
+func (k *KDB) clearJobs() {
+	k.mu.Lock()
+	k.Jobs = [3]JobNow{}
+	k.mu.Unlock()
+	k.changed()
 }

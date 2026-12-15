@@ -54,14 +54,14 @@ func TestReadDetails(t *testing.T) {
 		"sold": {ID: "sold", Year: 2015, Gone: 9},
 		"gone": {ID: "gone", Year: 2016, First: 4},
 	}}
-	n, err := readDetails("mc", db, time.Millisecond, nil, func(string) {}, func() {})
+	n, err := readDetails("mc", db, time.Millisecond, nil, func(int, int) {}, func() {})
 	if err != nil || n != 2 || hits != 3 {
 		t.Fatalf("read %d (%d requests) %v", n, hits, err)
 	}
 	if db.Recs["a"].Owners != 7 || db.Recs["new"].DetDay != 0 || db.Recs["gone"].DetDay == 0 {
 		t.Fatalf("records: %+v", db.Recs)
 	}
-	if n, _ := readDetails("boat", db, time.Millisecond, nil, func(string) {}, func() {}); n != 0 {
+	if n, _ := readDetails("boat", db, time.Millisecond, nil, func(int, int) {}, func() {}); n != 0 {
 		t.Fatal("boats have nothing to read")
 	}
 }

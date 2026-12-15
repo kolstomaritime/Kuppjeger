@@ -31,7 +31,7 @@ type VehicleInfo struct {
 	RegToOwner     int
 	EULast, EUNext int
 	NotFound       bool
-	BadPlate       bool // the register did not accept the number as a plate or chassis number
+	BadPlate       bool           // the register did not accept the number as a plate or chassis number
 	Raw            map[string]any `json:"-"`
 }
 
@@ -159,7 +159,7 @@ var vegvesenBudget = 3000
 
 // lookUpVehicles looks up listings with a registration number that haven't
 // been looked up yet, newest first.
-func lookUpVehicles(key string, db *MarketDB, cancel <-chan struct{}, note func(string), save func()) (int, error) {
+func lookUpVehicles(key string, db *MarketDB, cancel <-chan struct{}, prog func(done, of int), save func()) (int, error) {
 	if strings.TrimSpace(key) == "" || len(db.Plates) == 0 {
 		return 0, nil
 	}
@@ -187,8 +187,8 @@ func lookUpVehicles(key string, db *MarketDB, cancel <-chan struct{}, note func(
 			return done, fmt.Errorf("stopped")
 		default:
 		}
-		if i%20 == 0 {
-			note(fmt.Sprintf("Looking up vehicles at Statens vegvesen: %d of %d", i, len(todo)))
+		if i%10 == 0 {
+			prog(i, len(todo))
 		}
 		vi, err := vegvesenLookup(key, db.Plates[r.ID])
 		vegvesenCalled()

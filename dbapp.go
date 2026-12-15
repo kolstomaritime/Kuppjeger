@@ -5,7 +5,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -40,9 +39,8 @@ type builderUI struct {
 	groupOf     map[uintptr]uintptr // shard node → group node
 	building    bool
 	colStatus   uintptr
-	colProg     uintptr
 	colNext     uintptr
-	regInfo     uintptr
+	jobs        *StatsCanvas // the Scan / Details / Register check rows
 	awake       uintptr
 	btnPause    uintptr
 	pace        uintptr
@@ -131,18 +129,18 @@ func (a *App) buildBuilder() {
 	b.colStatus = a.ctl(bpCollect, -1, kStatic, "STATIC", "", SS_LEFT|SS_ENDELLIPSIS, 0, 0)
 	sendMsg(b.colStatus, WM_SETFONT, a.big, 1)
 	a.role(b.colStatus, roleHeading)
-	b.colProg = a.label(bpCollect, "", false)
 	b.colNext = a.label(bpCollect, "", true)
-	b.regInfo = a.label(bpCollect, "", false)
+	b.jobs = a.newCanvas(bpCollect)
+	b.jobs.custom = a.paintJobs
 	b.btnPause = a.button(bpCollect, "Pause collecting", func() { a.togglePause() })
 	bSkip := a.button(bpCollect, "Skip this category", func() { b.k.Skip() })
-	bSel := a.button(bpCollect, "Collect selected now", func() { a.collectNow(a.treeSelected()) })
+	bSel := a.button(bpCollect, "Scan selected now", func() { a.collectNow(a.treeSelected()) })
 	lPace := a.label(bpCollect, "Read one page every", false)
 	b.pace = a.combo(bpCollect, -1, []string{"1 second (fast)", "2 seconds (normal)", "3 seconds", "4 seconds (gentle)", "6 seconds"}, func() { a.builderSettingsChanged() })
 	var anyLbl uintptr
 	b.anyTime, anyLbl = a.checkbox(bpCollect, -1, "Collect at any time of day", func() { a.builderSettingsChanged() })
 	var detLbl uintptr
-	b.details, detLbl = a.checkbox(bpCollect, -1, "Also read each used listing's ad page once (owners, EU-kontroll, registration number)", func() { a.builderSettingsChanged() })
+	b.details, detLbl = a.checkbox(bpCollect, -1, "Details: read each used listing's ad page once (owners, EU-kontroll, plate number)", func() { a.builderSettingsChanged() })
 	var awakeLbl uintptr
 	b.awake, awakeLbl = a.checkbox(bpCollect, -1, "Keep the PC awake while collecting (the screen may still turn off; closing a laptop lid still sleeps it)", func() { a.builderSettingsChanged() })
 	lFrom := a.label(bpCollect, "Otherwise only from", false)
@@ -153,9 +151,9 @@ func (a *App) buildBuilder() {
 	b.fromH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lTo := a.label(bpCollect, "to", false)
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
-	lRef := a.label(bpCollect, "Read each category again", false)
+	lRef := a.label(bpCollect, "Scan each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
-	setHint := a.label(bpCollect, "One page holds about 50 listings. At 2 seconds per page cars take about an hour, MC, boats and caravans a few minutes each, plus a little extra to sort them by type. Ad pages are read once per used listing, newest first – after each pass, and between passes whenever nothing else is due. Markedsloggen backs off for 30 minutes if FINN pushes back.", true)
+	setHint := a.label(bpCollect, "Scan reads FINN's search pages for a whole category. Details reads each used listing's ad page once. Register check looks the plates up at Statens vegvesen. Details and register checks run after each scan and whenever nothing else is due.", true)
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
@@ -167,13 +165,13 @@ func (a *App) buildBuilder() {
 		x := a.px(14) + tw + a.px(28)
 		rw := w - x - a.px(14)
 		moveWin(b.colStatus, x, y, rw, a.px(30))
-		moveWin(b.colProg, x, y+a.px(36), rw, a.px(22))
-		moveWin(b.colNext, x, y+a.px(60), rw, a.px(40))
-		by := y + a.px(108)
+		moveWin(b.colNext, x, y+a.px(36), rw, a.px(22))
+		moveWin(b.jobs.h, x, y+a.px(62), min(rw, a.px(760)), a.px(3*jobRowH+2*jobGap))
+		by := y + a.px(62+3*jobRowH+2*jobGap+12)
 		moveWin(b.btnPause, x, by, a.px(170), a.px(30))
 		moveWin(bSkip, x+a.px(178), by, a.px(170), a.px(30))
 		moveWin(bSel, x+a.px(356), by, a.px(190), a.px(30))
-		sy := by + a.px(56)
+		sy := by + a.px(46)
 		moveWin(lPace, x, sy+a.px(4), a.px(200), a.px(22))
 		moveWin(b.pace, x+a.px(210), sy, a.px(220), a.px(300))
 		moveWin(b.anyTime, x, sy+a.px(44), a.px(18), a.px(20))
@@ -188,8 +186,7 @@ func (a *App) buildBuilder() {
 		moveWin(detLbl, x+a.px(24), sy+a.px(157), min(rw-a.px(24), a.px(620)), a.px(20))
 		moveWin(b.awake, x, sy+a.px(184), a.px(18), a.px(20))
 		moveWin(awakeLbl, x+a.px(24), sy+a.px(185), min(rw-a.px(24), a.px(620)), a.px(20))
-		moveWin(setHint, x, sy+a.px(220), min(rw, a.px(620)), a.px(80))
-		moveWin(b.regInfo, x, sy+a.px(310), min(rw, a.px(620)), a.px(66))
+		moveWin(setHint, x, sy+a.px(216), min(rw, a.px(620)), a.px(60))
 	}
 
 	// Statistics
@@ -731,7 +728,7 @@ func (a *App) refreshBuilder() {
 	case bpOverview:
 		rows := a.builderRows()
 		b.k.mu.Lock()
-		running := b.k.Running
+		running, jobsNow := b.k.Running, b.k.Jobs
 		b.k.mu.Unlock()
 		var out []Row
 		totalRec, totalAct, cats, on := 0, 0, 0, 0
@@ -747,8 +744,12 @@ func (a *App) refreshBuilder() {
 			size += r.Bytes
 			status := ""
 			switch {
+			case r.ID == running && jobsNow[jobScan].Cat != "":
+				status = "Scanning now…"
+			case r.ID == running && jobsNow[jobDetails].Cat != "":
+				status = "Details now…"
 			case r.ID == running:
-				status = "Collecting now…"
+				status = "Register check now…"
 			case r.Rush:
 				status = "Next in line"
 			case r.Off:
@@ -808,16 +809,7 @@ func (a *App) refreshBuilder() {
 		setTextIfChanged(b.ovInfo, info)
 	case bpCollect:
 		b.k.mu.Lock()
-		note, running, p := b.k.Note, b.k.Running, b.k.Progress
-		var cur, nxt *Shard
-		if s := b.k.shardByID(running); s != nil {
-			c := *s
-			cur = &c
-		}
-		if s := b.k.next(time.Now().Add(time.Duration(b.k.Set.RefreshHours) * time.Hour)); s != nil && s.ID != running {
-			c := *s
-			nxt = &c
-		}
+		note, jobs := b.k.Note, b.k.Jobs
 		cats, on := 0, 0
 		for _, s := range b.k.Cat.Shards {
 			if s.hidden() {
@@ -828,26 +820,19 @@ func (a *App) refreshBuilder() {
 				on++
 			}
 		}
-		paced := b.k.Set.PaceMs
 		b.k.mu.Unlock()
-		if cur != nil {
-			setTextIfChanged(b.colStatus, "Collecting: "+shardTitle(*cur))
-			prog := fmt.Sprintf("%s of about %s listings read (%d pages)", groupDigits(fmt.Sprint(p.Listings), false), groupDigits(fmt.Sprint(max(p.Total, cur.Expected)), false), p.Pages)
-			if p.Total > 0 {
-				left := float64(max(p.Total-p.Listings, 0)) / 50 * float64(paced) / 1000 / 60
-				prog += fmt.Sprintf(" – about %.0f min left", math.Max(1, left))
-			}
-			setTextIfChanged(b.colProg, prog)
-		} else {
-			setTextIfChanged(b.colStatus, note)
-			setTextIfChanged(b.colProg, "")
+		head := note
+		switch {
+		case jobs[jobScan].Cat != "":
+			head = "Scanning " + jobs[jobScan].Cat
+		case jobs[jobDetails].Cat != "":
+			head = "Details: " + jobs[jobDetails].Cat
+		case jobs[jobRegister].Cat != "":
+			head = "Register check: " + jobs[jobRegister].Cat
 		}
-		nextS := fmt.Sprintf("%d of %d categories ticked.", on, cats)
-		if nxt != nil {
-			nextS += " Next up: " + shardTitle(*nxt) + "."
-		}
-		setTextIfChanged(b.colNext, nextS)
-		setTextIfChanged(b.regInfo, a.regCoverText())
+		setTextIfChanged(b.colStatus, head)
+		setTextIfChanged(b.colNext, fmt.Sprintf("%d of %d categories ticked.", on, cats))
+		pInvalidateRect.Call(b.jobs.h, 0, 0)
 	case bpStats:
 		a.refreshBuilderStats(false)
 	case bpLog:
@@ -873,23 +858,25 @@ func (a *App) updateBuilderStatus() {
 	b := a.b
 	defer a.updateWhenIdle()
 	b.k.mu.Lock()
-	note, running, p := b.k.Note, b.k.Running, b.k.Progress
-	name := ""
-	if s := b.k.shardByID(running); s != nil {
-		name = shardTitle(*s)
-	}
+	note, jobs := b.k.Note, b.k.Jobs
 	b.k.mu.Unlock()
 	left := note
-	if running != "" {
-		left = fmt.Sprintf("Collecting %s: %s listings read", name, groupDigits(fmt.Sprint(p.Listings), false))
+	for i, label := range []string{"Scanning", "Details:", "Register check:"} {
+		if j := jobs[i]; j.Cat != "" {
+			left = label + " " + j.Cat
+			if j.Of > 0 {
+				left += fmt.Sprintf(" – %s of %s", groupDigits(fmt.Sprint(j.Done), false), groupDigits(fmt.Sprint(j.Of), false))
+			}
+			break
+		}
+	}
+	if b.updWait != nil {
+		left += " · update " + b.updWait.Manifest.Version + " installs when this is done"
 	}
 	c1 := setTextIfChanged(a.statusL, left)
 	rec := 0
 	for _, r := range b.rows {
 		rec += r.Records
-	}
-	if b.updWait != nil {
-		left += " · update " + b.updWait.Manifest.Version + " installs when this is done"
 	}
 	c2 := setTextIfChanged(a.statusM, fmt.Sprintf("Database: %s listings", groupDigits(fmt.Sprint(rec), false)))
 	if setTextIfChanged(a.statusR, "Markedsloggen "+appVersion) || c1 || c2 {
@@ -1397,36 +1384,4 @@ func (a *App) testVegvesenKey() {
 			}
 		})
 	})
-}
-
-// regCoverText sums up the register check for the Collect page.
-func (a *App) regCoverText() string {
-	var t RegCover
-	for _, r := range a.builderRows() {
-		if r.Reg == nil {
-			continue
-		}
-		for i := range t.N {
-			t.N[i] += r.Reg.N[i]
-		}
-		t.Differs += r.Reg.Differs
-	}
-	a.b.k.mu.Lock()
-	key := a.b.k.Set.VegvesenKey
-	a.b.k.mu.Unlock()
-	g := func(n int) string { return groupDigits(fmt.Sprint(n), false) }
-	s := "Statens vegvesen: "
-	if t.Checkable() == 0 {
-		s += "no count yet – it is made each time a vehicle category is collected."
-	} else {
-		s += fmt.Sprintf("%s of %s vehicles for sale checked (%.0f %%). Waiting: %s with a known plate, %s whose ad page is not read yet. %s ads have no plate.",
-			g(t.Checked()), g(t.Checkable()), 100*float64(t.Checked())/float64(t.Checkable()), g(t.N[regWaiting]), g(t.N[regNoAdYet]), g(t.N[regNoPlate]))
-		if t.Differs > 0 {
-			s += fmt.Sprintf(" The register corrected the model name on %s.", g(t.Differs))
-		}
-	}
-	if strings.TrimSpace(key) == "" {
-		s += " No API key yet – add it under Settings › Vehicle register."
-	}
-	return s
 }

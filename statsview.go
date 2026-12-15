@@ -139,7 +139,8 @@ type StatsCanvas struct {
 	tipX     int32
 	tipY     int32
 	tracking bool
-	dash     *dashWin // set when this canvas is the dashboard
+	dash     *dashWin                    // set when this canvas is the dashboard
+	custom   func(hdc uintptr, W, H int) // set when this canvas draws something of its own
 }
 
 // marketChart is one chart the user can pick for a collected category.
@@ -326,6 +327,10 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	}
 	if c.dash != nil {
 		c.paintDash(hdc, W, H)
+		return
+	}
+	if c.custom != nil {
+		c.custom(hdc, W, H)
 		return
 	}
 	fillRect(hdc, RECT{0, 0, int32(W), int32(H)}, t.Bg)

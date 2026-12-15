@@ -134,7 +134,7 @@ func TestLiveDetails(t *testing.T) {
 	old := detailBudget["mc"]
 	detailBudget["mc"] = 10
 	defer func() { detailBudget["mc"] = old }()
-	n, err := readDetails("mc", db, 800*time.Millisecond, nil, func(string) {}, func() {})
+	n, err := readDetails("mc", db, 800*time.Millisecond, nil, func(int, int) {}, func() {})
 	var b strings.Builder
 	fmt.Fprintf(&b, "read %d, err %v\n", n, err)
 	for id, r := range db.Recs {

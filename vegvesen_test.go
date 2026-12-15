@@ -54,7 +54,7 @@ func TestVegvesenLookup(t *testing.T) {
 		"3": {ID: "3", Make: "BMW", Model: "R 1250", Year: 2020, Price: 150000, First: 9},
 	}, Plates: map[string]string{"1": "BV3520", "3": "D-AB12"}}
 	before := VegvesenCallsToday()
-	n, err := lookUpVehicles("key123", db, nil, func(string) {}, func() {})
+	n, err := lookUpVehicles("key123", db, nil, func(int, int) {}, func() {})
 	if VegvesenCallsToday()-before != 2 {
 		t.Fatalf("calls counted: %d", VegvesenCallsToday()-before)
 	}
