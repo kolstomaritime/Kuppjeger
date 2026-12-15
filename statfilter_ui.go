@@ -284,7 +284,7 @@ func (a *App) chartsMenu() {
 	}
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
 	if vehicle {
-		pAppendMenuW.Call(m, MF_STRING, 960, uintptr(unsafe.Pointer(u16("Make your own statistic…"))))
+		pAppendMenuW.Call(m, MF_STRING, 960, uintptr(unsafe.Pointer(u16("New chart (choose X and Y)…"))))
 	}
 	pAppendMenuW.Call(m, MF_STRING, 900, uintptr(unsafe.Pointer(u16("Show the standard six"))))
 	pAppendMenuW.Call(m, MF_STRING, 901, uintptr(unsafe.Pointer(u16(fmt.Sprintf("Show the first %d", maxCharts)))))
@@ -802,55 +802,149 @@ func (a *App) splitModel(mk, from, name string) {
 
 // ---------------------------------------------------------------- your own statistics
 
-// editUserStat makes a new statistic (chartID "") or changes one ("u:…").
-func (a *App) editUserStat(chartID string, owner ...uintptr) {
-	sp, old := userStat(chartID)
-	if !old {
-		sp = CustomStat{Measure: "perkm", Split: "year"}
+// builtInRecipe: a built-in chart as a recipe, for "Edit a copy" (false = the
+// chart is drawn in its own way and can't be rebuilt from Y and X).
+func builtInRecipe(id string) (CustomStat, bool) {
+	switch id {
+	case "year":
+		return CustomStat{Measure: "price", Split: "year", Name: "Median asking price by model year"}, true
+	case "median":
+		return CustomStat{Measure: "price", Split: "month", Name: "Median asking price by month listed"}, true
+	case "km":
+		return CustomStat{Measure: "price", Split: "x:km", Name: "Price and kilometres"}, true
+	case "kmband":
+		return CustomStat{Measure: "price", Split: "kmband", Name: "Median price by kilometres"}, true
+	case "mix":
+		return CustomStat{Measure: "count", Split: "seller", Name: "Who is selling"}, true
+	case "top":
+		return CustomStat{Measure: "count", Split: "model", Name: "Most listed models"}, true
+	case "owners":
+		return CustomStat{Measure: "price", Split: "owners", Name: "Price by number of owners"}, true
+	case "dom":
+		return CustomStat{Measure: "days", Split: "year", Name: "Days on FINN by model year"}, true
 	}
-	var mNames, sNames []string
-	mi, si := 0, 0
+	return CustomStat{}, false
+}
+
+// editUserStat makes a new chart (chartID "") or changes one of the user's
+// ("u:…"). copyOf, if given, starts a new one from that chart (a built-in or
+// one of the user's), keeping the original. owner is the window to show over.
+func (a *App) editUserStat(chartID string, owner ...uintptr) {
+	a.editRecipe(chartID, "", owner...)
+}
+
+func (a *App) editRecipe(chartID, copyOf string, owner ...uintptr) {
+	sp, old := userStat(chartID)
+	switch {
+	case old:
+	case copyOf != "":
+		if u, ok := userStat(copyOf); ok {
+			sp = u
+			sp.Name = u.Name + " (copy)"
+		} else if b, ok := builtInRecipe(copyOf); ok {
+			sp = b
+		}
+		sp.ID = ""
+	default:
+		sp = CustomStat{Measure: "price", Split: "x:km"}
+	}
+	xs := append(append([]statChoice(nil), customSplits...), numericSplits...)
+	var mNames, xNames []string
+	mi, xi := 0, 0
 	for i, c := range customMeasures {
 		mNames = append(mNames, c.Name)
 		if c.Key == sp.Measure {
 			mi = i
 		}
 	}
-	for i, c := range customSplits {
-		sNames = append(sNames, c.Name)
+	for i, c := range xs {
+		xNames = append(xNames, c.Name)
 		if c.Key == sp.Split {
-			si = i
+			xi = i
 		}
+	}
+	formOpts := []string{"Automatic", "Dots (one per listing)", "Line", "Bars", "Bars sideways", "Table", "Pie"}
+	formKeys := []string{"", fDots, fLine, fBars, fHBars, fTable, fPie}
+	fi := 0
+	if old {
+		for i, f := range formKeys {
+			if f != "" && f == a.chartFormGet(chartID) {
+				fi = i
+			}
+		}
+	}
+	sc := a.chartScaleGet(chartID)
+	num := func(f float64) string {
+		if f == 0 {
+			return ""
+		}
+		return strconv.FormatFloat(f, 'f', -1, 64)
+	}
+	yLo, yHi := "", ""
+	if sc.Mode == "fixed" {
+		yLo, yHi = num(sc.Min), num(sc.Max)
 	}
 	help := func(vals []string) string {
 		m, _ := strconv.Atoi(vals[0])
-		m = max(0, min(m, len(customMeasures)-1))
-		return customMeasures[m].Help + " Uses the listings the filters above choose."
+		x, _ := strconv.Atoi(vals[1])
+		m, x = max(0, min(m, len(customMeasures)-1)), max(0, min(x, len(xs)-1))
+		h := "Y: " + customMeasures[m].Help
+		if isNumericSplit(xs[x].Key) {
+			if perListing(customMeasures[m].Key) {
+				h += " X is a number of each listing: shown as dots with a trend line, or in intervals as bars or a line."
+			} else {
+				h += " X is a number of each listing, put into intervals (this measure is for groups, so no dots)."
+			}
+		}
+		return h + " Leave the from/to boxes empty to fit the data."
 	}
-	title := "Make your own statistic"
-	if old {
-		title = "Change statistic"
+	title := "New chart"
+	switch {
+	case old:
+		title = "Edit chart"
+	case copyOf != "":
+		title = "Edit a copy"
 	}
 	own := a.hwnd
 	if len(owner) > 0 && owner[0] != 0 {
 		own = owner[0]
 	}
-	vals, ok := a.askFields(own, title, help([]string{strconv.Itoa(mi)}), []askField{
-		{Label: "Measure", Options: mNames, Value: strconv.Itoa(mi)},
-		{Label: "Split by", Options: sNames, Value: strconv.Itoa(si)},
-		{Label: "Name (optional)", Value: map[bool]string{true: sp.Name, false: ""}[old && sp.Name != defaultStatName(sp.Measure, sp.Split)]},
+	name := ""
+	if old || copyOf != "" {
+		name = sp.Name
+	}
+	vals, ok := a.askFields(own, title, help([]string{strconv.Itoa(mi), strconv.Itoa(xi)}), []askField{
+		{Label: "Y – measure", Options: mNames, Value: strconv.Itoa(mi)},
+		{Label: "X – split by", Options: xNames, Value: strconv.Itoa(xi)},
+		{Label: "Chart form", Options: formOpts, Value: strconv.Itoa(fi)},
+		{Label: "X from", Value: num(sp.XMin)},
+		{Label: "X to", Value: num(sp.XMax)},
+		{Label: "Y from", Value: yLo},
+		{Label: "Y to", Value: yHi},
+		{Label: "Name (optional)", Value: name},
 	}, help)
 	if !ok {
 		return
 	}
-	m, _ := strconv.Atoi(vals[0])
-	sv, _ := strconv.Atoi(vals[1])
-	sp.Measure = customMeasures[max(0, min(m, len(customMeasures)-1))].Key
-	sp.Split = customSplits[max(0, min(sv, len(customSplits)-1))].Key
-	sp.Name = strings.TrimSpace(vals[2])
-	if sp.Name == "" {
-		sp.Name = defaultStatName(sp.Measure, sp.Split)
+	pnum := func(s string) float64 {
+		f, _ := parseAmount(s)
+		return f
 	}
+	m, _ := strconv.Atoi(vals[0])
+	x, _ := strconv.Atoi(vals[1])
+	f, _ := strconv.Atoi(vals[2])
+	newName := strings.TrimSpace(vals[7])
+	oldDefault := defaultStatName(sp.Measure, sp.Split)
+	sp.Measure = customMeasures[max(0, min(m, len(customMeasures)-1))].Key
+	sp.Split = xs[max(0, min(x, len(xs)-1))].Key
+	sp.XMin, sp.XMax = pnum(vals[3]), pnum(vals[4])
+	if sp.XMax <= sp.XMin {
+		sp.XMin, sp.XMax = 0, 0
+	}
+	if newName == "" || newName == oldDefault {
+		newName = defaultStatName(sp.Measure, sp.Split)
+	}
+	sp.Name = newName
 	b := a.b
 	b.k.mu.Lock()
 	if old {
@@ -866,15 +960,49 @@ func (a *App) editUserStat(chartID string, owner ...uintptr) {
 	setUserStats(b.k.Set.CustomStats)
 	b.k.Save()
 	b.k.mu.Unlock()
-	if !old { // show it straight away
+	id := "u:" + sp.ID
+	if form := formKeys[max(0, min(f, len(formKeys)-1))]; form != "" {
+		a.chartFormSet(id, form)
+	} else if old {
+		a.chartFormSet(id, "")
+	}
+	ylo, yhi := pnum(vals[5]), pnum(vals[6])
+	switch {
+	case yhi > ylo:
+		a.chartScaleSet(id, ChartScale{Mode: "fixed", Min: ylo, Max: yhi})
+	case old && sc.Mode == "fixed":
+		a.chartScaleSet(id, ChartScale{})
+	}
+	if !old && own != a.dashOwner() { // show it straight away (the dashboard adds its own tile)
 		ids := a.currentCharts(true)
-		if len(ids) >= maxCharts {
-			ids = ids[:maxCharts-1]
+		if copyOf != "" { // in place of nothing: next to the original
+			for i, c := range ids {
+				if c == copyOf {
+					ids = append(ids[:i+1], append([]string{id}, ids[i+1:]...)...)
+					break
+				}
+			}
+			if !containsStr(ids, id) {
+				ids = append(ids, id)
+			}
+		} else {
+			ids = append(ids, id)
 		}
-		a.setCharts(true, append(ids, "u:"+sp.ID))
+		if len(ids) > maxCharts {
+			ids = ids[len(ids)-maxCharts:]
+		}
+		a.setCharts(true, ids)
 	}
 	a.svKey = ""
 	a.refreshBuilderStats(true)
+}
+
+// dashOwner is the dashboard window (0 when closed).
+func (a *App) dashOwner() uintptr {
+	if a.dash == nil {
+		return 0
+	}
+	return a.dash.h
 }
 
 // deleteUserStat removes one of the user's statistics.
@@ -883,7 +1011,7 @@ func (a *App) deleteUserStat(chartID string) {
 	if !ok {
 		return
 	}
-	if r, _, _ := pMessageBoxW.Call(a.hwnd, uintptr(unsafe.Pointer(u16("Delete the statistic “"+sp.Name+"”?"))), uintptr(unsafe.Pointer(u16("Markedsloggen"))), MB_YESNO|MB_ICONQUESTION); r != IDYES {
+	if r, _, _ := pMessageBoxW.Call(a.hwnd, uintptr(unsafe.Pointer(u16("Delete the chart “"+sp.Name+"” for good?"))), uintptr(unsafe.Pointer(u16("Markedsloggen"))), MB_YESNO|MB_ICONQUESTION); r != IDYES {
 		return
 	}
 	b := a.b

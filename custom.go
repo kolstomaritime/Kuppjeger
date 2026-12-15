@@ -13,10 +13,225 @@ import (
 )
 
 type CustomStat struct {
-	ID      string `json:"id"`
-	Name    string `json:"name"`
-	Measure string `json:"measure"`
-	Split   string `json:"split"`
+	ID      string  `json:"id"`
+	Name    string  `json:"name"`
+	Measure string  `json:"measure"` // Y: what is measured
+	Split   string  `json:"split"`   // X: what it is split by, or "x:…" a number of each listing
+	XMin    float64 `json:"xMin,omitempty"`
+	XMax    float64 `json:"xMax,omitempty"` // 0 = from the data
+}
+
+// numeric X choices: a number of each listing ("x:km"). Shown as dots (one
+// per listing) or put into intervals for bars, lines and tables.
+var numericSplits = []statChoice{
+	{"x:km", "Kilometres (each listing)", ""},
+	{"x:age", "Age in years (each listing)", ""},
+	{"x:hp", "Horsepower (each listing)", ""},
+	{"x:price", "Asking price (each listing)", ""},
+	{"x:kg", "Weight (each listing)", ""},
+	{"x:len", "Length in feet (each listing, boats)", ""},
+}
+
+func isNumericSplit(s string) bool { return strings.HasPrefix(s, "x:") }
+
+// xValue is a listing's number for a numeric X.
+func xValue(split string, r *MarketRec, now time.Time) (float64, bool) {
+	switch split {
+	case "x:km":
+		return float64(r.Km), r.Km > 0
+	case "x:age":
+		return float64(now.Year() - r.Year), r.Year > 1900 && r.Year <= now.Year()
+	case "x:hp":
+		return float64(r.HP), r.HP > 0
+	case "x:price":
+		return r.Price, r.Price > 0
+	case "x:kg":
+		kg := r.VVKg
+		if kg == 0 {
+			kg = r.AdKg
+		}
+		return float64(kg), kg > 0
+	case "x:len":
+		return r.Len, r.Len > 0
+	}
+	return 0, false
+}
+
+// xFmt formats a numeric X.
+func xFmt(split string) func(float64) string {
+	switch split {
+	case "x:km":
+		return func(f float64) string { return shortNum(f) + " km" }
+	case "x:age":
+		return func(f float64) string { return fmt.Sprintf("%.0f yr", f) }
+	case "x:hp":
+		return func(f float64) string { return fmt.Sprintf("%.0f hp", f) }
+	case "x:price":
+		return func(f float64) string { return shortKr(f) }
+	case "x:kg":
+		return func(f float64) string { return shortNum(f) + " kg" }
+	case "x:len":
+		return func(f float64) string { return fmt.Sprintf("%.0f ft", f) }
+	}
+	return func(f float64) string { return fmt.Sprintf("%.0f", f) }
+}
+
+// shortNum: 127000 → "127k", 950 → "950".
+func shortNum(f float64) string {
+	switch a := math.Abs(f); {
+	case a >= 1e6:
+		return strings.Replace(fmt.Sprintf("%.1fM", f/1e6), ".", ",", 1)
+	case a >= 1e4:
+		return fmt.Sprintf("%.0fk", f/1e3)
+	case a >= 1e3:
+		return strings.Replace(fmt.Sprintf("%.1fk", f/1e3), ".", ",", 1)
+	}
+	return fmt.Sprintf("%.0f", f)
+}
+
+// yValue is a listing's own value of a measure, for measures that have one
+// (dots need it); false for measures of a group (count, value lost…).
+func yValue(measure string, r *MarketRec, ma *marketAnalysis, now time.Time) (float64, bool) {
+	switch measure {
+	case "price":
+		return r.Price, r.Price > 0
+	case "km":
+		return float64(r.Km), r.Km > 0
+	case "kmyear":
+		age := float64(now.Year()-r.Year) + 0.5
+		return float64(r.Km) / age, r.Km > 0 && r.Year > 1900 && r.Year <= now.Year()
+	case "power":
+		return float64(r.HP), r.HP > 0
+	case "weight":
+		kg := r.VVKg
+		if kg == 0 {
+			kg = r.AdKg
+		}
+		return float64(kg), kg > 0
+	case "perhp":
+		return r.Price / float64(r.HP), r.HP > 20 && r.Price > 0
+	case "kgperhp":
+		return float64(r.VVKg) / float64(r.HP), r.VVKg > 0 && r.HP > 5
+	case "perft":
+		return r.Price / r.Len, r.Len >= 8 && r.Price > 0 && !r.NoEngine
+	case "owners":
+		return float64(r.Owners), r.Owners > 0
+	case "days":
+		fc := ma.firstOfChain(r)
+		return float64(r.Gone - fc), r.Gone > fc
+	}
+	return 0, false
+}
+
+// perListing: the measure is a number each listing has (so it can be dots).
+func perListing(measure string) bool {
+	switch measure {
+	case "price", "km", "kmyear", "power", "weight", "perhp", "kgperhp", "perft", "owners", "days":
+		return true
+	}
+	return false
+}
+
+// niceStep rounds a step up to 1, 2, 2.5 or 5 × a power of ten.
+func niceStep(raw float64) float64 {
+	if raw <= 0 {
+		return 1
+	}
+	p := math.Pow(10, math.Floor(math.Log10(raw)))
+	for _, m := range []float64{1, 2, 2.5, 5, 10} {
+		if raw <= m*p {
+			return m * p
+		}
+	}
+	return 10 * p
+}
+
+// numericResult works out a numeric X: intervals with the measure in each,
+// and (for a measure each listing has) the listings as dots with a trend.
+func numericResult(sp CustomStat, recs []*MarketRec, ma *marketAnalysis, now time.Time) *CustomResult {
+	res := &CustomResult{Unit: customUnit(sp.Measure), Numeric: true}
+	var xs []float64
+	for _, r := range recs {
+		if x, ok := xValue(sp.Split, r, now); ok {
+			xs = append(xs, x)
+		}
+	}
+	if len(xs) < 3 {
+		return res
+	}
+	sort.Float64s(xs)
+	lo, hi := xs[len(xs)*2/100], xs[len(xs)*98/100]
+	if sp.XMin != 0 || sp.XMax != 0 {
+		lo, hi = sp.XMin, sp.XMax
+	}
+	if hi <= lo {
+		hi = lo + 1
+	}
+	step := niceStep((hi - lo) / 12)
+	start := math.Floor(lo/step) * step
+	nb := int(math.Ceil((hi-start)/step)) + 0
+	nb = max(1, min(nb, 40))
+	res.XLo, res.XHi = start, start+float64(nb)*step
+	f := xFmt(sp.Split)
+	bins := make([][]*MarketRec, nb)
+	var pts []ScatterPoint
+	type keyed struct {
+		h uint32
+		p ScatterPoint
+	}
+	var all []keyed
+	one := perListing(sp.Measure)
+	for _, r := range recs {
+		x, ok := xValue(sp.Split, r, now)
+		if !ok || x < res.XLo || x >= res.XHi {
+			continue
+		}
+		b := min(int((x-start)/step), nb-1)
+		bins[b] = append(bins[b], r)
+		if one {
+			if y, ok := yValue(sp.Measure, r, ma, now); ok {
+				all = append(all, keyed{fnv32(r.ID), ScatterPoint{x, y}})
+			}
+		}
+	}
+	// at most 2 500 dots: always the same ones for the same listings
+	if len(all) > 2500 {
+		sort.Slice(all, func(i, j int) bool { return all[i].h < all[j].h })
+		all = all[:2500]
+	}
+	for _, k := range all {
+		pts = append(pts, k.p)
+	}
+	res.Points = pts
+	for b := 0; b < nb; b++ {
+		a, z := start+float64(b)*step, start+float64(b+1)*step
+		res.Labels = append(res.Labels, f(a)+"–"+strings.TrimLeft(f(z), " "))
+		res.Vals = append(res.Vals, measureOf(sp.Measure, bins[b], ma, now))
+		res.N = append(res.N, len(bins[b]))
+		res.Keys = append(res.Keys, "")
+		res.Starts = append(res.Starts, a)
+		if one { // the trend: the middle value of each interval
+			var ys []float64
+			for _, r := range bins[b] {
+				if y, ok := yValue(sp.Measure, r, ma, now); ok {
+					ys = append(ys, y)
+				}
+			}
+			if len(ys) >= 3 {
+				res.Trend = append(res.Trend, ScatterPoint{(a + z) / 2, median(ys)})
+			}
+		}
+	}
+	return res
+}
+
+func fnv32(s string) uint32 {
+	h := uint32(2166136261)
+	for i := 0; i < len(s); i++ {
+		h ^= uint32(s[i])
+		h *= 16777619
+	}
+	return h
 }
 
 type statChoice struct{ Key, Name, Help string }
@@ -71,7 +286,13 @@ type CustomResult struct {
 	Vals   []float64 // NaN = too few
 	N      []int
 	Keys   []string // what a click filters on ("year:2016", "make:yamaha", "seg:private"; "" = nothing)
-	Unit   string   // "kr", "%", "km", "" (count / plain number), "days"
+	// numeric X ("x:km"): the listings as dots and the trend through them
+	Numeric  bool
+	Starts   []float64 // where each interval starts (to line up several selections)
+	Points   []ScatterPoint
+	Trend    []ScatterPoint
+	XLo, XHi float64
+	Unit     string // "kr", "%", "km", "" (count / plain number), "days"
 }
 
 // userStats are the user's own statistics (from builder.json), kept here so
@@ -163,6 +384,10 @@ func customStats(specs []CustomStat, act, gone []*MarketRec, ma *marketAnalysis,
 		recs := act
 		if sp.Measure == "days" {
 			recs = gone
+		}
+		if isNumericSplit(sp.Split) {
+			out[sp.ID] = numericResult(sp, recs, ma, now)
+			continue
 		}
 		groupOf := splitter(sp.Split, ma, now, bandEdges, bandLabels, makeNames, modelNames)
 		groups := map[string][]*MarketRec{}

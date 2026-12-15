@@ -59,7 +59,10 @@ type dataset struct {
 	Empty       string
 	Points      [][]ScatterPoint // dots, per series
 	PointColors []uint32
-	Rows        [][]string // table-only charts
+	Trend       [][]ScatterPoint     // a line through the dots, per series
+	XFmt        func(float64) string // the dots' X axis (nil = km)
+	XLo, XHi    float64              // the dots' X range (0, 0 = from the data)
+	Rows        [][]string           // table-only charts
 	RowColors   []uint32
 	Forms       []string       // allowed forms, first is the default
 	Legend      bool           // show series names
@@ -501,7 +504,16 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 		ds.Note += " · for sale now"
 	}
 	ds.Fmt = customFmt(sp.Measure)
+	numeric := isNumericSplit(sp.Split)
+	if numeric {
+		ds.Note = choiceName(customMeasures, sp.Measure) + " · by " + strings.ToLower(strings.TrimSuffix(choiceName(numericSplits, sp.Split), " (each listing)"))
+	}
 	switch sp.Split {
+	case "x:km", "x:age", "x:hp", "x:price", "x:kg", "x:len":
+		ds.Forms = []string{fBars, fLine, fTable}
+		if perListing(sp.Measure) {
+			ds.Forms = []string{fDots, fLine, fBars, fTable}
+		}
 	case "year", "month", "kmband", "owners", "power":
 		ds.Forms = []string{fBars, fLine, fTable}
 	case "none":
@@ -533,6 +545,44 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 				counts = append(counts, 0)
 			}
 			counts[idx[l]] += res.N[j]
+		}
+	}
+	if numeric { // intervals in order along X, also when several selections are compared
+		starts := map[string]float64{}
+		for i := range ss {
+			if res := ss[i].V.Custom[sp.ID]; res != nil {
+				for j, l := range res.Labels {
+					if j < len(res.Starts) {
+						starts[l] = res.Starts[j]
+					}
+				}
+			}
+		}
+		order := make([]int, len(ds.Labels))
+		for i := range order {
+			order[i] = i
+		}
+		sort.SliceStable(order, func(a, b int) bool { return starts[ds.Labels[order[a]]] < starts[ds.Labels[order[b]]] })
+		labels, ks, cs := make([]string, len(order)), make([]string, len(order)), make([]int, len(order))
+		for n, i := range order {
+			labels[n], ks[n], cs[n] = ds.Labels[i], keys[i], counts[i]
+		}
+		ds.Labels, keys, counts = labels, ks, cs
+		idx = map[string]int{}
+		for n, l := range ds.Labels {
+			idx[l] = n
+		}
+		// the dots and the trend through them
+		ds.XFmt, ds.XLo, ds.XHi = xFmt(sp.Split), sp.XMin, sp.XMax
+		for i := range ss {
+			c := col(i, t.Accent)
+			var pts, tr []ScatterPoint
+			if res := ss[i].V.Custom[sp.ID]; res != nil {
+				pts, tr = res.Points, res.Trend
+			}
+			ds.Points = append(ds.Points, pts)
+			ds.PointColors = append(ds.PointColors, c)
+			ds.Trend = append(ds.Trend, tr)
 		}
 	}
 	if len(ss) == 1 && sp.Measure != "count" {
@@ -573,6 +623,18 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 			name = ss[i].Label + ": "
 		}
 		label := func(j int) string { l, _, _ := strings.Cut(ds.Labels[j], " ("); return l }
+		if numeric && i < len(ds.Trend) && len(ds.Trend[i]) >= 2 { // a dot chart: how Y moves along X
+			tr := ds.Trend[i]
+			a, z := tr[0], tr[len(tr)-1]
+			unit, per := trendUnit(sp.Split)
+			slope := (z.Y - a.Y) / (z.X - a.X) * per
+			dir := "rises"
+			if slope < 0 {
+				dir, slope = "falls", -slope
+			}
+			parts = append(parts, fmt.Sprintf("%s%s %s about %s per %s", name, strings.ToLower(choiceName(customMeasures, sp.Measure)), dir, ds.Fmt(slope), unit))
+			continue
+		}
 		switch {
 		case hi < 0:
 		case hi == lo:
@@ -582,6 +644,25 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 		}
 	}
 	ds.Insight = strings.Join(parts, " · ")
+}
+
+// trendUnit is the step a trend is told in ("10 000 km").
+func trendUnit(split string) (string, float64) {
+	switch split {
+	case "x:km":
+		return "10 000 km", 10000
+	case "x:age":
+		return "year", 1
+	case "x:hp":
+		return "10 hp", 10
+	case "x:price":
+		return "10 000 kr", 10000
+	case "x:kg":
+		return "100 kg", 100
+	case "x:len":
+		return "foot", 1
+	}
+	return "step", 1
 }
 
 func yearOf(l string) int {
@@ -1197,27 +1278,68 @@ func (d *drawCtx) dotForm(ds *dataset, x, y, w, h int) {
 	}
 	sort.Float64s(xs)
 	sort.Float64s(ys)
-	xhi := xs[len(xs)*97/100] * 1.05 // leave out the most extreme 3 %
-	yhi := ys[len(ys)*97/100] * 1.1
-	ax := d.axis(ys[len(ys)*3/100], ys[len(ys)*97/100], true)
-	if d.scale.Mode != "" {
-		yhi = ax.hi
-	}
-	d.gridAxis(x, y, w, h, ax, shortKr)
-	r := max(1, d.px(2))
-	for si, pts := range ds.Points {
-		for _, q := range pts {
-			if q.X > xhi || q.Y > yhi {
-				continue
-			}
-			if q.Y < ax.lo {
-				continue
-			}
-			d.p.dot(x+int(float64(w)*q.X/xhi), ax.yOf(q.Y, y, h), r, ds.PointColors[si])
+	// X: the range asked for, or the data without the most extreme 3 %
+	xlo, xhi := ds.XLo, ds.XHi
+	if xhi <= xlo {
+		xlo, xhi = math.Min(0, xs[0]), xs[len(xs)*97/100]*1.05
+		if xs[0] > 0 && xs[0] > xhi*0.3 { // e.g. model years: no need to start at 0
+			xlo = xs[len(xs)*3/100]
 		}
 	}
-	d.later("0 km", x, y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_LEFT|DT_SINGLELINE)
-	d.later(shortKr(xhi)+" km", x+w-d.px(90), y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, DT_RIGHT|DT_SINGLELINE)
+	if xhi <= xlo {
+		xhi = xlo + 1
+	}
+	ax := d.axis(ys[len(ys)*3/100], ys[len(ys)*97/100], true)
+	yfmt := ds.Fmt
+	if yfmt == nil || ds.Money {
+		yfmt = shortKr
+	}
+	d.gridAxis(x, y, w, h, ax, yfmt)
+	xOf := func(v float64) int { return x + int(float64(w)*(v-xlo)/(xhi-xlo)) }
+	r := max(1, d.px(2))
+	for si, pts := range ds.Points {
+		c := ds.PointColors[si]
+		for _, q := range pts {
+			if q.X < xlo || q.X > xhi || q.Y < ax.lo || q.Y > ax.hi {
+				continue
+			}
+			d.p.dot(xOf(q.X), ax.yOf(q.Y, y, h), r, c)
+		}
+	}
+	// the trend: the middle value along X
+	for si, tr := range ds.Trend {
+		var line []POINT
+		for _, q := range tr {
+			if q.X >= xlo && q.X <= xhi {
+				line = append(line, POINT{int32(xOf(q.X)), int32(ax.yOf(math.Max(ax.lo, math.Min(ax.hi, q.Y)), y, h))})
+			}
+		}
+		if len(line) > 1 {
+			c := d.t.Text
+			if si < len(ds.PointColors) && len(ds.Trend) > 1 {
+				c = mix(ds.PointColors[si], d.t.Text, 0.35)
+			}
+			d.p.lines(line, c, float32(d.px(2)))
+		}
+	}
+	// X axis: five labels
+	xf := ds.XFmt
+	if xf == nil {
+		xf = func(f float64) string { return shortKr(f) + " km" }
+	}
+	for k := 0; k <= 4; k++ {
+		v := xlo + (xhi-xlo)*float64(k)/4
+		lx := xOf(v)
+		flags := uint32(DT_CENTER | DT_SINGLELINE)
+		bx := lx - d.px(45)
+		switch k {
+		case 0:
+			flags, bx = DT_LEFT|DT_SINGLELINE, lx
+		case 4:
+			flags, bx = DT_RIGHT|DT_SINGLELINE, lx-d.px(90)
+		}
+		d.later(xf(v), bx, y+h+d.px(4), d.px(90), d.px(18), d.t.Muted, d.a.font, flags)
+	}
 }
 
 // pie fills a pie slice (GDI+).

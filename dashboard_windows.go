@@ -249,7 +249,7 @@ func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 	pSetBkMode.Call(hdc, TRANSPARENT)
 	p := newPainter(hdc)
 	d := &drawCtx{a: a, t: t, hdc: hdc, p: p}
-	c.hits = nil
+	c.hits, c.cards = nil, nil
 	defer func() { c.hovers = d.hovers }()
 	db := a.dashboard()
 
@@ -545,7 +545,7 @@ func (c *StatsCanvas) addTileMenu(r RECT) {
 		pDestroyMenu.Call(own)
 	}
 	pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
-	menuItem(m, 900, "Make your own statistic…", false)
+	menuItem(m, 900, "New chart (choose X and Y)…", false)
 	cmd := int(popupAt(c.h, m, r))
 	switch {
 	case cmd == 900:

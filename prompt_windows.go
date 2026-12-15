@@ -80,16 +80,24 @@ func (a *App) askNumbers(owner uintptr, title, note string, labels []string, val
 	texts, ok := a.askStrings(owner, title, note, labels, init)
 	out := make([]float64, len(texts))
 	for i, t := range texts {
-		s := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(t), " ", ""), ",", ".")
-		low := strings.ToLower(s)
-		mult := 1.0
-		if strings.HasSuffix(low, "k") {
-			mult, low = 1000, strings.TrimSuffix(low, "k") // "250k" = 250 000
-		}
-		f, _ := strconv.ParseFloat(strings.TrimSuffix(low, "kr"), 64)
-		out[i] = f * mult
+		out[i], _ = parseAmount(t)
 	}
 	return out, ok
+}
+
+// parseAmount reads "250k", "250 000", "1,5" or "300 000 kr".
+func parseAmount(t string) (float64, bool) {
+	s := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(t), " ", ""), ",", ".")
+	low := strings.ToLower(s)
+	for _, unit := range []string{"kr", "km", "kg", "hk", "hp", "ft"} {
+		low = strings.TrimSuffix(low, unit)
+	}
+	mult := 1.0
+	if strings.HasSuffix(low, "k") {
+		mult, low = 1000, strings.TrimSuffix(low, "k") // "250k" = 250 000
+	}
+	f, err := strconv.ParseFloat(low, 64)
+	return f * mult, err == nil
 }
 
 // askStrings shows a small modal box with one text field per label.

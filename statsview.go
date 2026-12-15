@@ -141,6 +141,7 @@ type StatsCanvas struct {
 	tracking bool
 	dash     *dashWin                    // set when this canvas is the dashboard
 	custom   func(hdc uintptr, W, H int) // set when this canvas draws something of its own
+	cards    []cardHit                   // where the chart cards are (for the right-click menu)
 }
 
 // marketChart is one chart the user can pick for a collected category.
@@ -221,6 +222,15 @@ func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) 
 	case wmMouseWheel:
 		if c.dash != nil {
 			c.dashWheel(int(int16(w >> 16)))
+			return 0, true
+		}
+	case wmRButton:
+		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
+		if cd := c.cardAt(x, y); cd != nil && (c.dash == nil || !c.dash.edit) {
+			pt := POINT{x, y}
+			pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
+			c.tip = ""
+			c.chartMenu(cd.id, cd.forms, cd.r, pt)
 			return 0, true
 		}
 	case WM_LBUTTONUP:

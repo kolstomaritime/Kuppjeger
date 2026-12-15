@@ -17,7 +17,7 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 	px := a.px
 	p := newPainter(hdc)
 	d := &drawCtx{a: a, t: t, hdc: hdc, p: p}
-	c.hits = nil
+	c.hits, c.cards = nil, nil
 	defer func() { c.hovers = d.hovers }()
 	top := 0
 
@@ -210,6 +210,7 @@ func (c *StatsCanvas) chartDataset(mc marketChart) dataset {
 // drawChartCard draws one chart in a card: title, note, conclusion, buttons.
 func (c *StatsCanvas) drawChartCard(d *drawCtx, id string, ds *dataset, x, y, cw, ch int) {
 	a, t, px, hdc := c.a, c.a.theme, c.a.px, d.hdc
+	c.cards = append(c.cards, cardHit{RECT{int32(x), int32(y), int32(x + cw), int32(y + ch)}, id, ds.Forms, ds.Title})
 	fillRect(hdc, RECT{int32(x), int32(y), int32(x + cw), int32(y + ch)}, t.Line)
 	fillRect(hdc, RECT{int32(x + 1), int32(y + 1), int32(x + cw - 1), int32(y + ch - 1)}, t.Panel)
 	form := c.formFor(id, ds)
@@ -370,76 +371,15 @@ func (c *StatsCanvas) formFor(id string, ds *dataset) string {
 
 // pickForm shows the form menu under the chart's form button.
 func (c *StatsCanvas) pickForm(id string, forms []string, r RECT) {
-	m, _, _ := pCreatePopupMenu.Call()
-	defer pDestroyMenu.Call(m)
-	cur := c.formFor(id, &dataset{Forms: forms})
-	if len(forms) > 1 {
-		for i, f := range forms {
-			flags := uintptr(MF_STRING)
-			if f == cur {
-				flags |= MF_CHECKED
-			}
-			pAppendMenuW.Call(m, flags, uintptr(i+1), uintptr(unsafe.Pointer(u16(formNames[f]))))
+	card := r
+	for _, cd := range c.cards {
+		if cd.id == id {
+			card = cd.r
 		}
-	}
-	// the value axis
-	var sc ChartScale
-	if c.getScale != nil {
-		sc = c.getScale(id)
-	}
-	if scalable(cur) && c.setScale != nil {
-		if len(forms) > 1 {
-			pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
-		}
-		for i, it := range []struct{ mode, text string }{
-			{"", "Scale: automatic"}, {"zero", "Scale: start at zero"}, {"zoom", "Scale: zoom to the data"},
-			{"log", "Scale: logarithmic (good for prices far apart)"}, {"fixed", "Scale: my own min and max…"},
-		} {
-			flags := uintptr(MF_STRING)
-			if sc.Mode == it.mode {
-				flags |= MF_CHECKED
-			}
-			pAppendMenuW.Call(m, flags, uintptr(100+i), uintptr(unsafe.Pointer(u16(it.text))))
-		}
-	}
-	if _, mine := userStat(id); mine && c.single == "" {
-		pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
-		pAppendMenuW.Call(m, MF_STRING, 200, uintptr(unsafe.Pointer(u16("Change this statistic…"))))
-		pAppendMenuW.Call(m, MF_STRING, 201, uintptr(unsafe.Pointer(u16("Delete this statistic"))))
 	}
 	pt := POINT{r.Left, r.Bottom}
 	pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
-	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(pt.X), uintptr(pt.Y), 0, c.h, 0)
-	switch cmd {
-	case 200:
-		c.a.editUserStat(id)
-		return
-	case 201:
-		c.a.deleteUserStat(id)
-		return
-	}
-	if cmd >= 100 && cmd <= 104 {
-		modes := []string{"", "zero", "zoom", "log", "fixed"}
-		sc.Mode = modes[cmd-100]
-		if sc.Mode == "fixed" {
-			root, _, _ := pGetAncestor.Call(c.h, 2)
-			vals, ok := c.a.askNumbers(root, "Scale", "The lowest and highest value on the chart's axis. You can write 250k for 250 000.", []string{"Lowest", "Highest"}, []float64{sc.Min, sc.Max})
-			if !ok || vals[1] <= vals[0] {
-				return
-			}
-			sc.Min, sc.Max = vals[0], vals[1]
-		}
-		c.setScale(id, sc)
-		pInvalidateRect.Call(c.h, 0, 0)
-		return
-	}
-	if cmd == 0 || int(cmd) > len(forms) {
-		return
-	}
-	if c.setForm != nil {
-		c.setForm(id, forms[cmd-1])
-	}
-	pInvalidateRect.Call(c.h, 0, 0)
+	c.chartMenu(id, forms, card, pt)
 }
 
 // hitAt finds the clickable spot under a point (canvas coordinates).

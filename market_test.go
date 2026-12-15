@@ -158,3 +158,29 @@ func TestCustomStats(t *testing.T) {
 		t.Fatalf("per year: %+v", c)
 	}
 }
+
+func TestNumericX(t *testing.T) {
+	now := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
+	db := &MarketDB{Path: "/mobility/search/car", Recs: map[string]*MarketRec{}}
+	var docs []Doc
+	for i := 0; i < 300; i++ {
+		km := 5000 + i*600
+		docs = append(docs, Doc{ID: fmt.Sprint(i), Heading: "Volvo V70", Make: "Volvo", Model: "V70", Year: 2015, Mileage: km, Price: math.Round(300000 - 1.0*float64(km)), DealerSegment: "Privat"})
+	}
+	db.merge(docs, len(docs), true, now, 1)
+	f := StatFilter{Segment: "all", Custom: []CustomStat{{ID: "d", Measure: "price", Split: "x:km"}, {ID: "c", Measure: "count", Split: "x:km", XMin: 0, XMax: 100000}}}
+	v := db.View("", "", f, 30, now)
+	d, c := v.Custom["d"], v.Custom["c"]
+	if d == nil || !d.Numeric || len(d.Points) < 250 || len(d.Trend) < 5 {
+		t.Fatalf("dots: %+v", d)
+	}
+	if first, last := d.Trend[0], d.Trend[len(d.Trend)-1]; !(first.Y > last.Y && first.X < last.X) {
+		t.Fatalf("trend should fall with km: %v … %v", first, last)
+	}
+	if c == nil || c.XLo != 0 || c.XHi < 100000 || c.XHi > 110000 || len(c.Labels) < 8 || c.Labels[0] != "0 km–10k km" {
+		t.Fatalf("intervals: lo %v hi %v labels %v", c.XLo, c.XHi, c.Labels)
+	}
+	if c.Vals[0] != 9 { // 5 000…9 800 km: 9 listings
+		t.Fatalf("first interval: %v", c.Vals)
+	}
+}

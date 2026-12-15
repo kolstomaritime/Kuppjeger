@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"image"
 	"image/png"
@@ -651,6 +652,9 @@ func (a *App) uiSteps() []uiStep {
 						{ID: "t4", Measure: "perkm", Split: "none", Name: defaultStatName("perkm", "none")},
 						{ID: "t5", Measure: "price", Split: "owners", Name: defaultStatName("price", "owners")},
 						{ID: "t6", Measure: "days", Split: "kmband", Name: defaultStatName("days", "kmband")},
+						{ID: "t7", Measure: "price", Split: "x:km", Name: "Price against kilometres"},
+						{ID: "t8", Measure: "count", Split: "x:hp", Name: "How many by horsepower"},
+						{ID: "t9", Measure: "price", Split: "x:age", Name: "Price against age", XMin: 0, XMax: 20},
 					}
 					setUserStats(a.b.k.Set.CustomStats)
 					a.b.k.mu.Unlock()
@@ -666,6 +670,40 @@ func (a *App) uiSteps() []uiStep {
 				})
 				add("capture", 1, func(a *App) {
 					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-own", prefix, theme, p))
+					// X and Y: dots against km and age, intervals of horsepower
+					a.setCharts(true, []string{"u:t7", "u:t9", "u:t8", "km"})
+					a.svKey = ""
+					a.refreshBuilderStats(true)
+				})
+				add("capture", 2, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-xy", prefix, theme, p))
+					if len(a.canvas.series) > 0 {
+						if r := a.canvas.series[0].V.Custom["t7"]; r == nil || len(r.Points) < 10 || len(r.Trend) < 3 {
+							uiNote("ERROR: dots chart has no dots or trend: %v", r != nil)
+							caughtErrors.Add(1)
+						}
+					}
+					// the chart menu's "picture" and "remove" (the menu itself waits for a click)
+					if len(a.canvas.cards) > 0 {
+						img, hbm := a.canvas.capture(a.canvas.cards[0].r)
+						if img == nil || hbm == 0 {
+							uiNote("ERROR: chart picture failed")
+							caughtErrors.Add(1)
+						} else {
+							pDeleteObject.Call(hbm)
+							var buf bytes.Buffer
+							png.Encode(&buf, img)
+							os.WriteFile(filepath.Join(uiTestDir, fmt.Sprintf("%s-%s-%d-chart-picture.png", prefix, theme, p)), buf.Bytes(), 0o644)
+						}
+						a.canvas.removeChart("km")
+						if containsStr(a.currentCharts(true), "km") {
+							uiNote("ERROR: remove from page did not remove the chart")
+							caughtErrors.Add(1)
+						}
+					} else {
+						uiNote("ERROR: no chart cards recorded")
+						caughtErrors.Add(1)
+					}
 					// the dashboard, with one of the own statistics on it
 					a.openDashboard()
 					if a.dash == nil {
