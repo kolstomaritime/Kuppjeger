@@ -20,62 +20,65 @@
  11  Type motor                               Innenbords
   3  Vekt                                     1 600 kg
 == mc: 12 ad pages
- 12  Chassis nr.                              AA9AA99AAAA999999
+ 12  Chassis nr.                              AAAAA999999999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   15 hk
+ 12  Effekt                                   11 hk
   7  Eiere                                    2
- 12  Farge                                    Blå
+ 12  Farge                                    Sølv
   4  Garanti                                  Bruktgaranti
   2  Garanti inntil                           1 000 km
   4  Garantiens varighet                      3 måneder
- 12  Kilometerstand                           16 524 km
+ 12  Kilometerstand                           20 627 km
  12  Merke                                    Suzuki
- 12  Modell                                   GSX-R 125
- 12  Modellår                                 2022
+ 12  Modell                                   Burgmann UH 125
+ 12  Modellår                                 2002
  12  Omregistrering                           645 kr ( avgifter )
-  9  Pris ekskl. omreg.                       34 000 kr
+  9  Pris ekskl. omreg.                       12 000 kr
  12  Registreringsnummer                      AA9999
- 12  Slagvolum                                124 cc
+ 12  Slagvolum                                125 cc
  12  Tilstand                                 Brukt
-  6  Tilstandsrapport                         Ja
- 12  Type                                     Sport
- 12  Vekt                                     137 kg
+  6  Tilstandsrapport                         Nei
+ 12  Type                                     Lett MC
+ 12  Vekt                                     149 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       18.09.2019
+ 11  1. gang registrert                       04.10.2007
  12  Avgiftsklasse                            Personbil
-  8  Batterikapasitet                         10 kWh
+  1  Batterikapasitet                         67 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              46 g/km
- 12  Chassis nr.                              AA9AAAAAAA9999999
- 12  Drivstoff                                Plug-in Bensin
- 12  Dører                                    5
- 12  Effekt                                   392 hk
+  6  CO₂-utslipp                              173 g/km
+ 12  Chassis nr.                              AAAAA99999A999999
+ 12  Drivstoff                                Diesel
+  2  Drivstofforbruk                          5,9 L / 100 km
+ 11  Dører                                    4
+ 12  Effekt                                   140 hk
+  4  Eiere                                    3
  12  Farge                                    Sølv
-  4  Fargebeskrivelse                         711 Bright Silver metallic
-  2  Garanti                                  Bruktbilgaranti 6mnd/6.000km
-  2  Garanti inntil                           6 000 km
-  2  Garantiens varighet                      6 måneder
- 12  Girkasse                                 Automat
-  2  Girkassebetegnelse                       AUTOMATIC
+  8  Fargebeskrivelse                         Sølv metallic
+  6  Garanti                                  Bruktbilgaranti
+  6  Garanti inntil                           200 000 km
+  6  Garantiens varighet                      12 måneder
+ 12  Girkasse                                 Manuell
+  2  Girkassebetegnelse                       Automatgir
  12  Hjuldrift                                Firehjulsdrift
-  1  Interiørfarge                            R-Design Nubuck tekstil/Fine Nappa Perforated Leather Charco…
- 12  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           127 999 km
- 11  Maksimal tilhengervekt                   2 100 kg
- 12  Merke                                    Volvo
- 12  Modell                                   V90
- 12  Modellår                                 2020
- 10  Neste frist for EU-kontroll              18.07.2028
- 12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       294 468 kr
- 12  Registreringsnummer                      AA99999
-  4  Rekkevidde                               53 km
+  4  Hjuldriftnavn                            Quattro
+  8  Interiørfarge                            Sort skinn / alcantara S-line
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           220 000 km
+  8  Maksimal tilhengervekt                   2 000 kg
+ 12  Merke                                    Honda
+ 12  Modell                                   CR-V
+ 12  Modellår                                 2007
+  7  Neste frist for EU-kontroll              31.10.2027
+ 12  Omregistrering                           1 942 kr ( avgifter )
+ 10  Pris ekskl. omreg.                       37 958 kr
+  8  Registreringsnummer                      AA 99999
+  3  Rekkevidde                               263 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
- 10  Sist EU-godkjent                         18.07.2026
-  9  Slagvolum                                2 L
- 11  Størrelse på bagasjerom                  560 L
-  9  Tilstandsrapport                         Nei
- 12  Vekt                                     1 975 kg
+  2  Sist EU-godkjent                         02.10.2025
+  9  Slagvolum                                2 204 L
+  2  Størrelse på bagasjerom                  310 L
+  2  Tilstandsrapport                         Nei
+  9  Vekt                                     1 550 kg
  12  Årsavgift                                Les mer

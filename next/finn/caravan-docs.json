@@ -1,5 +1,61 @@
 [
   {
+    "ad_id": 464254805,
+    "ad_type": 26,
+    "canonical_url": "https://www.finn.no/mobility/item/464254805",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.2985,
+      "lon": 8.51369
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Hobby Fast plass Moysand Familiecamping - stor terrasse og gode solforhold",
+    "flags": [],
+    "heading": "Hobby Fast plass Moysand Familiecamping - stor terrasse og gode solforhold",
+    "id": "464254805",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3000,
+      "path": "item/464254805/bd13979f-5936-40cb-b5c3-7d4b86c6aa37",
+      "url": "https://images.finncdn.no/dynamic/default/item/464254805/bd13979f-5936-40cb-b5c3-7d4b86c6aa37",
+      "width": 4000
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/464254805/bd13979f-5936-40cb-b5c3-7d4b86c6aa37",
+      "https://images.finncdn.no/dynamic/default/item/464254805/77f3ff00-1759-4e0d-b87c-9bdbd1a8ba71",
+      "https://images.finncdn.no/dynamic/default/item/464254805/88464910-6a9a-4a80-aa0c-20cf57fb6c77",
+      "https://images.finncdn.no/dynamic/default/item/464254805/70256767-6d8b-4bc6-99b0-5c85efc1d99a",
+      "https://images.finncdn.no/dynamic/default/item/464254805/dfad75c4-f6da-44c2-b2b7-a85d61f90342",
+      "https://images.finncdn.no/dynamic/default/item/464254805/e13bf974-b154-43d1-adc6-2ec3597c7b59",
+      "https://images.finncdn.no/dynamic/default/item/464254805/5f0e6f4d-8648-48c6-b4c3-8b827e01948a",
+      "https://images.finncdn.no/dynamic/default/item/464254805/dd5894a3-fc57-46aa-a1e0-01d576dda029",
+      "https://images.finncdn.no/dynamic/default/item/464254805/a1fce577-9816-4d11-8df3-cef42add66bf",
+      "https://images.finncdn.no/dynamic/default/item/464254805/ad13c5fa-c8d4-4711-872e-bb4ef0fc3e65",
+      "https://images.finncdn.no/dynamic/default/item/464254805/ed334209-817e-4822-9e9b-532b94770c09",
+      "https://images.finncdn.no/dynamic/default/item/464254805/b2970eb6-5f12-4bbc-ae5e-a3f34cf62cba",
+      "https://images.finncdn.no/dynamic/default/item/464254805/6129fe1e-71b8-4041-8020-cbde8affbff0",
+      "https://images.finncdn.no/dynamic/default/item/464254805/2a4b4592-1951-4d8f-956c-562e549bfe3a"
+    ],
+    "labels": [],
+    "location": "Grimstad",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Hobby",
+    "mileage_unit": "KILOMETER",
+    "model": "Fast plass Moysand Familiecamping - stor terrasse og gode solforhold",
+    "org_id": "1087542921",
+    "price": {
+      "amount": 150000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797351590000,
+    "type": "motor",
+    "year": 2002
+  },
+  {
     "ad_id": 482932870,
     "ad_type": 26,
     "canonical_url": "https://www.finn.no/mobility/item/482932870",
@@ -72,74 +128,5 @@
     "timestamp": 1797346814000,
     "type": "motor",
     "year": 2025
-  },
-  {
-    "ad_id": 482930039,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/482930039",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 60.29912,
-      "lon": 5.0848
-    },
-    "dealer_group_id": "077158d2-4e12-3a62-8bbc-9cdb2a568abc",
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Adria Alpina 663UK | Familievogn | ALDE | Mover",
-    "flags": [],
-    "heading": "Adria Alpina 663UK | Familievogn | ALDE | Mover",
-    "id": "482930039",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 2160,
-      "path": "item/482930039/3313adb2-c4cf-4596-b031-f0b514f4a5f7",
-      "url": "https://images.finncdn.no/dynamic/default/item/482930039/3313adb2-c4cf-4596-b031-f0b514f4a5f7",
-      "width": 2880
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482930039/3313adb2-c4cf-4596-b031-f0b514f4a5f7",
-      "https://images.finncdn.no/dynamic/default/item/482930039/365617f1-058e-4099-b9db-61030541f0e1",
-      "https://images.finncdn.no/dynamic/default/item/482930039/b99c3ebe-a600-4fc8-8126-4130245fb6b7",
-      "https://images.finncdn.no/dynamic/default/item/482930039/316993c7-dc0f-4595-86ea-9a128af932e1",
-      "https://images.finncdn.no/dynamic/default/item/482930039/ead5f39b-7d7c-4ceb-9cac-7e4b48bcc656",
-      "https://images.finncdn.no/dynamic/default/item/482930039/699ed951-af91-47b1-a900-65b267134c4f",
-      "https://images.finncdn.no/dynamic/default/item/482930039/8e542279-3b59-4ad8-a021-b8b3692a7f9c",
-      "https://images.finncdn.no/dynamic/default/item/482930039/bb58c638-214d-44f6-b45a-aa99a4c51e68",
-      "https://images.finncdn.no/dynamic/default/item/482930039/919b1e80-c468-424c-b950-06baa29aaf09",
-      "https://images.finncdn.no/dynamic/default/item/482930039/f09697f0-34ff-4972-a8d6-673dbfad80f4",
-      "https://images.finncdn.no/dynamic/default/item/482930039/f01d3889-2da5-4835-aa9e-c572d013c17f",
-      "https://images.finncdn.no/dynamic/default/item/482930039/90572785-c5e4-4364-bcfe-62a21799779b",
-      "https://images.finncdn.no/dynamic/default/item/482930039/86e74f25-f44a-446b-9b40-37bb7cc7c3b0",
-      "https://images.finncdn.no/dynamic/default/item/482930039/b3482b02-ae36-4b79-b894-d075d9ac48ba",
-      "https://images.finncdn.no/dynamic/default/item/482930039/c5a450e1-c210-4746-8757-7893a0f86e0c",
-      "https://images.finncdn.no/dynamic/default/item/482930039/859fe876-02a7-4adc-aebb-f66d53a7eda9",
-      "https://images.finncdn.no/dynamic/default/item/482930039/2fd6dd76-0eee-4a59-a888-79128be87029",
-      "https://images.finncdn.no/dynamic/default/item/482930039/f7077696-32a9-4a97-a99e-1680f832f17e",
-      "https://images.finncdn.no/dynamic/default/item/482930039/1146837d-587d-4db1-a8d9-822efb229648",
-      "https://images.finncdn.no/dynamic/default/item/482930039/eddaf306-b636-42ac-b552-a1bbbfc9c9b6",
-      "https://images.finncdn.no/dynamic/default/item/482930039/9f5ca64f-d353-4295-b48b-8f447390e59c",
-      "https://images.finncdn.no/dynamic/default/item/482930039/a6b1c01f-2c64-403c-a07a-080913ffcc41",
-      "https://images.finncdn.no/dynamic/default/item/482930039/e9f51171-3aa3-4869-b5ac-639ee48fc8ba",
-      "https://images.finncdn.no/dynamic/default/item/482930039/64044b1d-b529-4366-8583-3b00d9280056",
-      "https://images.finncdn.no/dynamic/default/item/482930039/a6cf2ab1-2b4a-40da-af2e-a2d3a465b152"
-    ],
-    "labels": [],
-    "location": "Fjell",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Adria",
-    "mileage_unit": "KILOMETER",
-    "model": "Alpina 663UK | Familievogn | ALDE | Mover",
-    "org_id": "63221649",
-    "organisation_name": "FERDA BERGEN",
-    "price": {
-      "amount": 421995,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797343733000,
-    "type": "motor",
-    "year": 2019
   }
 ]
