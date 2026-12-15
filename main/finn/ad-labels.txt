@@ -1,24 +1,24 @@
 == boat: 12 ad pages
-  9  Bredde                                   235 cm
- 10  Byggemateriale                           Glassfiber
+ 10  Bredde                                   282 cm
+ 10  Byggemateriale                           Annet
  12  Båtens beliggenhet                       Norge
- 11  Drivstoff                                Diesel
-  4  Dybde                                    70 cm
-  9  Farge                                    Hvit
- 12  Lengde i fot                             19 fot
- 12  Merke                                    Silver Viking
- 10  Modell                                   BR57
- 12  Modellår                                 1985
+ 11  Drivstoff                                Bensin
+  5  Dybde                                    145 cm
+  8  Farge                                    Hvit
+ 12  Lengde i fot                             27 fot
+ 12  Merke                                    Happy
+ 10  Modell                                   Happy 27
+ 12  Modellår                                 1984
  11  Motor inkludert                          Ja
- 11  Motorfabrikant                           Yanmar
- 12  Motorstørrelse                           20 hk
-  4  Registreringsnummer                      AA9999
-  7  Sitteplasser                             6
-  5  Soveplasser                              2
-  7  Topphastighet                            36 knop
- 12  Type                                     Yrkesbåt/Sjark/Skøyte
- 12  Type motor                               Innenbords
-  4  Vekt                                     950 kg
+ 11  Motorfabrikant                           Mercury 6 HP
+ 12  Motorstørrelse                           6 hk
+  5  Registreringsnummer                      AAAAA
+  7  Sitteplasser                             8
+  6  Soveplasser                              4
+  7  Topphastighet                            5 knop
+ 12  Type                                     Seilbåt/Motorseiler
+ 12  Type motor                               Utenbords
+  5  Vekt                                     2 590 kg
 == mc: 12 ad pages
   8  Chassis nr.                              AA9AAA99999999999
  11  Drivstoff                                Bensin
@@ -42,42 +42,42 @@
  10  Vekt                                     100 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 11  1. gang registrert                       19.06.2026
+ 12  1. gang registrert                       08.10.2021
  12  Avgiftsklasse                            Personbil
-  4  Batterikapasitet                         79 kWh
+  5  Batterikapasitet                         36 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              149 g/km
- 11  Chassis nr.                              AAAAAAAA9AA999999
+  6  CO₂-utslipp                              105 g/km
+ 12  Chassis nr.                              AAAAA9AAA99999999
  12  Drivstoff                                El
-  5  Drivstofforbruk                          5,6 L / 100 km
- 11  Dører                                    5
- 11  Effekt                                   421 hk
-  4  Eiere                                    11
- 12  Farge                                    Blå
-  4  Fargebeskrivelse                         Midnight
-  3  Garanti                                  Bilia Garanti
-  2  Garanti inntil                           24 000 km
-  2  Garantiens varighet                      24 måneder
+  4  Drivstofforbruk                          5,1 L / 100 km
+ 10  Dører                                    5
+ 12  Effekt                                   145 hk
+  9  Eiere                                    4
+  4  Energiforbruk                            19 kWh / 100 km
+ 12  Farge                                    Hvit
+  1  Fargebeskrivelse                         Blå Metallic
+  2  Garanti                                  Nybilgaranti
+  2  Garanti inntil                           200 000 km
+  2  Garantiens varighet                      60 måneder
  12  Girkasse                                 Automat
-  4  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Firehjulsdrift
-  1  Interiørfarge                            Sort kunstskinn
- 12  Karosseri                                Annet
- 12  Kilometerstand                           10 824 km
- 11  Maksimal tilhengervekt                   1 500 kg
- 12  Merke                                    Polestar
- 12  Modell                                   2
- 12  Modellår                                 2026
-  6  Neste frist for EU-kontroll              31.08.2027
- 12  Omregistrering                           7 505 kr ( avgifter )
- 11  Pris ekskl. omreg.                       512 395 kr
+  1  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Forhjulsdrift
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           68 000 km
+  8  Maksimal tilhengervekt                   2 500 kg
+ 12  Merke                                    Mazda
+ 12  Modell                                   MX-30
+ 12  Modellår                                 2021
+ 11  Neste frist for EU-kontroll              21.07.2027
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       130 000 kr
  12  Registreringsnummer                      AA99999
-  5  Rekkevidde                               571 km
+  4  Rekkevidde                               200 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         24.07.2025
-  6  Slagvolum                                2 L
- 10  Størrelse på bagasjerom                  405 L
-  3  Tilstandsrapport                         Ja
- 11  Vekt                                     2 108 kg
+  2  Sist EU-godkjent                         30.07.2026
+  8  Slagvolum                                1,2 L
+ 10  Størrelse på bagasjerom                  341 L
+  1  Tilstandsrapport                         Ja
+ 11  Vekt                                     1 645 kg
  12  Årsavgift                                Les mer

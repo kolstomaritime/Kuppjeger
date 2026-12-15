@@ -1,51 +1,72 @@
 [
   {
-    "ad_id": 482941896,
+    "ad_id": 481693608,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482941896",
-    "chassis_number": "WBANX31020C181325",
+    "canonical_url": "https://www.finn.no/mobility/item/481693608",
+    "chassis_number": "WBY21CF01NCK24803",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.7303,
-      "lon": 11.0328
+      "lat": 60.0774,
+      "lon": 10.1973
     },
     "dealer_segment": "Privat",
+    "driving_range": 612,
     "extras": [],
-    "facade_title": "BMW 520d",
-    "flags": [],
-    "fuel": "Diesel",
-    "heading": "BMW 520d",
-    "id": "482941896",
+    "facade_title": "BMW iX",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "El",
+    "heading": "BMW iX",
+    "id": "481693608",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/482941896/12398f7c-eb98-492e-ac54-f3f32edbf21f",
-      "url": "https://images.finncdn.no/dynamic/default/item/482941896/12398f7c-eb98-492e-ac54-f3f32edbf21f",
-      "width": 1200
+      "aspect_ratio": 1.426771653543307,
+      "height": 635,
+      "path": "item/481693608/7b055920-9644-4423-bfa1-f49ffa77bde9",
+      "url": "https://images.finncdn.no/dynamic/default/item/481693608/7b055920-9644-4423-bfa1-f49ffa77bde9",
+      "width": 906
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482941896/12398f7c-eb98-492e-ac54-f3f32edbf21f",
-      "https://images.finncdn.no/dynamic/default/item/482941896/abc1f856-1475-450e-819d-ca25b011b8bc",
-      "https://images.finncdn.no/dynamic/default/item/482941896/be41491c-f7e4-44f7-9660-45aa99bd6c0e",
-      "https://images.finncdn.no/dynamic/default/item/482941896/d1c0379f-e100-449d-bda5-a5c2e03ba45a",
-      "https://images.finncdn.no/dynamic/default/item/482941896/383610ec-14ee-457c-8821-3879b426f07a",
-      "https://images.finncdn.no/dynamic/default/item/482941896/afb6d2bf-c1fd-4dd0-94e7-29677da9da1f",
-      "https://images.finncdn.no/dynamic/default/item/482941896/53c04ea9-aca5-4fd0-bbf6-0c849ef222c1",
-      "https://images.finncdn.no/dynamic/default/item/482941896/567aaea9-7641-4fb8-ae05-7f3b46139a04",
-      "https://images.finncdn.no/dynamic/default/item/482941896/60310ef8-e620-4de4-8730-08a81861cf72",
-      "https://images.finncdn.no/dynamic/default/item/482941896/c61a4307-78ad-4049-8dcf-cf0fc6da1ff7"
+      "https://images.finncdn.no/dynamic/default/item/481693608/7b055920-9644-4423-bfa1-f49ffa77bde9",
+      "https://images.finncdn.no/dynamic/default/item/481693608/adcdcd3c-d548-4da1-b90d-f403fe1a334f",
+      "https://images.finncdn.no/dynamic/default/item/481693608/1d72e062-0ace-453a-b398-090dad68ef78",
+      "https://images.finncdn.no/dynamic/default/item/481693608/027c3826-9735-4e42-8499-7dd578050af6",
+      "https://images.finncdn.no/dynamic/default/item/481693608/48945f67-810b-4564-b292-821a36f06201",
+      "https://images.finncdn.no/dynamic/default/item/481693608/f064579b-bcc2-4a1e-8ed8-789656c92d78",
+      "https://images.finncdn.no/dynamic/default/item/481693608/fe77428e-4814-47d5-9cb6-ca8606b74d23",
+      "https://images.finncdn.no/dynamic/default/item/481693608/adbe8dab-9211-4113-9f7f-89464211d9ff",
+      "https://images.finncdn.no/dynamic/default/item/481693608/a8ee728a-b462-4ef8-bb00-8cca1e73f238",
+      "https://images.finncdn.no/dynamic/default/item/481693608/a3562a78-2a11-4d08-b2fb-53f2072bb691",
+      "https://images.finncdn.no/dynamic/default/item/481693608/64ea0924-1388-452c-bee4-c8d3a4c53242",
+      "https://images.finncdn.no/dynamic/default/item/481693608/360c387f-6275-41f2-a5e2-34fa590b0190",
+      "https://images.finncdn.no/dynamic/default/item/481693608/48df9343-4768-4e7b-a6b7-c24525851450",
+      "https://images.finncdn.no/dynamic/default/item/481693608/12a225e8-f458-42a5-884b-ad14f0f11eb5",
+      "https://images.finncdn.no/dynamic/default/item/481693608/794ac7e8-dfdc-49c4-bc66-239dce0cffd4",
+      "https://images.finncdn.no/dynamic/default/item/481693608/6022d7c3-aaa0-4334-91e1-7683058ab1d3"
     ],
-    "labels": [],
-    "location": "Ytre Enebakk",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Røyse",
     "main_search_key": "SEARCH_ID_CAR_USED",
     "make": "BMW",
-    "mileage": 269000,
+    "mileage": 86000,
     "mileage_unit": "KILOMETER",
-    "model": "520d",
-    "model_specification": "Automat",
-    "org_id": "387968930",
+    "model": "iX",
+    "model_specification": "xDrive50 Fully Charged",
+    "org_id": "239412673",
     "price": {
-      "amount": 79942,
+      "amount": 539000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -53,85 +74,90 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "XR55188",
+    "regno": "ED94388",
     "sales_form": 1,
-    "series": "5-Serie",
+    "series": "iX-Serie",
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797357714000,
+    "timestamp": 1797358962000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2009
+    "warranty_duration": 60,
+    "year": 2022
   },
   {
-    "ad_id": 482640242,
+    "ad_id": 481918651,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482640242",
-    "chassis_number": "JSAJTD54V00108008",
+    "canonical_url": "https://www.finn.no/mobility/item/481918651",
+    "chassis_number": "KNADN511AE6955670",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.9419,
-      "lon": 10.60761
+      "lat": 59.53152,
+      "lon": 10.68962
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Suzuki Grand Vitara",
-    "flags": [],
+    "facade_title": "Kia Rio",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
     "fuel": "Bensin",
-    "heading": "Suzuki Grand Vitara",
-    "id": "482640242",
+    "heading": "Kia Rio",
+    "id": "481918651",
     "image": {
-      "aspect_ratio": 0.7142857142857143,
-      "height": 896,
-      "path": "item/482640242/23d5f577-cdb9-4fdd-b676-76ea8efcb4a5",
-      "url": "https://images.finncdn.no/dynamic/default/item/482640242/23d5f577-cdb9-4fdd-b676-76ea8efcb4a5",
-      "width": 640
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/481918651/6decbb40-8003-4473-99c1-844ac3f114d8",
+      "url": "https://images.finncdn.no/dynamic/default/item/481918651/6decbb40-8003-4473-99c1-844ac3f114d8",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482640242/23d5f577-cdb9-4fdd-b676-76ea8efcb4a5",
-      "https://images.finncdn.no/dynamic/default/item/482640242/bb9f8b8d-7cbd-4db2-8c3a-5a2ac8cbcf99",
-      "https://images.finncdn.no/dynamic/default/item/482640242/adc289be-ee7d-454f-bfbe-857471ce0582",
-      "https://images.finncdn.no/dynamic/default/item/482640242/7d2ff4b2-3918-444e-a7c2-6cea52e8479c",
-      "https://images.finncdn.no/dynamic/default/item/482640242/4119f95d-0ffc-4362-b0eb-fa96674c2cf2",
-      "https://images.finncdn.no/dynamic/default/item/482640242/3b468640-e4ab-487d-8237-45c81fb04c37",
-      "https://images.finncdn.no/dynamic/default/item/482640242/5adc0950-fa6f-4fda-990e-743f5dfba95b",
-      "https://images.finncdn.no/dynamic/default/item/482640242/5a618deb-2be4-4b76-8f66-e260b67c66ed",
-      "https://images.finncdn.no/dynamic/default/item/482640242/87c76b48-67e7-49e2-af02-79d4afd9e517",
-      "https://images.finncdn.no/dynamic/default/item/482640242/e73cff26-4b31-495f-887f-1d6736ca1a7e",
-      "https://images.finncdn.no/dynamic/default/item/482640242/32b1446b-68ed-4908-a82b-f4623f733700",
-      "https://images.finncdn.no/dynamic/default/item/482640242/b1e24295-d60e-4709-b56a-3c1ed99faead",
-      "https://images.finncdn.no/dynamic/default/item/482640242/75728bcf-74c2-47b2-9b2a-fd487f132fd9",
-      "https://images.finncdn.no/dynamic/default/item/482640242/14caaae5-f915-4a1d-99a4-43e091f92da5",
-      "https://images.finncdn.no/dynamic/default/item/482640242/62e75782-a8a3-4a59-a8fc-861a9fc412f4",
-      "https://images.finncdn.no/dynamic/default/item/482640242/ed4474d8-40a4-4f6f-b8b1-427378dc25be",
-      "https://images.finncdn.no/dynamic/default/item/482640242/b3fed346-8323-47e1-88e3-a37b12276605",
-      "https://images.finncdn.no/dynamic/default/item/482640242/0c839278-6ff6-4da6-96ad-05c8fdfab425",
-      "https://images.finncdn.no/dynamic/default/item/482640242/f9f6097f-3051-4965-80a2-629719d83a44",
-      "https://images.finncdn.no/dynamic/default/item/482640242/784aadcf-e5b7-41e6-baf6-6f5bdaeb06ba",
-      "https://images.finncdn.no/dynamic/default/item/482640242/1567c7ca-c2fa-4674-958c-04a2bcc25946",
-      "https://images.finncdn.no/dynamic/default/item/482640242/892f2e4d-5cf2-4f0a-b819-2b20243c2ab0",
-      "https://images.finncdn.no/dynamic/default/item/482640242/944a67e1-dd4d-4fd3-89da-26670eaa11fe",
-      "https://images.finncdn.no/dynamic/default/item/482640242/79736f07-2e92-40fa-b949-f9b9cdbbc3f3",
-      "https://images.finncdn.no/dynamic/default/item/482640242/75b0a784-7b28-480e-98d2-38eb2e18d7c0",
-      "https://images.finncdn.no/dynamic/default/item/482640242/010499f1-d9d1-4031-b911-4cd4e621a85d",
-      "https://images.finncdn.no/dynamic/default/item/482640242/3b0fd2cb-886b-4836-a1eb-6be31eb53b96",
-      "https://images.finncdn.no/dynamic/default/item/482640242/466630da-701c-4292-acb3-e6f1c733b40a",
-      "https://images.finncdn.no/dynamic/default/item/482640242/7ab7e0a0-f46b-45c5-a219-757634f4bd0b",
-      "https://images.finncdn.no/dynamic/default/item/482640242/b87da074-7662-4054-a027-143c8590bfb5"
+      "https://images.finncdn.no/dynamic/default/item/481918651/6decbb40-8003-4473-99c1-844ac3f114d8",
+      "https://images.finncdn.no/dynamic/default/item/481918651/e87cce75-daff-4102-aa3e-905fa55f44ec",
+      "https://images.finncdn.no/dynamic/default/item/481918651/d7a57991-5d6a-4564-a394-ba5e7ec6dc17",
+      "https://images.finncdn.no/dynamic/default/item/481918651/52590574-f590-4fc5-a4ae-354264ed677a",
+      "https://images.finncdn.no/dynamic/default/item/481918651/a917d9c9-9bbc-4f1a-8766-ca95d80dc870",
+      "https://images.finncdn.no/dynamic/default/item/481918651/27246cff-13a0-4432-a910-44026a311d20",
+      "https://images.finncdn.no/dynamic/default/item/481918651/5056777c-430a-44e4-8588-b0453b59f3f4",
+      "https://images.finncdn.no/dynamic/default/item/481918651/b3f8536a-618a-41a3-aaf6-8f6722288acd",
+      "https://images.finncdn.no/dynamic/default/item/481918651/a0e8d6e3-3daf-4aec-bb9b-dfec24d8f3e9",
+      "https://images.finncdn.no/dynamic/default/item/481918651/846b9ecd-6d9b-4022-bb7f-aab15d057d31",
+      "https://images.finncdn.no/dynamic/default/item/481918651/44de4d08-958d-4db0-8c55-7fc1ed841ba7",
+      "https://images.finncdn.no/dynamic/default/item/481918651/49ef82c6-be26-40bf-8a91-ffd5eb22380a",
+      "https://images.finncdn.no/dynamic/default/item/481918651/6e171ebe-73a5-457e-a050-0063fa36541b",
+      "https://images.finncdn.no/dynamic/default/item/481918651/5e4b09b1-0219-47ce-97cb-4e4be4966ddb",
+      "https://images.finncdn.no/dynamic/default/item/481918651/e7c34563-7449-450c-b482-7843e7a09015",
+      "https://images.finncdn.no/dynamic/default/item/481918651/69cc79c3-bbcc-47fb-81b2-3b78018878e9",
+      "https://images.finncdn.no/dynamic/default/item/481918651/fec8f034-3fbd-4988-9b8f-d362de83252f",
+      "https://images.finncdn.no/dynamic/default/item/481918651/c6178ec8-8657-42fc-8fa0-207cd7a227fb",
+      "https://images.finncdn.no/dynamic/default/item/481918651/77bff6b8-9cda-4b32-845c-cf6f7da2e724",
+      "https://images.finncdn.no/dynamic/default/item/481918651/92145667-917b-4b70-86f0-4c6d8ed731ec"
     ],
-    "labels": [],
-    "location": "Østerås",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Son",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Suzuki",
-    "mileage": 239996,
+    "make": "Kia",
+    "mileage": 86800,
     "mileage_unit": "KILOMETER",
-    "model": "Grand Vitara",
-    "model_specification": "Sport Automat",
-    "org_id": "1207574407",
+    "model": "Rio",
+    "model_specification": "1,2 Exclusive PLUS | Mye ekstrautstyr | Nylig EU",
+    "org_id": "10183026",
     "price": {
-      "amount": 56942,
+      "amount": 41942,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -139,13 +165,13 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "ZH17133",
+    "regno": "Ay25240",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797357694000,
-    "transmission": "Automat",
+    "timestamp": 1797358883000,
+    "transmission": "Manuell",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2005
+    "year": 2014
   }
 ]
