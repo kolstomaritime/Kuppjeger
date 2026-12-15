@@ -42,41 +42,42 @@
  10  Vekt                                     100 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       05.06.2009
+ 11  1. gang registrert                       10.01.2024
  12  Avgiftsklasse                            Personbil
-  2  Batterikapasitet                         8 kWh
+  6  Batterikapasitet                         65 kWh
  12  Bilen står i                             Norge
-  4  CO₂-utslipp                              137 g/km
- 12  Chassis nr.                              AAAAA99A999999999
- 12  Drivstoff                                Diesel
-  3  Drivstofforbruk                          5 L / 100 km
- 11  Dører                                    4
- 11  Effekt                                   105 hk
-  4  Eiere                                    7
+  7  CO₂-utslipp                              154 g/km
+ 11  Chassis nr.                              AAAA999A9AA999999
+ 12  Drivstoff                                El
+  5  Drivstofforbruk                          6,6 L / 100 km
+ 11  Dører                                    5
+ 11  Effekt                                   218 hk
+  4  Eiere                                    5
  12  Farge                                    Grå
-  2  Fargebeskrivelse                         Midnight Black Metallic
-  5  Garanti                                  Nybilgaranti fra 1. gang reg.
-  4  Garanti inntil                           200 000 km
-  4  Garantiens varighet                      11 måneder
- 12  Girkasse                                 Manuell
+  4  Fargebeskrivelse                         Satin rød
+  6  Garanti                                  Nybilgaranti
+  3  Garanti inntil                           100 000 km
+  6  Garantiens varighet                      24 måneder
+ 12  Girkasse                                 Automat
+  3  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Forhjulsdrift
-  4  Interiørfarge                            Sportsseter i sort skinn
- 12  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           171 000 km
-  8  Maksimal tilhengervekt                   1 400 kg
- 12  Merke                                    Skoda
- 12  Modell                                   Octavia
- 12  Modellår                                 2008
-  7  Neste frist for EU-kontroll              21.09.2028
- 12  Omregistrering                           Fritatt ( avgifter )
-  7  Pris ekskl. omreg.                       379 000 kr
+  2  Interiørfarge                            Sort
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           35 485 km
+ 11  Maksimal tilhengervekt                   750 kg
+ 12  Merke                                    Hyundai
+ 12  Modell                                   Kona
+ 12  Modellår                                 2024
+  7  Neste frist for EU-kontroll              10.01.2028
+ 12  Omregistrering                           7 505 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       331 395 kr
  11  Registreringsnummer                      AA99999
-  5  Rekkevidde                               505 km
+  6  Rekkevidde                               473 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  4  Sist EU-godkjent                         21.09.2026
-  8  Slagvolum                                1,9 L
-  4  Størrelse på bagasjerom                  335 L
-  1  Tilstandsrapport                         Nei
- 10  Vekt                                     1 400 kg
+  1  Sist EU-godkjent                         12.05.2025
+  7  Slagvolum                                2 L
+ 10  Størrelse på bagasjerom                  466 L
+  4  Tilstandsrapport                         Nei
+ 11  Vekt                                     1 760 kg
  12  Årsavgift                                Les mer
