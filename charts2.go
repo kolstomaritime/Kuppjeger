@@ -309,6 +309,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 		}
 	case "km":
 		ds.Title, ds.Note, ds.Forms = "Price and kilometres", "each dot is a listing for sale", []string{fDots}
+		ds.Fmt = shortKr
 		ds.Empty = "Not enough listings with km yet."
 		for i := range ss {
 			ds.Points = append(ds.Points, ss[i].V.Scatter)
