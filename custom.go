@@ -29,7 +29,10 @@ var customMeasures = []statChoice{
 	{"km", "Median kilometres", "The middle mileage of the listings for sale."},
 	{"kmyear", "Kilometres per year", "Mileage divided by the vehicle's age (median)."},
 	{"days", "Days on FINN before gone", "Median days from listed to gone, for listings that went in the period."},
-	{"perhp", "Price per horsepower", "Asking price divided by horsepower (median). Needs horsepower in the ads."},
+	{"perhp", "Price per horsepower", "Asking price divided by horsepower (median). Horsepower from the ad, or from Statens vegvesen."},
+	{"power", "Horsepower", "Median engine power (hp), from the ad or Statens vegvesen."},
+	{"weight", "Weight", "Median kerb weight (kg) from Statens vegvesen."},
+	{"kgperhp", "Weight per horsepower", "Kerb weight divided by horsepower (median) – lower is livelier."},
 	{"owners", "Number of owners", "Median number of owners, from the ad pages."},
 	{"private", "Share sold privately", "Share of the listings for sale that private sellers have (%)."},
 }
@@ -45,6 +48,7 @@ var customSplits = []statChoice{
 	{"gear", "Gearbox", ""},
 	{"owners", "Number of owners", ""},
 	{"month", "Month listed", ""},
+	{"power", "Horsepower", ""},
 	{"none", "Nothing (one number)", ""},
 }
 
@@ -102,6 +106,10 @@ func customUnit(measure string) string {
 		return "%"
 	case "km", "kmyear":
 		return "km"
+	case "power":
+		return "hp"
+	case "weight":
+		return "kg"
 	case "days":
 		return "days"
 	}
@@ -124,6 +132,13 @@ func customFmt(measure string) func(float64) string {
 		return func(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) + " km" }
 	case "days":
 		return func(f float64) string { return fmt.Sprintf("%.0f d", f) }
+	case "hp":
+		return func(f float64) string { return fmt.Sprintf("%.0f hp", f) }
+	case "kg":
+		return func(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) + " kg" }
+	}
+	if measure == "kgperhp" {
+		return func(f float64) string { return strings.Replace(fmt.Sprintf("%.1f kg/hp", f), ".", ",", 1) }
 	}
 	if measure == "owners" {
 		return func(f float64) string { return strings.Replace(fmt.Sprintf("%.1f", f), ".", ",", 1) }
@@ -244,6 +259,22 @@ func splitter(split string, ma *marketAnalysis, now time.Time, bandEdges []int, 
 				name = "5 or more"
 			}
 			return splitGroup{fmt.Sprint(n), name, float64(n)}, true
+		case "power":
+			if r.HP <= 0 {
+				return splitGroup{}, false
+			}
+			edges := []int{0, 50, 100, 150, 200, 300, 400}
+			b := 0
+			for i, e := range edges {
+				if r.HP >= e {
+					b = i
+				}
+			}
+			name := fmt.Sprintf("%d+ hp", edges[b])
+			if b < len(edges)-1 {
+				name = fmt.Sprintf("%d–%d hp", edges[b], edges[b+1]-1)
+			}
+			return splitGroup{fmt.Sprint(b), name, float64(b)}, true
 		case "month":
 			t := dayTime(r.First)
 			return splitGroup{t.Format("2006-01"), t.Format("Jan 06"), float64(t.Year()*12 + int(t.Month()))}, true
@@ -261,7 +292,7 @@ func splitOrder(split string, groups map[string][]*MarketRec, groupOf func(*Mark
 		keys = append(keys, k)
 	}
 	switch split {
-	case "year", "kmband", "seller", "owners", "month":
+	case "year", "kmband", "seller", "owners", "month", "power":
 		ord := map[string]float64{}
 		for k, rs := range groups {
 			g, _ := groupOf(rs[0])
@@ -325,6 +356,12 @@ func measureOf(measure string, rs []*MarketRec, ma *marketAnalysis, now time.Tim
 		return med(collect(func(r *MarketRec) (float64, bool) { return r.Price / float64(r.HP), r.HP > 20 }))
 	case "owners":
 		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.Owners), r.Owners > 0 }))
+	case "power":
+		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.HP), r.HP > 0 }))
+	case "weight":
+		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.VVKg), r.VVKg > 0 }))
+	case "kgperhp":
+		return med(collect(func(r *MarketRec) (float64, bool) { return float64(r.VVKg) / float64(r.HP), r.VVKg > 0 && r.HP > 5 }))
 	case "private":
 		if len(rs) < 3 {
 			return nan

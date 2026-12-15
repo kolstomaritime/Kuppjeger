@@ -57,7 +57,12 @@ type Shard struct {
 const torgetEnabled = false
 
 // hidden says whether a category is switched off by the program.
-func (s *Shard) hidden() bool { return s.Market == "torget" && !torgetEnabled }
+func (s *Shard) hidden() bool {
+	return s.Market == "torget" && !torgetEnabled || s.Market == "caravan" && !caravanEnabled
+}
+
+// caravans and motorhomes are left out for now (the file stays, unused)
+const caravanEnabled = false
 
 type Catalog struct {
 	Discovered time.Time `json:"discovered"`
@@ -126,16 +131,17 @@ type KDB struct {
 	Cat  Catalog
 	Set  BuilderSettings
 
-	Running  string               // shard being swept
-	Hold     bool                 // an update is waiting: start no new category
-	Jobs     [3]JobNow            // what scan, details and register check are doing now
-	idleRest map[string]time.Time // idle work: categories with nothing to do until then
-	Note     string
-	Progress SweepProgress
-	stop     chan struct{}
-	skipping bool
-	poke     chan struct{}
-	backoff  time.Time
+	Running       string               // shard being swept
+	Hold          bool                 // an update is waiting: start no new category
+	regPauseUntil time.Time            // the register check rests until then (after a refusal or network trouble)
+	Jobs          [3]JobNow            // what scan, details and register check are doing now
+	idleRest      map[string]time.Time // idle work: categories with nothing to do until then
+	Note          string
+	Progress      SweepProgress
+	stop          chan struct{}
+	skipping      bool
+	poke          chan struct{}
+	backoff       time.Time
 
 	logf     func(format string, a ...any)
 	OnChange func()
@@ -526,20 +532,7 @@ func (k *KDB) sweepShardPace(id string, paceOverride time.Duration) {
 				}
 			}
 		}
-		k.mu.Lock()
-		vkey := k.Set.VegvesenKey
-		k.mu.Unlock()
-		if !stoppedNow && vkey != "" && len(db.Plates) > 0 {
-			db.saveFile(k.shardFile(id))
-			n, verr := lookUpVehicles(vkey, db, stop, k.jobProgress(jobRegister, name, "Register check"), func() { db.saveFile(k.shardFile(id)) })
-			k.endJob(jobRegister)
-			if n > 0 {
-				k.logf("Register check for %s: looked up %d vehicles at Statens vegvesen", name, n)
-			}
-			if verr != nil && verr.Error() != "stopped" {
-				k.logf("Register check for %s paused: %v", name, verr)
-			}
-		}
+
 		if serr := db.saveFile(k.shardFile(id)); serr != nil {
 			k.logf("Could not save %s: %v", name, serr)
 		}
@@ -873,7 +866,7 @@ const idleBatch = 300
 func (k *KDB) idleWork() bool {
 	now := time.Now()
 	k.mu.Lock()
-	if !k.Set.ReadDetails && k.Set.VegvesenKey == "" {
+	if !k.Set.ReadDetails {
 		k.mu.Unlock()
 		return false
 	}
@@ -890,9 +883,6 @@ func (k *KDB) idleWork() bool {
 		waiting := 1 << 20 // not counted yet: worth a look
 		if s.Reg != nil {
 			waiting = s.Reg.N[regNoAdYet]
-			if k.Set.VegvesenKey != "" {
-				waiting += s.Reg.N[regWaiting]
-			}
 		}
 		if waiting > best {
 			best, sh = waiting, s
@@ -902,7 +892,7 @@ func (k *KDB) idleWork() bool {
 		k.mu.Unlock()
 		return false
 	}
-	id, market, pace, key, readAds := sh.ID, sh.Market, time.Duration(k.Set.PaceMs)*time.Millisecond, k.Set.VegvesenKey, k.Set.ReadDetails
+	id, market, pace, readAds := sh.ID, sh.Market, time.Duration(k.Set.PaceMs)*time.Millisecond, k.Set.ReadDetails
 	name := sh.Name
 	stop := make(chan struct{})
 	k.Running, k.stop, k.Progress = id, stop, SweepProgress{}
@@ -911,7 +901,7 @@ func (k *KDB) idleWork() bool {
 	k.changed()
 	defer k.clearJobs()
 	db, lerr := k.LoadShard(id)
-	var read, looked int
+	var read int
 	var err error
 	if db != nil && lerr == nil {
 		save := func() { db.saveFile(k.shardFile(id)) }
@@ -919,17 +909,7 @@ func (k *KDB) idleWork() bool {
 			read, err = readDetailsN(db, idleBatch, pace, stop, k.jobProgress(jobDetails, name, "Details"), save)
 			k.endJob(jobDetails)
 		}
-		stopped := err != nil && err.Error() == "stopped"
-		if !stopped && key != "" && len(db.Plates) > 0 {
-			var verr error
-			looked, verr = lookUpVehicles(key, db, stop, k.jobProgress(jobRegister, name, "Register check"), save)
-			k.endJob(jobRegister)
-			if verr != nil && verr.Error() != "stopped" {
-				k.logf("Register check for %s paused: %v", name, verr)
-			} else if verr != nil {
-				err = verr
-			}
-		}
+
 		save()
 	}
 	var forSale []*MarketRec
@@ -949,7 +929,7 @@ func (k *KDB) idleWork() bool {
 		dc := detailsCover(db)
 		s.Det = &dc
 	}
-	if read == 0 && looked == 0 { // nothing left that can be read here now
+	if read == 0 { // nothing left that can be read here now
 		k.idleRest[id] = now.Add(6 * time.Hour)
 	}
 	if k.skipping { // "Skip this category" while it was reading between passes
@@ -969,9 +949,6 @@ func (k *KDB) idleWork() bool {
 		}
 		k.logf("Details for %s: read %d ad pages – %d still to read", name, read, left)
 	}
-	if looked > 0 {
-		k.logf("Register check for %s: looked up %d vehicles at Statens vegvesen", name, looked)
-	}
 	if err != nil && err.Error() != "stopped" && !strings.Contains(err.Error(), "429") && lerr == nil {
 		k.logf("Details for %s paused: %v", name, err)
 		k.mu.Lock()
@@ -979,7 +956,7 @@ func (k *KDB) idleWork() bool {
 		k.mu.Unlock()
 	}
 	k.changed()
-	return read > 0 || looked > 0
+	return read > 0
 }
 
 // ---------------------------------------------------------------- the three jobs
@@ -1026,9 +1003,9 @@ func (k *KDB) endJob(job int) {
 	k.mu.Unlock()
 }
 
-func (k *KDB) clearJobs() {
+func (k *KDB) clearJobs() { // scan and details; the register check has its own loop
 	k.mu.Lock()
-	k.Jobs = [3]JobNow{}
+	k.Jobs[jobScan], k.Jobs[jobDetails] = JobNow{}, JobNow{}
 	k.mu.Unlock()
 	k.changed()
 }

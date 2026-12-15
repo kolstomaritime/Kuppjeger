@@ -23,6 +23,7 @@ type jobsView struct {
 	shards                   []Shard // ticked vehicle categories
 	callsToday               int
 	fromHour, toHour         int
+	regPause                 time.Time
 }
 
 func (a *App) jobsSnapshot() jobsView {
@@ -33,7 +34,7 @@ func (a *App) jobsSnapshot() jobsView {
 	v := jobsView{jobs: k.Jobs, paused: k.Set.Paused, allowed: k.allowedNow(now), backoffUntil: k.backoff,
 		readDetails: k.Set.ReadDetails, hasKey: strings.TrimSpace(k.Set.VegvesenKey) != "",
 		refresh: time.Duration(k.Set.RefreshHours) * time.Hour, pace: time.Duration(k.Set.PaceMs) * time.Millisecond,
-		callsToday: VegvesenCallsToday(), fromHour: k.Set.FromHour, toHour: k.Set.ToHour}
+		callsToday: VegvesenCallsToday(), fromHour: k.Set.FromHour, toHour: k.Set.ToHour, regPause: k.regPauseUntil}
 	v.backoff = now.Before(k.backoff)
 	for _, s := range k.Cat.Shards {
 		if !s.hidden() && !k.Set.Off[s.ID] {
@@ -262,7 +263,7 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 		}
 		all := tot.Checkable()
 		left := vegvesenDaily - v.callsToday
-		state := "Waiting – runs after each scan and each details batch"
+		state := "Waiting for new plates – runs beside the scans and details"
 		switch {
 		case j.Cat != "":
 			state = "Looking up plates: " + j.Cat
@@ -270,6 +271,10 @@ func (a *App) paintJobs(hdc uintptr, W, H int) {
 			state = "No API key – add it under Settings › Vehicle register"
 		case left <= 0:
 			state = "Today's limit is used – carries on after midnight"
+		case now.Before(v.regPause):
+			state = "Resting until " + v.regPause.Format("15:04") + " (see the Log for why)"
+		case v.paused:
+			state = "Paused"
 		case all > 0 && tot.N[regWaiting] == 0 && tot.N[regNoAdYet] == 0:
 			state = "Done – every plate found so far is checked"
 		case all == 0:

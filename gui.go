@@ -450,6 +450,7 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 		kdb.OnChange = func() { a.requestRefresh() }
 		safeGo("collecting", kdb.Loop)
 		safeGo("keep awake", func() { keepAwake(kdb) })
+		safeGo("register check", kdb.RegisterLoop)
 		if eng != nil { // Markedsloggen looks after updates for both programs
 			a.hookEngine(eng, afterUpdateFrom)
 			eng.StartUpdates()

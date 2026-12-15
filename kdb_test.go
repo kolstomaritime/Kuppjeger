@@ -128,7 +128,7 @@ func TestDataBuilder(t *testing.T) {
 		t.Fatalf("aggregate: active %v gone %d recs %v", v.Active[last], v.GoneSum, recs[last])
 	}
 	rows := k.Rows()
-	if len(rows) != 4 { // Torget is left out of the lists
+	if len(rows) != 3 { // Torget and caravans are left out of the lists
 		t.Fatal("rows")
 	}
 	if n := LoadVehicleIndex(root); n != 80 {

@@ -30,6 +30,10 @@ type VehicleInfo struct {
 	FirstRegNorway int // day numbers (0 = not given)
 	RegToOwner     int
 	EULast, EUNext int
+	KW             float64 // engine power, kW (the largest the register gives)
+	Weight         int     // kerb weight, kg (egenvekt)
+	Fuel           string  // e.g. "Diesel", "Bensin + Elektrisitet"
+	CC             int     // engine volume, cm³
 	NotFound       bool
 	BadPlate       bool           // the register did not accept the number as a plate or chassis number
 	Raw            map[string]any `json:"-"`
@@ -58,12 +62,8 @@ func vegvesenLookup(key, plate string) (VehicleInfo, error) {
 	case resp.StatusCode == 400: // the register won't take this number (a foreign plate, a typo in the ad…)
 		vi.NotFound, vi.BadPlate = true, true
 		return vi, nil
-	case resp.StatusCode == 401 || resp.StatusCode == 403:
-		return vi, fmt.Errorf("Statens vegvesen refused the API key (%d) – check it in Settings", resp.StatusCode)
-	case resp.StatusCode == 429:
-		return vi, fmt.Errorf("Statens vegvesen: today's limit is reached (429)")
 	case resp.StatusCode != 200:
-		return vi, fmt.Errorf("Statens vegvesen answered %d", resp.StatusCode)
+		return vi, vvStatus{resp.StatusCode}
 	}
 	var doc map[string]any
 	if err := json.Unmarshal(body, &doc); err != nil {
@@ -143,6 +143,34 @@ func vehicleInfoFrom(doc map[string]any) VehicleInfo {
 	vi.FirstRegNorway = day(first("registrertForstegangNorgeDato"))
 	vi.EUNext = day(first("kontrollfrist"))
 	vi.EULast = day(first("sistGodkjent"))
+	num := func(name string) float64 {
+		best := 0.0
+		for _, v := range found[name] {
+			if f, ok := v.(float64); ok && f > best {
+				best = f
+			}
+		}
+		return best
+	}
+	vi.KW = num("maksNettoEffekt")
+	if vi.KW == 0 {
+		vi.KW = num("maksEffektPrTime") // electric motors
+	}
+	vi.Weight = int(num("egenvekt"))
+	vi.CC = int(num("slagvolum"))
+	var fuels []string
+	for _, v := range found["drivstoffKode"] {
+		if m, ok := v.(map[string]any); ok {
+			name := str(m["kodeBeskrivelse"])
+			if name == "" {
+				name = str(m["kodeNavn"])
+			}
+			if name != "" && !containsStr(fuels, name) {
+				fuels = append(fuels, name)
+			}
+		}
+	}
+	vi.Fuel = strings.Join(fuels, " + ")
 	// the date the vehicle came to its current owner (name differs between versions)
 	for k := range found {
 		lk := strings.ToLower(k)
@@ -231,6 +259,24 @@ func applyVehicleInfo(r *MarketRec, vi VehicleInfo, today int) {
 	}
 	if vi.EULast != 0 {
 		r.EULast = vi.EULast
+	}
+	if vi.KW > 0 {
+		r.VVKW = vi.KW
+		if r.HP == 0 {
+			r.HP = int(vi.KW*1.36 + 0.5) // hk
+		}
+	}
+	if vi.Weight > 0 {
+		r.VVKg = vi.Weight
+	}
+	if vi.Fuel != "" {
+		r.VVFuel = vi.Fuel
+		if r.Fuel == "" {
+			r.Fuel = vi.Fuel
+		}
+	}
+	if vi.CC > 0 && r.CC == 0 {
+		r.CC = vi.CC
 	}
 }
 

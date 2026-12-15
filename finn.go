@@ -408,3 +408,12 @@ func orStr(s, d string) string {
 	}
 	return s
 }
+
+func containsStr(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}

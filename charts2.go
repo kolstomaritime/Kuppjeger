@@ -502,7 +502,7 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 	}
 	ds.Fmt = customFmt(sp.Measure)
 	switch sp.Split {
-	case "year", "month", "kmband", "owners":
+	case "year", "month", "kmband", "owners", "power":
 		ds.Forms = []string{fBars, fLine, fTable}
 	case "none":
 		ds.Forms = []string{fBars, fTable}
