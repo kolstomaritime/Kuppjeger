@@ -1,5 +1,73 @@
 [
   {
+    "ad_id": 482909436,
+    "ad_type": 26,
+    "association_memberships": [
+      "NCB_MOBILE_HOME",
+      "NCB_CARAVAN"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/482909436",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 64.46538,
+      "lon": 11.50931
+    },
+    "dealer_group_id": "91832897-aa9d-3715-8922-47332920ef78",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Caravelair ALBA 460 Style",
+    "flags": [],
+    "heading": "Caravelair ALBA 460 Style",
+    "id": "482909436",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 2160,
+      "path": "item/482909436/39efa58b-e9c3-40b3-ba0e-c804c0e4e894",
+      "url": "https://images.finncdn.no/dynamic/default/item/482909436/39efa58b-e9c3-40b3-ba0e-c804c0e4e894",
+      "width": 2880
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482909436/39efa58b-e9c3-40b3-ba0e-c804c0e4e894",
+      "https://images.finncdn.no/dynamic/default/item/482909436/7914b970-b1c5-496a-a38f-551d7602756f",
+      "https://images.finncdn.no/dynamic/default/item/482909436/fb15c0ed-1eb8-459d-970f-f479a5c8df65",
+      "https://images.finncdn.no/dynamic/default/item/482909436/92c64673-2605-4d08-8aad-bfc4ce720ffc",
+      "https://images.finncdn.no/dynamic/default/item/482909436/cd8aa423-8947-4483-9c79-5e9a155b329f",
+      "https://images.finncdn.no/dynamic/default/item/482909436/f1e1f797-a786-4170-98b7-3e0614517aa8",
+      "https://images.finncdn.no/dynamic/default/item/482909436/574330b2-542c-49f9-9147-c2750f8c78eb",
+      "https://images.finncdn.no/dynamic/default/item/482909436/c08eefc5-e5d3-4af2-86e1-e0f29e0e369b",
+      "https://images.finncdn.no/dynamic/default/item/482909436/71954d0e-850f-434f-b3f6-526263c24e3d",
+      "https://images.finncdn.no/dynamic/default/item/482909436/3ce3d203-8937-43b8-87fa-b4c58505a1ce",
+      "https://images.finncdn.no/dynamic/default/item/482909436/1ee543f3-fe8e-4d1d-9d3e-ca9595d8081e",
+      "https://images.finncdn.no/dynamic/default/item/482909436/7fd0bb4a-8183-4776-9394-610a9fe33e28",
+      "https://images.finncdn.no/dynamic/default/item/482909436/82cad615-c9f3-4f9a-a833-33a5a3ddcebb",
+      "https://images.finncdn.no/dynamic/default/item/482909436/cd860bde-f5b7-4c5c-bef7-a9d3d5385fb4",
+      "https://images.finncdn.no/dynamic/default/item/482909436/d299a175-b76e-4aa1-a180-e104bd0347af",
+      "https://images.finncdn.no/dynamic/default/item/482909436/5d58a123-979b-45af-a19c-1e8129fdf167",
+      "https://images.finncdn.no/dynamic/default/item/482909436/9d4450a1-7df4-4ae8-acba-0960d7a78ac0",
+      "https://images.finncdn.no/dynamic/default/item/482909436/7d749837-a541-4699-b570-3e1066554d8d",
+      "https://images.finncdn.no/dynamic/default/item/482909436/f6297509-46f2-4b22-b516-136848cc5c88",
+      "https://images.finncdn.no/dynamic/default/item/482909436/ffcde43e-eafe-43cc-abdb-7a4c1d6a6630"
+    ],
+    "labels": [],
+    "location": "Namsos",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Caravelair",
+    "mileage_unit": "KILOMETER",
+    "model": "ALBA 460 Style",
+    "org_id": "1009530",
+    "organisation_name": "Bobilkjeden Namsos",
+    "price": {
+      "amount": 259000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797319389000,
+    "type": "motor",
+    "year": 2022
+  },
+  {
     "ad_id": 482755139,
     "ad_type": 26,
     "canonical_url": "https://www.finn.no/mobility/item/482755139",
@@ -54,69 +122,5 @@
     "timestamp": 1797284609000,
     "type": "motor",
     "year": 2003
-  },
-  {
-    "ad_id": 482901171,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/482901171",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.863,
-      "lon": 8.5541
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Knaus azur 650",
-    "flags": [],
-    "heading": "Knaus azur 650",
-    "id": "482901171",
-    "image": {
-      "aspect_ratio": 1.328018223234624,
-      "height": 878,
-      "path": "item/482901171/1d52644f-241e-423c-92aa-719b4def5af3",
-      "url": "https://images.finncdn.no/dynamic/default/item/482901171/1d52644f-241e-423c-92aa-719b4def5af3",
-      "width": 1166
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482901171/1d52644f-241e-423c-92aa-719b4def5af3",
-      "https://images.finncdn.no/dynamic/default/item/482901171/9ecf475f-ce5e-4b0f-9764-eb4e303742b7",
-      "https://images.finncdn.no/dynamic/default/item/482901171/d3e17407-c5e1-45a2-9ca7-de145b0095c2",
-      "https://images.finncdn.no/dynamic/default/item/482901171/7f53b1b3-b75a-4083-ba80-1ef7c9c23bdf",
-      "https://images.finncdn.no/dynamic/default/item/482901171/0dc35405-8c1f-4209-b0d2-b1acefdb1907",
-      "https://images.finncdn.no/dynamic/default/item/482901171/b59a9ce8-e921-4b2e-a2f2-731f0429a8c6",
-      "https://images.finncdn.no/dynamic/default/item/482901171/2eb44bae-8a15-4c50-ba67-6d12834ec486",
-      "https://images.finncdn.no/dynamic/default/item/482901171/7cd44955-7bb3-4589-bdfc-1f21c163a61f",
-      "https://images.finncdn.no/dynamic/default/item/482901171/db097223-ba27-4505-a8e5-b8a1b4fce8a5",
-      "https://images.finncdn.no/dynamic/default/item/482901171/576a302b-835d-43cc-a9b2-f9b76d8e2887",
-      "https://images.finncdn.no/dynamic/default/item/482901171/8937aab3-f2b5-4038-822a-14006682642d",
-      "https://images.finncdn.no/dynamic/default/item/482901171/ca7e56b0-c421-49f3-8548-462a41dc5c27",
-      "https://images.finncdn.no/dynamic/default/item/482901171/84b5f6bd-1feb-466b-a746-e0f9e26d0e82",
-      "https://images.finncdn.no/dynamic/default/item/482901171/540390a1-74af-4543-9142-55213afe8b94",
-      "https://images.finncdn.no/dynamic/default/item/482901171/40ebf5ef-1b82-4a2b-b15b-67518ea803f5",
-      "https://images.finncdn.no/dynamic/default/item/482901171/c5bfcaad-9abd-4b90-8bbc-d7d25970a73f",
-      "https://images.finncdn.no/dynamic/default/item/482901171/c61ae2ae-943b-44af-bd2d-ec4d309d861d",
-      "https://images.finncdn.no/dynamic/default/item/482901171/92baba3a-2724-447b-9ba9-b620225446e9",
-      "https://images.finncdn.no/dynamic/default/item/482901171/ba99a914-a83f-410a-ad27-9c7a562d1613",
-      "https://images.finncdn.no/dynamic/default/item/482901171/cb943f88-412c-4cc6-bfd9-29043ff2dc6e",
-      "https://images.finncdn.no/dynamic/default/item/482901171/ddf7b184-53bd-4f1d-a6c7-3c11df654e43",
-      "https://images.finncdn.no/dynamic/default/item/482901171/ed39939f-046d-4554-9789-b5f99fde13e2"
-    ],
-    "labels": [],
-    "location": "Hemsedal",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Knaus",
-    "mileage_unit": "KILOMETER",
-    "model": "azur 650",
-    "org_id": "764469130",
-    "price": {
-      "amount": 99000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797282452000,
-    "type": "motor",
-    "year": 1999
   }
 ]
