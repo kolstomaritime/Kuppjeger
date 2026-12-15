@@ -1,127 +1,144 @@
 [
   {
-    "ad_id": 482545441,
+    "ad_id": 480365080,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482545441",
-    "chassis_number": "VTTBP111100105286",
+    "canonical_url": "https://www.finn.no/mobility/item/480365080",
     "coordinates": {
       "accuracy": 5,
-      "lat": 58.73455,
-      "lon": 5.64872
+      "lat": 59.332,
+      "lon": 5.48972
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Suzuki Burgmann UH 125",
-    "flags": [],
+    "facade_title": "Honda CB 125 R",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
     "fuel": "Bensin",
-    "heading": "Suzuki Burgmann UH 125",
-    "id": "482545441",
+    "heading": "Honda CB 125 R",
+    "id": "480365080",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/482545441/d69d2532-11e0-4f01-bc32-d74151913dc4",
-      "url": "https://images.finncdn.no/dynamic/default/item/482545441/d69d2532-11e0-4f01-bc32-d74151913dc4",
-      "width": 1600
+      "aspect_ratio": 0.77,
+      "height": 1600,
+      "path": "item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
+      "url": "https://images.finncdn.no/dynamic/default/item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
+      "width": 1232
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482545441/d69d2532-11e0-4f01-bc32-d74151913dc4",
-      "https://images.finncdn.no/dynamic/default/item/482545441/6d38107b-5c98-4058-9099-ea785cdaa83a",
-      "https://images.finncdn.no/dynamic/default/item/482545441/d8414dab-0b67-4322-abbd-2c05af8668bc",
-      "https://images.finncdn.no/dynamic/default/item/482545441/61a93b7a-67b5-4069-82a6-cfb0119fef4d",
-      "https://images.finncdn.no/dynamic/default/item/482545441/601840c1-44e0-4fc9-a222-26dd3425dfcc",
-      "https://images.finncdn.no/dynamic/default/item/482545441/6d602da8-f5f8-4aed-9253-afe8d074564e",
-      "https://images.finncdn.no/dynamic/default/item/482545441/15b5e50b-ae6d-41f6-bb36-cc60b9afd07f",
-      "https://images.finncdn.no/dynamic/default/item/482545441/aabc5165-bf6c-4397-bea4-d3ec5fe0d144",
-      "https://images.finncdn.no/dynamic/default/item/482545441/efe949f7-eeee-4e8a-965c-210a7cd3aea1",
-      "https://images.finncdn.no/dynamic/default/item/482545441/17fe2d56-1f3f-4c9d-b5d6-c71ebf9d923c",
-      "https://images.finncdn.no/dynamic/default/item/482545441/6306781c-3520-4eed-a921-70bb80c3ad70"
+      "https://images.finncdn.no/dynamic/default/item/480365080/172d08b2-bd1b-4e28-b593-c8c016aff005",
+      "https://images.finncdn.no/dynamic/default/item/480365080/2ce834ab-1a15-47f8-9bb1-5abf7a02d1a7",
+      "https://images.finncdn.no/dynamic/default/item/480365080/d66cb74e-1546-4b15-91fe-145417dc799b",
+      "https://images.finncdn.no/dynamic/default/item/480365080/83102167-0c6d-46d4-bb21-4b0c4c372a85",
+      "https://images.finncdn.no/dynamic/default/item/480365080/426edb82-58a7-4407-ba3d-520b0c7c6437",
+      "https://images.finncdn.no/dynamic/default/item/480365080/3981b300-a5af-4ee9-92a0-32b8f563ef6e",
+      "https://images.finncdn.no/dynamic/default/item/480365080/d21c83aa-a9d2-459b-80ad-954f723a255f",
+      "https://images.finncdn.no/dynamic/default/item/480365080/a804a40a-27ed-4465-a445-cfd4b4f3c535",
+      "https://images.finncdn.no/dynamic/default/item/480365080/455fac92-a308-4bb1-9145-05a4c3457275",
+      "https://images.finncdn.no/dynamic/default/item/480365080/a5ba28cb-e955-473e-a107-358e34bc1cad",
+      "https://images.finncdn.no/dynamic/default/item/480365080/b12137f8-7825-4bc8-babf-f60253b2ad89"
     ],
-    "labels": [],
-    "location": "Bryne",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Tysværvåg",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 20627,
+    "make": "Honda",
+    "mileage": 15960,
     "mileage_unit": "KILOMETER",
-    "model": "Burgmann UH 125",
-    "org_id": "2078142199",
+    "model": "CB 125 R",
+    "org_id": "355692177",
     "price": {
-      "amount": 12645,
+      "amount": 47645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "RS3981",
+    "regno": "Tn9416",
     "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797351209000,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797352863000,
     "type": "motor",
     "volume": 125,
-    "year": 2002
+    "warranty_duration": 21,
+    "year": 2023
   },
   {
-    "ad_id": 482936501,
+    "ad_id": 475952585,
     "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/482936501",
+    "canonical_url": "https://www.finn.no/mobility/item/475952585",
+    "chassis_number": "JS1EM13AZR7101548",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.27027,
-      "lon": 11.15036
+      "lat": 59.66066,
+      "lon": 9.64325
     },
-    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Triumph Street Triple 798 RS AGM Edition // tailtidy og velteklosser//",
+    "facade_title": "Suzuki GSX-8R",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Triumph Street Triple 798 RS AGM Edition // tailtidy og velteklosser//",
-    "id": "482936501",
+    "heading": "Suzuki GSX-8R",
+    "id": "475952585",
     "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/482936501/bf95b8ed-5183-41e2-8fb8-0fb342dd184a",
-      "url": "https://images.finncdn.no/dynamic/default/item/482936501/bf95b8ed-5183-41e2-8fb8-0fb342dd184a",
-      "width": -1
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
+      "url": "https://images.finncdn.no/dynamic/default/item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482936501/bf95b8ed-5183-41e2-8fb8-0fb342dd184a",
-      "https://images.finncdn.no/dynamic/default/item/482936501/2eb28e51-04ab-4fda-85db-4eb7227835f7",
-      "https://images.finncdn.no/dynamic/default/item/482936501/23f44c53-d2c8-4bf2-94a9-ec6c81f4c962",
-      "https://images.finncdn.no/dynamic/default/item/482936501/468d3b1d-cc8b-4687-a5dc-3915d2983a8a",
-      "https://images.finncdn.no/dynamic/default/item/482936501/772ee448-c886-4621-bc04-f136909c9081",
-      "https://images.finncdn.no/dynamic/default/item/482936501/95f01b24-fb28-416f-a6f5-409e8c536fe4",
-      "https://images.finncdn.no/dynamic/default/item/482936501/4c8ea5ec-3d5f-4608-8965-2b2c108b5370",
-      "https://images.finncdn.no/dynamic/default/item/482936501/cf7dc08f-4596-4b06-9bcb-0d26f4b2074e",
-      "https://images.finncdn.no/dynamic/default/item/482936501/8d372cdf-ad96-45d0-8415-2a71acef495d",
-      "https://images.finncdn.no/dynamic/default/item/482936501/d9a93c26-4965-46f3-858f-6084d811c002",
-      "https://images.finncdn.no/dynamic/default/item/482936501/ef7afeb0-1b45-4215-8959-d1488dca790f",
-      "https://images.finncdn.no/dynamic/default/item/482936501/f06dd57f-f06e-49a0-8e64-a98b06ed2e04",
-      "https://images.finncdn.no/dynamic/default/item/482936501/9ecd9649-43f6-4591-9d38-eddbf1118eb6",
-      "https://images.finncdn.no/dynamic/default/item/482936501/78e2305e-f3c3-4e70-b320-41770184661d",
-      "https://images.finncdn.no/dynamic/default/item/482936501/902d11ea-ab3f-41c8-9f44-3e9bb3ecfe41",
-      "https://images.finncdn.no/dynamic/default/item/482936501/d399841e-e44b-4130-9126-3311079d52ab",
-      "https://images.finncdn.no/dynamic/default/item/482936501/93a49ca0-035e-48ac-9e2e-12d856d70946",
-      "https://images.finncdn.no/dynamic/default/item/482936501/4dd621aa-4f22-4b15-b470-b7220b20d29c"
+      "https://images.finncdn.no/dynamic/default/item/475952585/e8cd9462-cd21-4aa6-8739-4cb07519a51b",
+      "https://images.finncdn.no/dynamic/default/item/475952585/3af29229-b8e0-4a1a-8c73-10b5c8d62fa4",
+      "https://images.finncdn.no/dynamic/default/item/475952585/8e109f51-dfd8-443a-95f2-d923de78693c",
+      "https://images.finncdn.no/dynamic/default/item/475952585/732bea2e-82a0-4e60-9a20-1235401d082e",
+      "https://images.finncdn.no/dynamic/default/item/475952585/8f32148d-7d67-4379-9868-ab860c3508c3",
+      "https://images.finncdn.no/dynamic/default/item/475952585/bf7d1249-c545-4e35-8cd6-46f9bc8f7b55",
+      "https://images.finncdn.no/dynamic/default/item/475952585/3d9569b4-1583-47df-8ae7-fdfb2cb3c52a",
+      "https://images.finncdn.no/dynamic/default/item/475952585/575b1029-d59d-424f-979f-69803c727d79",
+      "https://images.finncdn.no/dynamic/default/item/475952585/3181c53a-1d4b-4c7a-ad06-f13dd3a4b05b",
+      "https://images.finncdn.no/dynamic/default/item/475952585/c99d8dff-29dd-45ff-812f-d9c543ba500d",
+      "https://images.finncdn.no/dynamic/default/item/475952585/7860ea74-dbe8-4a24-b541-2911d9aa1dd1",
+      "https://images.finncdn.no/dynamic/default/item/475952585/074b4107-f176-4097-b9f5-31aa036cc863",
+      "https://images.finncdn.no/dynamic/default/item/475952585/959f123b-d5fc-4719-ba67-562a4b37c807",
+      "https://images.finncdn.no/dynamic/default/item/475952585/45510e9c-7914-493b-b8be-696341a61f74",
+      "https://images.finncdn.no/dynamic/default/item/475952585/915a3662-031e-4f1a-8e81-a62349ee2407",
+      "https://images.finncdn.no/dynamic/default/item/475952585/d7a3a63c-a846-40c1-9008-d8443db1250a",
+      "https://images.finncdn.no/dynamic/default/item/475952585/86700a54-ae71-4716-9f01-b2eb73dc4077",
+      "https://images.finncdn.no/dynamic/default/item/475952585/a37071bf-54f6-4d10-ab93-1b330b984f8c",
+      "https://images.finncdn.no/dynamic/default/item/475952585/ae299d30-b820-46c1-a0a5-c5229b5499a7"
     ],
     "labels": [],
-    "location": "Borgenhaugen",
+    "location": "Kongsberg",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Triumph",
+    "make": "Suzuki",
+    "mileage": 9297,
     "mileage_unit": "KILOMETER",
-    "model": "Street Triple 798 RS AGM Edition // tailtidy og velteklosser//",
-    "org_id": "1025650339",
-    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
+    "model": "GSX-8R",
+    "org_id": "338861000",
     "price": {
-      "amount": 221890,
+      "amount": 130645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
+    "regno": "TK2712",
     "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797350952000,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797352795000,
     "type": "motor",
-    "volume": 798,
-    "year": 2027
+    "volume": 776,
+    "year": 2024
   }
 ]

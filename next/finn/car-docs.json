@@ -1,36 +1,124 @@
 [
   {
-    "ad_id": 482936530,
+    "ad_id": 482939090,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482936530",
-    "chassis_number": "YV1BZ8756F1221927",
+    "canonical_url": "https://www.finn.no/mobility/item/482939090",
+    "chassis_number": "W1N1671171A430167",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 59.22911,
+      "lon": 10.29185
+    },
+    "dealer_segment": "Forhandler",
+    "driving_range": 93,
+    "extras": [],
+    "facade_title": "Mercedes-Benz GLE 350 de",
+    "flags": [],
+    "fuel": "Plug-in Diesel",
+    "heading": "Mercedes-Benz GLE 350 de",
+    "id": "482939090",
+    "image": {
+      "aspect_ratio": 1.5023474178403755,
+      "height": 1065,
+      "path": "item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
+      "url": "https://images.finncdn.no/dynamic/default/item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482939090/471c70b1-ab8b-4728-b8f8-cb3e2901e2d4",
+      "https://images.finncdn.no/dynamic/default/item/482939090/adfd3e96-6028-4539-8d90-25fb7025d170",
+      "https://images.finncdn.no/dynamic/default/item/482939090/b40f72b4-09a6-482f-9d55-43a22e07e47b",
+      "https://images.finncdn.no/dynamic/default/item/482939090/2cc563a3-4da1-499a-9a5f-f4788a725bfd",
+      "https://images.finncdn.no/dynamic/default/item/482939090/982280d0-1ac2-4457-9464-293009ec876c",
+      "https://images.finncdn.no/dynamic/default/item/482939090/b5bb003d-c10f-492b-aa38-b1a99e9474f1",
+      "https://images.finncdn.no/dynamic/default/item/482939090/bc9fe730-9d7e-4e59-8116-79339fd7203f",
+      "https://images.finncdn.no/dynamic/default/item/482939090/45eef292-4b2d-49c0-aa7f-07a239863e1b",
+      "https://images.finncdn.no/dynamic/default/item/482939090/1ec83758-d3fa-4b38-82d9-499d60137321",
+      "https://images.finncdn.no/dynamic/default/item/482939090/83dea659-0a93-4ac3-a005-925c65f3852c",
+      "https://images.finncdn.no/dynamic/default/item/482939090/4ecd3d5e-0029-4be8-bc33-908fbd1daa76",
+      "https://images.finncdn.no/dynamic/default/item/482939090/a7a2026c-61e4-40eb-9e95-c61c9d309c69",
+      "https://images.finncdn.no/dynamic/default/item/482939090/81d52038-8708-4770-b5c6-3fae14d7534c",
+      "https://images.finncdn.no/dynamic/default/item/482939090/2e5aecb5-8998-48ad-8ade-4a76bd1b0b69",
+      "https://images.finncdn.no/dynamic/default/item/482939090/4d3c25ad-f55c-4730-a09b-35724e19f6ca",
+      "https://images.finncdn.no/dynamic/default/item/482939090/3184fef1-f32b-4992-8c1f-61cc67398334",
+      "https://images.finncdn.no/dynamic/default/item/482939090/efdf7ea8-c730-4570-8621-9d2b5af7a2b2",
+      "https://images.finncdn.no/dynamic/default/item/482939090/fea471d1-293a-472c-a412-0e13d67a522e",
+      "https://images.finncdn.no/dynamic/default/item/482939090/2c4fe176-f4bb-4a80-88a9-c34fd3f5d00f",
+      "https://images.finncdn.no/dynamic/default/item/482939090/188ef337-3f91-4f9d-93ca-5d985edfc6e1",
+      "https://images.finncdn.no/dynamic/default/item/482939090/567960bc-0994-41a1-9772-27a69cbf2688",
+      "https://images.finncdn.no/dynamic/default/item/482939090/3171297d-0bef-4d9e-8287-6a15207423ff",
+      "https://images.finncdn.no/dynamic/default/item/482939090/07fe7b43-05b4-4707-88fd-ae4e46072271",
+      "https://images.finncdn.no/dynamic/default/item/482939090/ece0e2c2-0f16-465c-b834-95264a4c01e4",
+      "https://images.finncdn.no/dynamic/default/item/482939090/cc6d385d-9ebc-411d-8029-8ea37418afb4",
+      "https://images.finncdn.no/dynamic/default/item/482939090/3572ea6e-c3ce-4549-81d2-393d1cc39abd",
+      "https://images.finncdn.no/dynamic/default/item/482939090/d22c3b72-6ef3-4c42-b403-296e083be430",
+      "https://images.finncdn.no/dynamic/default/item/482939090/f65f4bae-9807-44a2-898d-178607c59ae7",
+      "https://images.finncdn.no/dynamic/default/item/482939090/80e0c479-3cdf-4bf3-84db-395f9cc88f8c"
+    ],
+    "labels": [],
+    "location": "Stokke",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Mercedes-Benz",
+    "mileage": 88991,
+    "mileage_unit": "KILOMETER",
+    "model": "GLE 350 de",
+    "model_specification": "AMG/4MATIC/ACC/BURMESTER/PANO/360KAM/KROK/AMBIENT++",
+    "org_id": "8164781",
+    "organisation_name": "SWITCH BIL AS",
+    "price": {
+      "amount": 659990,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "DR93525",
+    "sales_form": 1,
+    "series": "GLE-Klasse",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797353799000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2021
+  },
+  {
+    "ad_id": 482938439,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/482938439",
+    "chassis_number": "SJNFAAZE0U6007955",
     "coordinates": {
       "accuracy": 5,
-      "lat": 69.7244,
-      "lon": 30.0507
+      "lat": 60.26478,
+      "lon": 5.35503
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Volvo XC70",
+    "facade_title": "Nissan Leaf",
     "flags": [
       "user_verified",
       "smooth_trade"
     ],
-    "fuel": "Diesel",
-    "heading": "Volvo XC70",
-    "id": "482936530",
+    "fuel": "El",
+    "heading": "Nissan Leaf",
+    "id": "482938439",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 3000,
-      "path": "item/482936530/b1141524-7d32-4a1b-aa1d-054aa9c16228",
-      "url": "https://images.finncdn.no/dynamic/default/item/482936530/b1141524-7d32-4a1b-aa1d-054aa9c16228",
-      "width": 4000
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
+      "url": "https://images.finncdn.no/dynamic/default/item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482936530/b1141524-7d32-4a1b-aa1d-054aa9c16228",
-      "https://images.finncdn.no/dynamic/default/item/482936530/1143c56d-be37-464e-bae8-d924334804cb",
-      "https://images.finncdn.no/dynamic/default/item/482936530/4fa1c83e-90a2-4c89-9482-b7e8105460fb",
-      "https://images.finncdn.no/dynamic/default/item/482936530/9f0b50e7-8c3b-4052-ba11-2d3f9288fcdb"
+      "https://images.finncdn.no/dynamic/default/item/482938439/4382674e-992c-4ccd-884e-8f72bba4927a",
+      "https://images.finncdn.no/dynamic/default/item/482938439/24c2e207-4402-47ed-ba46-2f2cf0356e09",
+      "https://images.finncdn.no/dynamic/default/item/482938439/fcfd138e-3d9c-4b3c-9d78-068726e54b03",
+      "https://images.finncdn.no/dynamic/default/item/482938439/126deb52-0950-4c8a-a8fb-701c0cf68f21",
+      "https://images.finncdn.no/dynamic/default/item/482938439/1745f2e9-7caf-4a45-b65c-fac1a82ad981"
     ],
     "labels": [
       {
@@ -44,16 +132,16 @@
         "type": "PRIMARY"
       }
     ],
-    "location": "Kirkenes",
+    "location": "Fana",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volvo",
-    "mileage": 133000,
+    "make": "Nissan",
+    "mileage": 166000,
     "mileage_unit": "KILOMETER",
-    "model": "XC70",
-    "model_specification": "Polestar 133000km",
-    "org_id": "656976676",
+    "model": "Leaf",
+    "model_specification": "Tekna",
+    "org_id": "1378478635",
     "price": {
-      "amount": 274532,
+      "amount": 39842,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -61,94 +149,13 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "PD52710",
+    "regno": "EL47135",
     "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797351804000,
+    "service_documents": [],
+    "timestamp": 1797353798000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2015
-  },
-  {
-    "ad_id": 482937228,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482937228",
-    "chassis_number": "MPATFS46XST013322",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 58.58246,
-      "lon": 7.79563
-    },
-    "dealer_segment": "Merkeforhandler",
-    "driving_range": 263,
-    "extras": [],
-    "facade_title": "Isuzu D-max",
-    "flags": [],
-    "fuel": "El",
-    "heading": "Isuzu D-max",
-    "id": "482937228",
-    "image": {
-      "aspect_ratio": 1.499531396438613,
-      "height": 1067,
-      "path": "item/482937228/efbe9584-9dd5-4985-822b-c0cc523d52e0",
-      "url": "https://images.finncdn.no/dynamic/default/item/482937228/efbe9584-9dd5-4985-822b-c0cc523d52e0",
-      "width": 1600
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482937228/efbe9584-9dd5-4985-822b-c0cc523d52e0",
-      "https://images.finncdn.no/dynamic/default/item/482937228/b5973c83-97cb-4686-8962-383497ba8fc1",
-      "https://images.finncdn.no/dynamic/default/item/482937228/d4c81064-0cf3-4350-ac40-6446d39c08ae",
-      "https://images.finncdn.no/dynamic/default/item/482937228/2b07cb55-0494-4476-9020-07f7b4780c26",
-      "https://images.finncdn.no/dynamic/default/item/482937228/0e3fe01b-a67c-4d4d-b5a1-a94a521d3e9d",
-      "https://images.finncdn.no/dynamic/default/item/482937228/d35da58d-7089-4b21-9436-1a4dcf0c9094",
-      "https://images.finncdn.no/dynamic/default/item/482937228/0975e868-d7bd-4694-a51e-7a9d7d46a900",
-      "https://images.finncdn.no/dynamic/default/item/482937228/a179455f-4753-4a0e-ad9f-9e11fd7f3d82",
-      "https://images.finncdn.no/dynamic/default/item/482937228/024e86e7-2f0b-47b0-a785-1ba2fd5af61e",
-      "https://images.finncdn.no/dynamic/default/item/482937228/b6fa6d38-5fe5-43a1-92c2-6d4ab75a6c6a",
-      "https://images.finncdn.no/dynamic/default/item/482937228/28f9858d-ed47-4aa5-83ca-aa8e36e29897",
-      "https://images.finncdn.no/dynamic/default/item/482937228/3549be6d-bafd-4401-b7ad-ad7109057737",
-      "https://images.finncdn.no/dynamic/default/item/482937228/ca34eadc-cb91-44d5-9bb8-b7eb649a716c",
-      "https://images.finncdn.no/dynamic/default/item/482937228/0e6cd348-c932-47a6-904c-e1022de54c15",
-      "https://images.finncdn.no/dynamic/default/item/482937228/0e786be1-646d-48f2-9fef-7deda06ab229",
-      "https://images.finncdn.no/dynamic/default/item/482937228/96b1bf97-12f1-415f-b8a1-95310ec88c67",
-      "https://images.finncdn.no/dynamic/default/item/482937228/a532ff8c-7881-493f-b591-15bec2dde025",
-      "https://images.finncdn.no/dynamic/default/item/482937228/68506dbd-fa9d-41c7-8eec-dfab39314432",
-      "https://images.finncdn.no/dynamic/default/item/482937228/ed260b38-1672-48b1-b22a-cd83ed37787d",
-      "https://images.finncdn.no/dynamic/default/item/482937228/60cbd4bb-b1ac-48ba-be19-c809a88b0602",
-      "https://images.finncdn.no/dynamic/default/item/482937228/9ca3d677-48b1-4dfc-a9a2-c60776fcf2f1",
-      "https://images.finncdn.no/dynamic/default/item/482937228/e26654cc-6ace-4969-8b2d-7200ee13ac7f"
-    ],
-    "labels": [],
-    "location": "Evje",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Isuzu",
-    "mileage": 4500,
-    "mileage_unit": "KILOMETER",
-    "model": "D-max",
-    "model_specification": "Black Edition - hengerfeste, rest nybilgaranti",
-    "org_id": "961926177",
-    "organisation_name": "Autoservice Evje As",
-    "price": {
-      "amount": 689000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "EP87099",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797351796000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2026
+    "year": 2014
   }
 ]
