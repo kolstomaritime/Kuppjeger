@@ -1,69 +1,140 @@
 [
   {
-    "ad_id": 482909333,
+    "ad_id": 482920502,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/482920502",
+    "chassis_number": "MMCJLKL60NH013807",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 63.42336,
+      "lon": 10.47262
+    },
+    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Mitsubishi L200",
+    "flags": [],
+    "fuel": "Diesel",
+    "heading": "Mitsubishi L200",
+    "id": "482920502",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 900,
+      "path": "item/482920502/1ec7baa3-f10b-439f-94bd-202c2ba91d6a",
+      "url": "https://images.finncdn.no/dynamic/default/item/482920502/1ec7baa3-f10b-439f-94bd-202c2ba91d6a",
+      "width": 1200
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/482920502/1ec7baa3-f10b-439f-94bd-202c2ba91d6a",
+      "https://images.finncdn.no/dynamic/default/item/482920502/a7278684-dc12-4084-88e2-01fd18a95fed",
+      "https://images.finncdn.no/dynamic/default/item/482920502/524bb39f-1b60-481c-b079-599e33b2e617",
+      "https://images.finncdn.no/dynamic/default/item/482920502/23686dc5-a01d-4dc1-94d6-923d00801309",
+      "https://images.finncdn.no/dynamic/default/item/482920502/a8a2e526-f2d1-4562-82a8-b52a1f4d66d4",
+      "https://images.finncdn.no/dynamic/default/item/482920502/4415cf15-4819-4304-8a85-d48fdae00a0a",
+      "https://images.finncdn.no/dynamic/default/item/482920502/3f733369-3bdf-4618-bcf7-27b5d38d2b43",
+      "https://images.finncdn.no/dynamic/default/item/482920502/b58f593b-85ce-49df-b557-e9a12b0bf6d7",
+      "https://images.finncdn.no/dynamic/default/item/482920502/70185247-fe18-421f-9096-a72277a27178",
+      "https://images.finncdn.no/dynamic/default/item/482920502/a3910585-58c1-4ddb-8e64-ae2f9c9b1a50",
+      "https://images.finncdn.no/dynamic/default/item/482920502/fc5c7ac4-d636-4e09-a155-26590cef47e9",
+      "https://images.finncdn.no/dynamic/default/item/482920502/870ebd2e-2d53-4624-9858-80181f10341d",
+      "https://images.finncdn.no/dynamic/default/item/482920502/c6d72d73-3787-4cce-afa1-096870df20a9",
+      "https://images.finncdn.no/dynamic/default/item/482920502/131d01fc-1923-47e5-9847-9fc9f4e3a5a6",
+      "https://images.finncdn.no/dynamic/default/item/482920502/6fcb1fc4-3f8b-45dd-8d68-b141c6ae64fc",
+      "https://images.finncdn.no/dynamic/default/item/482920502/c407f42a-94ad-4606-b709-cd7de04f4295",
+      "https://images.finncdn.no/dynamic/default/item/482920502/d5ccbe21-a1e9-4663-a836-936a51f6ed45",
+      "https://images.finncdn.no/dynamic/default/item/482920502/91bea53d-fe91-46db-9c0c-aa52982ba9ea",
+      "https://images.finncdn.no/dynamic/default/item/482920502/9a4e726f-4d57-4605-b614-fa558eed40c3",
+      "https://images.finncdn.no/dynamic/default/item/482920502/8315ffbe-2266-4209-9d16-f7c3ec21f510",
+      "https://images.finncdn.no/dynamic/default/item/482920502/54c2ddd7-f2fd-426e-89c7-8a0a33e865dc",
+      "https://images.finncdn.no/dynamic/default/item/482920502/94956ede-0903-41a2-ae78-7e22850480c7",
+      "https://images.finncdn.no/dynamic/default/item/482920502/af381d26-7e36-4399-9098-8c0848194308",
+      "https://images.finncdn.no/dynamic/default/item/482920502/7823c340-f613-4253-a5e1-09b3f13aa43f",
+      "https://images.finncdn.no/dynamic/default/item/482920502/d61b56f5-ea95-40c7-b1fa-6c92d311d489",
+      "https://images.finncdn.no/dynamic/default/item/482920502/5f977b8d-4322-4a31-8c63-6563d461c2c4",
+      "https://images.finncdn.no/dynamic/default/item/482920502/026c3851-bf17-4c7c-b3d4-7e1fe35ebac6",
+      "https://images.finncdn.no/dynamic/default/item/482920502/97b5a941-f739-4ea2-82b3-43a409e68bd2",
+      "https://images.finncdn.no/dynamic/default/item/482920502/3e91affb-8a73-47da-9b2e-aa7ffaa25574",
+      "https://images.finncdn.no/dynamic/default/item/482920502/2ba36e3e-316f-46cd-8964-1eb16284ad4a"
+    ],
+    "labels": [],
+    "location": "Trondheim",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Mitsubishi",
+    "mileage": 54546,
+    "mileage_unit": "KILOMETER",
+    "model": "L200",
+    "model_specification": "2,3 D 150hk 4x4 AUT 4D HENGERFESTE KAMERA CRUISE SKINN",
+    "org_id": "376400426",
+    "organisation_name": "Auksjonen",
+    "price": {
+      "amount": 256553,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 2,
+      "value": "Varebil"
+    },
+    "regno": "VJ26844",
+    "sales_form": 7,
+    "series": "L200-Serie",
+    "service_documents": [
+      "Tilstandsrapport"
+    ],
+    "timestamp": 1797334459386,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "volume": 2268,
+    "year": 2022
+  },
+  {
+    "ad_id": 482920474,
     "ad_type": 20,
     "association_memberships": [
       "NBF_CAR"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/482909333",
-    "chassis_number": "TMBRJ9NY4SF118799",
+    "canonical_url": "https://www.finn.no/mobility/item/482920474",
+    "chassis_number": "WAUZZZFZ2RP004933",
     "coordinates": {
-      "accuracy": 8,
-      "lat": 59.91955,
-      "lon": 10.6319
+      "accuracy": 9,
+      "lat": 63.36604,
+      "lon": 10.37534
     },
-    "dealer_group_id": "7ae83894-07cf-347a-8ba7-fa7499870648",
+    "dealer_group_id": "9d7b7110-2679-33fc-b86e-48ce0b531aa2",
     "dealer_segment": "Merkeforhandler",
-    "driving_range": 524,
+    "driving_range": 478,
     "extras": [],
-    "facade_title": "Skoda Elroq",
+    "facade_title": "Audi Q4 e-tron",
     "flags": [
       "right_to_exchange"
     ],
     "fuel": "El",
-    "heading": "Skoda Elroq",
-    "id": "482909333",
+    "heading": "Audi Q4 e-tron",
+    "id": "482920474",
     "image": {
-      "aspect_ratio": 1.5009380863039399,
-      "height": 1066,
-      "path": "item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
-      "url": "https://images.finncdn.no/dynamic/default/item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
-      "width": 1600
+      "aspect_ratio": 1.5,
+      "height": 1280,
+      "path": "item/482920474/a182c718-9689-46dc-a1b5-f82919b4307a",
+      "url": "https://images.finncdn.no/dynamic/default/item/482920474/a182c718-9689-46dc-a1b5-f82919b4307a",
+      "width": 1920
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482909333/7c9e8b38-f47a-41ad-a715-4a62dd911284",
-      "https://images.finncdn.no/dynamic/default/item/482909333/f248d97f-11dd-4931-8fa0-0bd6548e05ae",
-      "https://images.finncdn.no/dynamic/default/item/482909333/2053dbd5-347b-4fb1-83d4-d071d50dbb00",
-      "https://images.finncdn.no/dynamic/default/item/482909333/9c909842-435d-44ef-9071-13edf0f09957",
-      "https://images.finncdn.no/dynamic/default/item/482909333/c760d8b1-1d57-4205-a917-4bba5a19b392",
-      "https://images.finncdn.no/dynamic/default/item/482909333/14cbd47d-7369-4401-93da-4637651f0dbc",
-      "https://images.finncdn.no/dynamic/default/item/482909333/4e574ed7-d5e7-4e60-8815-07aaa1cf3c0e",
-      "https://images.finncdn.no/dynamic/default/item/482909333/aea39ef3-e658-4fcc-8123-6fa078ee31d6",
-      "https://images.finncdn.no/dynamic/default/item/482909333/211b9baa-6806-4912-affa-f96239640627",
-      "https://images.finncdn.no/dynamic/default/item/482909333/fd3171b4-49e7-4187-9e65-32b8668e2926",
-      "https://images.finncdn.no/dynamic/default/item/482909333/b9b33dc2-e47c-42d9-b63a-7b8f2fa54832",
-      "https://images.finncdn.no/dynamic/default/item/482909333/ec007c9e-da78-4fc7-a9bf-dfcc0d3631fa",
-      "https://images.finncdn.no/dynamic/default/item/482909333/d3ef7e0d-37b6-4da5-ac10-e25fd8230a1d",
-      "https://images.finncdn.no/dynamic/default/item/482909333/6db90470-8b5a-43b8-8515-467dfbe72e9d",
-      "https://images.finncdn.no/dynamic/default/item/482909333/0493dd21-cda4-48f9-b4c1-cc07c9044481",
-      "https://images.finncdn.no/dynamic/default/item/482909333/b854779e-20ee-4af4-bcf5-a4e1bd24f05b",
-      "https://images.finncdn.no/dynamic/default/item/482909333/bb1df9ae-b79b-4d8e-b7a2-ef60412ad718",
-      "https://images.finncdn.no/dynamic/default/item/482909333/6d207016-e41d-4081-a776-717f9286fc14",
-      "https://images.finncdn.no/dynamic/default/item/482909333/ee31f6c9-4236-47ba-96cc-5da99aaf0223",
-      "https://images.finncdn.no/dynamic/default/item/482909333/f6a43698-069e-4698-ad22-0d0040f70d94"
+      "https://images.finncdn.no/dynamic/default/item/482920474/a182c718-9689-46dc-a1b5-f82919b4307a",
+      "https://images.finncdn.no/dynamic/default/item/482920474/5de7fb7e-88d9-4acd-8469-d9292f6c1015"
     ],
     "labels": [],
-    "location": "Oslo",
+    "location": "Tiller",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Skoda",
-    "mileage": 24930,
+    "make": "Audi",
+    "mileage": 87806,
     "mileage_unit": "KILOMETER",
-    "model": "Elroq",
-    "model_specification": "RS - 360kam, Matrix, Canton, HUD, Skinn, Krok",
-    "org_id": "726068891",
-    "organisation_name": "Møller Bil Oslo Vest",
+    "model": "Q4 e-tron",
+    "model_specification": "50 Sportback | H.feste | Adaptiv Cruise | LED | R.kam |",
+    "org_id": "694261274",
+    "organisation_name": "Sulland Trondheim",
     "price": {
-      "amount": 510000,
+      "amount": 379900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -71,100 +142,17 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "EN83705",
+    "regno": "EH30201",
     "sales_form": 1,
+    "series": "Q4-Serie",
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797319120000,
+    "timestamp": 1797334439000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "warranty_duration": 43,
-    "year": 2025
-  },
-  {
-    "ad_id": 480064638,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/480064638",
-    "chassis_number": "JTMGBRFV30D016380",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 67.2804,
-      "lon": 14.40041
-    },
-    "dealer_segment": "Privat",
-    "driving_range": 75,
-    "extras": [],
-    "facade_title": "Toyota RAV4",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Plug-in Bensin",
-    "heading": "Toyota RAV4",
-    "id": "480064638",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1152,
-      "path": "item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
-      "url": "https://images.finncdn.no/dynamic/default/item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
-      "width": 1536
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/480064638/2c278985-6771-4569-bcfe-5207a8bb5b74",
-      "https://images.finncdn.no/dynamic/default/item/480064638/cb6312ca-9219-43d4-9112-81a65ad5dd75",
-      "https://images.finncdn.no/dynamic/default/item/480064638/5dd841f5-6ee3-4ef6-99e9-a374b85f55ac",
-      "https://images.finncdn.no/dynamic/default/item/480064638/415d0c5e-05b1-464a-8817-265b4b98288d",
-      "https://images.finncdn.no/dynamic/default/item/480064638/742b45e5-979f-42a3-afd7-bd2fa39cab3f",
-      "https://images.finncdn.no/dynamic/default/item/480064638/287009ff-a1f5-4149-978e-a6bf1d4c61db",
-      "https://images.finncdn.no/dynamic/default/item/480064638/7e8a5907-d34c-40d5-a462-87a5706d9a7c",
-      "https://images.finncdn.no/dynamic/default/item/480064638/2a70a4bb-e615-4c30-8326-d8084b4f8212",
-      "https://images.finncdn.no/dynamic/default/item/480064638/aaabb26b-7999-4307-b437-e40b7c7838ee",
-      "https://images.finncdn.no/dynamic/default/item/480064638/53b50e65-ef46-4f9f-a60f-e05c27249c26",
-      "https://images.finncdn.no/dynamic/default/item/480064638/d32954cc-940e-4087-b2dc-d5266a27d316",
-      "https://images.finncdn.no/dynamic/default/item/480064638/1dae7fd7-b34f-4679-b465-fef8bb133e70",
-      "https://images.finncdn.no/dynamic/default/item/480064638/b55ce7d9-e92b-406e-830c-c4d2e363add5",
-      "https://images.finncdn.no/dynamic/default/item/480064638/8534e0cb-85d8-4930-b273-94949782ee2f"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Bodø",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Toyota",
-    "mileage": 68800,
-    "mileage_unit": "KILOMETER",
-    "model": "RAV4",
-    "model_specification": "PHEV AWD-i Active Tech",
-    "org_id": "105961699",
-    "price": {
-      "amount": 389532,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "ft68732",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797318989000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2021
+    "warranty_duration": 21,
+    "year": 2024
   }
 ]

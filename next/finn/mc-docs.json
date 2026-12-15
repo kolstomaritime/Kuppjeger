@@ -1,164 +1,121 @@
 [
   {
-    "ad_id": 482908102,
+    "ad_id": 459367853,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/482908102",
-    "chassis_number": "1958151Y2666",
+    "association_memberships": [
+      "NBAS",
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/459367853",
+    "chassis_number": "VBKV59402PM976742",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.546,
-      "lon": 10.3103
+      "lat": 59.22437,
+      "lon": 9.59605
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Piaggio POPPOLINO",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
+    "facade_title": "KTM 1290 Super Adventure R",
+    "flags": [],
     "fuel": "Bensin",
-    "heading": "Piaggio POPPOLINO",
-    "id": "482908102",
+    "heading": "KTM 1290 Super Adventure R",
+    "id": "459367853",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 2016,
-      "path": "item/482908102/37b06105-ccb0-4351-a8bf-4db0683a6459",
-      "url": "https://images.finncdn.no/dynamic/default/item/482908102/37b06105-ccb0-4351-a8bf-4db0683a6459",
-      "width": 1512
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
+      "url": "https://images.finncdn.no/dynamic/default/item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482908102/37b06105-ccb0-4351-a8bf-4db0683a6459",
-      "https://images.finncdn.no/dynamic/default/item/482908102/f4364e7b-5372-4fb5-aa60-8156064da018",
-      "https://images.finncdn.no/dynamic/default/item/482908102/322f96d0-382b-48bc-9dd1-e13d774efc21",
-      "https://images.finncdn.no/dynamic/default/item/482908102/918e1b46-86ae-4f3d-a903-a9e229f8248e",
-      "https://images.finncdn.no/dynamic/default/item/482908102/54f0461e-d3eb-48c7-b45f-b01a2da55332",
-      "https://images.finncdn.no/dynamic/default/item/482908102/b8714600-8bba-46c4-8e89-6b0c15bad520",
-      "https://images.finncdn.no/dynamic/default/item/482908102/2e5c1d39-7b2e-4f72-8fed-4eeddd85fdd5",
-      "https://images.finncdn.no/dynamic/default/item/482908102/e311a544-2874-4b8a-a607-3f56014d377c",
-      "https://images.finncdn.no/dynamic/default/item/482908102/952a2880-6203-4a85-a4de-820a7dfdc814",
-      "https://images.finncdn.no/dynamic/default/item/482908102/c283f38e-7301-4729-9a06-574d37775341",
-      "https://images.finncdn.no/dynamic/default/item/482908102/21fa46b7-6ed3-4f4d-b153-0ba9e4001452",
-      "https://images.finncdn.no/dynamic/default/item/482908102/545525a9-7e79-4e16-927a-8c31fbf69f11"
+      "https://images.finncdn.no/dynamic/default/item/459367853/4212c046-8e49-4635-8247-4980bd5cbf55",
+      "https://images.finncdn.no/dynamic/default/item/459367853/ec533b0b-5185-424a-b969-6a193bdf76e9",
+      "https://images.finncdn.no/dynamic/default/item/459367853/c459d888-471a-4651-9049-5789fc210a8c",
+      "https://images.finncdn.no/dynamic/default/item/459367853/6a2ef497-cb56-4da9-90f0-d89b2481de6f",
+      "https://images.finncdn.no/dynamic/default/item/459367853/0162f714-4122-4052-8120-a69022b62047",
+      "https://images.finncdn.no/dynamic/default/item/459367853/9e04b89a-2ba3-4e0e-9df8-ea92275293ba",
+      "https://images.finncdn.no/dynamic/default/item/459367853/eace52d1-df7f-4ac7-ae27-c7bb88517d9d",
+      "https://images.finncdn.no/dynamic/default/item/459367853/c5e21afb-d8df-4782-84df-6e5ac0b6a97a",
+      "https://images.finncdn.no/dynamic/default/item/459367853/43c4a338-a31e-45ab-b952-30f717a0f526",
+      "https://images.finncdn.no/dynamic/default/item/459367853/cce00b15-27c4-4932-ab43-4c1ed5f2560d",
+      "https://images.finncdn.no/dynamic/default/item/459367853/5e1f5419-1cb8-4548-847e-be86b350f768",
+      "https://images.finncdn.no/dynamic/default/item/459367853/153768f1-a502-4fdd-8108-df3a418988cf"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Sande i Vestfold",
+    "labels": [],
+    "location": "Skien",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Piaggio",
-    "mileage": 1706,
+    "make": "KTM",
+    "mileage": 18000,
     "mileage_unit": "KILOMETER",
-    "model": "POPPOLINO",
-    "org_id": "2035561914",
+    "model": "1290 Super Adventure R",
+    "org_id": "568560177",
+    "organisation_name": "CBP AS",
     "price": {
-      "amount": 50000,
+      "amount": 239900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "Y-2666",
+    "regno": "TK5492",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797316145000,
+    "timestamp": 1797333317000,
     "type": "motor",
-    "volume": 123,
-    "year": 1958
+    "volume": 1301,
+    "year": 2023
   },
   {
-    "ad_id": 478914508,
+    "ad_id": 482919049,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/478914508",
-    "chassis_number": "WB10K5107S6L25876",
+    "canonical_url": "https://www.finn.no/mobility/item/482919049",
+    "chassis_number": "JS1CL211100100130",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.491,
-      "lon": 10.87421
+      "lat": 59.9355,
+      "lon": 10.873
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "BMW F 800 GS",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
+    "facade_title": "Suzuki GSX-R 1000",
+    "flags": [],
     "fuel": "Bensin",
-    "heading": "BMW F 800 GS",
-    "id": "478914508",
+    "heading": "Suzuki GSX-R 1000",
+    "id": "482919049",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 6120,
-      "path": "item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "url": "https://images.finncdn.no/dynamic/default/item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "width": 8160
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
+      "url": "https://images.finncdn.no/dynamic/default/item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478914508/ecf44e31-3d71-4668-80a2-fd9e9f235dd0",
-      "https://images.finncdn.no/dynamic/default/item/478914508/87367a4f-dd9b-4e32-b67b-1043462fdd14",
-      "https://images.finncdn.no/dynamic/default/item/478914508/d0873d0b-53c6-426c-a3f1-70f052b4eb8a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/4878864a-ff4f-4e46-ab24-5768a183f80a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/e0c671d8-9e84-4556-954b-b5e3d1a69fa9",
-      "https://images.finncdn.no/dynamic/default/item/478914508/5fb64a95-3374-4de4-866e-5dff26f8bfcd",
-      "https://images.finncdn.no/dynamic/default/item/478914508/a948a3e8-563d-41fe-9b96-730c8fca7b33",
-      "https://images.finncdn.no/dynamic/default/item/478914508/772da711-2a62-49be-a627-0e0892556749",
-      "https://images.finncdn.no/dynamic/default/item/478914508/97c257dc-bb17-4518-af3a-471fb7edbaa5",
-      "https://images.finncdn.no/dynamic/default/item/478914508/397e2e62-0236-47ec-ac36-26cdf583d0ba",
-      "https://images.finncdn.no/dynamic/default/item/478914508/29f0222a-d586-417b-bfff-e8bf34fc7a2f",
-      "https://images.finncdn.no/dynamic/default/item/478914508/826a2fea-0349-43dc-9ef4-49e9b2f40d61",
-      "https://images.finncdn.no/dynamic/default/item/478914508/c09fd824-1b95-415e-8873-2c338f4c8e1a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0c5b15bc-e0bb-46f6-af22-2e1be13cb2a8",
-      "https://images.finncdn.no/dynamic/default/item/478914508/b1d68c95-f80d-45ab-aa95-af31bfb74c3a",
-      "https://images.finncdn.no/dynamic/default/item/478914508/a0077f4f-5fbd-4297-bdaf-e44c302277c3",
-      "https://images.finncdn.no/dynamic/default/item/478914508/54dae56f-b5c0-4384-b704-be1d6e4fc13c",
-      "https://images.finncdn.no/dynamic/default/item/478914508/827fb8cf-ed6a-45df-92c9-2775f129a66e",
-      "https://images.finncdn.no/dynamic/default/item/478914508/1b48251b-7105-4a0a-b089-5edea0ad22eb",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0284e3ba-105e-4e13-8882-14cb337eefed",
-      "https://images.finncdn.no/dynamic/default/item/478914508/799121dc-139e-4805-8d0c-85e0a329afab",
-      "https://images.finncdn.no/dynamic/default/item/478914508/0dc63deb-a96f-4c49-a3dd-b2b74f5c72f5",
-      "https://images.finncdn.no/dynamic/default/item/478914508/2d2ba7ef-8d89-4f6c-85b5-ebc724a1eb24",
-      "https://images.finncdn.no/dynamic/default/item/478914508/d1b03936-b7ab-44af-8809-b03a3af1b303",
-      "https://images.finncdn.no/dynamic/default/item/478914508/535081b6-94e6-4892-b728-161736a9b53c",
-      "https://images.finncdn.no/dynamic/default/item/478914508/c8f8913f-27ed-442c-929b-33e819991a47"
+      "https://images.finncdn.no/dynamic/default/item/482919049/9253e7b0-953f-40c8-b4ea-8b820ca31ed6",
+      "https://images.finncdn.no/dynamic/default/item/482919049/0fde2eec-7516-49e8-8034-0f20448e2d15",
+      "https://images.finncdn.no/dynamic/default/item/482919049/0b328c94-1774-4252-8ce1-5c881c25adfe",
+      "https://images.finncdn.no/dynamic/default/item/482919049/7ae09b00-71eb-47b4-8bd3-a9462c8c1133",
+      "https://images.finncdn.no/dynamic/default/item/482919049/090660cb-d400-4575-90b5-96a631b308bc",
+      "https://images.finncdn.no/dynamic/default/item/482919049/b6976674-8a59-4974-9f32-3bc89ddc5100",
+      "https://images.finncdn.no/dynamic/default/item/482919049/a5823127-940d-45dd-bfd4-068bed205b43"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Våler i Østfold",
+    "labels": [],
+    "location": "Oslo",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "BMW",
-    "mileage": 11300,
+    "make": "Suzuki",
+    "mileage": 40303,
     "mileage_unit": "KILOMETER",
-    "model": "F 800 GS",
-    "org_id": "905902410",
+    "model": "GSX-R 1000",
+    "org_id": "3408848",
+    "organisation_name": "MCO Yamaha Center Oslo AS",
     "price": {
-      "amount": 160645,
+      "amount": 99900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "VA2095",
+    "regno": "TA03142",
     "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797311628000,
+    "service_documents": [],
+    "timestamp": 1797332875000,
     "type": "motor",
-    "volume": 895,
-    "year": 2025
+    "volume": 999,
+    "year": 2007
   }
 ]

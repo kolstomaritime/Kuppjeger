@@ -1,95 +1,101 @@
 [
   {
-    "ad_id": 460188264,
-    "ad_type": 77,
+    "ad_id": 482920397,
+    "ad_type": 121,
     "boat_class": "Skjærgårdsjeep/Landstedsbåt",
-    "canonical_url": "https://www.finn.no/mobility/item/460188264",
+    "canonical_url": "https://www.finn.no/mobility/item/482920397",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.43158,
-      "lon": 10.64964
+      "lat": 63.1044,
+      "lon": 7.73411
     },
     "dealer_segment": "Forhandler",
     "extras": [],
     "flags": [],
-    "heading": "BÅT KJØPES !   OPPGJØR PÅ  DAGEN. DU SELGER UTEN ANSVAR",
-    "id": "460188264",
+    "heading": "PIONER 14 ACTIVE - OVERLIGGER!!",
+    "id": "482920397",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
-      "url": "https://images.finncdn.no/dynamic/default/item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
+      "path": "item/482920397/56c0b329-dff5-41f2-b0c5-6a7c275d6a89",
+      "url": "https://images.finncdn.no/dynamic/default/item/482920397/56c0b329-dff5-41f2-b0c5-6a7c275d6a89",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
-      "https://images.finncdn.no/dynamic/default/item/460188264/575e5a72-fcd5-4994-99f2-89c29ee08266",
-      "https://images.finncdn.no/dynamic/default/item/460188264/1ff221b9-d35f-4406-b66b-5d98156e776d",
-      "https://images.finncdn.no/dynamic/default/item/460188264/d882f371-ea84-4dd9-9b78-95742a6f9175"
+      "https://images.finncdn.no/dynamic/default/item/482920397/56c0b329-dff5-41f2-b0c5-6a7c275d6a89",
+      "https://images.finncdn.no/dynamic/default/item/482920397/93e1d606-812b-4dd8-81f7-7e2681fab4de",
+      "https://images.finncdn.no/dynamic/default/item/482920397/bfaef3f7-fc22-428d-9264-f25d9c102013",
+      "https://images.finncdn.no/dynamic/default/item/482920397/75840407-4f26-4461-be9a-ed17ef23cfdf",
+      "https://images.finncdn.no/dynamic/default/item/482920397/8da71672-5cc9-4773-bb35-89684ac9cf23",
+      "https://images.finncdn.no/dynamic/default/item/482920397/f38689bf-727b-4e81-b375-f7107036ef3e"
     ],
     "labels": [],
-    "location": "Moss",
+    "length": 14,
+    "location": "Kristiansund N",
     "main_search_key": "SEARCH_ID_BOAT_USED",
-    "organisation_name": "Ken Bekken",
+    "make": "Pioner",
+    "organisation_name": "Møre Båtservice AS",
     "price": {
-      "amount": 500000,
+      "amount": 45900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "timestamp": 1797318125000,
+    "timestamp": 1797334352000,
     "type": "boat",
-    "width": 0,
-    "year": 0
+    "width": 173,
+    "year": 2025
   },
   {
-    "ad_id": 468866354,
-    "ad_type": 120,
-    "boat_class": "Yrkesbåt/Sjark/Skøyte",
-    "canonical_url": "https://www.finn.no/mobility/item/468866354",
+    "ad_id": 371977376,
+    "ad_type": 121,
+    "boat_class": "Gummibåt/Jolle",
+    "canonical_url": "https://www.finn.no/mobility/item/371977376",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.24051,
-      "lon": 5.74662
+      "lat": 58.622,
+      "lon": 8.92661
     },
     "dealer_segment": "Forhandler",
     "extras": [],
     "flags": [],
-    "heading": "Ny pris! - Tobias 30 Admiral",
-    "id": "468866354",
+    "heading": "PIONER GO MED YAMAHA F9,9 HEL SPORT -2027 MOD. -EL.START, SUPER UNGDOMSBÅT!",
+    "id": "371977376",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
-      "url": "https://images.finncdn.no/dynamic/default/item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
+      "path": "item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
+      "url": "https://images.finncdn.no/dynamic/default/item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
-      "https://images.finncdn.no/dynamic/default/item/468866354/763af661-5e34-4cb8-8c47-7e4be1ca2277",
-      "https://images.finncdn.no/dynamic/default/item/468866354/7b5c8458-2563-41e9-a489-2d75f238dc90",
-      "https://images.finncdn.no/dynamic/default/item/468866354/ed237df4-c97e-40e8-8b14-935bb9d7a8d7",
-      "https://images.finncdn.no/dynamic/default/item/468866354/1140ea06-053a-4841-9df6-59d801967954",
-      "https://images.finncdn.no/dynamic/default/item/468866354/d82ef066-8b6d-47c9-8997-5d887f312dab",
-      "https://images.finncdn.no/dynamic/default/item/468866354/545b7633-254c-4c0a-8321-f15a4c36b458"
+      "https://images.finncdn.no/dynamic/default/item/371977376/fcce4bb6-fba4-4dbc-b2fc-0327f052e83a",
+      "https://images.finncdn.no/dynamic/default/item/371977376/9fb39acc-0938-43c1-99b2-36dd2cae5ef0",
+      "https://images.finncdn.no/dynamic/default/item/371977376/4e575665-d2b2-4efe-93f3-2ca30378548e",
+      "https://images.finncdn.no/dynamic/default/item/371977376/46bdb133-ed3e-498a-a66b-0a8f012cf5ce",
+      "https://images.finncdn.no/dynamic/default/item/371977376/da277b21-f757-450a-837b-84124819a3a1",
+      "https://images.finncdn.no/dynamic/default/item/371977376/c793f434-1597-44fc-ab17-70e90aea7571",
+      "https://images.finncdn.no/dynamic/default/item/371977376/c0d1f5c2-63cf-4744-b520-b1822bc00506",
+      "https://images.finncdn.no/dynamic/default/item/371977376/ef2e520c-8247-4d0e-a76b-70cb45711db2",
+      "https://images.finncdn.no/dynamic/default/item/371977376/4db69e63-1765-4d2a-ac25-5e9416fa24e1",
+      "https://images.finncdn.no/dynamic/default/item/371977376/b7a3114a-9dfa-4724-8599-3ae49f4cd23c"
     ],
     "labels": [],
-    "length": 30,
-    "location": "Eikelandsosen",
+    "length": 12,
+    "location": "Tvedestrand",
     "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Tobias",
-    "max_speed": 27,
-    "motor_fuel": "Diesel",
-    "motor_size": 440,
-    "motor_type": "Innenbords",
-    "organisation_name": "Olderstad Formidling AS",
+    "make": "Pioner",
+    "motor_fuel": "Bensin",
+    "motor_size": 10,
+    "motor_type": "Utenbords",
+    "organisation_name": "Fjord Senteret AS",
     "price": {
-      "amount": 1700000,
+      "amount": 89000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "timestamp": 1797317804000,
+    "timestamp": 1797334077000,
     "type": "boat",
-    "width": 315,
-    "year": 2010
+    "width": 160,
+    "year": 2027
   }
 ]
