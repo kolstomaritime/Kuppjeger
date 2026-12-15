@@ -9,19 +9,19 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Møre og Romsdal  name=location value=0.20015 hits=184
   - Nordland  name=location value=0.20018 hits=154
   - Oslo  name=location value=0.20061 hits=112
-  - Rogaland  name=location value=0.20012 hits=448
+  - Rogaland  name=location value=0.20012 hits=449
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=179
   - Troms  name=location value=0.20019 hits=118
   - Trøndelag  name=location value=0.20016 hits=185
-  - Vestfold  name=location value=0.20008 hits=231
+  - Vestfold  name=location value=0.20008 hits=230
   - Vestland  name=location value=0.22046 hits=616
   - Østfold  name=location value=0.20002 hits=396
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Bowrider  name=class value=7961 hits=296
   - Cabincruiser  name=class value=6923 hits=657
-  - Daycruiser  name=class value=2184 hits=556
+  - Daycruiser  name=class value=2184 hits=557
   - Flybridge  name=class value=3524 hits=6
   - Gummibåt/Jolle  name=class value=2186 hits=96
   - Pilothouse  name=class value=7962 hits=191
@@ -32,7 +32,7 @@ FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Trebåt/Snekke  name=class value=6922 hits=49
   - Vannscooter  name=class value=2190 hits=117
   - Yacht  name=class value=7959 hits=25
-  - Yrkesbåt/Sjark/Skøyte  name=class value=6921 hits=204
+  - Yrkesbåt/Sjark/Skøyte  name=class value=6921 hits=203
   - Andre  name=class value=2258 hits=130
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -115,7 +115,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Delta  name=make value=6976 hits=6
   - Discovery  name=make value=2000515 hits=1
   - Dixie  name=make value=7677 hits=1
-  - Draco  name=make value=2598 hits=8
+  - Draco  name=make value=2598 hits=9
   - Drago  name=make value=8115 hits=6
   - Dragonfly  name=make value=6980 hits=1
   - Drake  name=make value=1000481 hits=1
@@ -403,7 +403,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Årø  name=make value=7132 hits=1
   - Örnvik  name=make value=3835 hits=8
   - Øien  name=make value=3836 hits=90
-  - Andre  name=make value=3877 hits=179
+  - Andre  name=make value=3877 hits=178
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
   - Brukt båt  name=sales_form value=120 hits=1878
@@ -420,27 +420,27 @@ FILTER "Årsmodell" name="year" type=RANGE_FILTER
 FILTER "Hestekrefter" name="motor_size" type=RANGE_FILTER
 
 FILTER "Motortype" name="motor_type" type=STANDARD_FILTER
-  - Innenbords  name=motor_type value=1 hits=1157
+  - Innenbords  name=motor_type value=1 hits=1158
   - Utenbords  name=motor_type value=2 hits=2382
   - Annet  name=motor_type value=3 hits=19
 
 FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
-  - Innenbords  name=motor_included value=1 hits=3473
+  - Innenbords  name=motor_included value=1 hits=3474
   - Nei  name=motor_included value=-1 hits=415
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3597
-  - Privat  name=dealer_segment value=1 hits=639
+  - Forhandler  name=dealer_segment value=0 hits=3596
+  - Privat  name=dealer_segment value=1 hits=640
 
 FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_FILTER
   - Norge  name=motor_ad_location value=1 hits=3942
   - Utlandet  name=motor_ad_location value=2 hits=131
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=82
+  - Nye i dag  name=published value=1 hits=83
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
-  - Bensin  name=fuel value=1 hits=2540
+  - Bensin  name=fuel value=1 hits=2541
   - Diesel  name=fuel value=2 hits=973
   - El  name=fuel value=4 hits=20
   - Gass  name=fuel value=3 hits=1
@@ -463,7 +463,7 @@ FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Byggemateriale" name="material" type=STANDARD_FILTER
-  - Aluminium  name=material value=4 hits=540
+  - Aluminium  name=material value=4 hits=539
   - Glassfiber  name=material value=2 hits=2545
   - Plast  name=material value=1 hits=503
   - Tre  name=material value=3 hits=41
