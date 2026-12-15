@@ -1,5 +1,0 @@
-2026-12-15 17:10  Markedsloggen 0.0.56 started – database in D:\a\Kuppjeger\Kuppjeger\ci-out\builder\kdb
-2026-12-15 17:11  Saved the statistics view “Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers”
-2026-12-15 17:11  Combined V70 into XC60
-2026-12-15 17:12  Split V70 out again
-2026-12-15 17:12  Saved the statistics view “Cars · used – private sellers · 2012–2018”

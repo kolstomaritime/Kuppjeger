@@ -42,43 +42,37 @@
  12  Vekt                                     130 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       09.05.2012
+ 12  1. gang registrert                       29.02.2016
  12  Avgiftsklasse                            Personbil
-  7  Batterikapasitet                         75 kWh
+  4  Batterikapasitet                         64 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              147 g/km
- 12  Chassis nr.                              AAAAA99999AA99999
+  9  CO₂-utslipp                              139 g/km
+ 12  Chassis nr.                              AA9AAAAAAAAA99999
  12  Drivstoff                                Diesel
-  3  Drivstofforbruk                          5,4 L / 100 km
- 11  Dører                                    5
- 12  Effekt                                   218 hk
-  7  Eiere                                    3
-  1  Energiforbruk                            15,9 kWh / 100 km
- 12  Farge                                    Svart
-  4  Fargebeskrivelse                         Stealth Grey
-  3  Garanti                                  Nybilgaranti
-  2  Garanti inntil                           150 000 km
-  2  Garantiens varighet                      84 måneder
- 12  Girkasse                                 Automat
-  2  Girkassebetegnelse                       AUTOMATIC
+ 12  Dører                                    5
+ 12  Effekt                                   150 hk
+ 12  Farge                                    Blå
+  4  Garanti                                  Bruktbilgaranti
+  4  Garanti inntil                           6 000 km
+  4  Garantiens varighet                      6 måneder
+ 12  Girkasse                                 Manuell
  12  Hjuldrift                                Firehjulsdrift
-  2  Interiørfarge                            Sort
- 12  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           210 000 km
-  9  Maksimal tilhengervekt                   2 000 kg
- 12  Merke                                    BMW
- 12  Modell                                   525d
- 12  Modellår                                 2012
-  6  Neste frist for EU-kontroll              11.11.2028
- 12  Omregistrering                           1 942 kr ( avgifter )
- 12  Pris ekskl. omreg.                       137 948 kr
+ 12  Karosseri                                Flerbruksbil
+ 12  Kilometerstand                           146 752 km
+ 10  Maksimal tilhengervekt                   2 000 kg
+ 12  Merke                                    Ford
+ 12  Modell                                   S-MAX
+ 12  Modellår                                 2016
+ 12  Neste frist for EU-kontroll              26.11.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       135 368 kr
  12  Registreringsnummer                      AA99999
-  7  Rekkevidde                               600 km
+  2  Rekkevidde                               452 km
  12  Salgsform                                Bruktbil til salgs
- 12  Seter                                    5
-  1  Sist EU-godkjent                         11.12.2026
-  6  Slagvolum                                2 L
-  8  Størrelse på bagasjerom                  560 L
-  1  Tilstandsrapport                         Ja
- 12  Vekt                                     1 820 kg
+ 12  Seter                                    7
+ 12  Sist EU-godkjent                         26.11.2026
+  9  Slagvolum                                2 L
+ 12  Størrelse på bagasjerom                  285 L
+ 12  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 709 kg
  12  Årsavgift                                Les mer
