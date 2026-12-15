@@ -469,6 +469,14 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 	} else {
 		showWin(a.hwnd, SW_SHOWNORMAL)
 	}
+	if appMode == modeBuilder && uiTestDir == "" && look.StartTab < 0 { // where the program was when it closed
+		kdb.mu.Lock()
+		if p := kdb.Set.LastPage; p >= 0 && p < len(pageNames) {
+			a.cur = p
+		}
+		a.toolSec = max(0, min(kdb.Set.ToolSec, 1))
+		kdb.mu.Unlock()
+	}
 	a.showPage(a.cur)
 	if appMode == modeBuilder && uiTestDir == "" && (!startHidden || afterUpdateFrom != "") {
 		kdb.mu.Lock()
@@ -522,6 +530,9 @@ func (a *App) messageLoop() {
 			break
 		}
 		root, _, _ := pGetAncestor.Call(m.Hwnd, 2)
+		if m.Message == wmKeyDown && root == a.hwnd && a.shortcut(m.WParam) {
+			continue
+		}
 		if root != 0 {
 			if r, _, _ := pIsDialogMessageW.Call(root, uintptr(unsafe.Pointer(&m))); r != 0 {
 				continue
@@ -907,6 +918,14 @@ func (a *App) showPage(p int) {
 		trace("open tab %s", pageNames[p])
 	}
 	a.cur = p
+	if a.b != nil && uiTestDir == "" {
+		a.b.k.mu.Lock()
+		if a.b.k.Set.LastPage != p {
+			a.b.k.Set.LastPage = p
+			a.b.k.Save()
+		}
+		a.b.k.mu.Unlock()
+	}
 	a.applyVisibility()
 	a.layout()
 	for _, b := range a.nav {
@@ -1398,4 +1417,46 @@ func boundedString(p uintptr, n int) string {
 		s = append(s, c)
 	}
 	return syscall.UTF16ToString(s)
+}
+
+var pGetKeyState = user32.NewProc("GetKeyState")
+
+// shortcut handles the keys that work anywhere in the main window:
+// Ctrl+1…6 the tabs, Ctrl+D the dashboard, F5 work out again, Esc leaves
+// arranging. True = handled.
+func (a *App) shortcut(key uintptr) bool {
+	if a.b == nil {
+		return false
+	}
+	ctrl, _, _ := pGetKeyState.Call(0x11)
+	down := int16(ctrl) < 0
+	switch {
+	case down && key >= '1' && key <= '9':
+		if i := int(key - '1'); i < len(pageNames) {
+			a.showPage(i)
+			return true
+		}
+	case down && key == 'D':
+		a.openDashboard()
+		return true
+	case key == 0x74: // F5
+		switch a.cur {
+		case bpStats:
+			a.svKey = ""
+			a.refreshBuilderStats(true)
+		case bpTools:
+			if a.toolSec == 1 {
+				a.finderRun()
+			} else {
+				a.valueEstimate()
+			}
+		default:
+			a.refresh()
+		}
+		return true
+	case key == 0x1B && a.cur == bpStats && a.canvas != nil && a.canvas.grid != nil && a.canvas.grid.edit: // Esc
+		a.arrangeStats()
+		return true
+	}
+	return false
 }

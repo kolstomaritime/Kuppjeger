@@ -31,6 +31,7 @@ type statControls struct {
 	lPrice, lDash2, lKr uintptr
 	charts              uintptr
 	dashBtn             uintptr // opens the dashboard window
+	arrange, fold       uintptr // edit the tiles; fold the filter row away
 	views               uintptr
 	saveView, delView   uintptr
 	filling             bool   // setting the boxes from code: ignore change notices
@@ -77,6 +78,8 @@ func (a *App) buildStatControls() {
 	c.excl, c.exclLbl = a.checkbox(bpStats, -1, "Include left-out ads", func() { a.statFilterChanged() })
 	c.charts = a.button(bpStats, "Charts…", func() { a.chartsMenu() })
 	c.dashBtn = a.button(bpStats, "Dashboard", func() { a.openDashboard() })
+	c.arrange = a.button(bpStats, "Arrange", func() { a.arrangeStats() })
+	c.fold = a.button(bpStats, "▴ Fewer filters", func() { a.foldStatFilters() })
 	c.combine = a.button(bpStats, "Combine…", func() { a.combineMenu() })
 	c.views = a.combo(bpStats, -1, []string{"Saved views"}, func() { a.applySavedView() })
 	sendMsg(c.views, CB_SETDROPPEDWIDTH, uintptr(a.px(380)), 0)
@@ -125,9 +128,11 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 	}
 	put(c.delView, px(70), px(28))
 	put(c.saveView, px(92), px(28))
-	put(c.views, px(220), px(400))
+	put(c.views, px(180), px(400))
 	put(c.charts, px(86), px(28))
-	put(c.dashBtn, px(100), px(28))
+	put(c.arrange, px(80), px(28))
+	put(c.dashBtn, px(96), px(28))
+	put(c.fold, px(118), px(28))
 	return rx - px(14) - px(8)
 }
 
@@ -135,14 +140,18 @@ func (a *App) layoutStatControls(y, iy, w int) int {
 func (a *App) showStatControls(shard, vehicle bool) {
 	c := &a.b.sc
 	c.shard, c.vehicle = shard, vehicle
-	for _, h := range []uintptr{c.typ, c.seg, c.lYear, c.yFrom, c.lDash, c.yTo, c.lKm, c.km} {
-		a.setHidden(h, !(shard && vehicle))
+	folded := a.statsFolded()
+	a.setHidden(c.typ, !(shard && vehicle))
+	for _, h := range []uintptr{c.seg, c.lYear, c.yFrom, c.lDash, c.yTo, c.lKm, c.km} {
+		a.setHidden(h, !(shard && vehicle) || folded)
 	}
 	for _, h := range []uintptr{c.lPrice, c.pFrom, c.lDash2, c.pTo, c.lKr, c.excl, c.exclLbl} {
-		a.setHidden(h, !shard)
+		a.setHidden(h, !shard || folded)
 	}
 	a.setHidden(c.charts, !shard)
-	a.setHidden(c.combine, !(shard && vehicle && c.lastMake != ""))
+	a.setHidden(c.arrange, !(shard && vehicle))
+	a.setHidden(c.combine, !(shard && vehicle && c.lastMake != "") || folded)
+	setTextIfChanged(c.fold, map[bool]string{true: "▾ More filters", false: "▴ Fewer filters"}[folded])
 }
 
 func numBox(h uintptr) int {
@@ -287,6 +296,9 @@ func (a *App) chartsMenu() {
 		pAppendMenuW.Call(m, MF_STRING, 960, uintptr(unsafe.Pointer(u16("New chart (choose X and Y)…"))))
 	}
 	pAppendMenuW.Call(m, MF_STRING, 900, uintptr(unsafe.Pointer(u16("Show the standard six"))))
+	if vehicle {
+		pAppendMenuW.Call(m, MF_STRING, 970, uintptr(unsafe.Pointer(u16("Reset the layout (numbers and charts in rows)"))))
+	}
 	pAppendMenuW.Call(m, MF_STRING, 901, uintptr(unsafe.Pointer(u16(fmt.Sprintf("Show the first %d", maxCharts)))))
 	if vehicle {
 		pAppendMenuW.Call(m, MF_SEPARATOR, 0, 0)
@@ -301,6 +313,9 @@ func (a *App) chartsMenu() {
 	cmd, _, _ := pTrackPopupMenu.Call(m, TPM_RIGHTBUTTON|TPM_RETURNCMD, uintptr(r.Left), uintptr(r.Bottom), 0, a.hwnd, 0)
 	switch {
 	case cmd == 0:
+		return
+	case cmd == 970:
+		a.resetStatsLayout()
 		return
 	case cmd == 950:
 		c.keepDups = !c.keepDups
@@ -1034,4 +1049,22 @@ func (a *App) deleteUserStat(chartID string) {
 	a.setCharts(true, ids)
 	a.svKey = ""
 	a.refreshBuilderStats(true)
+}
+
+func (a *App) statsFolded() bool {
+	a.b.k.mu.Lock()
+	defer a.b.k.mu.Unlock()
+	return a.b.k.Set.StatsFold
+}
+
+// foldStatFilters hides or shows the second row of filters, giving the charts its room.
+func (a *App) foldStatFilters() {
+	k := a.b.k
+	k.mu.Lock()
+	k.Set.StatsFold = !k.Set.StatsFold
+	k.Save()
+	k.mu.Unlock()
+	c := &a.b.sc
+	a.showStatControls(c.shard, c.vehicle)
+	a.layout()
 }

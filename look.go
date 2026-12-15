@@ -32,7 +32,11 @@ func (a *App) loadLook() {
 	sendMsg(s["textsize"], CB_SETCURSEL, uintptr(indexOf(textSizes, l.TextSize, 1)), 0)
 	sendMsg(s["density"], CB_SETCURSEL, uintptr(indexOf(densities, l.Density, 1)), 0)
 	setChecked(s["grid"], l.Grid)
-	sendMsg(s["starttab"], CB_SETCURSEL, uintptr(l.StartTab), 0)
+	st := l.StartTab
+	if st < 0 { // "where I left off": the last item
+		st = int(sendMsg(s["starttab"], CB_GETCOUNT, 0, 0)) - 1
+	}
+	sendMsg(s["starttab"], CB_SETCURSEL, uintptr(st), 0)
 	for _, k := range []string{"accentsw", "dealsw", "dropsw", "warnsw"} {
 		pInvalidateRect.Call(s[k], 0, 1)
 	}
@@ -64,6 +68,9 @@ func (a *App) lookChanged() {
 	l.Grid = isChecked(s["grid"])
 	if i := cbSel(s["starttab"]); i >= 0 {
 		l.StartTab = i
+		if a.b != nil && i == int(sendMsg(s["starttab"], CB_GETCOUNT, 0, 0))-1 {
+			l.StartTab = -1 // where I left off
+		}
 	}
 	a.st.Save()
 	needCustom := accIdx == len(accentPresets) && !isCustomAccent(l.Accent)

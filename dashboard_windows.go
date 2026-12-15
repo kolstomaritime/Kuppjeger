@@ -29,19 +29,7 @@ type dashWin struct {
 	a      *App
 	h      uintptr
 	canvas *StatsCanvas
-	edit   bool
-
-	// a drag in progress (edit mode)
-	drag     int // tile index, -1 = none
-	resize   bool
-	sx, sy   int32
-	orig     DashTile
-	preview  []DashTile // the layout while dragging
-	colW     float64    // grid cell size in the last paint
-	rowH     int
-	gridTop  int
-	scroll   int
-	contentH int
+	grid   *gridState
 }
 
 // dashboard is the dashboard shown now (from builder.json).
@@ -88,7 +76,14 @@ func (a *App) openDashboard() {
 		pSetForegroundWindow.Call(a.dash.h)
 		return
 	}
-	dw := &dashWin{a: a, drag: -1}
+	dw := &dashWin{a: a}
+	dw.grid = &gridState{drag: -1,
+		get: func() []DashTile { return a.dashboard().Tiles },
+		set: func(t []DashTile) {
+			db := a.dashboard()
+			db.Tiles = t
+			a.saveDashboard(db.Name, db)
+		}}
 	a.b.k.mu.Lock()
 	place := a.b.k.Set.DashPlace
 	a.b.k.Set.DashOpen = true
@@ -107,7 +102,7 @@ func (a *App) openDashboard() {
 	}
 	dw.h = hw
 	setTitleBarDark(hw, a.theme.Dark)
-	cv := &StatsCanvas{a: a, dash: dw}
+	cv := &StatsCanvas{a: a, dash: dw, grid: dw.grid}
 	creating = cv
 	ch, _, _ := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(u16(canvasClass))), 0, WS_CHILD|WS_VISIBLE, 0, 0, 10, 10, hw, 0, hInstance, 0)
 	creating = nil
@@ -244,7 +239,6 @@ func (a *App) dashShow(shows string) {
 
 func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 	a, t, px := c.a, c.a.theme, c.a.px
-	dw := c.dash
 	fillRect(hdc, RECT{0, 0, int32(W), int32(H)}, t.Bg)
 	pSetBkMode.Call(hdc, TRANSPARENT)
 	p := newPainter(hdc)
@@ -292,7 +286,7 @@ func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 	// right side
 	editLabel := "Edit layout"
 	editFill := btnFill
-	if dw.edit {
+	if c.grid.edit {
 		editLabel, editFill = "Done", mix(t.Panel, t.Accent, 0.45)
 	}
 	ew := a.textW(editLabel, a.font) + px(20)
@@ -300,11 +294,11 @@ func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 	x = max(x, W-ew-aw-px(8))
 	button("+ Add tile", false, btnFill, func(r RECT) { c.addTileMenu(r) })
 	button(editLabel, false, editFill, func(RECT) {
-		dw.edit = !dw.edit
+		c.grid.edit = !c.grid.edit
 		pInvalidateRect.Call(c.h, 0, 0)
 	})
 	top := hh + px(8)
-	if dw.edit {
+	if c.grid.edit {
 		d.text("Drag a tile to move it · drag its lower right corner to change its size · ✕ removes it", 0, top, W, px(20), t.Accent, a.font, DT_SINGLELINE)
 		top += px(24)
 	}
@@ -317,163 +311,25 @@ func (c *StatsCanvas) paintDash(hdc uintptr, W, H int) {
 		return
 	}
 
-	// grid
-	tiles := db.Tiles
-	if dw.drag >= 0 && dw.preview != nil {
-		tiles = dw.preview
-	}
-	gap := px(10)
-	rows := max(dashBottom(tiles), 10)
-	if dw.edit {
-		rows = max(rows, dashBottom(tiles)+2) // room to drop below
-	}
-	availH := H - top
-	rowH := max(px(34), (availH+gap)/rows)
-	colW := float64(W+gap) / dashCols
-	dw.colW, dw.rowH, dw.gridTop = colW, rowH, top
-	dw.contentH = rows * rowH
-	dw.scroll = max(0, min(dw.scroll, dw.contentH-availH))
-	oy := top - dw.scroll
-	rectOf := func(tl DashTile) (int, int, int, int) {
-		return int(float64(tl.X) * colW), oy + tl.Y*rowH, int(float64(tl.W)*colW) - gap, tl.H*rowH - gap
-	}
-	if dw.edit { // the grid cells, faintly
-		for r := 0; r < rows; r++ {
-			for col := 0; col < dashCols; col++ {
-				x, y := int(float64(col)*colW), oy+r*rowH
-				fillRect(hdc, RECT{int32(x), int32(y), int32(x + int(colW) - gap), int32(y + rowH - gap)}, mix(t.Bg, t.Line, 0.35))
-			}
-		}
-	}
-	nums := map[string]numTile{}
-	for _, n := range c.numberTiles(true) {
-		nums[n.id] = n
-	}
-	charts := map[string]marketChart{}
-	for _, mc := range chartList() {
-		charts[mc.ID] = mc
-	}
-	for i, tl := range tiles {
-		x, y, w, h := rectOf(tl)
-		if y+h < top || y > H {
-			continue
-		}
-		if n, ok := nums[tl.ID]; ok {
-			c.drawNumTile(d, n, x, y, w, h)
-		} else if mc, ok := charts[tl.ID]; ok {
-			ds := c.chartDataset(mc)
-			c.drawChartCard(d, tl.ID, &ds, x, y, w, h)
-		} else { // a statistic that was deleted
-			fillRect(hdc, RECT{int32(x), int32(y), int32(x + w), int32(y + h)}, t.Panel)
-			d.text("This chart no longer exists – remove it in Edit layout.", x+px(14), y+px(10), w-px(20), h-px(20), t.Muted, a.font, DT_WORDBREAK)
-		}
-		if dw.edit {
-			col := t.Line
-			if i == dw.drag {
-				col = t.Accent
-			}
-			for _, r := range []RECT{{int32(x), int32(y), int32(x + w), int32(y + 2)}, {int32(x), int32(y + h - 2), int32(x + w), int32(y + h)},
-				{int32(x), int32(y), int32(x + 2), int32(y + h)}, {int32(x + w - 2), int32(y), int32(x + w), int32(y + h)}} {
-				fillRect(hdc, r, col)
-			}
-			// ✕ and the resize grip
-			xr := RECT{int32(x + w - px(28)), int32(y + px(4)), int32(x + w - px(4)), int32(y + px(28))}
-			fillRect(hdc, xr, mix(t.Panel, t.Line, 0.7))
-			d.text("✕", int(xr.Left), int(xr.Top), px(24), px(24), t.Text, a.bold, DT_SINGLELINE|DT_CENTER|DT_VCENTER)
-			idx := i
-			c.hits = append(c.hits, hitArea{xr, func() { c.removeTile(idx) }})
-			gs := px(14)
-			for k := 0; k < 3; k++ {
-				o := k * px(4)
-				fillRect(hdc, RECT{int32(x + w - gs + o), int32(y + h - px(4) - o), int32(x + w - px(3)), int32(y + h - px(3) - o)}, t.Accent)
-			}
-		}
-	}
+	c.paintGrid(d, top, W, H)
 	p.close()
 	for _, f := range d.texts {
 		f()
 	}
-	if !dw.edit {
+	if !c.grid.edit {
 		c.drawTip(d, W, H)
 	}
 }
 
 // ---------------------------------------------------------------- editing
 
-// dashMouseDown starts a move or resize in edit mode. True = handled.
-func (c *StatsCanvas) dashMouseDown(x, y int32) bool {
-	dw := c.dash
-	if dw == nil || !dw.edit || c.hitAt(x, y) != nil || dw.colW == 0 {
-		return false
-	}
-	db := c.a.dashboard()
-	gap := c.a.px(10)
-	for i, tl := range db.Tiles {
-		tx := int32(float64(tl.X) * dw.colW)
-		ty := int32(dw.gridTop - dw.scroll + tl.Y*dw.rowH)
-		tw, th := int32(float64(tl.W)*dw.colW)-int32(gap), int32(tl.H*dw.rowH-gap)
-		if x >= tx && x < tx+tw && y >= ty && y < ty+th {
-			g := int32(c.a.px(22))
-			dw.drag, dw.resize = i, x >= tx+tw-g && y >= ty+th-g
-			dw.sx, dw.sy, dw.orig = x, y, tl
-			dw.preview = append([]DashTile(nil), db.Tiles...)
-			pSetCapture.Call(c.h)
-			return true
-		}
-	}
-	return false
-}
-
-func (c *StatsCanvas) dashMouseMove(x, y int32) bool {
-	dw := c.dash
-	if dw == nil || dw.drag < 0 {
-		return false
-	}
-	dx := int(float64(x-dw.sx)/dw.colW + 0.5*sign(float64(x-dw.sx)))
-	dy := int(float64(y-dw.sy)/float64(dw.rowH) + 0.5*sign(float64(y-dw.sy)))
-	t := dw.orig
-	if dw.resize {
-		t.W, t.H = t.W+dx, t.H+dy
-	} else {
-		t.X, t.Y = t.X+dx, t.Y+dy
-	}
-	db := c.a.dashboard()
-	tiles := append([]DashTile(nil), db.Tiles...)
-	tiles[dw.drag] = t
-	dw.preview = placeTile(tiles, dw.drag)
-	pInvalidateRect.Call(c.h, 0, 0)
-	return true
-}
-
-func (c *StatsCanvas) dashMouseUp() bool {
-	dw := c.dash
-	if dw == nil || dw.drag < 0 {
-		return false
-	}
-	pReleaseCapture.Call()
-	db := c.a.dashboard()
-	if dw.preview != nil {
-		db.Tiles = dw.preview
-	}
-	dw.drag, dw.preview = -1, nil
-	c.a.saveDashboard(db.Name, db)
-	return true
-}
-
-func sign(f float64) float64 {
-	if f < 0 {
-		return -1
-	}
-	return 1
-}
-
 func (c *StatsCanvas) removeTile(i int) {
-	db := c.a.dashboard()
-	if i < 0 || i >= len(db.Tiles) {
+	tiles := append([]DashTile(nil), c.grid.get()...)
+	if i < 0 || i >= len(tiles) {
 		return
 	}
-	db.Tiles = append(db.Tiles[:i:i], db.Tiles[i+1:]...)
-	c.a.saveDashboard(db.Name, db)
+	c.grid.set(append(tiles[:i:i], tiles[i+1:]...))
+	pInvalidateRect.Call(c.h, 0, 0)
 }
 
 // addTile adds a number or chart where there is room.
@@ -682,39 +538,4 @@ func (c *StatsCanvas) showsMenu(r RECT) {
 	}
 }
 
-// dashWheel scrolls a dashboard taller than its window.
-func (c *StatsCanvas) dashWheel(delta int) {
-	dw := c.dash
-	dw.scroll -= delta * dw.rowH / 120
-	pInvalidateRect.Call(c.h, 0, 0)
-}
-
 var _ = fmt.Sprint
-
-// dashCursor: the cursor over the dashboard in edit mode (0 = the usual one).
-func (c *StatsCanvas) dashCursor(x, y int32) uintptr {
-	dw := c.dash
-	if dw == nil || !dw.edit || dw.colW == 0 || c.hitAt(x, y) != nil {
-		return 0
-	}
-	if dw.drag >= 0 {
-		if dw.resize {
-			return 32642 // IDC_SIZENWSE
-		}
-		return 32646 // IDC_SIZEALL
-	}
-	gap := c.a.px(10)
-	for _, tl := range c.a.dashboard().Tiles {
-		tx := int32(float64(tl.X) * dw.colW)
-		ty := int32(dw.gridTop - dw.scroll + tl.Y*dw.rowH)
-		tw, th := int32(float64(tl.W)*dw.colW)-int32(gap), int32(tl.H*dw.rowH-gap)
-		if x >= tx && x < tx+tw && y >= ty && y < ty+th {
-			g := int32(c.a.px(22))
-			if x >= tx+tw-g && y >= ty+th-g {
-				return 32642
-			}
-			return 32646
-		}
-	}
-	return 0
-}

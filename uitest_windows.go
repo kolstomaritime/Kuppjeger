@@ -754,6 +754,9 @@ func (a *App) uiSteps() []uiStep {
 							os.WriteFile(filepath.Join(uiTestDir, fmt.Sprintf("%s-%s-%d-chart-picture.png", prefix, theme, p)), buf.Bytes(), 0o644)
 						}
 						a.canvas.removeChart("km")
+						// fold the filter row and arrange the page
+						a.foldStatFilters()
+						a.arrangeStats()
 						if containsStr(a.currentCharts(true), "km") {
 							uiNote("ERROR: remove from page did not remove the chart")
 							caughtErrors.Add(1)
@@ -771,6 +774,34 @@ func (a *App) uiSteps() []uiStep {
 					}
 					a.addTile("u:t1")
 				})
+				add("drag on Statistics", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-stats-arrange", prefix, theme, p))
+					c, g := a.canvas, a.canvas.grid
+					if g == nil || !g.edit || g.colW == 0 {
+						uiNote("ERROR: Statistics page not in arrange mode")
+						caughtErrors.Add(1)
+						return
+					}
+					// drag the first number tile one column right with the mouse messages
+					t0 := g.get()[0]
+					x := int32(float64(t0.X)*g.colW + g.colW/2)
+					y := int32(g.gridTop - g.scroll + t0.Y*g.rowH + g.rowH/2)
+					to := x + int32(g.colW)
+					lp := func(x, y int32) uintptr { return uintptr(uint32(uint16(y))<<16 | uint32(uint16(x))) }
+					sendMsg(c.h, wmLButtonDown, 1, lp(x, y))
+					sendMsg(c.h, WM_MOUSEMOVE, 1, lp(to, y))
+					sendMsg(c.h, WM_LBUTTONUP, 0, lp(to, y))
+					if got := g.get()[0]; got.X != t0.X+1 {
+						uiNote("ERROR: dragging on the Statistics page did not move the tile: %+v → %+v", t0, got)
+						caughtErrors.Add(1)
+					}
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-stats-moved", prefix, theme, p))
+					a.arrangeStats()
+					a.foldStatFilters()
+					a.resetStatsLayout()
+				})
 				add("capture", 2, func(a *App) {
 					if a.dash == nil {
 						return
@@ -780,21 +811,21 @@ func (a *App) uiSteps() []uiStep {
 						uiNote("ERROR: dashboard shows nothing")
 						caughtErrors.Add(1)
 					}
-					a.dash.edit = true
+					a.dash.grid.edit = true
 					pInvalidateRect.Call(a.dash.canvas.h, 0, 0)
 				})
 				add("drag a tile", 1, func(a *App) {
 					dw := a.dash
-					if dw == nil || dw.colW == 0 {
+					if dw == nil || dw.grid.colW == 0 {
 						uiNote("ERROR: dashboard not painted")
 						caughtErrors.Add(1)
 						return
 					}
 					// drag "For sale now" (top left) two columns right, with the mouse messages
 					t0 := a.dashboard().Tiles[0]
-					x := int32(float64(t0.X)*dw.colW + dw.colW/2)
-					y := int32(dw.gridTop + dw.rowH/2)
-					to := x + int32(2*dw.colW)
+					x := int32(float64(t0.X)*dw.grid.colW + dw.grid.colW/2)
+					y := int32(dw.grid.gridTop + dw.grid.rowH/2)
+					to := x + int32(2*dw.grid.colW)
 					lp := func(x, y int32) uintptr { return uintptr(uint32(uint16(y))<<16 | uint32(uint16(x))) }
 					sendMsg(dw.canvas.h, wmLButtonDown, 1, lp(x, y))
 					sendMsg(dw.canvas.h, WM_MOUSEMOVE, 1, lp((x+to)/2, y))
@@ -818,7 +849,7 @@ func (a *App) uiSteps() []uiStep {
 				add("capture", 1, func(a *App) {
 					if a.dash != nil {
 						captureWindow(a.dash.h, fmt.Sprintf("%s-%s-%d-dashedit", prefix, theme, p))
-						a.dash.edit = false
+						a.dash.grid.edit = false
 						pDestroyWindow.Call(a.dash.h)
 					}
 					a.b.k.mu.Lock()

@@ -210,6 +210,7 @@ func (a *App) buildBuilder() {
 	a.setHidden(a.statModel, true)
 	a.sweepInfo = a.role(a.ctl(bpStats, -1, kStatic, "STATIC", "", SS_LEFT|SS_ENDELLIPSIS|SS_NOTIFY, 0, 0), roleHint)
 	a.canvas = a.newCanvas(bpStats)
+	a.canvas.grid = a.statsGrid()
 	a.buildStatControls()
 	a.layouts[bpStats] = func(w, h int) {
 		y := a.top()
@@ -219,9 +220,12 @@ func (a *App) buildBuilder() {
 		moveWin(a.statMake, a.px(588), y+a.px(2), a.px(196), a.px(400))
 		moveWin(a.statModel, a.px(792), y+a.px(2), a.px(210), a.px(400))
 		iy := y + a.px(76)
+		if a.statsFolded() { // the filter row is folded away: the rest moves up
+			iy = y + a.px(38)
+		}
 		infoW := a.layoutStatControls(y+a.px(38), iy, w)
 		moveWin(a.sweepInfo, a.px(14), iy+a.px(5), infoW, a.px(22))
-		cy := y + a.px(114)
+		cy := iy + a.px(38)
 		moveWin(a.canvas.h, a.px(14), cy, w-a.px(28), h-cy-a.px(10))
 	}
 
@@ -304,7 +308,7 @@ func (a *App) buildBuilderSettings() {
 	cmb("density", 190, 180, 220, []string{"Compact", "Normal", "Roomy"}, func() { a.lookChanged() })
 	chk("grid", "Show grid lines in lists", 0, 220, 400, func() { a.lookChanged() })
 	lbl("Open on start", 0, 258, 180)
-	cmb("starttab", 190, 256, 220, pageNames[:3], func() { a.lookChanged() })
+	cmb("starttab", 190, 256, 220, append(append([]string(nil), pageNames[:4]...), "Where I left off"), func() { a.lookChanged() })
 	// keys loadLook expects but the builder has no use for
 	for _, k := range []string{"dealsw", "dropsw", "warnsw"} {
 		s[k] = 0

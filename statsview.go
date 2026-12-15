@@ -140,6 +140,7 @@ type StatsCanvas struct {
 	tipY     int32
 	tracking bool
 	dash     *dashWin                    // set when this canvas is the dashboard
+	grid     *gridState                  // set when the charts are tiles (dashboard, Statistics page)
 	custom   func(hdc uintptr, W, H int) // set when this canvas draws something of its own
 	cards    []cardHit                   // where the chart cards are (for the right-click menu)
 }
@@ -220,13 +221,12 @@ func (c *StatsCanvas) proc(h uintptr, msg uint32, w, l uintptr) (uintptr, bool) 
 			return 0, true
 		}
 	case wmMouseWheel:
-		if c.dash != nil {
-			c.dashWheel(int(int16(w >> 16)))
+		if c.dashWheel(int(int16(w >> 16))) {
 			return 0, true
 		}
 	case wmRButton:
 		x, y := int32(int16(l&0xffff)), int32(int16(l>>16&0xffff))
-		if cd := c.cardAt(x, y); cd != nil && (c.dash == nil || !c.dash.edit) {
+		if cd := c.cardAt(x, y); cd != nil && (c.grid == nil || !c.grid.edit) {
 			pt := POINT{x, y}
 			pClientToScreen.Call(c.h, uintptr(unsafe.Pointer(&pt)))
 			c.tip = ""

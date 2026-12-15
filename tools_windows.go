@@ -49,6 +49,11 @@ func (a *App) tCanvas(sec int) *StatsCanvas {
 
 func (a *App) showTool(i int) {
 	a.toolSec = i
+	if uiTestDir == "" {
+		a.b.k.mu.Lock()
+		a.b.k.Set.ToolSec = i
+		a.b.k.mu.Unlock()
+	}
 	a.applyVisibility()
 	a.layout()
 }

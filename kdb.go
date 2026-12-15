@@ -72,6 +72,10 @@ type Catalog struct {
 type BuilderSettings struct {
 	CustomStats  []CustomStat    `json:"customStats,omitempty"` // the user's own statistics
 	Finders      []FinderQuery   `json:"finders,omitempty"`     // saved Finder searches
+	StatsTiles   []DashTile      `json:"statsTiles,omitempty"`  // the Statistics page's layout (vehicles)
+	StatsFold    bool            `json:"statsFold,omitempty"`   // the filter row folded away
+	LastPage     int             `json:"lastPage,omitempty"`    // the tab open when the program closed
+	ToolSec      int             `json:"toolSec,omitempty"`     // Tools: Value or Finder
 	Dashboards   []Dashboard     `json:"dashboards,omitempty"`
 	DashCur      string          `json:"dashCur,omitempty"`   // the dashboard shown
 	DashPlace    [5]int          `json:"dashPlace,omitempty"` // window x, y, w, h, maximized

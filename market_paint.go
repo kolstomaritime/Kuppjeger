@@ -43,6 +43,21 @@ func (c *StatsCanvas) paintMarket(hdc uintptr, W, H int) {
 			}
 			top = chipH + px(10)
 		}
+		if c.grid != nil && len(c.series) > 0 && c.series[0].V.Vehicle { // the page as tiles
+			if c.grid.edit {
+				d.text("Drag a tile to move it · drag its lower right corner to change its size · ✕ removes it · Charts… adds charts", 0, top, W, px(20), t.Accent, a.font, DT_SINGLELINE)
+				top += px(24)
+			}
+			c.paintGrid(d, top, W, H)
+			p.close()
+			for _, f := range d.texts {
+				f()
+			}
+			if !c.grid.edit {
+				c.drawTip(d, W, H)
+			}
+			return
+		}
 		// number tiles: one value per series
 		tiles := c.numberTiles(false)
 		gap := px(12)

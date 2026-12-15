@@ -178,6 +178,7 @@ const (
 	ES_READONLY        = 0x800
 	ES_NUMBER          = 0x2000
 	ES_UPPERCASE       = 0x0008
+	CB_GETCOUNT        = 0x0146
 	EM_SETCUEBANNER    = 0x1501
 	EM_SETSEL          = 0x00B1
 	EM_SCROLLCARET     = 0x00B7
