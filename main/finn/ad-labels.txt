@@ -1,82 +1,83 @@
 == boat: 12 ad pages
-  9  Bredde                                   230 cm
+  9  Bredde                                   235 cm
  10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 11  Drivstoff                                Bensin
-  5  Dybde                                    70 cm
+ 11  Drivstoff                                Diesel
+  4  Dybde                                    70 cm
   9  Farge                                    Hvit
  12  Lengde i fot                             19 fot
- 12  Merke                                    Finnmaster
+ 12  Merke                                    Silver Viking
  10  Modell                                   BR57
- 12  Modellår                                 2011
+ 12  Modellår                                 1985
  11  Motor inkludert                          Ja
- 11  Motorfabrikant                           Yamaha
- 12  Motorstørrelse                           115 hk
-  5  Registreringsnummer                      AA9999
+ 11  Motorfabrikant                           Yanmar
+ 12  Motorstørrelse                           20 hk
+  4  Registreringsnummer                      AA9999
   7  Sitteplasser                             6
   5  Soveplasser                              2
   7  Topphastighet                            36 knop
- 12  Type                                     Bowrider
- 12  Type motor                               Utenbords
+ 12  Type                                     Yrkesbåt/Sjark/Skøyte
+ 12  Type motor                               Innenbords
   4  Vekt                                     950 kg
 == mc: 12 ad pages
-  9  Chassis nr.                              9AA9AAA999A999999
- 12  Drivstoff                                Bensin
- 11  Effekt                                   67 hk
-  8  Eiere                                    1
- 11  Farge                                    Svart
-  3  Garanti                                  Fabrikksgaranti
+  8  Chassis nr.                              AA9AAA99999999999
+ 11  Drivstoff                                Bensin
+ 10  Effekt                                   8 hk
+  7  Eiere                                    1
+ 10  Farge                                    Grå
+  4  Garanti                                  Fabrikksgaranti
   1  Garanti inntil                           1 000 km
   2  Garantiens varighet                      21 måneder
- 11  Kilometerstand                           115 km
- 12  Merke                                    Kawasaki
- 12  Modell                                   KX450F
- 12  Modellår                                 2014
- 12  Omregistrering                           Fritatt ( avgifter )
-  8  Pris ekskl. omreg.                       158 355 kr
- 10  Registreringsnummer                      AA9999
- 12  Slagvolum                                450 cc
+ 10  Kilometerstand                           6 km
+ 12  Merke                                    Yamaha
+ 12  Modell                                   RayZR
+ 12  Modellår                                 2026
+ 12  Omregistrering                           645 kr ( avgifter )
+  8  Pris ekskl. omreg.                       29 000 kr
+  9  Registreringsnummer                      AA9999
+ 12  Slagvolum                                125 cc
  12  Tilstand                                 Brukt
   2  Tilstandsrapport                         Nei
- 12  Type                                     Cross/Enduro/Trial
- 11  Vekt                                     345 kg
+ 12  Type                                     MC Scooter
+ 10  Vekt                                     100 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       23.10.2009
+ 11  1. gang registrert                       19.06.2026
  12  Avgiftsklasse                            Personbil
-  2  Batterikapasitet                         75 kWh
+  4  Batterikapasitet                         79 kWh
  12  Bilen står i                             Norge
-  8  CO₂-utslipp                              217 g/km
- 12  Chassis nr.                              AAAAA99999AA99999
- 12  Drivstoff                                Diesel
-  2  Drivstofforbruk                          6,4 L / 100 km
-  9  Dører                                    5
- 11  Effekt                                   235 hk
-  4  Eiere                                    1
- 12  Farge                                    Svart
-  2  Fargebeskrivelse                         Atlas White
-  6  Garanti                                  Bruktbilgaranti
-  4  Garanti inntil                           3 000 km
-  6  Garantiens varighet                      12 måneder
+  6  CO₂-utslipp                              149 g/km
+ 11  Chassis nr.                              AAAAAAAA9AA999999
+ 12  Drivstoff                                El
+  5  Drivstofforbruk                          5,6 L / 100 km
+ 11  Dører                                    5
+ 11  Effekt                                   421 hk
+  4  Eiere                                    11
+ 12  Farge                                    Blå
+  4  Fargebeskrivelse                         Midnight
+  3  Garanti                                  Bilia Garanti
+  2  Garanti inntil                           24 000 km
+  2  Garantiens varighet                      24 måneder
  12  Girkasse                                 Automat
-  1  Girkassebetegnelse                       AUTOMATIC
+  4  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  4  Interiørfarge                            Sort
- 12  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           259 000 km
- 10  Maksimal tilhengervekt                   2 700 kg
- 12  Merke                                    BMW
- 12  Modell                                   X6
- 12  Modellår                                 2010
-  3  Neste frist for EU-kontroll              31.10.2027
- 12  Omregistrering                           1 942 kr ( avgifter )
- 12  Pris ekskl. omreg.                       147 958 kr
- 10  Registreringsnummer                      AA99999
-  5  Rekkevidde                               470 km
+  1  Interiørfarge                            Sort kunstskinn
+ 12  Karosseri                                Annet
+ 12  Kilometerstand                           10 824 km
+ 11  Maksimal tilhengervekt                   1 500 kg
+ 12  Merke                                    Polestar
+ 12  Modell                                   2
+ 12  Modellår                                 2026
+  6  Neste frist for EU-kontroll              31.08.2027
+ 12  Omregistrering                           7 505 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       512 395 kr
+ 12  Registreringsnummer                      AA99999
+  5  Rekkevidde                               571 km
  12  Salgsform                                Bruktbil til salgs
- 12  Seter                                    4
-  9  Slagvolum                                3 L
-  4  Størrelse på bagasjerom                  615 L
-  2  Tilstandsrapport                         Ja
- 12  Vekt                                     2 075 kg
+ 12  Seter                                    5
+  2  Sist EU-godkjent                         24.07.2025
+  6  Slagvolum                                2 L
+ 10  Størrelse på bagasjerom                  405 L
+  3  Tilstandsrapport                         Ja
+ 11  Vekt                                     2 108 kg
  12  Årsavgift                                Les mer
