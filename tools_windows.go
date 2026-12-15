@@ -48,7 +48,7 @@ func (a *App) buildTools() {
 	v.canvas.custom = a.paintValue
 	a.layouts[p] = func(w, h int) {
 		px := a.px
-		x, y := px(18), px(14)
+		x, y := px(18), a.top()
 		moveWin(head, x, y, w-2*x, px(26))
 		moveWin(sub, x, y+px(28), w-2*x, px(20))
 		y += px(60)
@@ -68,7 +68,7 @@ func (a *App) buildTools() {
 		y += px(38)
 		moveWin(v.info, x, y, w-2*x, px(20))
 		y += px(26)
-		moveWin(v.canvas.h, x, y, w-2*x, h-y-px(10))
+		moveWin(v.canvas.h, x, y, w-2*x, h-y-px(12))
 	}
 }
 
@@ -228,7 +228,7 @@ func (a *App) paintValue(hdc uintptr, W, H int) {
 		saleSub = "rough: 5 % under – too few have gone yet"
 	}
 	tile(1, "Likely sale price", round(r.Sale), saleSub)
-	tile(2, "What changes the price", fmt.Sprintf("%s / 10 000 km", shortKr(math.Abs(r.Per10k))),
+	tile(2, "What changes the price", fmt.Sprintf("%s per 10 000 km", kr(math.Round(math.Abs(r.Per10k)/100)*100)),
 		fmt.Sprintf("a year newer: %+.0f %%", r.PerYearPct))
 	y := px(100)
 	// the chart: similar ones for sale (dots), those that went (hollow), the line, you
