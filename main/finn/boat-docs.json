@@ -1,116 +1,95 @@
 [
   {
-    "ad_id": 482511317,
-    "ad_type": 120,
-    "boat_class": "Yrkesbåt/Sjark/Skøyte",
-    "canonical_url": "https://www.finn.no/mobility/item/482511317",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.09491,
-      "lon": 5.22702
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "flags": [],
-    "heading": "Tobias Admiral 25",
-    "id": "482511317",
-    "image": {
-      "aspect_ratio": 1.7419354838709677,
-      "height": 620,
-      "path": "item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
-      "url": "https://images.finncdn.no/dynamic/default/item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
-      "width": 1080
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482511317/d699bab7-5733-4e57-aac2-660772857f01",
-      "https://images.finncdn.no/dynamic/default/item/482511317/f5fbf57e-1b99-4803-aec0-92ee126dd2b2",
-      "https://images.finncdn.no/dynamic/default/item/482511317/2f17f81c-2281-4c77-ae47-82a69ca8b649",
-      "https://images.finncdn.no/dynamic/default/item/482511317/0002aac6-2085-4851-b1ba-50b39f709df6",
-      "https://images.finncdn.no/dynamic/default/item/482511317/4534b04a-caad-4852-9588-ce589428775d",
-      "https://images.finncdn.no/dynamic/default/item/482511317/1dd2b004-d418-4d91-830b-abffe9e0018f",
-      "https://images.finncdn.no/dynamic/default/item/482511317/5862c2ca-5a2b-4763-b93e-e70055ef135f",
-      "https://images.finncdn.no/dynamic/default/item/482511317/f3c6adb0-2a70-4dc8-ac82-b897d68c02d1",
-      "https://images.finncdn.no/dynamic/default/item/482511317/7f75b660-e848-44e3-8c53-33279d46b338",
-      "https://images.finncdn.no/dynamic/default/item/482511317/712c3f3c-1d96-41c9-ab05-e35c1d625ca1",
-      "https://images.finncdn.no/dynamic/default/item/482511317/d73d804b-d55b-4e15-988f-3651c28019b0",
-      "https://images.finncdn.no/dynamic/default/item/482511317/420df785-f005-4e36-b638-bed385c16173",
-      "https://images.finncdn.no/dynamic/default/item/482511317/01773a30-dcc2-4fbf-a5bd-f8c0458dfb9d",
-      "https://images.finncdn.no/dynamic/default/item/482511317/f263e702-c5c7-45bc-bb7f-7848618bc9aa",
-      "https://images.finncdn.no/dynamic/default/item/482511317/1342e4ed-6073-4781-b9c3-555c8206cba1",
-      "https://images.finncdn.no/dynamic/default/item/482511317/a56bc1bb-391b-4940-bc2d-d1aa52a99627",
-      "https://images.finncdn.no/dynamic/default/item/482511317/3b0905fa-f830-4fdb-b8ae-9e55b67168ff",
-      "https://images.finncdn.no/dynamic/default/item/482511317/da388836-5033-43e6-844f-942d0a62a2d4",
-      "https://images.finncdn.no/dynamic/default/item/482511317/707a6d1a-a143-4297-9a87-e2c8c84c469d",
-      "https://images.finncdn.no/dynamic/default/item/482511317/eb9b24ad-41a5-4727-8afa-3eb4a3ebdf92",
-      "https://images.finncdn.no/dynamic/default/item/482511317/73f18478-d681-43aa-ac00-864958df79b1"
-    ],
-    "labels": [],
-    "length": 25,
-    "location": "Storebø",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Tobias",
-    "max_speed": 25,
-    "motor_fuel": "Diesel",
-    "motor_size": 370,
-    "motor_type": "Innenbords",
-    "price": {
-      "amount": 1500000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797282042000,
-    "type": "boat",
-    "width": 280,
-    "year": 2018
-  },
-  {
-    "ad_id": 482894844,
-    "ad_type": 120,
+    "ad_id": 460188264,
+    "ad_type": 77,
     "boat_class": "Skjærgårdsjeep/Landstedsbåt",
-    "canonical_url": "https://www.finn.no/mobility/item/482894844",
+    "canonical_url": "https://www.finn.no/mobility/item/460188264",
     "coordinates": {
       "accuracy": 5,
-      "lat": 63.70561,
-      "lon": 8.56291
+      "lat": 59.43158,
+      "lon": 10.64964
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
     "flags": [],
-    "heading": "Askeladden 505",
-    "id": "482894844",
+    "heading": "BÅT KJØPES !   OPPGJØR PÅ  DAGEN. DU SELGER UTEN ANSVAR",
+    "id": "460188264",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/482894844/267bc087-f9e2-4706-a263-8c3fd5b70afa",
-      "url": "https://images.finncdn.no/dynamic/default/item/482894844/267bc087-f9e2-4706-a263-8c3fd5b70afa",
-      "width": 1200
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
+      "url": "https://images.finncdn.no/dynamic/default/item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482894844/267bc087-f9e2-4706-a263-8c3fd5b70afa",
-      "https://images.finncdn.no/dynamic/default/item/482894844/1f2ee504-cb4d-46ed-bfa4-21a576ffae4a",
-      "https://images.finncdn.no/dynamic/default/item/482894844/8fdbd658-b8d8-4665-aa29-52a3212a130e",
-      "https://images.finncdn.no/dynamic/default/item/482894844/1a6d89f7-2a2b-45b1-8d60-7b39861fe0d9",
-      "https://images.finncdn.no/dynamic/default/item/482894844/ca82bad1-c5dc-45f3-9416-3ff31d82db14",
-      "https://images.finncdn.no/dynamic/default/item/482894844/870bf61e-0956-43a8-be62-f1d93cef515a",
-      "https://images.finncdn.no/dynamic/default/item/482894844/033e023b-f7e4-4af3-b246-47a519f81c28",
-      "https://images.finncdn.no/dynamic/default/item/482894844/af8ec8e4-dffb-422b-9088-600af504a494"
+      "https://images.finncdn.no/dynamic/default/item/460188264/1bf4dc34-926e-435c-ace7-7eb74d755a10",
+      "https://images.finncdn.no/dynamic/default/item/460188264/575e5a72-fcd5-4994-99f2-89c29ee08266",
+      "https://images.finncdn.no/dynamic/default/item/460188264/1ff221b9-d35f-4406-b66b-5d98156e776d",
+      "https://images.finncdn.no/dynamic/default/item/460188264/d882f371-ea84-4dd9-9b78-95742a6f9175"
     ],
     "labels": [],
-    "length": 17,
-    "location": "Kverva",
+    "location": "Moss",
     "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Askeladden",
-    "max_speed": 33,
-    "motor_size": 90,
-    "motor_type": "Utenbords",
+    "organisation_name": "Ken Bekken",
     "price": {
-      "amount": 45000,
+      "amount": 500000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "timestamp": 1797276190000,
+    "timestamp": 1797318125000,
     "type": "boat",
     "width": 0,
-    "year": 1995
+    "year": 0
+  },
+  {
+    "ad_id": 468866354,
+    "ad_type": 120,
+    "boat_class": "Yrkesbåt/Sjark/Skøyte",
+    "canonical_url": "https://www.finn.no/mobility/item/468866354",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 60.24051,
+      "lon": 5.74662
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "flags": [],
+    "heading": "Ny pris! - Tobias 30 Admiral",
+    "id": "468866354",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
+      "url": "https://images.finncdn.no/dynamic/default/item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/468866354/5d0d2759-476f-4546-81f2-803485658d45",
+      "https://images.finncdn.no/dynamic/default/item/468866354/763af661-5e34-4cb8-8c47-7e4be1ca2277",
+      "https://images.finncdn.no/dynamic/default/item/468866354/7b5c8458-2563-41e9-a489-2d75f238dc90",
+      "https://images.finncdn.no/dynamic/default/item/468866354/ed237df4-c97e-40e8-8b14-935bb9d7a8d7",
+      "https://images.finncdn.no/dynamic/default/item/468866354/1140ea06-053a-4841-9df6-59d801967954",
+      "https://images.finncdn.no/dynamic/default/item/468866354/d82ef066-8b6d-47c9-8997-5d887f312dab",
+      "https://images.finncdn.no/dynamic/default/item/468866354/545b7633-254c-4c0a-8321-f15a4c36b458"
+    ],
+    "labels": [],
+    "length": 30,
+    "location": "Eikelandsosen",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Tobias",
+    "max_speed": 27,
+    "motor_fuel": "Diesel",
+    "motor_size": 440,
+    "motor_type": "Innenbords",
+    "organisation_name": "Olderstad Formidling AS",
+    "price": {
+      "amount": 1700000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797317804000,
+    "type": "boat",
+    "width": 315,
+    "year": 2010
   }
 ]

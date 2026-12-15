@@ -1,21 +1,21 @@
-mc: 4097 hits
+mc: 4096 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=312
-  - Akershus  name=location value=0.20003 hits=402
+  - Agder  name=location value=0.22042 hits=311
+  - Akershus  name=location value=0.20003 hits=401
   - Buskerud  name=location value=0.20007 hits=174
   - Finnmark  name=location value=0.20020 hits=34
-  - Innlandet  name=location value=0.22034 hits=290
+  - Innlandet  name=location value=0.22034 hits=291
   - Møre og Romsdal  name=location value=0.20015 hits=151
   - Nordland  name=location value=0.20018 hits=94
   - Oslo  name=location value=0.20061 hits=521
-  - Rogaland  name=location value=0.20012 hits=410
+  - Rogaland  name=location value=0.20012 hits=411
   - Svalbard  name=location value=0.20506 hits=0
-  - Telemark  name=location value=0.20009 hits=207
-  - Troms  name=location value=0.20019 hits=41
+  - Telemark  name=location value=0.20009 hits=205
+  - Troms  name=location value=0.20019 hits=40
   - Trøndelag  name=location value=0.20016 hits=303
-  - Vestfold  name=location value=0.20008 hits=182
-  - Vestland  name=location value=0.22046 hits=465
+  - Vestfold  name=location value=0.20008 hits=183
+  - Vestland  name=location value=0.22046 hits=466
   - Østfold  name=location value=0.20002 hits=484
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -42,10 +42,10 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Fantic  name=make value=1522 hits=31
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=20
-  - Harley-Davidson  name=make value=1486 hits=366
-  - Honda  name=make value=1487 hits=640
+  - Harley-Davidson  name=make value=1486 hits=364
+  - Honda  name=make value=1487 hits=641
   - Husaberg  name=make value=7356 hits=2
-  - Husqvarna  name=make value=7357 hits=111
+  - Husqvarna  name=make value=7357 hits=112
   - Hyosung  name=make value=6725 hits=1
   - INDIAN  name=make value=8313 hits=45
   - Jawa/CZ  name=make value=1488 hits=2
@@ -58,7 +58,6 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Linktour  name=make value=3695 hits=13
   - LOJO  name=make value=3663 hits=1
   - Lynx  name=make value=7920 hits=1
-  - MEV  name=make value=8413 hits=1
   - MGB  name=make value=8359 hits=2
   - Microlino  name=make value=2327 hits=10
   - Mondial  name=make value=8377 hits=2
@@ -68,7 +67,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - NSU  name=make value=8396 hits=3
   - Paxster  name=make value=8399 hits=2
   - Peugeot  name=make value=1494 hits=6
-  - Piaggio  name=make value=1495 hits=10
+  - Piaggio  name=make value=1495 hits=11
   - Polaris  name=make value=7922 hits=1
   - Puch  name=make value=8347 hits=1
   - QJ Motor  name=make value=8526 hits=71
@@ -88,7 +87,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Tempo  name=make value=4330 hits=5
   - Ten7  name=make value=8502 hits=1
   - TM  name=make value=1516 hits=1
-  - Triumph  name=make value=1500 hits=310
+  - Triumph  name=make value=1500 hits=309
   - TRS Motorcycles  name=make value=8371 hits=1
   - TRXION  name=make value=4123 hits=5
   - V8 Choppers  name=make value=8397 hits=1
@@ -106,11 +105,11 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Adventure  name=type value=20 hits=719
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
-  - Classic/Nakne  name=type value=2 hits=1069
+  - Classic/Nakne  name=type value=2 hits=1068
   - Cross/Enduro/Trial  name=type value=3 hits=345
   - Cruiser  name=type value=16 hits=332
-  - Custom  name=type value=4 hits=78
-  - Lett MC  name=type value=5 hits=195
+  - Custom  name=type value=4 hits=77
+  - Lett MC  name=type value=5 hits=198
   - MC Scooter  name=type value=18 hits=90
   - Moped  name=type value=6 hits=1
   - Offroad/Motard  name=type value=7 hits=143
@@ -119,11 +118,11 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Snøscooter  name=type value=10 hits=1
   - Sport  name=type value=11 hits=342
   - Supermoto  name=type value=1547 hits=84
-  - Touring  name=type value=12 hits=559
+  - Touring  name=type value=12 hits=558
   - Trehjuling  name=type value=1549 hits=14
   - Trike  name=type value=13 hits=3
   - Veteran  name=type value=14 hits=31
-  - Andre  name=type value=15 hits=58
+  - Andre  name=type value=15 hits=57
 
 FILTER "Slagvolum" name="engine_volume" type=RANGE_FILTER
 
@@ -136,20 +135,20 @@ FILTER "Hestekrefter" name="engine_effect" type=RANGE_FILTER
 FILTER "Kilometerstand" name="mileage" type=RANGE_FILTER
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig MC-handel  name=smooth_trade value=true hits=398
+  - Smidig MC-handel  name=smooth_trade value=true hits=400
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3176
+  - Forhandler  name=dealer_segment value=0 hits=3175
   - Privat  name=dealer_segment value=1 hits=921
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=75
+  - Nye i dag  name=published value=1 hits=80
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
-  - Brukt MC  name=mc_condition value=2 hits=2381
+  - Brukt MC  name=mc_condition value=2 hits=2380
   - Ny MC  name=mc_condition value=1 hits=1696
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
-  - Bensin  name=engine_fuel value=1 hits=3687
+  - Bensin  name=engine_fuel value=1 hits=3688
   - Diesel  name=engine_fuel value=2 hits=1
-  - El  name=engine_fuel value=4 hits=170
+  - El  name=engine_fuel value=4 hits=169
