@@ -1,83 +1,82 @@
 == boat: 12 ad pages
- 10  Bredde                                   282 cm
- 10  Byggemateriale                           Annet
+  5  Bredde                                   235 cm
+  8  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
  11  Drivstoff                                Bensin
-  5  Dybde                                    145 cm
-  8  Farge                                    Hvit
- 12  Lengde i fot                             27 fot
- 12  Merke                                    Happy
- 10  Modell                                   Happy 27
- 12  Modellår                                 1984
+  2  Dybde                                    70 cm
+  7  Farge                                    Kvit
+ 12  Lengde i fot                             14 fot
+ 12  Merke                                    Pioner
+ 11  Modell                                   14
+ 12  Modellår                                 2010
  11  Motor inkludert                          Ja
- 11  Motorfabrikant                           Mercury 6 HP
- 12  Motorstørrelse                           6 hk
-  5  Registreringsnummer                      AAAAA
-  7  Sitteplasser                             8
-  6  Soveplasser                              4
-  7  Topphastighet                            5 knop
- 12  Type                                     Seilbåt/Motorseiler
- 12  Type motor                               Utenbords
-  5  Vekt                                     2 590 kg
+ 12  Motorfabrikant                           Tohatsu
+ 11  Motorstørrelse                           25 hk
+  5  Registreringsnummer                      AAA999
+  9  Sitteplasser                             6
+  6  Soveplasser                              2
+  7  Topphastighet                            43 knop
+ 12  Type                                     Skjærgårdsjeep/Landstedsbåt
+ 10  Type motor                               Utenbords
+  4  Vekt                                     990 kg
 == mc: 12 ad pages
-  8  Chassis nr.                              AA9AAA99999999999
- 11  Drivstoff                                Bensin
- 10  Effekt                                   8 hk
-  7  Eiere                                    1
- 10  Farge                                    Grå
-  4  Garanti                                  Fabrikksgaranti
-  1  Garanti inntil                           1 000 km
-  2  Garantiens varighet                      21 måneder
- 10  Kilometerstand                           6 km
- 12  Merke                                    Yamaha
- 12  Modell                                   RayZR
- 12  Modellår                                 2026
- 12  Omregistrering                           645 kr ( avgifter )
-  8  Pris ekskl. omreg.                       29 000 kr
-  9  Registreringsnummer                      AA9999
- 12  Slagvolum                                125 cc
+ 10  Chassis nr.                              AA9AA99A9AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   59 hk
+  7  Eiere                                    2
+ 12  Farge                                    Svart
+  7  Garanti                                  Bruktgaranti
+  4  Garanti inntil                           1 000 km
+  5  Garantiens varighet                      3 måneder
+ 10  Kilometerstand                           18 160 km
+ 12  Merke                                    Honda
+ 12  Modell                                   NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***
+ 12  Modellår                                 2022
+ 12  Omregistrering                           Fritatt ( avgifter )
+  6  Pris ekskl. omreg.                       140 000 kr
+ 11  Registreringsnummer                      AA9999
+ 11  Slagvolum                                745 cc
  12  Tilstand                                 Brukt
-  2  Tilstandsrapport                         Nei
- 12  Type                                     MC Scooter
- 10  Vekt                                     100 kg
+  7  Tilstandsrapport                         Ja
+ 12  Type                                     Touring
+ 11  Vekt                                     224 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       08.10.2021
+ 12  1. gang registrert                       22.04.2024
  12  Avgiftsklasse                            Personbil
-  5  Batterikapasitet                         36 kWh
+  3  Batterikapasitet                         88 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              105 g/km
- 12  Chassis nr.                              AAAAA9AAA99999999
+  5  CO₂-utslipp                              115 g/km
+ 11  Chassis nr.                              AA9AAAAA9AA999999
  12  Drivstoff                                El
-  4  Drivstofforbruk                          5,1 L / 100 km
+  2  Drivstofforbruk                          6,4 L / 100 km
  10  Dører                                    5
- 12  Effekt                                   145 hk
-  9  Eiere                                    4
-  4  Energiforbruk                            19 kWh / 100 km
+ 12  Effekt                                   514 hk
+  3  Eiere                                    2
  12  Farge                                    Hvit
-  1  Fargebeskrivelse                         Blå Metallic
-  2  Garanti                                  Nybilgaranti
-  2  Garanti inntil                           200 000 km
-  2  Garantiens varighet                      60 måneder
+  4  Fargebeskrivelse                         Iconic Silver/Silver Radiance
+  7  Garanti                                  Nybilgaranti fra 1. gang reg.
+  6  Garanti inntil                           100 000 km
+  6  Garantiens varighet                      60 måneder
  12  Girkasse                                 Automat
-  1  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Forhjulsdrift
- 12  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           68 000 km
-  8  Maksimal tilhengervekt                   2 500 kg
- 12  Merke                                    Mazda
- 12  Modell                                   MX-30
- 12  Modellår                                 2021
- 11  Neste frist for EU-kontroll              21.07.2027
- 12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       130 000 kr
- 12  Registreringsnummer                      AA99999
-  4  Rekkevidde                               200 km
+  2  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  7  Interiørfarge                            Svart
+ 11  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           90 142 km
+ 11  Maksimal tilhengervekt                   1 600 kg
+ 12  Merke                                    Tesla
+ 12  Modell                                   Model Y
+ 12  Modellår                                 2024
+  4  Neste frist for EU-kontroll              22.10.2028
+ 12  Omregistrering                           7 505 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       351 495 kr
+ 10  Registreringsnummer                      AA99999
+  6  Rekkevidde                               533 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         30.07.2026
-  8  Slagvolum                                1,2 L
- 10  Størrelse på bagasjerom                  341 L
-  1  Tilstandsrapport                         Ja
- 11  Vekt                                     1 645 kg
+  5  Slagvolum                                1,5 L
+  5  Størrelse på bagasjerom                  402 L
+  3  Tilstandsrapport                         Ja
+ 11  Vekt                                     1 989 kg
  12  Årsavgift                                Les mer
