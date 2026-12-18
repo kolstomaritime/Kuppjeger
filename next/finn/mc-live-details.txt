@@ -1,11 +1,11 @@
 read 10, err <nil>
-482940167 Harley-Davidson Road King Cholo: owners 0, price ex fee 158355 (total 159000), condition report false, plate set true
-482928892 Yamaha YBR 125: owners 6, price ex fee 12000 (total 12645), condition report false, plate set true
-482928897 KTM Brabus 1300 R Edition - 1 av 145: owners 1, price ex fee 449255 (total 449900), condition report false, plate set true
-482937162 Yamaha MT-07: owners 3, price ex fee 65000 (total 65645), condition report false, plate set true
-482931289 Suzuki GSX-R 1000: owners 0, price ex fee 179345 (total 179990), condition report false, plate set true
-482939509 Kawasaki KX450F: owners 0, price ex fee 0 (total 30000), condition report false, plate set false
-482932387 Ducati Multistrada 1260 Enduro *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 189000), condition report true, plate set true
-482926257 Buell XB9S Lightning: owners 0, price ex fee 79345 (total 79990), condition report false, plate set true
-482932140 Honda CBR 650 R: owners 1, price ex fee 0 (total 39500), condition report false, plate set true
-482931460 Kawasaki Ninja ZX-6R *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 69000), condition report true, plate set true
+483059820 Honda CB 600 F Hornet *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 55000), condition report true, plate set true
+483052487 Husqvarna SM 510 R: owners 0, price ex fee 39000 (total 39645), condition report false, plate set true
+483060384 Yamaha Tracer 9 *** UTSTYRT * SERVICE/GARANTI ***: owners 1, price ex fee 0 (total 137000), condition report true, plate set true
+483048655 Honda MSX 125 Grom: owners 2, price ex fee 34500 (total 35145), condition report false, plate set true
+483056687 BMW K 100 RS - Caferacer - Svært velbygd!: owners 0, price ex fee 0 (total 149000), condition report false, plate set true
+483060078 Harley-Davidson XG 750 Street *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 79000), condition report true, plate set true
+483059334 Yamaha Tenere 700 RALLY *** AKRAPOVIC * SERVICE/GARANTI/FRAKT ***: owners 1, price ex fee 0 (total 169000), condition report true, plate set true
+483039762 KTM 125 Duke: owners 0, price ex fee 0 (total 8000), condition report true, plate set true
+483058610 Yamaha Tricity 300: owners 1, price ex fee 78355 (total 79000), condition report true, plate set true
+483060930 Honda NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***: owners 2, price ex fee 0 (total 106000), condition report true, plate set true

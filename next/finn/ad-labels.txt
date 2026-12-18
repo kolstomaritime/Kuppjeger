@@ -1,83 +1,83 @@
 == boat: 12 ad pages
-  9  Bredde                                   235 cm
- 10  Byggemateriale                           Glassfiber
+  5  Bredde                                   235 cm
+  9  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 11  Drivstoff                                Diesel
-  4  Dybde                                    70 cm
-  9  Farge                                    Hvit
- 12  Lengde i fot                             19 fot
- 12  Merke                                    Silver Viking
- 10  Modell                                   BR57
- 12  Modellår                                 1985
- 11  Motor inkludert                          Ja
- 11  Motorfabrikant                           Yanmar
- 12  Motorstørrelse                           20 hk
-  4  Registreringsnummer                      AA9999
-  7  Sitteplasser                             6
-  5  Soveplasser                              2
-  7  Topphastighet                            36 knop
- 12  Type                                     Yrkesbåt/Sjark/Skøyte
- 12  Type motor                               Innenbords
-  4  Vekt                                     950 kg
-== mc: 12 ad pages
-  8  Chassis nr.                              AA9AAA99999999999
  11  Drivstoff                                Bensin
- 10  Effekt                                   8 hk
-  7  Eiere                                    1
- 10  Farge                                    Grå
-  4  Garanti                                  Fabrikksgaranti
-  1  Garanti inntil                           1 000 km
-  2  Garantiens varighet                      21 måneder
- 10  Kilometerstand                           6 km
- 12  Merke                                    Yamaha
- 12  Modell                                   RayZR
- 12  Modellår                                 2026
- 12  Omregistrering                           645 kr ( avgifter )
-  8  Pris ekskl. omreg.                       29 000 kr
-  9  Registreringsnummer                      AA9999
- 12  Slagvolum                                125 cc
+  2  Dybde                                    70 cm
+  7  Farge                                    Kvit
+ 12  Lengde i fot                             21 fot
+ 12  Merke                                    Yamarin
+ 11  Modell                                   63 DC
+ 12  Modellår                                 2022
+ 11  Motor inkludert                          Ja
+ 11  Motorfabrikant                           Yamaha F150XC "ny"
+ 10  Motorstørrelse                           150 hk
+  5  Registreringsnummer                      AAA999
+  9  Sitteplasser                             6
+  6  Soveplasser                              2
+  7  Topphastighet                            43 knop
+ 12  Type                                     Daycruiser
+ 10  Type motor                               Utenbords
+  4  Vekt                                     990 kg
+== mc: 12 ad pages
+ 10  Chassis nr.                              AA9AA99A9AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   59 hk
+  7  Eiere                                    2
+ 12  Farge                                    Svart
+  7  Garanti                                  Bruktgaranti
+  4  Garanti inntil                           1 000 km
+  5  Garantiens varighet                      3 måneder
+ 10  Kilometerstand                           18 160 km
+ 12  Merke                                    Honda
+ 12  Modell                                   NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***
+ 12  Modellår                                 2022
+ 12  Omregistrering                           Fritatt ( avgifter )
+  6  Pris ekskl. omreg.                       140 000 kr
+ 11  Registreringsnummer                      AA9999
+ 11  Slagvolum                                745 cc
  12  Tilstand                                 Brukt
-  2  Tilstandsrapport                         Nei
- 12  Type                                     MC Scooter
- 10  Vekt                                     100 kg
+  7  Tilstandsrapport                         Ja
+ 12  Type                                     Touring
+ 11  Vekt                                     224 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 11  1. gang registrert                       10.01.2024
+ 12  1. gang registrert                       07.10.2015
  12  Avgiftsklasse                            Personbil
-  6  Batterikapasitet                         65 kWh
+  5  Batterikapasitet                         91 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              154 g/km
- 11  Chassis nr.                              AAAA999A9AA999999
- 12  Drivstoff                                El
-  5  Drivstofforbruk                          6,6 L / 100 km
- 11  Dører                                    5
- 11  Effekt                                   218 hk
-  4  Eiere                                    5
+  4  CO₂-utslipp                              88 g/km
+ 12  Chassis nr.                              AAAAAA9A9AA999999
+ 12  Drivstoff                                Bensin
+  2  Drivstofforbruk                          3,8 L / 100 km
+ 12  Dører                                    4
+ 12  Effekt                                   367 hk
+  2  Eiere                                    3
  12  Farge                                    Grå
-  4  Fargebeskrivelse                         Satin rød
-  6  Garanti                                  Nybilgaranti
-  3  Garanti inntil                           100 000 km
-  6  Garantiens varighet                      24 måneder
+  6  Fargebeskrivelse                         Carbonized Grey/Asher Grey
+  8  Garanti                                  Ford Nybilgaranti
+  8  Garanti inntil                           100 000 km
+  8  Garantiens varighet                      24 måneder
  12  Girkasse                                 Automat
-  3  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Forhjulsdrift
-  2  Interiørfarge                            Sort
- 12  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           35 485 km
- 11  Maksimal tilhengervekt                   750 kg
- 12  Merke                                    Hyundai
- 12  Modell                                   Kona
- 12  Modellår                                 2024
-  7  Neste frist for EU-kontroll              10.01.2028
- 12  Omregistrering                           7 505 kr ( avgifter )
- 12  Pris ekskl. omreg.                       331 395 kr
- 11  Registreringsnummer                      AA99999
-  6  Rekkevidde                               473 km
+  4  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  5  Interiørfarge                            SORT/SORT/SORT/SØLV
+ 12  Karosseri                                Coupe
+ 12  Kilometerstand                           146 000 km
+  9  Maksimal tilhengervekt                   800 kg
+ 12  Merke                                    Audi
+ 12  Modell                                   RS3
+ 12  Modellår                                 2016
+  4  Neste frist for EU-kontroll              10.09.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       454 468 kr
+ 12  Registreringsnummer                      AA99999
+  7  Rekkevidde                               550 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         12.05.2025
-  7  Slagvolum                                2 L
- 10  Størrelse på bagasjerom                  466 L
-  4  Tilstandsrapport                         Nei
- 11  Vekt                                     1 760 kg
+  1  Sist EU-godkjent                         21.08.2026
+  5  Slagvolum                                2,5 L
+  7  Størrelse på bagasjerom                  185 L
+  5  Tilstandsrapport                         Ja
+ 12  Vekt                                     1 520 kg
  12  Årsavgift                                Les mer

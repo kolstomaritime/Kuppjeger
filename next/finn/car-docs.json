@@ -1,72 +1,59 @@
 [
   {
-    "ad_id": 467340679,
+    "ad_id": 483061825,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/467340679",
-    "chassis_number": "WBA3Z71020D243535",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.0542,
-      "lon": 10.02741
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "BMW 320i",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
+    "association_memberships": [
+      "NBF_CAR"
     ],
-    "fuel": "Bensin",
-    "heading": "BMW 320i",
-    "id": "467340679",
+    "canonical_url": "https://www.finn.no/mobility/item/483061825",
+    "chassis_number": "WVWZZZE14RP017634",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 59.91955,
+      "lon": 10.6319
+    },
+    "dealer_group_id": "7ae83894-07cf-347a-8ba7-fa7499870648",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 430,
+    "extras": [],
+    "facade_title": "Volkswagen ID.3",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "El",
+    "heading": "Volkswagen ID.3",
+    "id": "483061825",
     "image": {
-      "aspect_ratio": 1.33359375,
-      "height": 1280,
-      "path": "item/467340679/88c8adb4-524a-4e6e-a2fe-793ae393469c",
-      "url": "https://images.finncdn.no/dynamic/default/item/467340679/88c8adb4-524a-4e6e-a2fe-793ae393469c",
-      "width": 1707
+      "aspect_ratio": 1.5609756097560976,
+      "height": 820,
+      "path": "item/483061825/cc24bbe1-4b5a-42bf-81fd-a5ec6c4024f7",
+      "url": "https://images.finncdn.no/dynamic/default/item/483061825/cc24bbe1-4b5a-42bf-81fd-a5ec6c4024f7",
+      "width": 1280
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/467340679/88c8adb4-524a-4e6e-a2fe-793ae393469c",
-      "https://images.finncdn.no/dynamic/default/item/467340679/49c2a698-3c3d-4316-aaa9-b98703e37839",
-      "https://images.finncdn.no/dynamic/default/item/467340679/f394ead8-b78e-412c-9be1-0232787792da",
-      "https://images.finncdn.no/dynamic/default/item/467340679/3fc95baa-9773-40d5-b4a7-acb742cfe1f4",
-      "https://images.finncdn.no/dynamic/default/item/467340679/bef7aa43-9fa6-4f11-abcb-33e24e8aaca8",
-      "https://images.finncdn.no/dynamic/default/item/467340679/001a20de-d70d-4aa0-bfd5-a8cf62b60aba",
-      "https://images.finncdn.no/dynamic/default/item/467340679/c56b0334-c65e-47a1-970e-db5265f5165f",
-      "https://images.finncdn.no/dynamic/default/item/467340679/45240160-8251-4134-8ca8-96eb6fed2aca",
-      "https://images.finncdn.no/dynamic/default/item/467340679/12d67394-9215-4026-8819-b76b9cab44d4",
-      "https://images.finncdn.no/dynamic/default/item/467340679/2d7d3551-51e4-4c6e-8749-9d78ad516a77",
-      "https://images.finncdn.no/dynamic/default/item/467340679/d17ff9e0-5a0f-4a7c-99b5-c9e6cd80f469",
-      "https://images.finncdn.no/dynamic/default/item/467340679/6a046a8a-c216-4790-824a-a86f36231a9d",
-      "https://images.finncdn.no/dynamic/default/item/467340679/d37118a8-8e62-4010-b39c-0c889b379cd0",
-      "https://images.finncdn.no/dynamic/default/item/467340679/b797d594-c49a-46f1-baf8-3c92a913871c",
-      "https://images.finncdn.no/dynamic/default/item/467340679/d59cba8f-5ee6-42ec-9066-ef87881591a2",
-      "https://images.finncdn.no/dynamic/default/item/467340679/dfff2b69-efeb-47e5-ab10-242bf95e1aba",
-      "https://images.finncdn.no/dynamic/default/item/467340679/abbafa2e-3c0a-410e-8c9b-cd326f2e6a3f"
+      "https://images.finncdn.no/dynamic/default/item/483061825/cc24bbe1-4b5a-42bf-81fd-a5ec6c4024f7",
+      "https://images.finncdn.no/dynamic/default/item/483061825/7132c149-64d0-4acb-9f04-bbc8b88667b3",
+      "https://images.finncdn.no/dynamic/default/item/483061825/03972c5d-3d02-40c8-8ddd-f44a34c13292",
+      "https://images.finncdn.no/dynamic/default/item/483061825/10218d55-ba1c-481d-bf9b-d37830044661",
+      "https://images.finncdn.no/dynamic/default/item/483061825/983f7906-f448-4699-9a16-e78dc1f0871a",
+      "https://images.finncdn.no/dynamic/default/item/483061825/cd6f90c6-a1ea-4c80-bb57-336b8984a01b",
+      "https://images.finncdn.no/dynamic/default/item/483061825/ce4b6deb-a5ff-4fd6-a953-e7871f67b45a",
+      "https://images.finncdn.no/dynamic/default/item/483061825/38aa8687-f2da-4f06-b765-db768a06c817",
+      "https://images.finncdn.no/dynamic/default/item/483061825/68018b8c-16a8-4b05-b07f-45ffbf187062",
+      "https://images.finncdn.no/dynamic/default/item/483061825/1596ed44-bea6-4e68-bf7c-756569dc149e"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Larvik",
+    "labels": [],
+    "location": "Oslo",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "BMW",
-    "mileage": 267000,
+    "make": "Volkswagen",
+    "mileage": 26335,
     "mileage_unit": "KILOMETER",
-    "model": "320i",
-    "model_specification": "GT Sportsautomat",
-    "org_id": "14250531",
+    "model": "ID.3",
+    "model_specification": "Pro Highline 58kWh 204hk - Matrix, R.Kam, Keyless",
+    "org_id": "726068891",
+    "organisation_name": "Møller Bil Oslo Vest",
     "price": {
-      "amount": 76942,
+      "amount": 295000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -74,67 +61,72 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "BS78337",
+    "regno": "EH91384",
     "sales_form": 1,
-    "series": "3-Serie",
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797357924000,
+    "timestamp": 1797588914000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "warranty_duration": 6,
-    "year": 2013
+    "warranty_duration": 28,
+    "year": 2024
   },
   {
-    "ad_id": 482732854,
+    "ad_id": 483061826,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/482732854",
-    "chassis_number": "KNADN511AD6153452",
+    "canonical_url": "https://www.finn.no/mobility/item/483061826",
+    "chassis_number": "WDD2122891A290149",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.87486,
-      "lon": 10.48444
+      "lat": 60.6644,
+      "lon": 8.7199
     },
-    "dealer_segment": "Privat",
+    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Kia Rio",
+    "facade_title": "Mercedes-Benz E 350 d",
     "flags": [],
-    "fuel": "Bensin",
-    "heading": "Kia Rio",
-    "id": "482732854",
+    "fuel": "Diesel",
+    "heading": "Mercedes-Benz E 350 d",
+    "id": "483061826",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/482732854/bc5b19e5-95e3-41d2-a50c-a02bb74e8b61",
-      "url": "https://images.finncdn.no/dynamic/default/item/482732854/bc5b19e5-95e3-41d2-a50c-a02bb74e8b61",
-      "width": 1600
+      "aspect_ratio": 1.3574660633484164,
+      "height": 884,
+      "path": "item/483061826/5a536d52-ae91-432b-a216-468126b41a87",
+      "url": "https://images.finncdn.no/dynamic/default/item/483061826/5a536d52-ae91-432b-a216-468126b41a87",
+      "width": 1200
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/482732854/bc5b19e5-95e3-41d2-a50c-a02bb74e8b61",
-      "https://images.finncdn.no/dynamic/default/item/482732854/b592962e-c5ee-4034-bace-71a8b7921c3c",
-      "https://images.finncdn.no/dynamic/default/item/482732854/0517caae-03a8-44a8-9168-a0183435c398",
-      "https://images.finncdn.no/dynamic/default/item/482732854/6bf85902-9a71-4b0d-abea-744018d22b36",
-      "https://images.finncdn.no/dynamic/default/item/482732854/7f4f5504-7022-4d3a-ab56-b3589db3b30c",
-      "https://images.finncdn.no/dynamic/default/item/482732854/7a3c6a8c-4c1f-49ea-bfba-36187c050c88",
-      "https://images.finncdn.no/dynamic/default/item/482732854/8d3b3f10-66f3-4cf8-b220-a4e314f52030",
-      "https://images.finncdn.no/dynamic/default/item/482732854/eadf6546-7b17-403c-ae40-70217c3f896d",
-      "https://images.finncdn.no/dynamic/default/item/482732854/d24edecd-562e-49b3-93d9-4ad9cecb7d2e",
-      "https://images.finncdn.no/dynamic/default/item/482732854/cbdb2b8a-ad84-4dcf-a96c-845b80a586f4",
-      "https://images.finncdn.no/dynamic/default/item/482732854/fd967bb6-a99d-4cee-9dcd-952ce9f90e1a"
+      "https://images.finncdn.no/dynamic/default/item/483061826/5a536d52-ae91-432b-a216-468126b41a87",
+      "https://images.finncdn.no/dynamic/default/item/483061826/6975c219-bb2d-4c4f-ad15-4eaec1df2818",
+      "https://images.finncdn.no/dynamic/default/item/483061826/ae1699ab-9435-4401-86ef-b77c3eb42ca2",
+      "https://images.finncdn.no/dynamic/default/item/483061826/4ca6b7e2-05cd-4dc6-9ff2-f2098520c238",
+      "https://images.finncdn.no/dynamic/default/item/483061826/3bd019f3-c194-4fb5-9534-c06f182e9915",
+      "https://images.finncdn.no/dynamic/default/item/483061826/7785e109-fccb-4cd2-831f-dee6d92553dc",
+      "https://images.finncdn.no/dynamic/default/item/483061826/a49cd98d-6265-4028-9f03-19b017c56ea1",
+      "https://images.finncdn.no/dynamic/default/item/483061826/ed11ed76-fe17-47dd-b3a6-2a65c7fb96f7",
+      "https://images.finncdn.no/dynamic/default/item/483061826/c61ac4e3-609b-47cc-accd-fa7771b48bcd",
+      "https://images.finncdn.no/dynamic/default/item/483061826/b586b333-a79c-402b-ba08-fe0e356e95a0",
+      "https://images.finncdn.no/dynamic/default/item/483061826/a0093f2b-c2d8-4c5c-84b5-d04aac25bc63",
+      "https://images.finncdn.no/dynamic/default/item/483061826/181c5aa9-6510-4c0d-8434-e19445ee1c86",
+      "https://images.finncdn.no/dynamic/default/item/483061826/3ed4edb3-5f28-4276-92c5-1f54fc5c09b1",
+      "https://images.finncdn.no/dynamic/default/item/483061826/c2e0be56-8b90-4084-bb63-f832926e0946",
+      "https://images.finncdn.no/dynamic/default/item/483061826/8f979da6-fc72-470b-a1c5-eaa230d88364"
     ],
     "labels": [],
-    "location": "Billingstad",
+    "location": "Torpo",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Kia",
-    "mileage": 135153,
+    "make": "Mercedes-Benz",
+    "mileage": 338000,
     "mileage_unit": "KILOMETER",
-    "model": "Rio",
-    "model_specification": "1,2 Exclusive EcoDynamics",
-    "org_id": "1044091266",
+    "model": "E 350 d",
+    "model_specification": "E 350 CDI 3.0 231HK 4MATIC EN-EIER RYGGEKAMERA HENGERFE",
+    "org_id": "376400426",
+    "organisation_name": "Auksjonen",
     "price": {
-      "amount": 26942,
+      "amount": 81942,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -142,13 +134,15 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "AS34057",
-    "sales_form": 1,
+    "regno": "KB39420",
+    "sales_form": 7,
+    "series": "E-Klasse",
     "service_documents": [],
-    "timestamp": 1797357882000,
-    "transmission": "Manuell",
+    "timestamp": 1797588913000,
+    "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2013
+    "volume": 2987,
+    "year": 2011
   }
 ]
