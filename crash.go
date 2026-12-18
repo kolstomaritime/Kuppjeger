@@ -155,8 +155,14 @@ func startWatchdog() {
 	heartbeat()
 	go func() {
 		reported := false
+		last := time.Now()
 		for {
 			time.Sleep(5 * time.Second)
+			if gap := time.Since(last).Round(0); gap > time.Minute {
+				// the computer slept (lid closed, sleep mode): that is not the window hanging
+				heartbeat()
+			}
+			last = time.Now()
 			stuck := time.Since(time.Unix(0, uiBeat.Load()))
 			if stuck > 20*time.Second && !reported {
 				reported = true

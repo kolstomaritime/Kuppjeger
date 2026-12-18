@@ -176,8 +176,19 @@ func TestIdleWork(t *testing.T) {
 		t.Fatal("ad pages are switched off: nothing to do between passes")
 	}
 	k.Set.ReadDetails = true
+	// every plate already known (as on the real PC on 18 Dec): the pages
+	// still hold owners, EU-kontroll and weight, so they must still be read
+	if sh := k.shardByID("car"); true {
+		db, _ := k.LoadShard("car")
+		dc := detailsCover(db)
+		sh.Det = &dc
+		sh.Reg = &RegCover{}
+		if dc.Left == 0 {
+			t.Fatal("test needs unread pages")
+		}
+	}
 	if !k.idleWork() {
-		t.Fatal("80 unread ad pages: should read them between passes")
+		t.Fatal("80 unread ad pages, plates all known: should still read them between passes")
 	}
 	db, _ := k.LoadShard("car")
 	if left := unreadDetails(db); left != 0 {

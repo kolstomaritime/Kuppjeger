@@ -885,8 +885,16 @@ func (k *KDB) idleWork() bool {
 		if s.hidden() || k.Set.Off[s.ID] || s.LastSweep.IsZero() || detailBudget[s.Market] == 0 || now.Before(k.idleRest[s.ID]) || now.Before(s.SkipUntil) {
 			continue
 		}
+		// Ad pages still to read. Plates matter most, but owners, EU-kontroll,
+		// weight and the rest are in the pages too: a category with every
+		// plate known can still have pages left.
 		waiting := 1 << 20 // not counted yet: worth a look
-		if s.Reg != nil {
+		if s.Det != nil {
+			waiting = s.Det.Left
+			if s.Reg != nil {
+				waiting += s.Reg.N[regNoAdYet] // plate-less ones first
+			}
+		} else if s.Reg != nil && s.Reg.N[regNoAdYet] > 0 {
 			waiting = s.Reg.N[regNoAdYet]
 		}
 		if waiting > best {
