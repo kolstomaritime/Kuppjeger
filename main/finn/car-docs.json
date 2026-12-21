@@ -1,65 +1,59 @@
 [
   {
-    "ad_id": 483211598,
+    "ad_id": 483215951,
     "ad_type": 20,
-    "association_memberships": [
-      "BRUKTBILGRUPPEN_CAR",
-      "NBF_CAR"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/483211598",
-    "chassis_number": "WVWZZZ6RZFY140670",
+    "canonical_url": "https://www.finn.no/mobility/item/483215951",
+    "chassis_number": "0273224612",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.4221,
-      "lon": 10.67614
+      "lat": 60.7399,
+      "lon": 5.15571
     },
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Volkswagen Polo",
+    "facade_title": "Opel Admiral",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Volkswagen Polo",
-    "id": "483211598",
+    "heading": "Opel Admiral",
+    "id": "483215951",
     "image": {
-      "aspect_ratio": 1.499531396438613,
-      "height": 1067,
-      "path": "item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
-      "url": "https://images.finncdn.no/dynamic/default/item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
-      "width": 1600
+      "aspect_ratio": 0.75,
+      "height": 4080,
+      "path": "item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
+      "url": "https://images.finncdn.no/dynamic/default/item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
+      "width": 3060
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
-      "https://images.finncdn.no/dynamic/default/item/483211598/907eadc2-56bb-4bfa-81d0-f18d3924397f",
-      "https://images.finncdn.no/dynamic/default/item/483211598/18b0f290-d7f9-4a7e-b154-287562b982b8",
-      "https://images.finncdn.no/dynamic/default/item/483211598/466b80bf-e2eb-4889-8d48-a18c376e1993",
-      "https://images.finncdn.no/dynamic/default/item/483211598/7ffc2c9f-242a-473d-8adf-25dc836bc6f6",
-      "https://images.finncdn.no/dynamic/default/item/483211598/5ce771ed-98d8-4c94-ba4a-dc9e699dff41",
-      "https://images.finncdn.no/dynamic/default/item/483211598/91b3a3cd-8f8e-4aa8-a270-3bda1f0541ec",
-      "https://images.finncdn.no/dynamic/default/item/483211598/b511b32f-815e-462f-8ec6-b7becc859069",
-      "https://images.finncdn.no/dynamic/default/item/483211598/f444fdb9-c29f-4834-8bc5-bf7f81f8f854",
-      "https://images.finncdn.no/dynamic/default/item/483211598/48ea36ba-dab8-4473-88d4-82830f9dc3a8",
-      "https://images.finncdn.no/dynamic/default/item/483211598/9dbc8e04-eab6-4dc3-85fd-72e78c514b5c",
-      "https://images.finncdn.no/dynamic/default/item/483211598/51cbbb3f-c77d-4bfb-af91-6c58d07582d9",
-      "https://images.finncdn.no/dynamic/default/item/483211598/47c2feea-f9f6-417d-b18a-196a20dd9cd0",
-      "https://images.finncdn.no/dynamic/default/item/483211598/d4e10a07-ad0a-47e9-b4f3-33a2d5d6e3fa",
-      "https://images.finncdn.no/dynamic/default/item/483211598/3e895963-9711-4130-aed6-baef3dd98146",
-      "https://images.finncdn.no/dynamic/default/item/483211598/cf887ec5-1f9b-4274-b7a8-818eceaf02a0",
-      "https://images.finncdn.no/dynamic/default/item/483211598/0c97e2df-ba7d-4e10-92ba-accc928c3688",
-      "https://images.finncdn.no/dynamic/default/item/483211598/19acf5e0-f143-4a5b-8a35-8e91e956b0a8",
-      "https://images.finncdn.no/dynamic/default/item/483211598/844cd929-4498-4bf0-8f7a-8b281c678d05"
+      "https://images.finncdn.no/dynamic/default/item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
+      "https://images.finncdn.no/dynamic/default/item/483215951/2e1275ab-bd13-481a-9dba-1cd9ba65a3d9",
+      "https://images.finncdn.no/dynamic/default/item/483215951/727f0ac3-9e11-4647-ad35-f52a10ead89c",
+      "https://images.finncdn.no/dynamic/default/item/483215951/d154bf9d-d8b1-4f2f-9a8e-1fbc1844fd70",
+      "https://images.finncdn.no/dynamic/default/item/483215951/e5091f78-c921-4d94-9a0d-22c34de16e1f",
+      "https://images.finncdn.no/dynamic/default/item/483215951/58201625-5d92-493f-bd41-2c3c36c5a6c4",
+      "https://images.finncdn.no/dynamic/default/item/483215951/891d8c91-ce99-47ce-a8b9-bc94168839f6",
+      "https://images.finncdn.no/dynamic/default/item/483215951/4dee5fe6-4c12-4728-ab16-f3b34f20c443",
+      "https://images.finncdn.no/dynamic/default/item/483215951/e63f372d-618d-46b2-abb9-07b2d85d962f",
+      "https://images.finncdn.no/dynamic/default/item/483215951/b5902987-f176-495c-a3d8-181371219a98",
+      "https://images.finncdn.no/dynamic/default/item/483215951/a11b6777-b92e-4f5c-9ebe-a667151700ae",
+      "https://images.finncdn.no/dynamic/default/item/483215951/154161bc-3da8-43f8-8a4e-98a8b2819472",
+      "https://images.finncdn.no/dynamic/default/item/483215951/324df7ac-0a5a-4dca-85be-8e821bf52884",
+      "https://images.finncdn.no/dynamic/default/item/483215951/bdc19c6a-349a-48d1-8fd2-f702ec7c85c5",
+      "https://images.finncdn.no/dynamic/default/item/483215951/9d4f65de-3a98-434c-b746-2e0105aca2e9",
+      "https://images.finncdn.no/dynamic/default/item/483215951/ac4ec03a-7930-44ba-b27b-39d02f67550e",
+      "https://images.finncdn.no/dynamic/default/item/483215951/f31aac6a-421f-4d95-a971-feabe47b2578",
+      "https://images.finncdn.no/dynamic/default/item/483215951/004502f2-41e4-4a91-b174-e3bec771349b",
+      "https://images.finncdn.no/dynamic/default/item/483215951/c48fb4d0-5556-4d6a-8d2a-774af8cf944e",
+      "https://images.finncdn.no/dynamic/default/item/483215951/d67a4c33-304d-4204-9a2f-9611a34bdc40"
     ],
     "labels": [],
-    "location": "Moss",
+    "location": "Lindås",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volkswagen",
-    "mileage": 157700,
+    "make": "Opel",
     "mileage_unit": "KILOMETER",
-    "model": "Polo",
-    "model_specification": "1,2TSI 110HK HIGHLINE // PANO TAK // NY R REIM // EU 28",
-    "org_id": "74011254",
-    "organisation_name": "Ernø Auto AS",
+    "model": "Admiral",
+    "org_id": "2060076541",
     "price": {
-      "amount": 69700,
+      "amount": 49000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -67,57 +61,57 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "RK81899",
+    "regno": "L-83569",
     "sales_form": 1,
-    "series": "Polo-Serie",
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797868085000,
+    "service_documents": [],
+    "timestamp": 1797874550000,
     "transmission": "Manuell",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2015
+    "year": 1965
   },
   {
-    "ad_id": 463675705,
+    "ad_id": 476439552,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/463675705",
-    "chassis_number": "WAUZZZ8K1EA029738",
+    "canonical_url": "https://www.finn.no/mobility/item/476439552",
+    "chassis_number": "JHMCU16809C208355",
     "coordinates": {
       "accuracy": 5,
-      "lat": 62.38626,
-      "lon": 6.55477
+      "lat": 59.3778,
+      "lon": 5.30681
     },
     "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Audi A4 allroad",
+    "facade_title": "Honda Accord",
     "flags": [
       "user_verified",
       "smooth_trade"
     ],
-    "fuel": "Diesel",
-    "heading": "Audi A4 allroad",
-    "id": "463675705",
+    "fuel": "Bensin",
+    "heading": "Honda Accord",
+    "id": "476439552",
     "image": {
       "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
-      "url": "https://images.finncdn.no/dynamic/default/item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
-      "width": 1600
+      "height": 4284,
+      "path": "item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
+      "url": "https://images.finncdn.no/dynamic/default/item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
+      "width": 5712
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
-      "https://images.finncdn.no/dynamic/default/item/463675705/cfd86573-416c-40fd-9da3-a539917504f8",
-      "https://images.finncdn.no/dynamic/default/item/463675705/3d847c2d-ae5d-41c5-bb9d-b550abf44998",
-      "https://images.finncdn.no/dynamic/default/item/463675705/b4ca785e-d6fb-40bb-b5be-257beae66a63",
-      "https://images.finncdn.no/dynamic/default/item/463675705/c363a89e-c47d-4aae-9b34-f90ff512c861",
-      "https://images.finncdn.no/dynamic/default/item/463675705/3937aeb0-a4fd-4b10-b039-2606d596286c",
-      "https://images.finncdn.no/dynamic/default/item/463675705/33a57c2f-4cd7-4bef-8661-b40056355a21",
-      "https://images.finncdn.no/dynamic/default/item/463675705/78d38f28-b424-446e-b06b-50448df9580c",
-      "https://images.finncdn.no/dynamic/default/item/463675705/0d000656-ea1f-473c-91d3-a1674ba2407d",
-      "https://images.finncdn.no/dynamic/default/item/463675705/acb625a6-3d06-4ded-9b65-57699407c3f4",
-      "https://images.finncdn.no/dynamic/default/item/463675705/e9105363-b9f4-4897-a55d-3c94216f65f6"
+      "https://images.finncdn.no/dynamic/default/item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
+      "https://images.finncdn.no/dynamic/default/item/476439552/d9513c75-659a-4658-8279-c699d84283af",
+      "https://images.finncdn.no/dynamic/default/item/476439552/e3e3cf84-ecad-4f0d-8947-0d867fb9ac4f",
+      "https://images.finncdn.no/dynamic/default/item/476439552/c0ddba66-e53d-4e61-aeab-68f8e949271a",
+      "https://images.finncdn.no/dynamic/default/item/476439552/73b716b2-97dd-4162-a1ca-9dd2cf505039",
+      "https://images.finncdn.no/dynamic/default/item/476439552/e4018c13-06ef-4f19-b1a4-c77e92665d48",
+      "https://images.finncdn.no/dynamic/default/item/476439552/d38621d1-7b77-46df-a58b-940409d07b58",
+      "https://images.finncdn.no/dynamic/default/item/476439552/c5ce6d2e-adc3-45a4-acff-b14ece520d78",
+      "https://images.finncdn.no/dynamic/default/item/476439552/73531a6f-f77a-4812-a6cc-8b21193adda8",
+      "https://images.finncdn.no/dynamic/default/item/476439552/caf182b6-c7ea-44f2-a05f-023d0cfdef01",
+      "https://images.finncdn.no/dynamic/default/item/476439552/b2a4ce15-3c9d-4c1a-953f-8799d11ce968",
+      "https://images.finncdn.no/dynamic/default/item/476439552/7f788801-c9e8-45c1-bb5d-f871a549395c",
+      "https://images.finncdn.no/dynamic/default/item/476439552/131a91e1-d47a-4051-9a6e-2aa577dc9d9c",
+      "https://images.finncdn.no/dynamic/default/item/476439552/55f89aa2-3e3f-4169-a5c5-202633022e16"
     ],
     "labels": [
       {
@@ -131,16 +125,16 @@
         "type": "PRIMARY"
       }
     ],
-    "location": "Ikornnes",
+    "location": "Karmsund",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Audi",
-    "mileage": 284000,
+    "make": "Honda",
+    "mileage": 206000,
     "mileage_unit": "KILOMETER",
-    "model": "A4 allroad",
-    "model_specification": "2.0 TDI 177 hk quattro S tronic",
-    "org_id": "632099402",
+    "model": "Accord",
+    "model_specification": "2,0 Executive Navi Aut.",
+    "org_id": "1045487721",
     "price": {
-      "amount": 61942,
+      "amount": 38942,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -148,14 +142,13 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "Ly75341",
+    "regno": "SU67605",
     "sales_form": 1,
-    "series": "A4-Serie",
     "service_documents": [],
-    "timestamp": 1797868083000,
+    "timestamp": 1797874530000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2014
+    "year": 2009
   }
 ]

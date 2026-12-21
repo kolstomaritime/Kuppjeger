@@ -1,82 +1,84 @@
 == boat: 12 ad pages
-  8  Bredde                                   240 cm
-  9  Byggemateriale                           Aluminium
+  9  Bredde                                   240 cm
+ 11  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
  12  Drivstoff                                Bensin
-  6  Dybde                                    192 cm
-  6  Farge                                    Grå og blå
- 12  Lengde i fot                             22 fot
- 12  Merke                                    Buster
- 11  Modell                                   Magnum
- 12  Modellår                                 2004
-  8  Motor inkludert                          Ja
- 12  Motorfabrikant                           Suzuki
- 10  Motorstørrelse                           225 hk
+  5  Dybde                                    192 cm
+  9  Farge                                    Hvit med blått skrog
+ 12  Lengde i fot                             20 fot
+ 12  Merke                                    Ibiza
+ 11  Modell                                   Ibiza 20 Touring SE (Special Edition)
+ 12  Modellår                                 2002
+ 11  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Yamaha
+ 11  Motorstørrelse                           115 hk
   4  Registreringsnummer                      AAA999
-  7  Sitteplasser                             8
-  6  Soveplasser                              6
- 10  Topphastighet                            46 knop
- 12  Type                                     Bowrider
+  9  Sitteplasser                             6
+  8  Soveplasser                              2
+ 11  Topphastighet                            34 knop
+ 12  Type                                     Daycruiser
  12  Type motor                               Utenbords
-  5  Vekt                                     928 kg
+  9  Vekt                                     850 kg
 == mc: 12 ad pages
-  5  Chassis nr.                              AA99A9999A9A99999
+  3  Chassis nr.                              AAAAAA99AAA999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   105 hk
-  6  Eiere                                    2
- 12  Farge                                    Gul
-  8  Garanti                                  Fabrikksgaranti
-  6  Garantiens varighet                      10 måneder
- 10  Kilometerstand                           2 778 km
- 12  Merke                                    BMW
- 12  Modell                                   F 900 GS
- 12  Modellår                                 2024
+ 12  Effekt                                   76 hk
+  3  Eiere                                    2
+ 12  Farge                                    Svart matt
+  9  Garanti                                  Bruktgaranti
+  9  Garantiens varighet                      12 måneder
+ 11  Kilometerstand                           55 000 km
+ 12  Merke                                    Harley-Davidson
+ 12  Modell                                   Dyna Street Bob
+ 12  Modellår                                 2012
  12  Omregistrering                           645 kr ( avgifter )
-  7  Pris ekskl. omreg.                       175 000 kr
-  7  Registreringsnummer                      AA9999
- 12  Slagvolum                                895 cc
+  9  Pris ekskl. omreg.                       139 000 kr
+  4  Registreringsnummer                      AA9999
+ 12  Slagvolum                                1 584 cc
  12  Tilstand                                 Brukt
-  5  Tilstandsrapport                         Ja
- 12  Type                                     Adventure
- 12  Vekt                                     221 kg
+  2  Tilstandsrapport                         Ja
+ 12  Type                                     Cruiser
+ 12  Vekt                                     290 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 11  1. gang registrert                       22.05.2017
+ 12  1. gang registrert                       06.04.1965
  12  Avgiftsklasse                            Personbil
-  5  Batterikapasitet                         13 kWh
+  3  Batterikapasitet                         75 kWh
  12  Bilen står i                             Norge
-  4  CO₂-utslipp                              119 g/km
- 12  Chassis nr.                              AAAAA9999AA999999
- 12  Drivstoff                                Diesel
-  2  Drivstofforbruk                          6 L / 100 km
- 12  Dører                                    4
- 11  Effekt                                   190 hk
-  2  Eiere                                    4
+  7  CO₂-utslipp                              182 g/km
+ 12  Chassis nr.                              9999999999
+ 12  Drivstoff                                Bensin
+  4  Drivstofforbruk                          6,4 L / 100 km
+ 11  Dører                                    4
+ 11  Effekt                                   156 hk
+  7  Eiere                                    4
+  1  Energiforbruk                            17,5 kWh / 100 km
  12  Farge                                    Blå
-  7  Fargebeskrivelse                         Mediterranblå metallic
-  7  Garanti                                  Bruktbilgaranti 50/50
-  7  Garanti inntil                           3 000 km
-  7  Garantiens varighet                      3 måneder
- 12  Girkasse                                 Automat
-  5  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Firehjulsdrift
-  5  Interiørfarge                            Beige skinn
+  3  Fargebeskrivelse                         Svart
+  4  Garanti                                  Nybilgaranti fra 1. gang reg.
+  4  Garanti inntil                           100 000 km
+  4  Garantiens varighet                      60 måneder
+ 12  Girkasse                                 Manuell
+  2  Girkassebetegnelse                       Automat
+ 12  Hjuldrift                                Bakhjulsdrift
+  2  Hjuldriftnavn                            Fronthjul drevet
+  4  Interiørfarge                            Sort Skinn
  12  Karosseri                                Sedan
- 12  Kilometerstand                           149 700 km
-  8  Maksimal tilhengervekt                   2 000 kg
- 12  Merke                                    BMW
- 12  Modell                                   520d
- 12  Modellår                                 2017
-  4  Neste frist for EU-kontroll              31.01.2027
- 12  Omregistrering                           4 532 kr ( avgifter )
- 10  Pris ekskl. omreg.                       214 968 kr
- 11  Registreringsnummer                      AA99999
-  6  Rekkevidde                               61 km
+ 12  Kilometerstand                           0 km
+  7  Maksimal tilhengervekt                   1 110 kg
+ 12  Merke                                    Opel
+ 12  Modell                                   Admiral
+ 12  Modellår                                 1965
+  8  Neste frist for EU-kontroll              07.10.2028
+ 12  Omregistrering                           Fritatt ( avgifter )
+ 10  Pris ekskl. omreg.                       37 000 kr
+ 11  Registreringsnummer                      A-99999
+  4  Rekkevidde                               533 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         26.11.2026
-  8  Slagvolum                                2 L
-  7  Størrelse på bagasjerom                  490 L
+  3  Sist EU-godkjent                         21.05.2026
+  8  Slagvolum                                2,6 L
+  6  Størrelse på bagasjerom                  460 L
   2  Tilstandsrapport                         Ja
- 10  Vekt                                     1 620 kg
+ 12  Vekt                                     1 370 kg
  12  Årsavgift                                Les mer

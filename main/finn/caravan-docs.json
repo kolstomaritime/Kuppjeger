@@ -1,5 +1,77 @@
 [
   {
+    "ad_id": 465155187,
+    "ad_type": 26,
+    "canonical_url": "https://www.finn.no/mobility/item/465155187",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 62.63145,
+      "lon": 9.76126
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Cabby 67 sport edition",
+    "flags": [],
+    "heading": "Cabby 67 sport edition",
+    "id": "465155187",
+    "image": {
+      "aspect_ratio": 1,
+      "height": 512,
+      "path": "item/465155187/ca8d6f45-d79c-4f28-a349-535087a67a2b",
+      "url": "https://images.finncdn.no/dynamic/default/item/465155187/ca8d6f45-d79c-4f28-a349-535087a67a2b",
+      "width": 512
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/465155187/ca8d6f45-d79c-4f28-a349-535087a67a2b",
+      "https://images.finncdn.no/dynamic/default/item/465155187/f9670ef1-1b34-4eaf-9799-c6d303b734a5",
+      "https://images.finncdn.no/dynamic/default/item/465155187/e2abdb50-1224-47e7-85b2-02ba991560dc",
+      "https://images.finncdn.no/dynamic/default/item/465155187/2c22d545-ed31-41fb-8168-943f1af6097e",
+      "https://images.finncdn.no/dynamic/default/item/465155187/99d31040-9023-4f7f-8132-4efb6de39b03",
+      "https://images.finncdn.no/dynamic/default/item/465155187/9f1634a4-8b70-406c-9928-5d5efd5d7f7a",
+      "https://images.finncdn.no/dynamic/default/item/465155187/422ef705-3dde-42d3-921c-7075d522fa78",
+      "https://images.finncdn.no/dynamic/default/item/465155187/3092e3de-2c9b-4770-a5ed-21f6cefa9b81",
+      "https://images.finncdn.no/dynamic/default/item/465155187/9cc3bb13-f0c9-4e97-bb2d-dac0152e4391",
+      "https://images.finncdn.no/dynamic/default/item/465155187/38935c77-8c26-4077-a72b-24b0504aa3e3",
+      "https://images.finncdn.no/dynamic/default/item/465155187/81ee2505-02a3-40b7-a632-ba131653a346",
+      "https://images.finncdn.no/dynamic/default/item/465155187/a5e33013-5863-4232-88e4-0a7f1d674fc3",
+      "https://images.finncdn.no/dynamic/default/item/465155187/1ddcc226-819c-451b-bf8f-cddd40a416ce",
+      "https://images.finncdn.no/dynamic/default/item/465155187/33b70747-f46c-4d18-9de6-72dfd088765a",
+      "https://images.finncdn.no/dynamic/default/item/465155187/2e9acbcf-ae8d-49a5-b80a-017c550f521e",
+      "https://images.finncdn.no/dynamic/default/item/465155187/ff0b2124-0caa-4a54-83a3-c2cd850c0b5e",
+      "https://images.finncdn.no/dynamic/default/item/465155187/96df1dd1-1eb9-4117-b3e4-f59441ad8ea0",
+      "https://images.finncdn.no/dynamic/default/item/465155187/a4d77b33-b591-4f1b-82a6-f0253965b8a2",
+      "https://images.finncdn.no/dynamic/default/item/465155187/35e29660-ff22-4155-9c96-108d30310b30",
+      "https://images.finncdn.no/dynamic/default/item/465155187/7412d4f6-7696-4b4e-b045-f8b31252e9f3",
+      "https://images.finncdn.no/dynamic/default/item/465155187/5c43e8e9-61bb-4fe9-b904-a1af2c0b4449",
+      "https://images.finncdn.no/dynamic/default/item/465155187/d51ff7dd-33d0-45b4-8938-8bac6f090b73",
+      "https://images.finncdn.no/dynamic/default/item/465155187/1e712089-1adf-4ded-9e91-36374cb6de70",
+      "https://images.finncdn.no/dynamic/default/item/465155187/19473370-d462-4635-a3e0-5ae8d60e1cde",
+      "https://images.finncdn.no/dynamic/default/item/465155187/f80f8592-26ea-4a80-896b-3f3d87df23b5",
+      "https://images.finncdn.no/dynamic/default/item/465155187/54cb9b6c-7afe-4d1a-8c9e-8c7f11abfb26",
+      "https://images.finncdn.no/dynamic/default/item/465155187/653f3282-32ff-4620-8fc9-4d626e300bb7",
+      "https://images.finncdn.no/dynamic/default/item/465155187/83518fe3-623a-4b2c-ad3d-ea0b6cb4e81f",
+      "https://images.finncdn.no/dynamic/default/item/465155187/b5aa23c2-73d5-448b-8441-e0613e70b137",
+      "https://images.finncdn.no/dynamic/default/item/465155187/67ced74b-644a-4f9f-9a6d-1db15f25551b"
+    ],
+    "labels": [],
+    "location": "Oppdal",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Cabby",
+    "mileage_unit": "KILOMETER",
+    "model": "67 sport edition",
+    "org_id": "207861762",
+    "price": {
+      "amount": 199000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797872317000,
+    "type": "motor",
+    "year": 2003
+  },
+  {
     "ad_id": 466021516,
     "ad_type": 26,
     "canonical_url": "https://www.finn.no/mobility/item/466021516",
@@ -71,70 +143,5 @@
     "timestamp": 1797864168000,
     "type": "motor",
     "year": 2011
-  },
-  {
-    "ad_id": 483206567,
-    "ad_type": 26,
-    "association_memberships": [
-      "NCB_MOBILE_HOME",
-      "NBF_CAR",
-      "NCB_CARAVAN"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/483206567",
-    "coordinates": {
-      "accuracy": 8,
-      "lat": 60.99825,
-      "lon": 9.21679
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Adria Alpina 663HT // AC // Alde // Frontkjøkken // Stort bad bak",
-    "flags": [],
-    "heading": "Adria Alpina 663HT // AC // Alde // Frontkjøkken // Stort bad bak",
-    "id": "483206567",
-    "image": {
-      "aspect_ratio": 1.7763157894736843,
-      "height": 1824,
-      "path": "item/483206567/6737a2be-1a35-4a7a-b67b-5959fe7f3274",
-      "url": "https://images.finncdn.no/dynamic/default/item/483206567/6737a2be-1a35-4a7a-b67b-5959fe7f3274",
-      "width": 3240
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483206567/6737a2be-1a35-4a7a-b67b-5959fe7f3274",
-      "https://images.finncdn.no/dynamic/default/item/483206567/3f0044f1-4cd4-4a6d-a219-03ebb726c3ca",
-      "https://images.finncdn.no/dynamic/default/item/483206567/fdc21324-6b23-42eb-9c4d-b404c8282d33",
-      "https://images.finncdn.no/dynamic/default/item/483206567/d4cc39df-7c57-48f0-a9b2-c59ea1fe056d",
-      "https://images.finncdn.no/dynamic/default/item/483206567/a12f57e0-4e8d-41fc-a13d-612914218066",
-      "https://images.finncdn.no/dynamic/default/item/483206567/93bee4bf-beb7-40b2-84b8-280306e7cb43",
-      "https://images.finncdn.no/dynamic/default/item/483206567/b53d8b91-e1b6-4bfe-a169-d49c93ca4ad2",
-      "https://images.finncdn.no/dynamic/default/item/483206567/74e593cf-ac38-459f-b76b-bec240d68173",
-      "https://images.finncdn.no/dynamic/default/item/483206567/770b98e0-8405-42c6-9125-823d46f06d61",
-      "https://images.finncdn.no/dynamic/default/item/483206567/7c8bbb0f-a66e-442c-86c1-1dcb74738e97",
-      "https://images.finncdn.no/dynamic/default/item/483206567/31169543-c81b-447d-91e0-ac117c7fff5a",
-      "https://images.finncdn.no/dynamic/default/item/483206567/d7da0ab9-49d9-4898-86e7-bc8f5b169521",
-      "https://images.finncdn.no/dynamic/default/item/483206567/d06013c2-f59f-4700-981d-c33f24537e2d",
-      "https://images.finncdn.no/dynamic/default/item/483206567/8d3db3ba-72b6-481c-b87e-c84f507f3d80",
-      "https://images.finncdn.no/dynamic/default/item/483206567/d3ca5d4b-7a62-4819-9089-cb20119bac7f",
-      "https://images.finncdn.no/dynamic/default/item/483206567/615d3d81-cb48-45e7-9abc-442b7f361e5a",
-      "https://images.finncdn.no/dynamic/default/item/483206567/15de4482-7da0-4590-b7c5-0621ff37fc59"
-    ],
-    "labels": [],
-    "location": "Fagernes",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Adria",
-    "mileage_unit": "KILOMETER",
-    "model": "Alpina 663HT // AC // Alde // Frontkjøkken // Stort bad bak",
-    "org_id": "1220973741",
-    "organisation_name": "Valdresbil AS",
-    "price": {
-      "amount": 429000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797861475000,
-    "type": "motor",
-    "year": 2020
   }
 ]

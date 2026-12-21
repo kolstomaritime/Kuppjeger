@@ -1,11 +1,11 @@
 read 10, err <nil>
-483210765 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 319000), condition report false, plate set false
-483207879 Yamaha Yamaha yz 125: owners 3, price ex fee 0 (total 37000), condition report false, plate set false
-483206659 Kawasaki KZ 1000: owners 2, price ex fee 0 (total 169000), condition report false, plate set true
 483210019 Harley-Davidson Seventy-Two: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
 483211220 Honda CB 125F: owners 0, price ex fee 11000 (total 11645), condition report false, plate set true
-483206301 Yamaha: owners 0, price ex fee 0 (total 22000), condition report false, plate set false
-483207773 Kawasaki Z 900: owners 1, price ex fee 125000 (total 125645), condition report false, plate set true
+483213148 Harley-Davidson Road Glide CVO: owners 0, price ex fee 229000 (total 229645), condition report false, plate set false
+483215322 Harley-Davidson Dyna Street Bob: owners 0, price ex fee 139000 (total 139645), condition report false, plate set false
+483214829 INDIAN Sport Chief: owners 0, price ex fee 289000 (total 289645), condition report false, plate set false
+483210765 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 319000), condition report false, plate set false
 483209410 Harley-Davidson Street Glide: owners 0, price ex fee 0 (total 149000), condition report false, plate set false
-483208068 Kawasaki Z 500: owners 2, price ex fee 60000 (total 60645), condition report false, plate set true
+483214136 Harley-Davidson Softail Night Train: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
+483212616 Honda Honda Nc750Xap Black Nha86: owners 0, price ex fee 85000 (total 85645), condition report false, plate set false
 483211223 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 359000), condition report false, plate set false

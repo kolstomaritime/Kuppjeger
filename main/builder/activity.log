@@ -1,19 +1,23 @@
-2026-12-21 15:52:37  start data builder 0.0.83 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
-2026-12-21 15:52:37  categories [] on=false
-2026-12-21 15:52:38  open tab Overview
-2026-12-21 15:52:40  appearance: theme=light accent=000000 text=100% density=normal
-2026-12-21 15:52:42  open tab Overview
-2026-12-21 15:52:45  open tab Collect
-2026-12-21 15:52:50  open tab Statistics
-2026-12-21 15:54:45  open tab Tools
-2026-12-21 15:54:54  open tab Settings
-2026-12-21 15:55:03  open tab Log
-2026-12-21 15:55:06  appearance: theme=dark accent=000000 text=100% density=normal
-2026-12-21 15:55:08  open tab Overview
-2026-12-21 15:55:11  open tab Collect
-2026-12-21 15:55:16  open tab Statistics
-2026-12-21 15:57:12  open tab Tools
-2026-12-21 15:57:21  open tab Settings
-2026-12-21 15:57:30  open tab Log
-2026-12-21 15:57:33  appearance: theme=dark accent=000000 text=125% density=roomy
-2026-12-21 15:57:33  open tab Overview
+2026-12-21 17:41:18  start data builder 0.0.85 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
+2026-12-21 17:41:18  categories [] on=false
+2026-12-21 17:41:18  open tab Overview
+2026-12-21 17:41:21  appearance: theme=light accent=000000 text=100% density=normal
+2026-12-21 17:41:22  open tab Overview
+2026-12-21 17:41:25  open tab Collect
+2026-12-21 17:41:35  open tab Settings
+2026-12-21 17:41:36  open tab Collect
+2026-12-21 17:41:37  open tab Statistics
+2026-12-21 17:43:32  open tab Tools
+2026-12-21 17:43:41  open tab Settings
+2026-12-21 17:43:53  open tab Log
+2026-12-21 17:43:56  appearance: theme=dark accent=000000 text=100% density=normal
+2026-12-21 17:43:57  open tab Overview
+2026-12-21 17:44:00  open tab Collect
+2026-12-21 17:44:10  open tab Settings
+2026-12-21 17:44:11  open tab Collect
+2026-12-21 17:44:12  open tab Statistics
+2026-12-21 17:46:08  open tab Tools
+2026-12-21 17:46:17  open tab Settings
+2026-12-21 17:46:28  open tab Log
+2026-12-21 17:46:31  appearance: theme=dark accent=000000 text=125% density=roomy
+2026-12-21 17:46:31  open tab Overview
