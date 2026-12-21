@@ -1,121 +1,118 @@
 [
   {
-    "ad_id": 483191364,
+    "ad_id": 483196947,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/483191364",
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483196947",
     "coordinates": {
-      "accuracy": 5,
-      "lat": 63.5871,
-      "lon": 10.74059
+      "accuracy": 9,
+      "lat": 60.24718,
+      "lon": 11.01527
     },
-    "dealer_group_id": "03bca7a3-553b-3209-8473-6648daf79ed9",
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Honda VF 1100 C Magna",
+    "facade_title": "Harley-Davidson Road King",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Honda VF 1100 C Magna",
-    "id": "483191364",
+    "heading": "Harley-Davidson Road King",
+    "id": "483196947",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 900,
-      "path": "item/483191364/beb390dd-7b1c-44f9-8056-16e0115b83e9",
-      "url": "https://images.finncdn.no/dynamic/default/item/483191364/beb390dd-7b1c-44f9-8056-16e0115b83e9",
-      "width": 1200
+      "aspect_ratio": 1.7777777777777777,
+      "height": 1080,
+      "path": "item/483196947/5d66767f-6afb-447a-87c0-cf1a85b1852f",
+      "url": "https://images.finncdn.no/dynamic/default/item/483196947/5d66767f-6afb-447a-87c0-cf1a85b1852f",
+      "width": 1920
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483191364/beb390dd-7b1c-44f9-8056-16e0115b83e9",
-      "https://images.finncdn.no/dynamic/default/item/483191364/01e426fe-fc44-4e7f-9e2e-6e8541576cc2",
-      "https://images.finncdn.no/dynamic/default/item/483191364/9c55495c-3be8-4a14-9103-6455645a2f6a",
-      "https://images.finncdn.no/dynamic/default/item/483191364/8ce0480b-95e5-4673-85a5-2d1bf8d17666"
+      "https://images.finncdn.no/dynamic/default/item/483196947/5d66767f-6afb-447a-87c0-cf1a85b1852f",
+      "https://images.finncdn.no/dynamic/default/item/483196947/690ed268-775f-4975-856b-aed286994295",
+      "https://images.finncdn.no/dynamic/default/item/483196947/cbdf76bf-25f5-47f0-95b4-454ef3a3ad60",
+      "https://images.finncdn.no/dynamic/default/item/483196947/01fdd230-b462-406b-9960-3a653774d569",
+      "https://images.finncdn.no/dynamic/default/item/483196947/258fd615-d074-43dc-bffd-61ff32ce4c7b",
+      "https://images.finncdn.no/dynamic/default/item/483196947/260a9e18-a033-435e-941a-d594f11fe2d3",
+      "https://images.finncdn.no/dynamic/default/item/483196947/9bcc8285-b305-4b06-ba10-ac6f3de0bb14",
+      "https://images.finncdn.no/dynamic/default/item/483196947/dbfd9e80-edcf-48a6-89b3-0c7232af5676",
+      "https://images.finncdn.no/dynamic/default/item/483196947/94ade691-e4ed-47b7-8888-4cd80726f973",
+      "https://images.finncdn.no/dynamic/default/item/483196947/a9efc386-0a00-48c0-a190-80e2dd9ff607",
+      "https://images.finncdn.no/dynamic/default/item/483196947/1cc45300-8762-4f51-bb12-7b685f2489ae",
+      "https://images.finncdn.no/dynamic/default/item/483196947/a19610a3-df91-4fee-92c6-de345a93c3b6",
+      "https://images.finncdn.no/dynamic/default/item/483196947/fd7a232c-af0b-4c47-8c14-739e1d4168d2",
+      "https://images.finncdn.no/dynamic/default/item/483196947/ca1e672c-7082-4f8f-a62e-fcdb1b964ac2",
+      "https://images.finncdn.no/dynamic/default/item/483196947/4fa03dba-948b-4d36-a6d5-8d548cde0fe9"
     ],
     "labels": [],
-    "location": "Frosta",
+    "location": "Maura",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage": 58000,
+    "make": "Harley-Davidson",
+    "mileage": 88700,
     "mileage_unit": "KILOMETER",
-    "model": "VF 1100 C Magna",
-    "org_id": "376400426",
-    "organisation_name": "Auksjonen",
+    "model": "Road King",
+    "org_id": "1761705568",
+    "organisation_name": "NST Gardermoen Mc AS",
     "price": {
-      "amount": 20000,
+      "amount": 89645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "AF4889",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797841269000,
+    "timestamp": 1797850027000,
     "type": "motor",
-    "volume": 1098,
-    "year": 1983
+    "volume": 1338,
+    "warranty_duration": 3,
+    "year": 1994
   },
   {
-    "ad_id": 481390466,
+    "ad_id": 483196578,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/481390466",
-    "chassis_number": "JS1EM11AZP7103333",
+    "canonical_url": "https://www.finn.no/mobility/item/483196578",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.3258,
-      "lon": 10.1143
+      "lat": 60.8363,
+      "lon": 11.0237
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Suzuki GSX-8S",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
+    "facade_title": "Honda NC750X DCT - ¤ 2027 modell ¤",
+    "flags": [],
     "fuel": "Bensin",
-    "heading": "Suzuki GSX-8S",
-    "id": "481390466",
+    "heading": "Honda NC750X DCT - ¤ 2027 modell ¤",
+    "id": "483196578",
     "image": {
-      "aspect_ratio": 0.4492512479201331,
-      "height": 2404,
-      "path": "item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "url": "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "width": 1080
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "url": "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "https://images.finncdn.no/dynamic/default/item/481390466/4ce5a670-fd98-4793-ba67-0cba67ab8fad",
-      "https://images.finncdn.no/dynamic/default/item/481390466/71073589-ed1a-4e1c-b179-85a6f3b02b8c"
+      "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "https://images.finncdn.no/dynamic/default/item/483196578/cc134dcd-4a50-4638-9e40-fad878d34115",
+      "https://images.finncdn.no/dynamic/default/item/483196578/d64086cb-1c49-43c6-a39b-be8a49f9708f",
+      "https://images.finncdn.no/dynamic/default/item/483196578/725a11f7-ebec-4581-808f-61e18faa2af0",
+      "https://images.finncdn.no/dynamic/default/item/483196578/73bc96f1-bc20-4abc-8951-25d4d79495b0",
+      "https://images.finncdn.no/dynamic/default/item/483196578/27e2e36e-1e12-4192-ad8b-6641d23bd3a4"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Hønefoss",
+    "labels": [],
+    "location": "Furnes",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 5477,
+    "make": "Honda",
     "mileage_unit": "KILOMETER",
-    "model": "GSX-8S",
-    "org_id": "486408557",
+    "model": "NC750X DCT - ¤ 2027 modell ¤",
+    "org_id": "385405794",
+    "organisation_name": "Mc Huset Nydal AS",
     "price": {
-      "amount": 98145,
+      "amount": 139900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "UW5623",
     "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797840553000,
+    "service_documents": [],
+    "timestamp": 1797849496000,
     "type": "motor",
-    "volume": 776,
-    "warranty_duration": 44,
-    "year": 2023
+    "volume": 745,
+    "year": 2027
   }
 ]

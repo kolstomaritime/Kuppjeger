@@ -1,162 +1,76 @@
 [
   {
-    "ad_id": 478590924,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/478590924",
-    "chassis_number": "YV1LFBMUDM1699826",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.9865,
-      "lon": 11.2437
-    },
-    "dealer_segment": "Privat",
-    "driving_range": 46,
-    "extras": [],
-    "facade_title": "Volvo XC90",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Plug-in Bensin",
-    "heading": "Volvo XC90",
-    "id": "478590924",
-    "image": {
-      "aspect_ratio": 1.5,
-      "height": 3840,
-      "path": "item/478590924/250efde2-ece7-4ada-b2a8-a08a1e8dced9",
-      "url": "https://images.finncdn.no/dynamic/default/item/478590924/250efde2-ece7-4ada-b2a8-a08a1e8dced9",
-      "width": 5760
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/478590924/250efde2-ece7-4ada-b2a8-a08a1e8dced9",
-      "https://images.finncdn.no/dynamic/default/item/478590924/82f5c256-c22a-4c8c-b486-68ab71f4e3f2",
-      "https://images.finncdn.no/dynamic/default/item/478590924/427472df-e5ae-43ef-81db-88bbc043e765",
-      "https://images.finncdn.no/dynamic/default/item/478590924/f73b99e2-9bcd-4ba5-96e1-3bbe2f383537",
-      "https://images.finncdn.no/dynamic/default/item/478590924/38e5bdf6-e8da-41a5-952d-0784778e216e",
-      "https://images.finncdn.no/dynamic/default/item/478590924/8b810a7b-8302-424c-b032-041b5603cfac",
-      "https://images.finncdn.no/dynamic/default/item/478590924/6416e124-33f1-4c51-8257-3fda3f9f9aab",
-      "https://images.finncdn.no/dynamic/default/item/478590924/e524ad00-8054-4274-8979-6894cc7945b2",
-      "https://images.finncdn.no/dynamic/default/item/478590924/c7fc5042-e721-4b2e-a913-636ae7a03157",
-      "https://images.finncdn.no/dynamic/default/item/478590924/2fd145d7-53d2-4cb2-8e87-df86f0af36e7",
-      "https://images.finncdn.no/dynamic/default/item/478590924/b2a2992a-d5a3-4a45-906d-f92289055da9",
-      "https://images.finncdn.no/dynamic/default/item/478590924/5d48987d-d77a-4ad5-8efa-54af4cfc36f1",
-      "https://images.finncdn.no/dynamic/default/item/478590924/0552f4d7-ca35-4b30-b01d-c7a164b649a4",
-      "https://images.finncdn.no/dynamic/default/item/478590924/8103a11f-4d5d-4879-8617-7ecc48f802f9"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Sørumsand",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volvo",
-    "mileage": 93210,
-    "mileage_unit": "KILOMETER",
-    "model": "XC90",
-    "model_specification": "T8 390hk AWD R-design",
-    "org_id": "280795992",
-    "price": {
-      "amount": 529999,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "BU22132",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797841908000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "warranty_duration": 84,
-    "year": 2021
-  },
-  {
-    "ad_id": 483191673,
+    "ad_id": 483197164,
     "ad_type": 20,
     "association_memberships": [
       "NBF_CAR"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/483191673",
-    "chassis_number": "YV1XZEYR5S2454069",
+    "canonical_url": "https://www.finn.no/mobility/item/483197164",
+    "chassis_number": "TMBRJ9NY8TF168431",
     "coordinates": {
-      "accuracy": 9,
-      "lat": 62.47139,
-      "lon": 6.36218
+      "accuracy": 5,
+      "lat": 60.3012,
+      "lon": 5.26462
     },
-    "dealer_group_id": "12087bfd-e931-3a42-8094-55be8e6367cc",
+    "dealer_group_id": "7ae83894-07cf-347a-8ba7-fa7499870648",
     "dealer_segment": "Merkeforhandler",
-    "driving_range": 517,
+    "driving_range": 550,
     "extras": [],
-    "facade_title": "Volvo EX40",
-    "flags": [],
+    "facade_title": "Skoda Elroq",
+    "flags": [
+      "right_to_exchange"
+    ],
     "fuel": "El",
-    "heading": "Volvo EX40",
-    "id": "483191673",
+    "heading": "Skoda Elroq",
+    "id": "483197164",
     "image": {
-      "aspect_ratio": 1.5,
-      "height": 1280,
-      "path": "item/483191673/d36e0e06-656f-4f01-b7b2-364e8062c07e",
-      "url": "https://images.finncdn.no/dynamic/default/item/483191673/d36e0e06-656f-4f01-b7b2-364e8062c07e",
-      "width": 1920
+      "aspect_ratio": 1.5027777777777778,
+      "height": 1080,
+      "path": "item/483197164/433aec44-1c00-458a-8400-405705abfee3",
+      "url": "https://images.finncdn.no/dynamic/default/item/483197164/433aec44-1c00-458a-8400-405705abfee3",
+      "width": 1623
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483191673/d36e0e06-656f-4f01-b7b2-364e8062c07e",
-      "https://images.finncdn.no/dynamic/default/item/483191673/4e70c3dc-70d8-42b3-88ec-a2066eac7061",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f031ef52-b2e4-4ac4-83f9-dba2c8007e57",
-      "https://images.finncdn.no/dynamic/default/item/483191673/1171b13f-6ac6-4aef-88af-64f394f4b145",
-      "https://images.finncdn.no/dynamic/default/item/483191673/40bca08b-a32b-4a57-82c5-6827c1f5c933",
-      "https://images.finncdn.no/dynamic/default/item/483191673/7a40f490-bab7-4bbb-99af-50741bf826c8",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f657a570-bb49-464a-8174-9a984bb39230",
-      "https://images.finncdn.no/dynamic/default/item/483191673/6556d6a6-31f0-4fd3-8f93-b49e7aef6842",
-      "https://images.finncdn.no/dynamic/default/item/483191673/67d4c2c5-c629-44f2-9053-95e40787e21c",
-      "https://images.finncdn.no/dynamic/default/item/483191673/877281dd-60f0-46f5-a8ce-69c371f5deb5",
-      "https://images.finncdn.no/dynamic/default/item/483191673/0cccd3b3-6329-4247-a72e-f0a2116d76f5",
-      "https://images.finncdn.no/dynamic/default/item/483191673/ee0ef2fd-3560-40c8-9172-33066ad0f61a",
-      "https://images.finncdn.no/dynamic/default/item/483191673/fbf6bcca-1eb0-4454-a525-26de3baf56bc",
-      "https://images.finncdn.no/dynamic/default/item/483191673/c68746fa-4309-46f2-9189-0d7894a5082e",
-      "https://images.finncdn.no/dynamic/default/item/483191673/bf0d5546-eea0-43b6-a637-e015128be90f",
-      "https://images.finncdn.no/dynamic/default/item/483191673/1ad23531-0b6b-4852-bcbf-8f0190806afe",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f81b139c-a848-41fd-90fa-0a8f0dd277f3",
-      "https://images.finncdn.no/dynamic/default/item/483191673/6918dac7-d885-454e-aa29-866cbb843721",
-      "https://images.finncdn.no/dynamic/default/item/483191673/9f637de1-a4d0-4ab8-8c04-aaa403ec687a",
-      "https://images.finncdn.no/dynamic/default/item/483191673/b21aee3f-432c-4bf2-9fa8-2d402190ebc1",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f8e283bc-9e45-4639-a38e-9545f00235cd",
-      "https://images.finncdn.no/dynamic/default/item/483191673/6b96fc98-b6db-460c-8145-5c8d68f06382",
-      "https://images.finncdn.no/dynamic/default/item/483191673/13f97304-8e44-4ef0-9a75-ee4eda043d56",
-      "https://images.finncdn.no/dynamic/default/item/483191673/c6b4bac2-34f4-4661-b549-71489030d5c8",
-      "https://images.finncdn.no/dynamic/default/item/483191673/2d6986e8-6aaf-4912-9a74-4e4ab2721051",
-      "https://images.finncdn.no/dynamic/default/item/483191673/435503dc-ef43-4fa3-a137-65245121d9e4",
-      "https://images.finncdn.no/dynamic/default/item/483191673/ab2dd896-2d09-412e-aaab-457f9b6aa558",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f2f2fdd4-dfef-4042-9621-3a96f945f508",
-      "https://images.finncdn.no/dynamic/default/item/483191673/f2fe0d9a-bd3c-4b68-be74-b0ba7e39a856",
-      "https://images.finncdn.no/dynamic/default/item/483191673/b3a7e8f6-71b1-4a0c-94a9-8adf9fc006d6"
+      "https://images.finncdn.no/dynamic/default/item/483197164/433aec44-1c00-458a-8400-405705abfee3",
+      "https://images.finncdn.no/dynamic/default/item/483197164/bd773a23-1c8b-46bb-9166-f3fdb6ed008c",
+      "https://images.finncdn.no/dynamic/default/item/483197164/7aefa869-9e18-4972-b3ef-4b1fa173022e",
+      "https://images.finncdn.no/dynamic/default/item/483197164/f5f34abe-7152-47a2-93f8-c21bdc57d556",
+      "https://images.finncdn.no/dynamic/default/item/483197164/ecb75131-ec5b-4e7c-afc5-b351234eaebe",
+      "https://images.finncdn.no/dynamic/default/item/483197164/c46a286a-4148-4c9c-aea4-e3255b1b7298",
+      "https://images.finncdn.no/dynamic/default/item/483197164/7f4a7cba-d9f1-45d2-a77b-468911756f5d",
+      "https://images.finncdn.no/dynamic/default/item/483197164/d8b16aaa-07d7-4744-a637-af0a11e34199",
+      "https://images.finncdn.no/dynamic/default/item/483197164/6e9fc8a2-614e-4bab-97e8-12fd8ac70ca8",
+      "https://images.finncdn.no/dynamic/default/item/483197164/4221a0ab-8aeb-4fb2-bdca-83d0dd682d15",
+      "https://images.finncdn.no/dynamic/default/item/483197164/4d9fb13c-0f19-43f8-8b36-c626cc217276",
+      "https://images.finncdn.no/dynamic/default/item/483197164/7bc3e9ef-a341-40b7-821c-caef40676df1",
+      "https://images.finncdn.no/dynamic/default/item/483197164/07207da9-1f21-43b2-90bb-a0022653ab4c",
+      "https://images.finncdn.no/dynamic/default/item/483197164/f858cb14-0cf1-4f36-8854-4ef131af5f57",
+      "https://images.finncdn.no/dynamic/default/item/483197164/15070ac3-bb30-4a7c-920b-d14d5a63e8c3",
+      "https://images.finncdn.no/dynamic/default/item/483197164/b653e3dd-c63d-417e-82c3-e1e11cb9bc8c",
+      "https://images.finncdn.no/dynamic/default/item/483197164/4560f277-1f41-45f0-a429-f6e93588a65c",
+      "https://images.finncdn.no/dynamic/default/item/483197164/44fa464f-941c-4c8c-bdbd-8d02d82fdce1",
+      "https://images.finncdn.no/dynamic/default/item/483197164/6607f3f4-3201-4d68-99ac-8039dab30a8e",
+      "https://images.finncdn.no/dynamic/default/item/483197164/06ffffc8-9540-45b7-ac87-d7ec9d673e72",
+      "https://images.finncdn.no/dynamic/default/item/483197164/b518bfae-7740-455a-8266-ff86e41455ac",
+      "https://images.finncdn.no/dynamic/default/item/483197164/6d877361-544c-441c-8197-513d21c3a3ce",
+      "https://images.finncdn.no/dynamic/default/item/483197164/90ed5633-538e-4a8f-a9e9-9c2daae11aef",
+      "https://images.finncdn.no/dynamic/default/item/483197164/2eb7b5c5-03a9-472c-954c-7fb69babae21",
+      "https://images.finncdn.no/dynamic/default/item/483197164/7af46289-3e79-4853-b850-4915fe0c7e37",
+      "https://images.finncdn.no/dynamic/default/item/483197164/ee682da5-ed0a-4e7c-ad6a-8f9344cce77f",
+      "https://images.finncdn.no/dynamic/default/item/483197164/312cc691-5f6f-41a1-a65b-dcee6f451985"
     ],
     "labels": [],
-    "location": "Ålesund",
+    "location": "Kokstad",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volvo",
-    "mileage": 29500,
+    "make": "Skoda",
+    "mileage": 14200,
     "mileage_unit": "KILOMETER",
-    "model": "EX40",
-    "model_specification": "Black Edi Performance | Pixel | Krok | Soltak | 360 +++",
-    "org_id": "277746584",
-    "organisation_name": "Nardo Bil Ålesund",
+    "model": "Elroq",
+    "model_specification": "RS - R.kam, Matrix, Navi, Krok",
+    "org_id": "897272322",
+    "organisation_name": "Møller Bil Bruktbilsenter Bergen",
     "price": {
-      "amount": 529000,
+      "amount": 529900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -164,16 +78,103 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "EJ70132",
+    "regno": "ER47282",
     "sales_form": 1,
     "service_documents": [
-      "Service",
-      "Tilstandsrapport"
+      "Service"
     ],
-    "timestamp": 1797841904226,
+    "timestamp": 1797850290847,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2025
+    "warranty_duration": 52,
+    "year": 2026
+  },
+  {
+    "ad_id": 483197137,
+    "ad_type": 20,
+    "association_memberships": [
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483197137",
+    "chassis_number": "WF0YXXTTGYPL68047",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 64.00215,
+      "lon": 11.5002
+    },
+    "dealer_group_id": "12087bfd-e931-3a42-8094-55be8e6367cc",
+    "dealer_segment": "Merkeforhandler",
+    "extras": [],
+    "facade_title": "Ford Transit Custom",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "Diesel",
+    "heading": "Ford Transit Custom",
+    "id": "483197137",
+    "image": {
+      "aspect_ratio": 1.5,
+      "height": 1280,
+      "path": "item/483197137/86d9a9ca-146b-419f-bdb1-8aac15dacbae",
+      "url": "https://images.finncdn.no/dynamic/default/item/483197137/86d9a9ca-146b-419f-bdb1-8aac15dacbae",
+      "width": 1920
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483197137/86d9a9ca-146b-419f-bdb1-8aac15dacbae",
+      "https://images.finncdn.no/dynamic/default/item/483197137/1beff99a-12ca-4940-888d-ec6a9640a496",
+      "https://images.finncdn.no/dynamic/default/item/483197137/279ff419-7fbb-416b-b79d-56c43aab05b9",
+      "https://images.finncdn.no/dynamic/default/item/483197137/04d17470-7802-44b2-89a3-e35090ab90c7",
+      "https://images.finncdn.no/dynamic/default/item/483197137/7082a6bd-c6d2-4f5f-922e-c9e69ce5b5b1",
+      "https://images.finncdn.no/dynamic/default/item/483197137/70c57ebb-2893-4fad-81dd-91c171fae8d4",
+      "https://images.finncdn.no/dynamic/default/item/483197137/79e10236-bad3-4e59-8234-39a1324faaef",
+      "https://images.finncdn.no/dynamic/default/item/483197137/6aa87e19-5a49-4e0e-b37b-c0b0024e38b5",
+      "https://images.finncdn.no/dynamic/default/item/483197137/fb6ae650-184f-4dd4-875b-8473aa7fff7d",
+      "https://images.finncdn.no/dynamic/default/item/483197137/e657b0b4-dc05-419b-8679-df4820a3e8cc",
+      "https://images.finncdn.no/dynamic/default/item/483197137/ca374eb2-e02e-43ce-916a-5175f1d91668",
+      "https://images.finncdn.no/dynamic/default/item/483197137/08a81626-08f0-447c-a502-56b3fe9fd65e",
+      "https://images.finncdn.no/dynamic/default/item/483197137/2733a767-db58-430d-a519-540654959c83",
+      "https://images.finncdn.no/dynamic/default/item/483197137/0951ccbd-cba7-40a0-ba9d-f2d70366580f",
+      "https://images.finncdn.no/dynamic/default/item/483197137/a81f1b07-785a-4af6-a1c2-0caf4559140b",
+      "https://images.finncdn.no/dynamic/default/item/483197137/09b1dea8-337c-4425-a2dc-f7aaff43020c",
+      "https://images.finncdn.no/dynamic/default/item/483197137/67c87a0d-9d09-4dad-bd7e-50bf1fd9b0b8",
+      "https://images.finncdn.no/dynamic/default/item/483197137/b7175f0a-5cde-46c2-83a8-8be22c3fc4d0",
+      "https://images.finncdn.no/dynamic/default/item/483197137/337bb9a6-ac24-49e8-8fae-fa8327468b15",
+      "https://images.finncdn.no/dynamic/default/item/483197137/bf1b95fe-870e-4ed9-aea5-d630c2386940",
+      "https://images.finncdn.no/dynamic/default/item/483197137/c965d8a2-977e-4da0-b62f-d8f8d62598bd",
+      "https://images.finncdn.no/dynamic/default/item/483197137/909a0f6f-6413-4b89-ae5f-a5543fa268f8"
+    ],
+    "labels": [],
+    "location": "Steinkjer",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Ford",
+    "mileage": 49000,
+    "mileage_unit": "KILOMETER",
+    "model": "Transit Custom",
+    "model_specification": "130HK | 3-SETER | H.FESTE | 2500KG HENGERVEKT",
+    "org_id": "6425054",
+    "organisation_name": "MELHUS BIL STEINKJER",
+    "premium_brand": "Ford Approved",
+    "price": {
+      "amount": 299900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 2,
+      "value": "Varebil"
+    },
+    "regno": "KJ60235",
+    "sales_form": 1,
+    "series": "Transit Custom-Serie",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797850259000,
+    "transmission": "Manuell",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "warranty_duration": 21,
+    "year": 2023
   }
 ]
