@@ -453,6 +453,9 @@ func runApp(st *Store, eng *Engine, kdb *KDB, startHidden bool, afterUpdateFrom 
 	logHook = func() { a.requestRefresh() }
 	if appMode == modeBuilder {
 		kdb.OnChange = func() { a.requestRefresh() }
+		useServerByDefault(kdb)
+		a.b.serverPoke = make(chan struct{}, 1)
+		safeGo("home server", a.serverLoop)
 		safeGo("collecting", kdb.Loop)
 		safeGo("keep awake", func() { keepAwake(kdb) })
 		safeGo("register check", kdb.RegisterLoop)
@@ -1440,6 +1443,15 @@ func (a *App) shortcut(key uintptr) bool {
 		a.openDashboard()
 		return true
 	case key == 0x74: // F5
+		if a.b.k != nil && (a.cur == bpCollect || a.cur == bpOverview) {
+			a.b.k.mu.Lock()
+			remote := a.b.k.fromServer()
+			a.b.k.mu.Unlock()
+			if remote {
+				a.fetchNow()
+				return true
+			}
+		}
 		switch a.cur {
 		case bpStats:
 			a.svKey = ""

@@ -270,13 +270,14 @@ func (h *Headless) Handler() http.Handler {
 		enc.Encode(h.Status())
 	})
 	h.appRoutes(mux)
+	remoteFileRoutes(mux, h.k.Root, h.version) // the Windows program's copy of the data
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
 			return
 		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		fmt.Fprintf(w, "Markedsloggen engine %s\n\n/health          is it running\n/v1/status       what it is doing (JSON)\n/v1/app/status   for the phone app\n/v1/app/prices   ?market=car&n=8\n/v1/app/value    ?plate=AB12345&km=100000\n", h.version)
+		fmt.Fprintf(w, "Markedsloggen engine %s\n\n/health          is it running\n/v1/status       what it is doing (JSON)\n/v1/app/status   for the phone app\n/v1/app/prices   ?market=car&n=8\n/v1/app/value    ?plate=AB12345&km=100000\n/v1/files        the data files the Windows program copies\n", h.version)
 	})
 	return mux
 }

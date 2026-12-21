@@ -28,10 +28,17 @@ const (
 var builderPages = []string{"Overview", "Collect", "Statistics", "Tools", "Settings", "Log"}
 
 type builderUI struct {
-	k       *KDB
-	updWait *UpdatePackage // an update waiting for the category being collected
-	val     *valueUI       // Tools › Value
-	find    *finderUI      // Tools › Best value finder
+	k *KDB
+
+	// the home server as the data source
+	serverPoke chan struct{}
+	fetchAsked bool           // "Fetch now" was pressed (with k.mu)
+	localOnly  []uintptr      // Collect page controls for collecting on this PC
+	serverOnly []uintptr      // … and for the home server
+	ovLocal    []uintptr      // Overview buttons that collect here
+	updWait    *UpdatePackage // an update waiting for the category being collected
+	val        *valueUI       // Tools › Value
+	find       *finderUI      // Tools › Best value finder
 
 	ov     *ListView
 	ovInfo uintptr
@@ -100,12 +107,14 @@ func (a *App) buildBuilder() {
 	b.ovInfo = a.label(bpOverview, "", true)
 	bStat := a.button(bpOverview, "Statistics", func() { a.builderStatsFor(b.ov.Selected()) })
 	bNow := a.button(bpOverview, "Collect now", func() { a.collectNow(b.ov.Selected()) })
+	b.ovLocal = []uintptr{bNow}
 	bExp := a.button(bpOverview, "Export to CSV", func() { a.exportShard(b.ov.Selected()) })
 	bFolder := a.button(bpOverview, "Open data folder", func() { shellOpen(b.k.Root) })
 	bCols := a.button(bpOverview, "Columns…", func() { a.columnsMenu(b.ov) })
 	b.ov = a.newListView(bpOverview, "builder", []Col{{"Category", 230, false}, {"Group", 170, false}, {"For sale", 80, true}, {"Register checked", 150, true}, {"New 7 d", 70, true},
 		{"Sold 7 d", 70, true}, {"Median", 90, true}, {"Days on FINN", 90, true}, {"Collected", 120, false}, {"Time", 60, true}, {"Size", 70, true}, {"Status", 180, false}}, 2, true)
 	a.layouts[bpOverview] = func(w, h int) {
+		a.serverMode()
 		y := row(w, []uintptr{bStat, bNow, bExp}, []uintptr{bFolder, bCols}, 130)
 		moveWin(b.ovInfo, a.px(14), y+a.px(8), w-a.px(28), a.px(22))
 		ly := y + a.px(36)
@@ -156,9 +165,32 @@ func (a *App) buildBuilder() {
 	b.toH = a.combo(bpCollect, -1, hours, func() { a.builderSettingsChanged() })
 	lRef := a.label(bpCollect, "Scan each category again", false)
 	b.refreshH = a.combo(bpCollect, -1, []string{"every 12 hours", "every day", "every 2 days", "every 3 days", "every week"}, func() { a.builderSettingsChanged() })
+	bFetch := a.button(bpCollect, "Fetch now", func() { a.fetchNow() })
+	bSrvPage := a.button(bpCollect, "Open the server's status page", func() {
+		b.k.mu.Lock()
+		addr := b.k.Set.Server
+		b.k.mu.Unlock()
+		shellOpen(normServer(addr) + "/v1/status")
+	})
+	bSrvSet := a.button(bpCollect, "Data source settings…", func() { a.showPage(bpSettings); a.showSection(3) })
+	srvHint := a.label(bpCollect, "The home server collects day and night: scans, ad pages and register checks. This PC fetches the new data and keeps a copy, so statistics, tools and the dashboard work as before – also when the server can't be reached. Your charts, dashboards and settings stay on this PC. Which categories the server collects is set on the server.", true)
+	b.serverOnly = []uintptr{bFetch, bSrvPage, bSrvSet, srvHint}
+	b.localOnly = []uintptr{treeHint, b.tree, bAll, bNone, bDisc, b.btnPause, bSkip, bSel, lPace, b.pace, b.anyTime, anyLbl, lFrom, b.fromH, lTo, b.toH, lRef, b.refreshH, b.details, detLbl, b.awake, awakeLbl}
 	a.layouts[bpCollect] = func(w, h int) {
 		y := a.top()
 		tw := a.px(430)
+		if a.serverMode() { // nothing to tick or tune here: the server collects
+			x, rw := a.px(14), w-a.px(28)
+			moveWin(b.colStatus, x, y, rw, a.px(30))
+			moveWin(b.colNext, x, y+a.px(36), rw, a.px(22))
+			moveWin(b.jobs.h, x, y+a.px(62), min(rw, a.px(860)), a.px(3*jobRowH+2*jobGap))
+			by := y + a.px(62+3*jobRowH+2*jobGap+12)
+			moveWin(bFetch, x, by, a.px(130), a.px(30))
+			moveWin(bSrvPage, x+a.px(138), by, a.px(240), a.px(30))
+			moveWin(bSrvSet, x+a.px(386), by, a.px(190), a.px(30))
+			moveWin(srvHint, x, by+a.px(44), min(rw, a.px(860)), a.px(70))
+			return
+		}
 		moveWin(treeHint, a.px(14), y, tw, a.px(40))
 		moveWin(b.tree, a.px(14), y+a.px(44), tw, h-y-a.px(44)-a.px(52))
 		moveWin(bAll, a.px(14), h-a.px(44), a.px(110), a.px(30))
@@ -248,7 +280,7 @@ func (a *App) buildBuilder() {
 
 func (a *App) buildBuilderSettings() {
 	P := bpSettings
-	names := []string{"Appearance", "Program", "Vehicle register"}
+	names := []string{"Appearance", "Program", "Vehicle register", "Data source"}
 	for i, name := range names {
 		i := i
 		a.secNav = append(a.secNav, a.ctl(P, -1, kNav, "BUTTON", name, BS_OWNERDRAW, 0, a.id(func() { a.showSection(i) })))
@@ -355,6 +387,37 @@ func (a *App) buildBuilderSettings() {
 	hint("vvstatus", "", 0, 230, 620, 120)
 	hint("", "Get a key: vegvesen.no → “API for tekniske kjøretøyopplysninger” → Bestill API-nøkkel, log in with BankID as a private person. The key is kept in builder.json in the database folder.", 0, 356, 620, 44)
 
+	sec = 3
+	head("Where the data comes from", 0)
+	hint("", "Since 21 December the home server collects FINN day and night. This PC then only fetches the server's new data and keeps a copy, so everything works as before – also offline, with the data fetched last.", 0, 40, 620, 60)
+	lbl("Data source", 0, 112, 180)
+	cmb("srcmode", 190, 110, 430, []string{"The home server (it collects, this PC fetches)", "This PC collects itself"}, func() {
+		a.setSource(cbSel(s["srcmode"]) == 0)
+		a.loadBuilderSettingsPage()
+	})
+	lbl("Server address", 0, 154, 180)
+	addrBox := a.edit(P, sec, 0)
+	add("srvaddr", addrBox, 190, 152, 300, 28)
+	btn("Save", 500, 151, 120, func() { a.saveServerAddr() })
+	hint("", "The same address works at home and away: Tailscale on the laptop reaches the home network from anywhere.", 190, 186, 430, 40)
+	lbl("Fetch new data", 0, 238, 180)
+	cmb("fetchmins", 190, 236, 300, fetchNames, func() {
+		if i := cbSel(s["fetchmins"]); i >= 0 && i < len(fetchChoices) {
+			a.b.k.mu.Lock()
+			a.b.k.Set.FetchMins = fetchChoices[i]
+			a.b.k.Save()
+			a.b.k.mu.Unlock()
+			a.pokeServer()
+		}
+	})
+	hint("", "A fetch brings only what changed – usually a few MB, mostly the car file. Over a ship's connection “every 3 hours” or “only when I press” saves data.", 190, 270, 430, 40)
+	btn("Test connection", 0, 322, 160, func() {
+		a.testServer(getText(addrBox), func(m string) { setText(a.set["srvstatus"], m) })
+	})
+	btn("Fetch now", 170, 322, 120, func() { a.fetchNow(); setText(a.set["srvstatus"], "Fetching – see the Collect page.") })
+	hint("srvstatus", "", 0, 364, 620, 60)
+	hint("srclocal", "Collecting on this PC as well as on the server makes FINN see both. Choose it only if the server is gone for good.", 0, 430, 620, 40)
+
 	saveMsg := a.label(P, "", true)
 	a.set["savemsg"] = saveMsg
 	a.layouts[bpSettings] = func(w, h int) {
@@ -384,6 +447,20 @@ func (a *App) loadBuilderSettingsPage() {
 	key := a.b.k.Set.VegvesenKey
 	a.b.k.mu.Unlock()
 	setText(s["vvkey"], key)
+	a.b.k.mu.Lock()
+	remote, server, every := a.b.k.fromServer(), a.b.k.Set.Server, a.b.k.Set.FetchMins
+	a.b.k.mu.Unlock()
+	if remote {
+		sendMsg(s["srcmode"], CB_SETCURSEL, 0, 0)
+	} else {
+		sendMsg(s["srcmode"], CB_SETCURSEL, 1, 0)
+	}
+	if server == "" {
+		server = defaultServer
+	}
+	setText(s["srvaddr"], server)
+	sendMsg(s["fetchmins"], CB_SETCURSEL, uintptr(indexOf(fetchChoices, every, 1)), 0)
+	a.setHidden(s["srclocal"], remote)
 	if key == "" {
 		setText(s["vvstatus"], "No key yet.")
 	} else if getText(s["vvstatus"]) == "" || getText(s["vvstatus"]) == "No key yet." {
@@ -836,8 +913,12 @@ func (a *App) refreshBuilder() {
 		case jobs[jobRegister].Cat != "":
 			head = "Register check: " + jobs[jobRegister].Cat
 		}
+		line := fmt.Sprintf("%d of %d categories ticked.", on, cats)
+		if a.serverMode() {
+			head, line = a.serverWords()
+		}
 		setTextIfChanged(b.colStatus, head)
-		setTextIfChanged(b.colNext, fmt.Sprintf("%d of %d categories ticked.", on, cats))
+		setTextIfChanged(b.colNext, line)
 		pInvalidateRect.Call(b.jobs.h, 0, 0)
 	case bpStats:
 		a.refreshBuilderStats(false)
@@ -1390,4 +1471,36 @@ func (a *App) testVegvesenKey() {
 			}
 		})
 	})
+}
+
+// serverMode: the data comes from the home server. It also shows the right
+// controls for it on the Collect and Overview pages.
+func (a *App) serverMode() bool {
+	b := a.b
+	b.k.mu.Lock()
+	on := b.k.fromServer()
+	b.k.mu.Unlock()
+	for _, h := range b.localOnly {
+		a.setHidden(h, on)
+	}
+	for _, h := range b.serverOnly {
+		a.setHidden(h, !on)
+	}
+	for _, h := range b.ovLocal {
+		a.setHidden(h, on)
+	}
+	return on
+}
+
+func (a *App) saveServerAddr() {
+	addr := strings.TrimSpace(getText(a.set["srvaddr"]))
+	if addr == "" {
+		addr = defaultServer
+	}
+	a.b.k.mu.Lock()
+	a.b.k.Set.Server = addr
+	a.b.k.Save()
+	a.b.k.mu.Unlock()
+	setText(a.set["srvstatus"], "Saved: "+normServer(addr))
+	a.fetchNow()
 }

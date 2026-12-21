@@ -216,7 +216,7 @@ func (k *KDB) RegisterLoop() {
 func (k *KDB) registerRound() time.Duration {
 	now := time.Now()
 	k.mu.Lock()
-	key, paused, until := strings.TrimSpace(k.Set.VegvesenKey), k.Set.Paused || k.Hold, k.regPauseUntil
+	key, paused, until := strings.TrimSpace(k.Set.VegvesenKey), k.Set.Paused || k.Hold || k.fromServer(), k.regPauseUntil
 	var shards []Shard
 	for _, s := range k.Cat.Shards {
 		if !s.hidden() && !k.Set.Off[s.ID] && (s.Market == "car" || s.Market == "mc") {

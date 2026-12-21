@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"image"
 	"image/png"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -402,6 +404,35 @@ func (a *App) uiSteps() []uiStep {
 					a.b.k.Jobs = [3]JobNow{}
 					a.b.k.mu.Unlock()
 					a.refreshBuilder()
+				})
+				// the home server as the data source: a stand-in server shares a copy of the data
+				add("home server", 8, func(a *App) {
+					url := uiTestServer(a.b.k.Root)
+					a.b.k.mu.Lock()
+					a.b.k.Set.Server = url
+					a.b.k.mu.Unlock()
+					a.setSource(true)
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-collect-server", prefix, theme, p))
+					k := a.b.k
+					k.mu.Lock()
+					r, remote := k.Remote, k.fromServer()
+					k.mu.Unlock()
+					if !remote || r.Last.IsZero() || r.Err != "" || r.Status == nil || r.Got == 0 {
+						uiNote("ERROR: fetching from the home server: remote %v last %v got %d err %q status %v", remote, r.Last, r.Got, r.Err, r.Status != nil)
+						caughtErrors.Add(1)
+					} else {
+						uiNote("home server: fetched %d files, %d bytes", r.Got, r.Bytes)
+					}
+					a.showPage(bpSettings)
+					a.showSection(3)
+				})
+				add("capture", 1, func(a *App) {
+					captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-settings-server", prefix, theme, p))
+					a.showSection(0)
+					a.showPage(bpCollect)
+					a.setSource(false)
 				})
 			}
 			if (a.b == nil && p == pgSettings) || (a.b != nil && p == bpSettings) {
@@ -1008,4 +1039,33 @@ func finishUITest() {
 	}
 	uiNote("exit code %d", code)
 	os.Exit(code)
+}
+
+// uiTestServer starts a stand-in home server that shares a copy of the data
+// in root (with one shard made different, so the fetch has work to do).
+func uiTestServer(root string) string {
+	dir, _ := os.MkdirTemp("", "ml-server-")
+	for _, sub := range []string{"", "shards", "summary"} {
+		os.MkdirAll(filepath.Join(dir, sub), 0o755)
+		ents, _ := os.ReadDir(filepath.Join(root, sub))
+		for _, e := range ents {
+			if e.IsDir() || e.Name() == "builder.json" {
+				continue
+			}
+			if b, err := os.ReadFile(filepath.Join(root, sub, e.Name())); err == nil {
+				os.WriteFile(filepath.Join(dir, sub, e.Name()), b, 0o644)
+			}
+		}
+	}
+	if db, err := loadMarketDBFile(filepath.Join(dir, "shards", "car.json.gz")); err == nil {
+		db.saveFile(filepath.Join(dir, "shards", "car.json.gz"))
+	}
+	mux := http.NewServeMux()
+	remoteFileRoutes(mux, dir, "uitest1234")
+	mux.HandleFunc("/v1/status", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON200(w, 200, EngineStatus{Version: "uitest1234", Note: "Scans are up to date.", PaceMs: 2000, VegvesenKey: true, VegvesenToday: 4200,
+			DiskFreeBytes: 90 << 30, Jobs: []EngineJob{{Job: "details", Cat: "Cars", Done: 140, Of: 300}, {Job: "register", Cat: "MC", Done: 300, Of: 600}}})
+	})
+	srv := httptest.NewServer(mux)
+	return srv.URL
 }

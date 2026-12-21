@@ -36,6 +36,9 @@ func (a *App) jobsSnapshot() jobsView {
 		refresh: time.Duration(k.Set.RefreshHours) * time.Hour, pace: time.Duration(k.Set.PaceMs) * time.Millisecond,
 		callsToday: VegvesenCallsToday(), fromHour: k.Set.FromHour, toHour: k.Set.ToHour, regPause: k.regPauseUntil}
 	v.backoff = now.Before(k.backoff)
+	if k.fromServer() { // the jobs are the home server's
+		serverJobs(&v, k.Remote.Status)
+	}
 	for _, s := range k.Cat.Shards {
 		if !s.hidden() && !k.Set.Off[s.ID] {
 			v.shards = append(v.shards, *s)

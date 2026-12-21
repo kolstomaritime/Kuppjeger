@@ -15,7 +15,7 @@ func keepAwake(k *KDB) {
 	for {
 		time.Sleep(30 * time.Second)
 		k.mu.Lock()
-		busy := (k.Running != "" || k.Jobs[jobRegister].Cat != "") && !k.Set.LetSleep
+		busy := (k.Running != "" || k.Jobs[jobRegister].Cat != "") && !k.Set.LetSleep && !k.fromServer()
 		k.mu.Unlock()
 		if busy {
 			pSetThreadExecutionState.Call(esSystemRequired) // resets the sleep timer, like a key press would

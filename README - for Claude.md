@@ -65,3 +65,13 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   Used by `/v1/app/market` (monthly median first asking price, nominal + today's kroner; FINN share = sold FINN
   cars by new-owner month / OFV owner changes) and by `/v1/app/value` (`normalKm`, `kmVsNormal`). If SSB replaces a
   table again (as 03013 → 14700 in 2026), change the table/codes in `opendata.go`.
+- **Windows program as a viewer of the server (1.23.0)**: `remotefiles.go` — the engine shares its data files at
+  `/v1/files` (list) and `/v1/files/<path>` (Range works). Only a whitelist is shared (`sharedPath`): catalog,
+  summaries, shards (`.json.gz`, `.plates.json`, `.register.jsonl`, `.outcome.jsonl`), openstats, OFV figures —
+  **never builder.json** (it holds the vegvesen key), unfinished passes or logs. The Windows program
+  (`remote_windows.go`, Settings › Data source) with `Source: "server"` collects nothing (Loop, RegisterLoop and
+  keep-awake stand still), fetches changed files every `FetchMins` into its own `C:\KuppjegerData` (`.jsonl` files
+  only their new end), remembers them in `server-sync.json`, and shows the engine's `/v1/status` jobs in the
+  Collect page's job rows. Its own builder.json (charts, dashboards, settings) is never touched, and in server
+  mode `KDB.Save` doesn't write catalog.json. A copy that never chose a source is switched to the server
+  (`192.168.10.12:8080`, reachable at home and over Tailscale) at its first start.

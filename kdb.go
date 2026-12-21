@@ -89,6 +89,9 @@ type BuilderSettings struct {
 	ReadDetails  bool            `json:"readDetails"`           // read each used listing's ad page once
 	LetSleep     bool            `json:"letSleep,omitempty"`    // let the PC sleep while collecting (default: keep it awake)
 	VegvesenKey  string          `json:"vegvesenKey,omitempty"` // the user's own API key for Statens vegvesen's register
+	Source       string          `json:"source,omitempty"`      // "server": the data comes from the home server; "local" or "": this PC collects
+	Server       string          `json:"server,omitempty"`      // the home server's address, e.g. 192.168.10.12:8080
+	FetchMins    int             `json:"fetchMins,omitempty"`   // how often to fetch from the server
 	Off          map[string]bool `json:"off"`                   // categories switched off (everything else is collected)
 
 	// statistics page
@@ -150,6 +153,36 @@ type KDB struct {
 
 	logf     func(format string, a ...any)
 	OnChange func()
+
+	// with the data coming from the home server
+	Remote RemoteNow
+}
+
+// RemoteNow is what the Windows program knows about the home server.
+type RemoteNow struct {
+	Busy     bool      // fetching now
+	Last     time.Time // the last fetch that worked
+	LastTry  time.Time
+	Err      string // why the last try failed
+	Got      int    // files fetched last time
+	Bytes    int64
+	Status   *EngineStatus // what the engine said it is doing
+	StatusAt time.Time
+}
+
+// fromServer: the data comes from the home server, so this PC collects nothing.
+// Call with k.mu held.
+func (k *KDB) fromServer() bool { return k.Set.Source == "server" }
+
+// reloadCatalog reads the catalog again (after the server sent a new one).
+func (k *KDB) reloadCatalog() {
+	var c Catalog
+	if readJSON(filepath.Join(k.Root, "catalog.json"), &c) != nil {
+		return
+	}
+	k.mu.Lock()
+	k.Cat = c
+	k.mu.Unlock()
 }
 
 func OpenKDB(root string, logf func(string, ...any)) (*KDB, error) {
@@ -181,6 +214,10 @@ func (k *KDB) changed() {
 
 // Save writes the catalog and settings. Call with k.mu held.
 func (k *KDB) Save() {
+	if k.fromServer() { // the catalog is the server's copy: only the settings are this PC's
+		writeJSON(filepath.Join(k.Root, "builder.json"), k.Set)
+		return
+	}
 	if err := writeJSON(filepath.Join(k.Root, "catalog.json"), k.Cat); err != nil {
 		k.logf("Could not save the catalog: %v", err)
 	}
@@ -378,11 +415,13 @@ func (k *KDB) Loop() {
 	for {
 		now := time.Now()
 		k.mu.Lock()
-		paused, allowed := k.Set.Paused, k.allowedNow(now)
+		paused, allowed, remote := k.Set.Paused, k.allowedNow(now), k.fromServer()
 		needDiscover := len(k.Cat.Shards) == 0 || now.Sub(k.Cat.Discovered) > 7*24*time.Hour
 		backoff := k.backoff
 		k.mu.Unlock()
 		switch {
+		case remote:
+			k.setNote("The home server collects – this PC fetches its data.")
 		case paused:
 			k.setNote("Paused.")
 		case !allowed:
