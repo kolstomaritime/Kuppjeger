@@ -2,14 +2,14 @@ boat: 4155 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=817
-  - Akershus  name=location value=0.20003 hits=365
+  - Akershus  name=location value=0.20003 hits=366
   - Buskerud  name=location value=0.20007 hits=285
   - Finnmark  name=location value=0.20020 hits=56
   - Innlandet  name=location value=0.22034 hits=46
   - Møre og Romsdal  name=location value=0.20015 hits=171
   - Nordland  name=location value=0.20018 hits=151
   - Oslo  name=location value=0.20061 hits=109
-  - Rogaland  name=location value=0.20012 hits=447
+  - Rogaland  name=location value=0.20012 hits=446
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=163
   - Troms  name=location value=0.20019 hits=117
@@ -19,14 +19,14 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Østfold  name=location value=0.20002 hits=383
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
-  - Bowrider  name=class value=7961 hits=297
+  - Bowrider  name=class value=7961 hits=296
   - Cabincruiser  name=class value=6923 hits=640
   - Daycruiser  name=class value=2184 hits=545
   - Flybridge  name=class value=3524 hits=5
   - Gummibåt/Jolle  name=class value=2186 hits=95
   - Pilothouse  name=class value=7962 hits=191
   - RIB  name=class value=7343 hits=420
-  - Seilbåt/Motorseiler  name=class value=2188 hits=184
+  - Seilbåt/Motorseiler  name=class value=2188 hits=185
   - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1251
   - Speedbåt  name=class value=7960 hits=19
   - Trebåt/Snekke  name=class value=6922 hits=42
@@ -84,7 +84,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - BOWI Serai  name=make value=7127 hits=1
   - BRIG  name=make value=7838 hits=40
   - BRP  name=make value=8309 hits=2
-  - Buster  name=make value=3872 hits=174
+  - Buster  name=make value=3872 hits=173
   - Campion  name=make value=3871 hits=1
   - Capelli  name=make value=6962 hits=29
   - Carisma  name=make value=2000649 hits=1
@@ -173,7 +173,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - GRP  name=make value=7943 hits=1
   - Halco  name=make value=2590 hits=1
   - Hallberg Rassy  name=make value=2625 hits=4
-  - Hanse  name=make value=7598 hits=9
+  - Hanse  name=make value=7598 hits=10
   - Hansvik  name=make value=2588 hits=15
   - Happy  name=make value=7007 hits=1
   - Hardanger  name=make value=2976 hits=2
@@ -399,10 +399,10 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Andre  name=make value=3877 hits=164
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
-  - Brukt båt  name=sales_form value=120 hits=1795
+  - Brukt båt  name=sales_form value=120 hits=1796
   - Båt til leie  name=sales_form value=122 hits=33
   - Båt ønskes  name=sales_form value=77 hits=133
-  - Ny båt  name=sales_form value=121 hits=2194
+  - Ny båt  name=sales_form value=121 hits=2193
 
 FILTER "Lengde" name="length_feet" type=RANGE_FILTER
 
@@ -413,8 +413,8 @@ FILTER "Årsmodell" name="year" type=RANGE_FILTER
 FILTER "Hestekrefter" name="motor_size" type=RANGE_FILTER
 
 FILTER "Motortype" name="motor_type" type=STANDARD_FILTER
-  - Innenbords  name=motor_type value=1 hits=1110
-  - Utenbords  name=motor_type value=2 hits=2356
+  - Innenbords  name=motor_type value=1 hits=1111
+  - Utenbords  name=motor_type value=2 hits=2355
   - Annet  name=motor_type value=3 hits=16
 
 FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
@@ -422,19 +422,19 @@ FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
   - Nei  name=motor_included value=-1 hits=410
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3567
-  - Privat  name=dealer_segment value=1 hits=588
+  - Forhandler  name=dealer_segment value=0 hits=3566
+  - Privat  name=dealer_segment value=1 hits=589
 
 FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_FILTER
   - Norge  name=motor_ad_location value=1 hits=3861
   - Utlandet  name=motor_ad_location value=2 hits=128
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=50
+  - Nye i dag  name=published value=1 hits=51
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
-  - Bensin  name=fuel value=1 hits=2519
-  - Diesel  name=fuel value=2 hits=930
+  - Bensin  name=fuel value=1 hits=2518
+  - Diesel  name=fuel value=2 hits=931
   - El  name=fuel value=4 hits=20
   - Gass  name=fuel value=3 hits=1
   - Gass+bensin  name=fuel value=5 hits=1
@@ -444,7 +444,7 @@ FILTER "Knop" name="speed" type=RANGE_FILTER
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
   - 1 - 2  name=no_of_sleepers value=1-2 hits=438
   - 3 - 4  name=no_of_sleepers value=3-4 hits=457
-  - 5 - 6  name=no_of_sleepers value=5-6 hits=354
+  - 5 - 6  name=no_of_sleepers value=5-6 hits=355
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=108
 
 FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
@@ -456,8 +456,8 @@ FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Byggemateriale" name="material" type=STANDARD_FILTER
-  - Aluminium  name=material value=4 hits=544
-  - Glassfiber  name=material value=2 hits=2491
+  - Aluminium  name=material value=4 hits=543
+  - Glassfiber  name=material value=2 hits=2492
   - Plast  name=material value=1 hits=486
   - Tre  name=material value=3 hits=41
   - Annet  name=material value=5 hits=101

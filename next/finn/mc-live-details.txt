@@ -1,11 +1,11 @@
 read 10, err <nil>
-483206301 Yamaha: owners 0, price ex fee 0 (total 22000), condition report false, plate set false
-483208068 Kawasaki Z 500: owners 2, price ex fee 60000 (total 60645), condition report false, plate set true
-483210019 Harley-Davidson Seventy-Two: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
-483209410 Harley-Davidson Street Glide: owners 0, price ex fee 0 (total 149000), condition report false, plate set false
-483205911 Harley-Davidson Breakout: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
-483207879 Yamaha Yamaha yz 125: owners 3, price ex fee 0 (total 37000), condition report false, plate set false
-483207773 Kawasaki Z 900: owners 1, price ex fee 125000 (total 125645), condition report false, plate set true
 483205372 KTM 890 SMT: owners 2, price ex fee 128355 (total 129000), condition report false, plate set true
+483206301 Yamaha: owners 0, price ex fee 0 (total 22000), condition report false, plate set false
 483205961 KTM Exc 200: owners 0, price ex fee 0 (total 35000), condition report false, plate set false
 483206659 Kawasaki KZ 1000: owners 2, price ex fee 0 (total 169000), condition report false, plate set true
+483205911 Harley-Davidson Breakout: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
+483210019 Harley-Davidson Seventy-Two: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
+483207773 Kawasaki Z 900: owners 1, price ex fee 125000 (total 125645), condition report false, plate set true
+483209410 Harley-Davidson Street Glide: owners 0, price ex fee 0 (total 149000), condition report false, plate set false
+483207879 Yamaha Yamaha yz 125: owners 3, price ex fee 0 (total 37000), condition report false, plate set false
+483208068 Kawasaki Z 500: owners 2, price ex fee 60000 (total 60645), condition report false, plate set true

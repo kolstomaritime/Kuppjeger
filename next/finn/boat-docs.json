@@ -1,5 +1,73 @@
 [
   {
+    "ad_id": 478789261,
+    "ad_type": 120,
+    "boat_class": "Seilbåt/Motorseiler",
+    "canonical_url": "https://www.finn.no/mobility/item/478789261",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.85901,
+      "lon": 10.49373
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "flags": [],
+    "heading": "Renoveringsprosjekt: Hanse 350 (2007) – 3 lugarer",
+    "id": "478789261",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 3024,
+      "path": "item/478789261/041fc5f2-8aae-4e1e-94b0-67f7f322b8ce",
+      "url": "https://images.finncdn.no/dynamic/default/item/478789261/041fc5f2-8aae-4e1e-94b0-67f7f322b8ce",
+      "width": 4032
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/478789261/041fc5f2-8aae-4e1e-94b0-67f7f322b8ce",
+      "https://images.finncdn.no/dynamic/default/item/478789261/e7a6f6f7-cc5b-4ab3-adad-ed5d494d2fe0",
+      "https://images.finncdn.no/dynamic/default/item/478789261/93b4e717-0739-4709-bfeb-c4e20c43b438",
+      "https://images.finncdn.no/dynamic/default/item/478789261/d9401098-3db2-4524-a71f-f60624a17d9c",
+      "https://images.finncdn.no/dynamic/default/item/478789261/c086b0d6-e67d-414f-8798-0cf38ec77240",
+      "https://images.finncdn.no/dynamic/default/item/478789261/18902394-428b-485e-99e5-592b38c6b93f",
+      "https://images.finncdn.no/dynamic/default/item/478789261/093e50e1-eba6-4bfc-a63e-1c91c4e49d33",
+      "https://images.finncdn.no/dynamic/default/item/478789261/9ae2229b-c888-4717-b5f2-0b8dfa09ddfc",
+      "https://images.finncdn.no/dynamic/default/item/478789261/88e353d4-6045-47bf-b749-c587e41c4cbc",
+      "https://images.finncdn.no/dynamic/default/item/478789261/f2088a67-c379-424f-a93a-99b28e850ffd",
+      "https://images.finncdn.no/dynamic/default/item/478789261/f808fb40-f43f-4d52-8482-0a482f74d014",
+      "https://images.finncdn.no/dynamic/default/item/478789261/147645a5-08cc-4e27-a001-d4b25f3471de",
+      "https://images.finncdn.no/dynamic/default/item/478789261/91cdfc9f-1669-45ee-b4ce-109bd7aae389",
+      "https://images.finncdn.no/dynamic/default/item/478789261/966c077a-f2ce-4018-9c94-e3747bdfb03f",
+      "https://images.finncdn.no/dynamic/default/item/478789261/9ef407e5-d61c-4a3a-8b1b-c6bfd08626d7",
+      "https://images.finncdn.no/dynamic/default/item/478789261/2e61acf6-6392-4a97-b90a-646f34c00812",
+      "https://images.finncdn.no/dynamic/default/item/478789261/330fd0a4-6957-40a6-b6e0-9c97015baab7",
+      "https://images.finncdn.no/dynamic/default/item/478789261/6dbc87f9-84ca-4e26-995a-5d9d02b4ddfb",
+      "https://images.finncdn.no/dynamic/default/item/478789261/aa58f5c2-c1ee-4afb-86b0-f24559616180",
+      "https://images.finncdn.no/dynamic/default/item/478789261/3e21379b-b402-440b-9ea9-014c01cf7e26",
+      "https://images.finncdn.no/dynamic/default/item/478789261/48b46bb4-c1e8-420a-a728-12594c6fc0a2",
+      "https://images.finncdn.no/dynamic/default/item/478789261/ca60a0ac-cca0-490a-bca9-79ba0580d21f",
+      "https://images.finncdn.no/dynamic/default/item/478789261/d00a262e-d8c6-448c-b4ad-e81e83d0e2a7",
+      "https://images.finncdn.no/dynamic/default/item/478789261/918496af-5879-4c95-9250-c9263d4893f0",
+      "https://images.finncdn.no/dynamic/default/item/478789261/a6babd3c-9058-48fc-b229-d06f460b9df8"
+    ],
+    "labels": [],
+    "length": 35,
+    "location": "Nesbru",
+    "main_search_key": "SEARCH_ID_BOAT_USED",
+    "make": "Hanse",
+    "max_speed": 8,
+    "motor_fuel": "Diesel",
+    "motor_size": 29,
+    "motor_type": "Innenbords",
+    "price": {
+      "amount": 80000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "timestamp": 1797865955000,
+    "type": "boat",
+    "width": 355,
+    "year": 2007
+  },
+  {
     "ad_id": 483209828,
     "ad_type": 120,
     "boat_class": "Cabincruiser",
@@ -72,61 +140,5 @@
     "type": "boat",
     "width": 350,
     "year": 2021
-  },
-  {
-    "ad_id": 483209771,
-    "ad_type": 120,
-    "boat_class": "Cabincruiser",
-    "canonical_url": "https://www.finn.no/mobility/item/483209771",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.90235,
-      "lon": 10.90925
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "flags": [],
-    "heading": "1981 Draco 25 twincab",
-    "id": "483209771",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 900,
-      "path": "item/483209771/9b028890-1e89-4324-9247-186b834c2805",
-      "url": "https://images.finncdn.no/dynamic/default/item/483209771/9b028890-1e89-4324-9247-186b834c2805",
-      "width": 1200
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483209771/9b028890-1e89-4324-9247-186b834c2805",
-      "https://images.finncdn.no/dynamic/default/item/483209771/c21b183c-2b59-4462-a942-680460078b60",
-      "https://images.finncdn.no/dynamic/default/item/483209771/ec710c46-8f0e-40a7-9f2d-6722163ba600",
-      "https://images.finncdn.no/dynamic/default/item/483209771/e67aa01a-d7c0-4968-bfbf-e3a163a79874",
-      "https://images.finncdn.no/dynamic/default/item/483209771/1d4a3083-176e-490b-991c-72173be1a41e",
-      "https://images.finncdn.no/dynamic/default/item/483209771/a099b5ed-5c29-4eeb-ab21-b893512b9ea9",
-      "https://images.finncdn.no/dynamic/default/item/483209771/e729b984-c350-4c0b-a0a0-2d0747628681",
-      "https://images.finncdn.no/dynamic/default/item/483209771/e695acfa-3087-45f2-b109-c55294417179",
-      "https://images.finncdn.no/dynamic/default/item/483209771/f6eb9544-53d0-48f8-94df-e7adab044f84",
-      "https://images.finncdn.no/dynamic/default/item/483209771/8ff6388b-af4d-47eb-aae1-33a4bbf1d713",
-      "https://images.finncdn.no/dynamic/default/item/483209771/ac42a1fc-d37f-4009-a8a9-ff63027e0db2",
-      "https://images.finncdn.no/dynamic/default/item/483209771/e0a10ac2-c926-4486-a6f1-10a6c105e454",
-      "https://images.finncdn.no/dynamic/default/item/483209771/02bbdbb5-70e8-465d-aab6-61f730704c45"
-    ],
-    "labels": [],
-    "length": 25,
-    "location": "Brumunddal",
-    "main_search_key": "SEARCH_ID_BOAT_USED",
-    "make": "Draco",
-    "max_speed": 25,
-    "motor_fuel": "Bensin",
-    "motor_type": "Innenbords",
-    "organisation_name": "Auksjonen",
-    "price": {
-      "amount": 40000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "timestamp": 1797865331000,
-    "type": "boat",
-    "width": 300,
-    "year": 1981
   }
 ]

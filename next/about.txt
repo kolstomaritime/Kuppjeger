@@ -1,3 +1,0 @@
-commit 032bb2c5155f0b6ef4de57d49534cc6739a9b02d on next, run 78
-Screen: {X=0,Y=0,Width=1024,Height=768}
-Windows: Microsoft Windows NT 10.0.26100.0
