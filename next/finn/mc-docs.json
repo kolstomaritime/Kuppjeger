@@ -1,129 +1,121 @@
 [
   {
-    "ad_id": 481390466,
+    "ad_id": 483196578,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/481390466",
-    "chassis_number": "JS1EM11AZP7103333",
+    "canonical_url": "https://www.finn.no/mobility/item/483196578",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.3258,
-      "lon": 10.1143
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Suzuki GSX-8S",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
-    ],
-    "fuel": "Bensin",
-    "heading": "Suzuki GSX-8S",
-    "id": "481390466",
-    "image": {
-      "aspect_ratio": 0.4492512479201331,
-      "height": 2404,
-      "path": "item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "url": "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "width": 1080
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
-      "https://images.finncdn.no/dynamic/default/item/481390466/4ce5a670-fd98-4793-ba67-0cba67ab8fad",
-      "https://images.finncdn.no/dynamic/default/item/481390466/71073589-ed1a-4e1c-b179-85a6f3b02b8c"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig MC-handel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Hønefoss",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Suzuki",
-    "mileage": 5477,
-    "mileage_unit": "KILOMETER",
-    "model": "GSX-8S",
-    "org_id": "486408557",
-    "price": {
-      "amount": 98145,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "UW5623",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797840553000,
-    "type": "motor",
-    "volume": 776,
-    "warranty_duration": 44,
-    "year": 2023
-  },
-  {
-    "ad_id": 483190534,
-    "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/483190534",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 63.37659,
-      "lon": 10.3861
+      "lat": 60.8363,
+      "lon": 11.0237
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "BMW R18 - 100 Year Edition KAMPANJE !",
+    "facade_title": "Honda NC750X DCT - ¤ 2027 modell ¤",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "BMW R18 - 100 Year Edition KAMPANJE !",
-    "id": "483190534",
+    "heading": "Honda NC750X DCT - ¤ 2027 modell ¤",
+    "id": "483196578",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
-      "url": "https://images.finncdn.no/dynamic/default/item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
+      "path": "item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "url": "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
-      "https://images.finncdn.no/dynamic/default/item/483190534/70dd13c4-cad0-4bc8-b0ed-2acbb7a9b28d",
-      "https://images.finncdn.no/dynamic/default/item/483190534/9608f99a-0adf-47d8-b583-45e34a7907fd",
-      "https://images.finncdn.no/dynamic/default/item/483190534/5e6651ba-ec81-4051-bf89-dc5850a3faad",
-      "https://images.finncdn.no/dynamic/default/item/483190534/45ce8144-eaf3-4dc4-a139-33f6d9530b17",
-      "https://images.finncdn.no/dynamic/default/item/483190534/02f192a4-5cfe-4ea0-9e16-d264a67d8643",
-      "https://images.finncdn.no/dynamic/default/item/483190534/d60be49e-d2f1-4378-b6ca-19b128740b21",
-      "https://images.finncdn.no/dynamic/default/item/483190534/50fcb929-e6bf-4403-b951-5cf6983b2963",
-      "https://images.finncdn.no/dynamic/default/item/483190534/de413329-13c2-46f0-bf55-3c862ff35344",
-      "https://images.finncdn.no/dynamic/default/item/483190534/d5cd2dec-db3e-415c-9f96-1f48ac74aa4d",
-      "https://images.finncdn.no/dynamic/default/item/483190534/691d6478-54ff-45e5-b04c-76cb4ca559ed"
+      "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "https://images.finncdn.no/dynamic/default/item/483196578/cc134dcd-4a50-4638-9e40-fad878d34115",
+      "https://images.finncdn.no/dynamic/default/item/483196578/d64086cb-1c49-43c6-a39b-be8a49f9708f",
+      "https://images.finncdn.no/dynamic/default/item/483196578/725a11f7-ebec-4581-808f-61e18faa2af0",
+      "https://images.finncdn.no/dynamic/default/item/483196578/73bc96f1-bc20-4abc-8951-25d4d79495b0",
+      "https://images.finncdn.no/dynamic/default/item/483196578/27e2e36e-1e12-4192-ad8b-6641d23bd3a4"
     ],
     "labels": [],
-    "location": "Tiller",
+    "location": "Furnes",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "BMW",
+    "make": "Honda",
     "mileage_unit": "KILOMETER",
-    "model": "R18 - 100 Year Edition KAMPANJE !",
-    "org_id": "778426448",
-    "organisation_name": "MC Tuning AS",
+    "model": "NC750X DCT - ¤ 2027 modell ¤",
+    "org_id": "385405794",
+    "organisation_name": "Mc Huset Nydal AS",
     "price": {
-      "amount": 269900,
+      "amount": 139900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797839103000,
+    "timestamp": 1797849496000,
     "type": "motor",
-    "volume": 1800,
-    "warranty_duration": 60,
-    "year": 2024
+    "volume": 745,
+    "year": 2027
+  },
+  {
+    "ad_id": 483196466,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483196466",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 60.24718,
+      "lon": 11.01527
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Harley-Davidson Fat Boy",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Harley-Davidson Fat Boy",
+    "id": "483196466",
+    "image": {
+      "aspect_ratio": 1.3243243243243243,
+      "height": 1480,
+      "path": "item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
+      "url": "https://images.finncdn.no/dynamic/default/item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
+      "width": 1960
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
+      "https://images.finncdn.no/dynamic/default/item/483196466/f648d6af-0594-4809-950c-83bf29c1670b",
+      "https://images.finncdn.no/dynamic/default/item/483196466/8c974e8a-c7e8-4ff2-ab93-ade91779b897",
+      "https://images.finncdn.no/dynamic/default/item/483196466/86f03fa3-01b1-4c05-8a3a-ddb77bc1a2da",
+      "https://images.finncdn.no/dynamic/default/item/483196466/88c68643-caa9-4b66-b115-e5dd55fc088c",
+      "https://images.finncdn.no/dynamic/default/item/483196466/e4d789a0-4559-4a31-9286-4761adb1190a",
+      "https://images.finncdn.no/dynamic/default/item/483196466/148486b5-5076-4e40-87a8-b4f4929e0810",
+      "https://images.finncdn.no/dynamic/default/item/483196466/d776bfa0-c85b-49a8-911c-cfa6e974ab1a",
+      "https://images.finncdn.no/dynamic/default/item/483196466/28a5cce9-1a76-4dcb-bded-6bdd0ba2592a",
+      "https://images.finncdn.no/dynamic/default/item/483196466/54cc9708-bd71-4555-baac-6145e54bce90",
+      "https://images.finncdn.no/dynamic/default/item/483196466/b87ea983-99c2-4a7c-b234-2d48641c11f5",
+      "https://images.finncdn.no/dynamic/default/item/483196466/baccdf00-fdfe-4db5-b68d-0fc032a644fb",
+      "https://images.finncdn.no/dynamic/default/item/483196466/7d26dbda-c6b5-49b1-9083-f2c91109979e",
+      "https://images.finncdn.no/dynamic/default/item/483196466/63c7e5f1-55cc-46f1-8cc7-91a41e5b9f11",
+      "https://images.finncdn.no/dynamic/default/item/483196466/3c8327e0-8cef-41a0-9d4e-b69718064eb6",
+      "https://images.finncdn.no/dynamic/default/item/483196466/bc8d0e39-568b-4a39-8c96-9b9e5c03c38d",
+      "https://images.finncdn.no/dynamic/default/item/483196466/a1ed67c1-e1d2-4ae0-a747-3e77cd43c094",
+      "https://images.finncdn.no/dynamic/default/item/483196466/bc81aca6-dc0a-488e-a7d4-3e60b3af2a92"
+    ],
+    "labels": [],
+    "location": "Maura",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Harley-Davidson",
+    "mileage": 49000,
+    "mileage_unit": "KILOMETER",
+    "model": "Fat Boy",
+    "org_id": "1761705568",
+    "organisation_name": "NST Gardermoen Mc AS",
+    "price": {
+      "amount": 109645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797849339000,
+    "type": "motor",
+    "volume": 1449,
+    "warranty_duration": 3,
+    "year": 2003
   }
 ]

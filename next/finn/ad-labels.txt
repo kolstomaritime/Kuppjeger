@@ -1,85 +1,84 @@
 == boat: 12 ad pages
-  8  Bredde                                   265 cm
+  8  Bredde                                   253 cm
  10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
-  9  Drivstoff                                Bensin
-  5  Dybde                                    0 cm
+ 10  Drivstoff                                Bensin
+  4  Dybde                                    90 cm
   9  Farge                                    Hvit
-  1  Lengde i cm                              650 cm
- 12  Lengde i fot                             21 fot
- 12  Merke                                    Grand
-  9  Modell                                   S650
- 12  Modellår                                 2010
- 11  Motor inkludert                          Ja
-  9  Motorfabrikant                           Yamaha
-  9  Motorstørrelse                           150 hk
-  4  Registreringsnummer                      AAA999
-  7  Sitteplasser                             12
-  5  Soveplasser                              4
-  7  Topphastighet                            43 knop
- 12  Type                                     RIB
-  9  Type motor                               Utenbords
-  7  Vekt                                     750 kg
+  2  Lengde i cm                              507 cm
+ 12  Lengde i fot                             27 fot
+ 12  Merke                                    Nordkapp
+  9  Modell                                   Enduro 805
+ 12  Modellår                                 2023
+ 10  Motor inkludert                          Ja
+ 10  Motorfabrikant                           Mercury
+ 10  Motorstørrelse                           300 hk
+  4  Registreringsnummer                      AA9999
+  8  Sitteplasser                             8
+  5  Soveplasser                              2
+  7  Topphastighet                            46 knop
+ 12  Type                                     Skjærgårdsjeep/Landstedsbåt
+ 10  Type motor                               Utenbords
+  7  Vekt                                     1 950 kg
 == mc: 12 ad pages
-  9  Chassis nr.                              AA9AA99AAA9999999
+ 10  Chassis nr.                              AAAAA999999999999
  12  Drivstoff                                Bensin
-  9  Effekt                                   120 hk
-  9  Eiere                                    1
- 11  Farge                                    Rød
-  8  Garanti                                  Fabrikksgaranti
-  1  Garanti inntil                           3 000 km
-  4  Garantiens varighet                      44 måneder
- 10  Kilometerstand                           58 000 km
- 12  Merke                                    Honda
- 12  Modell                                   VF 1100 C Magna
- 12  Modellår                                 1983
- 12  Omregistrering                           Fritatt ( avgifter )
-  9  Pris ekskl. omreg.                       97 500 kr
- 10  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 098 cc
+ 12  Effekt                                   68 hk
+  8  Eiere                                    3
+ 11  Farge                                    Svart
+  8  Garanti                                  Bruktgaranti
+  1  Garanti inntil                           6 000 km
+  7  Garantiens varighet                      3 måneder
+ 12  Kilometerstand                           49 000 km
+ 12  Merke                                    Harley-Davidson
+ 12  Modell                                   Fat Boy
+ 12  Modellår                                 2003
+ 12  Omregistrering                           645 kr ( avgifter )
+  8  Pris ekskl. omreg.                       109 000 kr
+ 10  Registreringsnummer                      AA99999
+ 12  Slagvolum                                1 449 cc
  12  Tilstand                                 Brukt
-  9  Tilstandsrapport                         Nei
- 12  Type                                     Custom
- 10  Vekt                                     265 kg
+  8  Tilstandsrapport                         Ja
+ 12  Type                                     Cruiser
+ 12  Vekt                                     320 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       31.03.2023
+ 11  1. gang registrert                       22.02.2013
  12  Avgiftsklasse                            Personbil
-  6  Batterikapasitet                         105 kWh
+  6  Batterikapasitet                         77 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              157 g/km
- 11  Chassis nr.                              AAAAAAAAAA9999999
- 12  Drivstoff                                El
-  1  Drivstofforbruk                          5,5 L / 100 km
- 12  Dører                                    5
- 12  Effekt                                   136 hk
-  5  Eiere                                    1
-  2  Energiforbruk                            20 kWh / 100 km
- 12  Farge                                    Oransje
-  5  Fargebeskrivelse                         Heavy Metal Metallic
-  8  Garanti                                  Nybilgaranti fra 1. gang reg.
-  6  Garanti inntil                           200 000 km
-  8  Garantiens varighet                      60 måneder
+  5  CO₂-utslipp                              155 g/km
+ 12  Chassis nr.                              AAAAAA99999999999
+ 12  Drivstoff                                Bensin
+ 11  Dører                                    5
+ 11  Effekt                                   160 hk
+  4  Eiere                                    5
+  1  Energiforbruk                            17 kWh / 100 km
+ 12  Farge                                    Hvit
+  6  Fargebeskrivelse                         Antikkhvit, offwhite
+  7  Garanti                                  Fabrikkgaranti
+  5  Garanti inntil                           300 000 km
+  6  Garantiens varighet                      60 måneder
  12  Girkasse                                 Automat
-  4  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Forhjulsdrift
-  2  Interiørfarge                            SORT/SORT/SORT/SØLV
- 12  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           44 000 km
- 10  Maksimal tilhengervekt                   2 500 kg
- 12  Merke                                    Opel
- 12  Modell                                   Corsa-e
- 12  Modellår                                 2023
-  7  Neste frist for EU-kontroll              16.10.2027
- 12  Omregistrering                           7 505 kr ( avgifter )
- 12  Pris ekskl. omreg.                       160 495 kr
- 12  Registreringsnummer                      AA99999
-  6  Rekkevidde                               360 km
+  3  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  2  Interiørfarge                            Sort skinn
+ 11  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           172 483 km
+ 10  Maksimal tilhengervekt                   1 800 kg
+ 12  Merke                                    Mazda
+ 12  Modell                                   CX-5
+ 12  Modellår                                 2013
+  6  Neste frist for EU-kontroll              16.12.2028
+ 12  Omregistrering                           1 942 kr ( avgifter )
+ 10  Pris ekskl. omreg.                       87 058 kr
+ 11  Registreringsnummer                      AA 99999
+  6  Rekkevidde                               614 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         17.02.2025
-  6  Slagvolum                                2 L
- 10  Størrelse på bagasjerom                  500 L
-  3  Tilstandsrapport                         Ja
- 12  Vekt                                     1 468 kg
+  3  Sist EU-godkjent                         16.12.2026
+  6  Slagvolum                                2 000 L
+  6  Størrelse på bagasjerom                  361 L
+  7  Tilstandsrapport                         Nei
+ 11  Vekt                                     1 518 kg
  12  Årsavgift                                Les mer

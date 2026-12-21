@@ -1,11 +1,11 @@
 read 10, err <nil>
+483196143 Yamaha YZF-R1: owners 0, price ex fee 79000 (total 79645), condition report true, plate set true
+483191364 Honda VF 1100 C Magna: owners 0, price ex fee 0 (total 20000), condition report false, plate set true
+483196466 Harley-Davidson Fat Boy: owners 0, price ex fee 109000 (total 109645), condition report false, plate set false
 483180663 Yamaha MT-09: owners 1, price ex fee 139900 (total 140545), condition report true, plate set true
-483176038 Suzuki RM250: owners 0, price ex fee 0 (total 34000), condition report false, plate set false
-483163062 Yamaha WR 125 X: owners 0, price ex fee 28000 (total 28645), condition report false, plate set true
-483184072 Honda CR 125 R. Elsinore.: owners 0, price ex fee 0 (total 32000), condition report false, plate set false
-483171987 Harley-Davidson FLSTF Fat Boy: owners 4, price ex fee 85000 (total 85645), condition report false, plate set true
-483160151 Honda Gold Wing F6C: owners 0, price ex fee 160000 (total 160645), condition report false, plate set true
-483174538 Suzuki GSX-S 125: owners 1, price ex fee 32500 (total 33145), condition report false, plate set true
-483163282 Yamaha YZF-R 125: owners 0, price ex fee 17000 (total 17645), condition report false, plate set true
-483160017 KTM EXC: owners 0, price ex fee 70000 (total 70645), condition report false, plate set false
 483181672 Kawasaki KZ 1000: owners 4, price ex fee 100005 (total 100650), condition report false, plate set true
+483193139 Honda GL 1800 GOLD WING: owners 0, price ex fee 0 (total 115900), condition report false, plate set true
+483176038 Suzuki RM250: owners 0, price ex fee 0 (total 34000), condition report false, plate set false
+483174538 Suzuki GSX-S 125: owners 1, price ex fee 32500 (total 33145), condition report false, plate set true
+483194556 Ducati Multistrada 1200 S: owners 1, price ex fee 0 (total 139500), condition report false, plate set true
+483184072 Honda CR 125 R. Elsinore.: owners 0, price ex fee 0 (total 32000), condition report false, plate set false
