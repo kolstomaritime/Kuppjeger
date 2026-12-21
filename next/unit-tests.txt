@@ -1,1 +1,1 @@
-ok  	kuppjeger	11.279s
+ok  	kuppjeger	17.880s

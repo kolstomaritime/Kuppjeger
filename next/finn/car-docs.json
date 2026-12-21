@@ -1,47 +1,58 @@
 [
   {
-    "ad_id": 483199372,
+    "ad_id": 483208277,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/483199372",
-    "chassis_number": "YV1FS84ABD2192786",
+    "association_memberships": [
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483208277",
+    "chassis_number": "WAUZZZGF4VA014543",
     "coordinates": {
-      "accuracy": 5,
-      "lat": 60.524,
-      "lon": 6.7193
+      "accuracy": 8,
+      "lat": 63.42242,
+      "lon": 10.46389
     },
-    "dealer_segment": "Privat",
+    "dealer_group_id": "7ae83894-07cf-347a-8ba7-fa7499870648",
+    "dealer_segment": "Merkeforhandler",
+    "driving_range": 560,
     "extras": [],
-    "facade_title": "Volvo S60",
-    "flags": [],
-    "fuel": "Diesel",
-    "heading": "Volvo S60",
-    "id": "483199372",
+    "facade_title": "Audi Q6 e-tron",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "El",
+    "heading": "Audi Q6 e-tron",
+    "id": "483208277",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 2560,
-      "path": "item/483199372/d2d4b9b9-c2b8-4c10-b3dc-cda2ef9b7902",
-      "url": "https://images.finncdn.no/dynamic/default/item/483199372/d2d4b9b9-c2b8-4c10-b3dc-cda2ef9b7902",
-      "width": 1920
+      "aspect_ratio": 1.5609756097560976,
+      "height": 820,
+      "path": "item/483208277/6bb5fd30-9a56-4403-ae3e-6e6e5cd2ba52",
+      "url": "https://images.finncdn.no/dynamic/default/item/483208277/6bb5fd30-9a56-4403-ae3e-6e6e5cd2ba52",
+      "width": 1280
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483199372/d2d4b9b9-c2b8-4c10-b3dc-cda2ef9b7902",
-      "https://images.finncdn.no/dynamic/default/item/483199372/9c4eb934-dc7e-48cd-950a-c158113c24e0",
-      "https://images.finncdn.no/dynamic/default/item/483199372/cde8148e-60d5-4657-8953-cb851ea8ec48",
-      "https://images.finncdn.no/dynamic/default/item/483199372/f1a95365-45f1-4f3d-9b75-b8b5f8acffa6",
-      "https://images.finncdn.no/dynamic/default/item/483199372/b054d14b-a5fb-4217-98dc-0a6d9bcd524e",
-      "https://images.finncdn.no/dynamic/default/item/483199372/b3c62fa3-5bc9-44f7-a32a-4c7a200804aa"
+      "https://images.finncdn.no/dynamic/default/item/483208277/6bb5fd30-9a56-4403-ae3e-6e6e5cd2ba52",
+      "https://images.finncdn.no/dynamic/default/item/483208277/4e7d2f73-9aae-4554-9167-4305b683dbb0",
+      "https://images.finncdn.no/dynamic/default/item/483208277/4f0f9f7b-1d3e-4193-81cf-0fe797ed9d66",
+      "https://images.finncdn.no/dynamic/default/item/483208277/4362d358-fc85-43f9-b747-1cd1fba9fae1",
+      "https://images.finncdn.no/dynamic/default/item/483208277/f98074b2-f405-43cf-9629-4a3780f31f12",
+      "https://images.finncdn.no/dynamic/default/item/483208277/778d7f17-7cf2-42b5-bc15-7c69650b4341",
+      "https://images.finncdn.no/dynamic/default/item/483208277/857244f4-9e46-41b6-9fcb-d6cdbc631dfc",
+      "https://images.finncdn.no/dynamic/default/item/483208277/cd33abd9-0b15-4b30-a23d-3516bf0b7ee8",
+      "https://images.finncdn.no/dynamic/default/item/483208277/0a30a2c1-ec96-4b06-a9df-88fda8136d15"
     ],
     "labels": [],
-    "location": "Granvin",
+    "location": "Trondheim",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Volvo",
-    "mileage": 194719,
+    "make": "Audi",
+    "mileage": 2000,
     "mileage_unit": "KILOMETER",
-    "model": "S60",
-    "model_specification": "D2 Momentum R-design aut",
-    "org_id": "1998485317",
+    "model": "Q6 e-tron",
+    "model_specification": "Q S Line Pro Black - 360kam,B\u0026O,HUD,Pano,SortOptikk,21\"",
+    "org_id": "502288714",
+    "organisation_name": "Møller Bil Trondheim",
     "price": {
-      "amount": 45000,
+      "amount": 849900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -49,88 +60,61 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "AS35526",
+    "regno": "EA56261",
     "sales_form": 1,
-    "series": "S60-Serie",
+    "series": "Q6-Serie",
     "service_documents": [
       "Service"
     ],
-    "timestamp": 1797853872000,
+    "timestamp": 1797863417000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2013
+    "warranty_duration": 58,
+    "year": 2027
   },
   {
-    "ad_id": 479977887,
+    "ad_id": 483208270,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/479977887",
-    "chassis_number": "NMTDD26R20R060803",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 69.9516,
-      "lon": 23.2141
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Toyota Verso",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
+    "association_memberships": [
+      "NBF_CAR"
     ],
+    "canonical_url": "https://www.finn.no/mobility/item/483208270",
+    "chassis_number": "WBAJM9105JBE38580",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 59.9468,
+      "lon": 10.87854
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "BMW 520d",
+    "flags": [],
     "fuel": "Diesel",
-    "heading": "Toyota Verso",
-    "id": "479977887",
+    "heading": "BMW 520d",
+    "id": "483208270",
     "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 1200,
-      "path": "item/479977887/49b69351-6b3e-403e-ad8b-4d6abc38802d",
-      "url": "https://images.finncdn.no/dynamic/default/item/479977887/49b69351-6b3e-403e-ad8b-4d6abc38802d",
-      "width": 1600
+      "aspect_ratio": 1.5024437927663734,
+      "height": 1023,
+      "path": "item/483208270/5e59fff1-f7a1-4a26-be0c-a61a69490df8",
+      "url": "https://images.finncdn.no/dynamic/default/item/483208270/5e59fff1-f7a1-4a26-be0c-a61a69490df8",
+      "width": 1537
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/479977887/49b69351-6b3e-403e-ad8b-4d6abc38802d",
-      "https://images.finncdn.no/dynamic/default/item/479977887/4411541b-f4cb-428c-a746-3c1e69b14b75",
-      "https://images.finncdn.no/dynamic/default/item/479977887/4eb378e7-56e1-4556-95bd-6cb152710901",
-      "https://images.finncdn.no/dynamic/default/item/479977887/d6218c9b-0a89-4689-a1b7-0143790f58eb",
-      "https://images.finncdn.no/dynamic/default/item/479977887/c0fe60d6-c725-4965-9661-97150e6b40c0",
-      "https://images.finncdn.no/dynamic/default/item/479977887/f4c6b297-65b1-4f0a-ae05-edc49d63208e",
-      "https://images.finncdn.no/dynamic/default/item/479977887/64ebe0f9-7483-46bc-ac7b-002e8edec6f1",
-      "https://images.finncdn.no/dynamic/default/item/479977887/a335bb8c-b429-4350-8285-fde507a9f5f1",
-      "https://images.finncdn.no/dynamic/default/item/479977887/00c002f3-ac27-4429-a02a-2890f00008f9",
-      "https://images.finncdn.no/dynamic/default/item/479977887/dcc58515-4386-4bfb-9e8c-6f228e204330",
-      "https://images.finncdn.no/dynamic/default/item/479977887/a9dcf31c-bb5e-465a-b182-449f6c8468f0",
-      "https://images.finncdn.no/dynamic/default/item/479977887/ba312481-49df-4488-8fc8-1c561f6a749a",
-      "https://images.finncdn.no/dynamic/default/item/479977887/12a52af0-4783-4e34-9cbb-c634cbaab9b7",
-      "https://images.finncdn.no/dynamic/default/item/479977887/2c753b3f-8837-4942-93e9-cf3bf39e534b",
-      "https://images.finncdn.no/dynamic/default/item/479977887/9c31c645-2f41-48d0-b58e-abde265e1a90",
-      "https://images.finncdn.no/dynamic/default/item/479977887/013aec2e-05a0-4779-99c1-4f26e304f930",
-      "https://images.finncdn.no/dynamic/default/item/479977887/fda11cdc-5772-4c45-b2ef-7927e51c1be6",
-      "https://images.finncdn.no/dynamic/default/item/479977887/fd7f9e39-7f77-4994-a1bc-7118d5500ca9",
-      "https://images.finncdn.no/dynamic/default/item/479977887/61ec06e0-41f0-4919-af88-05f38194150e"
+      "https://images.finncdn.no/dynamic/default/item/483208270/5e59fff1-f7a1-4a26-be0c-a61a69490df8"
     ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Alta",
+    "labels": [],
+    "location": "Oslo",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Toyota",
-    "mileage": 257206,
+    "make": "BMW",
+    "mileage": 210000,
     "mileage_unit": "KILOMETER",
-    "model": "Verso",
-    "model_specification": "2,0 D-4D Advance 7 seter",
-    "org_id": "1413999009",
+    "model": "520d",
+    "model_specification": "xDriv/Skinn/KomfSet/4hjulstyr/Pano/ACC/Web/360/HUD/Krok",
+    "org_id": "1616921000",
+    "organisation_name": "Groruddalen Bilsenter AS",
     "price": {
-      "amount": 56942,
+      "amount": 259000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -138,14 +122,17 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "Zp45171",
+    "regno": "KJ31956",
     "sales_form": 1,
-    "series": "Verso-Serie",
-    "service_documents": [],
-    "timestamp": 1797853812000,
-    "transmission": "Manuell",
+    "series": "5-Serie",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797863412000,
+    "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2011
+    "warranty_duration": 12,
+    "year": 2018
   }
 ]

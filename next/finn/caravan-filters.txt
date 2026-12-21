@@ -1,11 +1,11 @@
-caravan: 1185 hits
+caravan: 1186 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=82
-  - Akershus  name=location value=0.20003 hits=94
-  - Buskerud  name=location value=0.20007 hits=124
+  - Agder  name=location value=0.22042 hits=83
+  - Akershus  name=location value=0.20003 hits=93
+  - Buskerud  name=location value=0.20007 hits=125
   - Finnmark  name=location value=0.20020 hits=32
-  - Innlandet  name=location value=0.22034 hits=163
+  - Innlandet  name=location value=0.22034 hits=164
   - Møre og Romsdal  name=location value=0.20015 hits=84
   - Nordland  name=location value=0.20018 hits=95
   - Oslo  name=location value=0.20061 hits=6
@@ -15,7 +15,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Troms  name=location value=0.20019 hits=52
   - Trøndelag  name=location value=0.20016 hits=143
   - Vestfold  name=location value=0.20008 hits=12
-  - Vestland  name=location value=0.22046 hits=117
+  - Vestland  name=location value=0.22046 hits=116
   - Østfold  name=location value=0.20002 hits=88
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
@@ -35,11 +35,11 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Dethleffs  name=make value=130 hits=58
   - Fendt  name=make value=7980 hits=49
   - HeroCamper  name=make value=8369 hits=6
-  - Hobby  name=make value=230 hits=272
+  - Hobby  name=make value=230 hits=273
   - Husvogner  name=make value=8300 hits=1
   - Hymer  name=make value=250 hits=11
   - KABE  name=make value=7979 hits=205
-  - Knaus  name=make value=270 hits=95
+  - Knaus  name=make value=270 hits=94
   - Lifestyle Camper  name=make value=8378 hits=1
   - LMC  name=make value=8364 hits=21
   - LMC/Münsterland  name=make value=290 hits=3
@@ -55,11 +55,11 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Tabbert  name=make value=500 hits=14
   - Tec  name=make value=8308 hits=4
   - Weinsberg  name=make value=530 hits=20
-  - Willerby  name=make value=8252 hits=2
+  - Willerby  name=make value=8252 hits=3
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
   - Leies ut  name=sales_form value=2 hits=18
-  - Til salgs  name=sales_form value=1 hits=1167
+  - Til salgs  name=sales_form value=1 hits=1168
 
 FILTER "Pris" name="price" type=RANGE_FILTER
 
@@ -71,7 +71,7 @@ FILTER "Lengde" name="length" type=RANGE_FILTER
 
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
   - 1 - 2  name=no_of_sleepers value=1-2 hits=43
-  - 3 - 4  name=no_of_sleepers value=3-4 hits=646
+  - 3 - 4  name=no_of_sleepers value=3-4 hits=647
   - 5 - 6  name=no_of_sleepers value=5-6 hits=248
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=179
 
@@ -80,22 +80,22 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
 
 FILTER "Annonsør" name="caravan_dealer_segment" type=STANDARD_FILTER
   - Forhandler  name=caravan_dealer_segment value=2 hits=962
-  - Privat  name=caravan_dealer_segment value=3 hits=223
+  - Privat  name=caravan_dealer_segment value=3 hits=224
 
 FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STANDARD_FILTER
-  - Norge  name=caravanlocation value=1 hits=1061
+  - Norge  name=caravanlocation value=1 hits=1062
   - Utlandet  name=caravanlocation value=2 hits=4
 
 FILTER "Tilstand" name="caravancondition" type=STANDARD_FILTER
-  - Brukt  name=caravancondition value=2 hits=731
-  - Ny  name=caravancondition value=1 hits=436
+  - Brukt  name=caravancondition value=2 hits=733
+  - Ny  name=caravancondition value=1 hits=435
 
 FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
-  - Campingvogn  name=caravan_segment value=1 hits=1177
+  - Campingvogn  name=caravan_segment value=1 hits=1178
   - Husvogn  name=caravan_segment value=200 hits=5
   - Teltvogn  name=caravan_segment value=1945 hits=3
 
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=20
+  - Nye i dag  name=published value=1 hits=21

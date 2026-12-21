@@ -1,84 +1,82 @@
 == boat: 12 ad pages
-  8  Bredde                                   320 cm
- 10  Byggemateriale                           Glassfiber
+  7  Bredde                                   331 cm
+  8  Byggemateriale                           Plast
  12  Båtens beliggenhet                       Norge
-  9  Drivstoff                                Diesel
-  4  Dybde                                    90 cm
-  9  Farge                                    Hvit
-  2  Lengde i cm                              507 cm
- 12  Lengde i fot                             31 fot
- 12  Merke                                    Grandezza
-  9  Modell                                   31 OC
- 12  Modellår                                 2011
- 10  Motor inkludert                          Ja
-  9  Motorfabrikant                           Volvo Penta
-  9  Motorstørrelse                           330 hk
-  4  Registreringsnummer                      AAAAAAAAAAAAAAA
-  9  Sitteplasser                             8
-  5  Soveplasser                              6
+ 11  Drivstoff                                Bensin
+  3  Dybde                                    113 cm
+  7  Farge                                    Hvit
+ 12  Lengde i fot                             8 fot
+ 12  Merke                                    Pioner
+ 10  Modell                                   235
+ 12  Modellår                                 1900
+  9  Motor inkludert                          Ja
+ 11  Motorfabrikant                           Yamaha
+  9  Motorstørrelse                           2.5 hk
+  4  Registreringsnummer                      AAA999
+  6  Sitteplasser                             10
+  4  Soveplasser                              4
   7  Topphastighet                            34 knop
- 12  Type                                     Cabincruiser
-  9  Type motor                               Innenbords
-  8  Vekt                                     4 800 kg
+ 12  Type                                     Gummibåt/Jolle
+ 10  Type motor                               Utenbords
+  4  Vekt                                     5 250 kg
 == mc: 12 ad pages
-  7  Chassis nr.                              AA9AA999999999999
- 12  Drivstoff                                Bensin
- 12  Effekt                                   160 hk
-  4  Eiere                                    2
- 12  Farge                                    Blå/sort
-  8  Garanti                                  Bruktgaranti
-  1  Garanti inntil                           6 000 km
-  6  Garantiens varighet                      12 måneder
- 12  Kilometerstand                           44 223 km
- 12  Merke                                    Suzuki
- 12  Modell                                   K2 GSX-R 1000, Yoshimura titan, Öhlins, meget velholdt
- 12  Modellår                                 2002
+  6  Chassis nr.                              AA9AA999AAAA99999
+ 11  Drivstoff                                Bensin
+ 10  Effekt                                   45 hk
+  6  Eiere                                    2
+ 11  Farge                                    Svart
+  8  Garanti                                  Fabrikksgaranti
+  7  Garantiens varighet                      27 måneder
+  9  Kilometerstand                           8 026 km
+ 12  Merke                                    Kawasaki
+ 11  Modell                                   Z 500
+ 12  Modellår                                 2024
  12  Omregistrering                           645 kr ( avgifter )
-  7  Pris ekskl. omreg.                       75 000 kr
-  6  Registreringsnummer                      AA9999
- 12  Slagvolum                                988 cc
+  6  Pris ekskl. omreg.                       60 000 kr
+  5  Registreringsnummer                      AA99999
+ 12  Slagvolum                                451 cc
  12  Tilstand                                 Brukt
-  4  Tilstandsrapport                         Ja
- 12  Type                                     Sport
- 12  Vekt                                     195 kg
+ 12  Type                                     Classic/Nakne
+ 10  Vekt                                     173 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       13.01.2009
+ 12  1. gang registrert                       29.06.2017
  12  Avgiftsklasse                            Personbil
-  5  Batterikapasitet                         106 kWh
+  6  Batterikapasitet                         52 kWh
  12  Bilen står i                             Norge
-  5  CO₂-utslipp                              155 g/km
- 12  Chassis nr.                              AA9AA99AA9A999999
+  4  CO₂-utslipp                              137 g/km
+ 12  Chassis nr.                              AAAAAA9AAAA999999
  12  Drivstoff                                Diesel
-  3  Drivstofforbruk                          5,8 L / 100 km
- 11  Dører                                    5
- 12  Effekt                                   126 hk
-  5  Eiere                                    5
- 12  Farge                                    Sølv
-  3  Fargebeskrivelse                         Onyx Black
-  8  Garanti                                  Selekt 5år/150.000km
-  8  Garanti inntil                           150 000 km
-  8  Garantiens varighet                      52 måneder
- 12  Girkasse                                 Manuell
+  2  Drivstofforbruk                          6,5 L / 100 km
+ 12  Dører                                    5
+ 12  Effekt                                   190 hk
+  5  Eiere                                    2
+  1  Energiforbruk                            17,7 kWh / 100 km
+ 12  Farge                                    Svart
+  7  Fargebeskrivelse                         Deep Black Pearl
+  8  Garanti                                  Bruktbilgaranti 50/50
+  7  Garanti inntil                           3 000 km
+  7  Garantiens varighet                      3 måneder
+ 12  Girkasse                                 Automat
   2  Girkassebetegnelse                       AUTOMATIC
- 12  Hjuldrift                                Forhjulsdrift
-  5  Interiørfarge                            Ventilert Charcoal Nordico i Charcoal-interiør
- 11  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           377 748 km
- 11  Maksimal tilhengervekt                   1 300 kg
- 12  Merke                                    Toyota
- 12  Modell                                   Avensis
- 12  Modellår                                 2007
-  6  Neste frist for EU-kontroll              31.01.2027
- 12  Omregistrering                           1 942 kr ( avgifter )
- 11  Pris ekskl. omreg.                       4 000 kr
- 11  Registreringsnummer                      AA99999
-  6  Rekkevidde                               592 km
+ 12  Hjuldrift                                Firehjulsdrift
+  5  Interiørfarge                            Svart skinn
+ 12  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           156 000 km
+  9  Maksimal tilhengervekt                   2 200 kg
+ 12  Merke                                    Volkswagen
+ 12  Modell                                   Passat Alltrack
+ 12  Modellår                                 2018
+  9  Neste frist for EU-kontroll              26.07.2027
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       194 468 kr
+ 12  Registreringsnummer                      AA99999
+  6  Rekkevidde                               386 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         21.12.2026
-  6  Slagvolum                                2 L
-  6  Størrelse på bagasjerom                  520 L
-  2  Tilstandsrapport                         Nei
- 12  Vekt                                     1 465 kg
+  3  Sist EU-godkjent                         25.07.2025
+  7  Slagvolum                                2 L
+ 10  Størrelse på bagasjerom                  338 L
+  7  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 630 kg
  12  Årsavgift                                Les mer
