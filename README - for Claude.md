@@ -1,5 +1,8 @@
 # Kuppjeger build kit
 
+**Statistics and charts:** read `docs/STATISTICS-GUIDE.md` before adding or changing any figure, chart, conclusion
+line or tool – how to work the numbers out, how to show them, and the review list of what to fix.
+
 Source for Kuppjeger, a native Windows desktop program (Go, pure Win32 via syscall, no third-party modules)
 that watches FINN.no searches and flags good buys, price cuts and sold listings.
 
