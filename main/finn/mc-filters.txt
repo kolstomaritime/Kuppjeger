@@ -1,8 +1,8 @@
-mc: 4099 hits
+mc: 4098 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=315
-  - Akershus  name=location value=0.20003 hits=412
+  - Agder  name=location value=0.22042 hits=316
+  - Akershus  name=location value=0.20003 hits=415
   - Buskerud  name=location value=0.20007 hits=168
   - Finnmark  name=location value=0.20020 hits=35
   - Innlandet  name=location value=0.22034 hits=302
@@ -13,10 +13,10 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=206
   - Troms  name=location value=0.20019 hits=42
-  - Trøndelag  name=location value=0.20016 hits=293
-  - Vestfold  name=location value=0.20008 hits=203
-  - Vestland  name=location value=0.22046 hits=472
-  - Østfold  name=location value=0.20002 hits=501
+  - Trøndelag  name=location value=0.20016 hits=292
+  - Vestfold  name=location value=0.20008 hits=202
+  - Vestland  name=location value=0.22046 hits=470
+  - Østfold  name=location value=0.20002 hits=500
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - AJP  name=make value=8411 hits=1
@@ -25,7 +25,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Bentu Auto  name=make value=3381 hits=1
   - Beta  name=make value=8254 hits=20
   - Big Dog  name=make value=8335 hits=1
-  - BMW  name=make value=1481 hits=428
+  - BMW  name=make value=1481 hits=427
   - Boss Hoss  name=make value=8008 hits=1
   - BSA  name=make value=8114 hits=29
   - Buell  name=make value=7333 hits=5
@@ -34,13 +34,13 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - CFMOTO  name=make value=8251 hits=47
   - Chatenet  name=make value=8355 hits=1
   - Daelim  name=make value=7914 hits=1
-  - Ducati  name=make value=1484 hits=190
+  - Ducati  name=make value=1484 hits=189
   - Elo  name=make value=8501 hits=2
   - Fantic  name=make value=1522 hits=28
   - Fiat  name=make value=479 hits=2
   - GasGas  name=make value=8256 hits=18
-  - Harley-Davidson  name=make value=1486 hits=361
-  - Honda  name=make value=1487 hits=704
+  - Harley-Davidson  name=make value=1486 hits=365
+  - Honda  name=make value=1487 hits=703
   - Husaberg  name=make value=7356 hits=2
   - Husqvarna  name=make value=7357 hits=117
   - Hyosung  name=make value=6725 hits=1
@@ -48,7 +48,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Jawa/CZ  name=make value=1488 hits=2
   - Kawasaki  name=make value=1489 hits=153
   - Kaxa Motos  name=make value=3573 hits=1
-  - KTM  name=make value=7771 hits=399
+  - KTM  name=make value=7771 hits=400
   - Kymco  name=make value=7363 hits=4
   - Lambretta  name=make value=8360 hits=1
   - Lifan  name=make value=8357 hits=1
@@ -92,18 +92,18 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - VMoto  name=make value=3849 hits=2
   - VOGE  name=make value=8390 hits=46
   - X-PRO  name=make value=8404 hits=11
-  - Yamaha  name=make value=1502 hits=582
+  - Yamaha  name=make value=1502 hits=579
   - Zero  name=make value=8351 hits=4
   - Andre  name=make value=2045 hits=21
 
 FILTER "Type" name="type" type=STANDARD_FILTER
-  - Adventure  name=type value=20 hits=740
+  - Adventure  name=type value=20 hits=738
   - ATV  name=type value=1 hits=2
   - Chopper  name=type value=17 hits=11
-  - Classic/Nakne  name=type value=2 hits=1031
+  - Classic/Nakne  name=type value=2 hits=1030
   - Cross/Enduro/Trial  name=type value=3 hits=354
-  - Cruiser  name=type value=16 hits=324
-  - Custom  name=type value=4 hits=78
+  - Cruiser  name=type value=16 hits=325
+  - Custom  name=type value=4 hits=79
   - Lett MC  name=type value=5 hits=189
   - MC Scooter  name=type value=18 hits=86
   - Moped  name=type value=6 hits=2
@@ -133,16 +133,16 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig MC-handel  name=smooth_trade value=true hits=346
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3281
+  - Forhandler  name=dealer_segment value=0 hits=3280
   - Privat  name=dealer_segment value=1 hits=818
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=101
+  - Nye i dag  name=published value=1 hits=107
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
-  - Brukt MC  name=mc_condition value=2 hits=2265
+  - Brukt MC  name=mc_condition value=2 hits=2264
   - Ny MC  name=mc_condition value=1 hits=1814
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
-  - Bensin  name=engine_fuel value=1 hits=3679
+  - Bensin  name=engine_fuel value=1 hits=3678
   - El  name=engine_fuel value=4 hits=169

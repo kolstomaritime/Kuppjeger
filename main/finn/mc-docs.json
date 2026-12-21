@@ -1,111 +1,128 @@
 [
   {
-    "ad_id": 483207879,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/483207879",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 61.7556,
-      "lon": 9.29969
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Yamaha Yamaha yz 125",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Yamaha Yamaha yz 125",
-    "id": "483207879",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 4000,
-      "path": "item/483207879/163ed8a5-622d-4a18-bec7-4ac131121e58",
-      "url": "https://images.finncdn.no/dynamic/default/item/483207879/163ed8a5-622d-4a18-bec7-4ac131121e58",
-      "width": 3000
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483207879/163ed8a5-622d-4a18-bec7-4ac131121e58",
-      "https://images.finncdn.no/dynamic/default/item/483207879/6f1db481-55fb-45be-8931-977ccfc3358d",
-      "https://images.finncdn.no/dynamic/default/item/483207879/a2341de6-8b23-4167-84ab-6bca761010e9",
-      "https://images.finncdn.no/dynamic/default/item/483207879/e36143f2-d8c0-4d6d-a4d8-4b84af7d9a76",
-      "https://images.finncdn.no/dynamic/default/item/483207879/3c1021e6-9fd4-46f7-b89f-0909e8c51137",
-      "https://images.finncdn.no/dynamic/default/item/483207879/3382182c-b790-4918-b63b-cdd9966b4f0a",
-      "https://images.finncdn.no/dynamic/default/item/483207879/15181f45-9a5b-4208-b3e4-0e8b7ee40284",
-      "https://images.finncdn.no/dynamic/default/item/483207879/1fd0a7d2-6029-4f60-b897-af2097a21c37",
-      "https://images.finncdn.no/dynamic/default/item/483207879/493f7bbb-e43e-439f-91ac-477d408099e3"
-    ],
-    "labels": [],
-    "location": "Heidal",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Yamaha",
-    "mileage_unit": "KILOMETER",
-    "model": "Yamaha yz 125",
-    "org_id": "106816853",
-    "price": {
-      "amount": 37000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797863992000,
-    "type": "motor",
-    "volume": 125,
-    "year": 2019
-  },
-  {
-    "ad_id": 483208498,
+    "ad_id": 483210765,
     "ad_type": 21,
     "association_memberships": [
       "NMCF_MC"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/483208498",
+    "canonical_url": "https://www.finn.no/mobility/item/483210765",
     "coordinates": {
-      "accuracy": 5,
-      "lat": 63.2856,
-      "lon": 10.2781
+      "accuracy": 9,
+      "lat": 60.24718,
+      "lon": 11.01527
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Kawasaki Kawasaki Ninja H2 Carbon - Kompressormatet råskap!",
+    "facade_title": "Harley-Davidson Softail Fat Bob 114",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Kawasaki Kawasaki Ninja H2 Carbon - Kompressormatet råskap!",
-    "id": "483208498",
+    "heading": "Harley-Davidson Softail Fat Bob 114",
+    "id": "483210765",
     "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/483208498/c878735a-7b7a-4011-82bc-76429459fc48",
-      "url": "https://images.finncdn.no/dynamic/default/item/483208498/c878735a-7b7a-4011-82bc-76429459fc48",
-      "width": -1
+      "aspect_ratio": 1.4848484848484849,
+      "height": 1320,
+      "path": "item/483210765/2816b3cf-cf6e-4279-904f-8826366388e7",
+      "url": "https://images.finncdn.no/dynamic/default/item/483210765/2816b3cf-cf6e-4279-904f-8826366388e7",
+      "width": 1960
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483208498/c878735a-7b7a-4011-82bc-76429459fc48",
-      "https://images.finncdn.no/dynamic/default/item/483208498/33aef5db-2257-4e1d-9268-31c21d63fe53",
-      "https://images.finncdn.no/dynamic/default/item/483208498/71b60d5d-2d93-479e-8ec6-69ca42547775",
-      "https://images.finncdn.no/dynamic/default/item/483208498/41e53455-8d84-445a-a2f1-5b7d301512e8",
-      "https://images.finncdn.no/dynamic/default/item/483208498/84bda186-08f0-45da-90be-b278ab0b41d6",
-      "https://images.finncdn.no/dynamic/default/item/483208498/4007b89b-e71c-4146-9ed6-f79a79cff1f6",
-      "https://images.finncdn.no/dynamic/default/item/483208498/e3aa50d1-0c12-4902-a9af-df564bf2ab4f"
+      "https://images.finncdn.no/dynamic/default/item/483210765/2816b3cf-cf6e-4279-904f-8826366388e7",
+      "https://images.finncdn.no/dynamic/default/item/483210765/3b869910-275b-4d2d-916e-6fd72b3e2d66",
+      "https://images.finncdn.no/dynamic/default/item/483210765/87b482a7-07eb-4c89-851b-6fcfa4b723c1",
+      "https://images.finncdn.no/dynamic/default/item/483210765/77367413-d723-45b6-b960-710676429a02",
+      "https://images.finncdn.no/dynamic/default/item/483210765/d57604a3-27e0-4e18-a2b0-f44ff8ed8200",
+      "https://images.finncdn.no/dynamic/default/item/483210765/ae61b1ad-b526-4228-bed2-fa0d98f8a54d",
+      "https://images.finncdn.no/dynamic/default/item/483210765/4a8453da-93bb-437c-8af7-0202ae2e515c",
+      "https://images.finncdn.no/dynamic/default/item/483210765/6162c07d-4529-492d-84b8-77fa21c84eb5",
+      "https://images.finncdn.no/dynamic/default/item/483210765/aa57ce68-8e97-4c90-85bc-3d50505c82cb",
+      "https://images.finncdn.no/dynamic/default/item/483210765/d8abcf1c-2da1-4ae7-8a91-2229f651709f",
+      "https://images.finncdn.no/dynamic/default/item/483210765/0139aad7-b914-44e2-967f-0988c649ab45",
+      "https://images.finncdn.no/dynamic/default/item/483210765/017c3ac4-8d51-4918-8d01-3e94555d30d6",
+      "https://images.finncdn.no/dynamic/default/item/483210765/0f49f97c-3cf0-4c76-85bc-a01b6415493b",
+      "https://images.finncdn.no/dynamic/default/item/483210765/f6822ce8-7b13-47f5-a677-ab6e32e84712"
     ],
     "labels": [],
-    "location": "Melhus",
+    "location": "Maura",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Kawasaki",
-    "mileage": 1,
+    "make": "Harley-Davidson",
+    "mileage": 10949,
     "mileage_unit": "KILOMETER",
-    "model": "Kawasaki Ninja H2 Carbon - Kompressormatet råskap!",
-    "org_id": "1265960571",
-    "organisation_name": "AB MOTOR AS",
+    "model": "Softail Fat Bob 114",
+    "org_id": "1761705568",
+    "organisation_name": "NST Gardermoen Mc AS",
     "price": {
-      "amount": 530000,
+      "amount": 319000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797863692000,
+    "timestamp": 1797866797000,
     "type": "motor",
-    "volume": 998,
-    "year": 2027
+    "volume": 1868,
+    "warranty_duration": 12,
+    "year": 2022
+  },
+  {
+    "ad_id": 483210019,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483210019",
+    "coordinates": {
+      "accuracy": 9,
+      "lat": 60.24718,
+      "lon": 11.01527
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Harley-Davidson Seventy-Two",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Harley-Davidson Seventy-Two",
+    "id": "483210019",
+    "image": {
+      "aspect_ratio": 1.4848484848484849,
+      "height": 1320,
+      "path": "item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "url": "https://images.finncdn.no/dynamic/default/item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "width": 1960
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "https://images.finncdn.no/dynamic/default/item/483210019/8beb93d9-6551-4cbd-a9b2-415ec9125d9e",
+      "https://images.finncdn.no/dynamic/default/item/483210019/db4468d2-e763-49c4-937d-e0c37467c39c",
+      "https://images.finncdn.no/dynamic/default/item/483210019/f9a1716c-70a1-4611-a5d1-4c17e95e4950",
+      "https://images.finncdn.no/dynamic/default/item/483210019/deb8faa1-8f8a-4ed9-a20f-2e23513035e6",
+      "https://images.finncdn.no/dynamic/default/item/483210019/79a1d190-77b2-4251-bad4-18808e4ffc2e",
+      "https://images.finncdn.no/dynamic/default/item/483210019/9e74533e-1be4-4989-8692-473977e4e6d6",
+      "https://images.finncdn.no/dynamic/default/item/483210019/fc539655-2c55-452a-833b-d73ed306af08",
+      "https://images.finncdn.no/dynamic/default/item/483210019/5681b564-f7af-4bfd-9fa9-ec188abf8a28",
+      "https://images.finncdn.no/dynamic/default/item/483210019/2c010640-a1e8-45b6-9a42-dadfdd155e5d",
+      "https://images.finncdn.no/dynamic/default/item/483210019/2c8467e9-9cff-4c46-a745-4e93e66294e1",
+      "https://images.finncdn.no/dynamic/default/item/483210019/543896a4-7749-4fa8-81d8-7d47eae40797"
+    ],
+    "labels": [],
+    "location": "Maura",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Harley-Davidson",
+    "mileage": 32000,
+    "mileage_unit": "KILOMETER",
+    "model": "Seventy-Two",
+    "org_id": "1761705568",
+    "organisation_name": "NST Gardermoen Mc AS",
+    "price": {
+      "amount": 119645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797865677000,
+    "type": "motor",
+    "volume": 1202,
+    "warranty_duration": 12,
+    "year": 2014
   }
 ]

@@ -1,220 +1,220 @@
-14:46:14  start: 189 steps, mode data builder, version 0.0.76
-14:46:16  step 1: theme light
-14:46:18  step 2: page Overview
-14:46:20  captured builder-light-0-overview (1044x780)
-14:46:21  step 4: page Collect
-14:46:23  captured builder-light-1-collect (1044x780)
-14:46:24  step 6: jobs busy
-14:46:25  captured builder-light-1-collect-busy (1044x780)
-14:46:26  step 8: page Statistics
-14:46:28  captured builder-light-2-statistics (1044x780)
-14:46:29  step 10: stats shard:car
-14:46:33  step 11: stats wait
-14:46:35  captured builder-light-2-statistics-shard-car (1044x780)
-14:46:36  step 13: pick a type
-14:46:36  types for shard:car: , c:Personbil, c:Personbil|b:Sedan, c:Personbil|b:Stasjonsvogn, c:Personbil|b:SUV/Offroad, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:Sedan, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:SUV/Offroad
-14:46:38  captured builder-light-2-statistics-shard-car-type (1044x780)
-14:46:39  step 15: open type list
-14:46:41  captured builder-light-2-statistics-shard-car-type-list (1024x768)
-14:46:42  step 17: stats shard:mc
-14:46:45  step 18: stats wait
-14:46:48  captured builder-light-2-statistics-shard-mc (1044x780)
-14:46:49  step 20: pick a type
-14:46:49  types for shard:mc: , c:Classic/Nakne, c:Adventure, c:Lett MC, c:Touring
-14:46:51  captured builder-light-2-statistics-shard-mc-type (1044x780)
-14:46:52  step 22: open type list
-14:46:53  captured builder-light-2-statistics-shard-mc-type-list (1024x768)
-14:46:54  step 24: stats shard:boat
-14:46:58  step 25: stats wait
-14:47:00  captured builder-light-2-statistics-shard-boat (1044x780)
-14:47:01  step 27: stats make
-14:47:04  captured builder-light-2-statistics-car-make (1044x780)
-14:47:05  step 29: stats model
-14:47:05  model list: 
-14:47:07  step 30: open model list
-14:47:08  captured builder-light-2-statistics-model-list (1024x768)
-14:47:09  step 32: compare 1
-14:47:11  step 33: compare 2
-14:47:12  step 34: compare 3
-14:47:12  comparing 3 series: [{ volvo f:xc60 Volvo XC60} { volvo f:v70 Volvo V70} { volkswagen  Volkswagen}]
-14:47:14  captured builder-light-2-compare (1044x780)
-14:47:15  step 36: compare charts
-14:47:17  captured builder-light-2-compare-forms (1044x780)
-14:47:18  step 38: chart window
-14:47:21  captured builder-light-2-chart-window (760x500)
-14:47:22  step 40: table form in window
-14:47:24  captured builder-light-2-chart-window-table (760x500)
-14:47:25  step 42: save compare view
-14:47:25  saved: Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers
-14:47:26  step 43: apply compare view
-14:47:29  captured builder-light-2-compare-view (1044x780)
-14:47:30  step 45: end compare
-14:47:31  step 46: new charts
-14:47:33  captured builder-light-2-new-charts (1044x780)
-14:47:34  step 48: hover
-14:47:34  tip: "'06\nmedian 75k · middle half 63k–88k · most 51k–101k\n(click to show only this)"
-14:47:36  captured builder-light-2-hover (1044x780)
-14:47:37  step 50: click a year
-14:47:37  after clicking a year: 2010–2010
-14:47:39  captured builder-light-2-clicked-year (1044x780)
-14:47:40  step 52: click private
-14:47:42  step 53: scales
-14:47:44  captured builder-light-2-scales (1044x780)
-14:47:45  step 55: combine models
-14:47:45  combine V70 into XC60: before 276+270, after xc60 547, v70 0
-14:47:47  captured builder-light-2-combined (1044x780)
-14:47:48  step 57: split again
-14:47:50  step 58: care charts
-14:47:52  captured builder-light-2-care (1044x780)
-14:47:53  captured builder-light-2-register (1044x780)
-14:47:54  captured builder-light-2-own (1044x780)
-14:47:55  captured builder-light-2-xy (1044x780)
-14:47:56  step 63: drag on Statistics
-14:47:56  captured builder-light-2-stats-arrange (1044x780)
-14:47:57  captured builder-light-2-stats-moved (1044x780)
-14:47:58  captured builder-light-2-dashboard (1044x788)
-14:48:00  step 66: drag a tile
-14:48:00  dragged n:forsale to column 2
-14:48:01  captured builder-light-2-dashedit (1044x788)
-14:48:02  step 68: private sellers
-14:48:02  info line: 1 260 stored, collected 1 min ago · 26 left out: odd low prices, leasing/rent · 19 repeat ads merged · 1 reposts linked
-14:48:04  captured builder-light-2-statistics-private (1044x780)
-14:48:05  step 70: nine charts
-14:48:07  captured builder-light-2-statistics-9-charts (1044x780)
-14:48:08  step 72: other charts
-14:48:10  captured builder-light-2-statistics-more-charts (1044x780)
-14:48:11  step 74: type years
-14:48:13  step 75: save view
-14:48:13  saved view: Cars · used – private sellers · 2012–2018
-14:48:15  step 76: reset filter
-14:48:17  step 77: apply saved view
-14:48:19  captured builder-light-2-statistics-saved-view (1044x780)
-14:48:20  step 79: clean up
-14:48:22  step 80: page Tools
-14:48:24  captured builder-light-3-tools (1044x780)
-14:48:25  step 82: value
-14:48:26  captured builder-light-3-tools-value (1044x780)
-14:48:26  valuation: Volvo V70 2010 188400 km → list at 94144, sale 89437, 84 comparables, 3 other makes
-14:48:28  captured builder-light-3-tools-finder (1044x780)
-14:48:28  finder: 840 fit, top Volvo XC60 - Kampanje! at 69534 (-27 %)
-14:48:31  step 85: page Settings
-14:48:33  captured builder-light-4-settings (1044x780)
-14:48:34  step 87: section
-14:48:35  captured builder-light-4-settings-1 (1044x780)
-14:48:36  step 89: section
-14:48:38  captured builder-light-4-settings-2 (1044x780)
-14:48:39  step 91: section 0
-14:48:40  step 92: page Log
-14:48:42  captured builder-light-5-log (1044x780)
-14:48:43  step 94: theme dark
-14:48:44  step 95: page Overview
-14:48:46  captured builder-dark-0-overview (1044x780)
-14:48:47  step 97: page Collect
-14:48:49  captured builder-dark-1-collect (1044x780)
-14:48:50  step 99: jobs busy
-14:48:51  captured builder-dark-1-collect-busy (1044x780)
-14:48:52  step 101: page Statistics
-14:48:54  captured builder-dark-2-statistics (1044x780)
-14:48:55  step 103: stats shard:car
-14:48:59  step 104: stats wait
-14:49:02  captured builder-dark-2-statistics-shard-car (1044x780)
-14:49:02  step 106: pick a type
-14:49:02  types for shard:car: , c:Personbil, c:Personbil|b:Sedan, c:Personbil|b:Stasjonsvogn, c:Personbil|b:SUV/Offroad, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:Sedan, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:SUV/Offroad
-14:49:04  captured builder-dark-2-statistics-shard-car-type (1044x780)
-14:49:05  step 108: open type list
-14:49:07  captured builder-dark-2-statistics-shard-car-type-list (1024x768)
-14:49:08  step 110: stats shard:mc
-14:49:11  step 111: stats wait
-14:49:14  captured builder-dark-2-statistics-shard-mc (1044x780)
-14:49:15  step 113: pick a type
-14:49:15  types for shard:mc: , c:Classic/Nakne, c:Adventure, c:Lett MC, c:Touring
-14:49:17  captured builder-dark-2-statistics-shard-mc-type (1044x780)
-14:49:18  step 115: open type list
-14:49:19  captured builder-dark-2-statistics-shard-mc-type-list (1024x768)
-14:49:20  step 117: stats shard:boat
-14:49:24  step 118: stats wait
-14:49:26  captured builder-dark-2-statistics-shard-boat (1044x780)
-14:49:27  step 120: stats make
-14:49:30  captured builder-dark-2-statistics-car-make (1044x780)
-14:49:31  step 122: stats model
-14:49:31  model list: 
-14:49:33  step 123: open model list
-14:49:34  captured builder-dark-2-statistics-model-list (1024x768)
-14:49:35  step 125: compare 1
-14:49:37  step 126: compare 2
-14:49:38  step 127: compare 3
-14:49:38  comparing 3 series: [{ volvo f:xc60 Volvo XC60} { volvo f:v70 Volvo V70} { volkswagen  Volkswagen}]
-14:49:41  captured builder-dark-2-compare (1044x780)
-14:49:41  step 129: compare charts
-14:49:44  captured builder-dark-2-compare-forms (1044x780)
-14:49:44  step 131: chart window
-14:49:47  captured builder-dark-2-chart-window (760x500)
-14:49:48  step 133: table form in window
-14:49:50  captured builder-dark-2-chart-window-table (760x500)
-14:49:51  step 135: save compare view
-14:49:51  saved: Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers
-14:49:52  step 136: apply compare view
-14:49:55  captured builder-dark-2-compare-view (1044x780)
-14:49:56  step 138: end compare
-14:49:57  step 139: new charts
-14:49:59  captured builder-dark-2-new-charts (1044x780)
-14:50:00  step 141: hover
-14:50:00  tip: "'06\nmedian 75k · middle half 63k–88k · most 51k–101k\n(click to show only this)"
-14:50:02  captured builder-dark-2-hover (1044x780)
-14:50:03  step 143: click a year
-14:50:03  after clicking a year: 2010–2010
-14:50:05  captured builder-dark-2-clicked-year (1044x780)
-14:50:06  step 145: click private
-14:50:08  step 146: scales
-14:50:10  captured builder-dark-2-scales (1044x780)
-14:50:11  step 148: combine models
-14:50:11  combine V70 into XC60: before 276+270, after xc60 547, v70 0
-14:50:13  captured builder-dark-2-combined (1044x780)
-14:50:14  step 150: split again
-14:50:16  step 151: care charts
-14:50:18  captured builder-dark-2-care (1044x780)
-14:50:19  captured builder-dark-2-register (1044x780)
-14:50:20  captured builder-dark-2-own (1044x780)
-14:50:21  captured builder-dark-2-xy (1044x780)
-14:50:22  step 156: drag on Statistics
-14:50:23  captured builder-dark-2-stats-arrange (1044x780)
-14:50:24  captured builder-dark-2-stats-moved (1044x780)
-14:50:25  captured builder-dark-2-dashboard (1044x788)
-14:50:26  step 159: drag a tile
-14:50:26  dragged n:forsale to column 2
-14:50:27  captured builder-dark-2-dashedit (1044x788)
-14:50:28  step 161: private sellers
-14:50:28  info line: 1 260 stored, collected 4 min ago · 26 left out: odd low prices, leasing/rent · 19 repeat ads merged · 1 reposts linked
-14:50:30  captured builder-dark-2-statistics-private (1044x780)
-14:50:31  step 163: nine charts
-14:50:33  captured builder-dark-2-statistics-9-charts (1044x780)
-14:50:34  step 165: other charts
-14:50:36  captured builder-dark-2-statistics-more-charts (1044x780)
-14:50:37  step 167: type years
-14:50:39  step 168: save view
-14:50:39  saved view: Cars · used – private sellers · 2012–2018
-14:50:41  step 169: reset filter
-14:50:43  step 170: apply saved view
-14:50:46  captured builder-dark-2-statistics-saved-view (1044x780)
-14:50:46  step 172: clean up
-14:50:48  step 173: page Tools
-14:50:50  captured builder-dark-3-tools (1044x780)
-14:50:51  step 175: value
-14:50:52  captured builder-dark-3-tools-value (1044x780)
-14:50:52  valuation: Volvo XC60 2013 192001 km → list at 142529, sale 135402, 82 comparables, 3 other makes
-14:50:55  captured builder-dark-3-tools-finder (1044x780)
-14:50:55  finder: 840 fit, top Volvo XC60 - Kampanje! at 69534 (-27 %)
-14:50:57  step 178: page Settings
-14:50:59  captured builder-dark-4-settings (1044x780)
-14:51:00  step 180: section
-14:51:02  captured builder-dark-4-settings-1 (1044x780)
-14:51:02  step 182: section
-14:51:04  captured builder-dark-4-settings-2 (1044x780)
-14:51:05  step 184: section 0
-14:51:06  step 185: page Log
-14:51:08  captured builder-dark-5-log (1044x780)
-14:51:09  step 187: text size 125%
-14:51:11  captured builder-dark-textsize-125 (1044x780)
-14:51:12  step 189: done
-14:51:12  walkthrough finished; caught errors: 0
-14:51:12  exit code 0
+15:35:44  start: 189 steps, mode data builder, version 0.0.81
+15:35:47  step 1: theme light
+15:35:48  step 2: page Overview
+15:35:50  captured builder-light-0-overview (1044x780)
+15:35:51  step 4: page Collect
+15:35:53  captured builder-light-1-collect (1044x780)
+15:35:54  step 6: jobs busy
+15:35:55  captured builder-light-1-collect-busy (1044x780)
+15:35:56  step 8: page Statistics
+15:35:58  captured builder-light-2-statistics (1044x780)
+15:35:59  step 10: stats shard:car
+15:36:03  step 11: stats wait
+15:36:05  captured builder-light-2-statistics-shard-car (1044x780)
+15:36:06  step 13: pick a type
+15:36:06  types for shard:car: , c:Personbil, c:Personbil|b:Sedan, c:Personbil|b:Stasjonsvogn, c:Personbil|b:SUV/Offroad, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:Sedan, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:SUV/Offroad
+15:36:08  captured builder-light-2-statistics-shard-car-type (1044x780)
+15:36:09  step 15: open type list
+15:36:11  captured builder-light-2-statistics-shard-car-type-list (1024x768)
+15:36:12  step 17: stats shard:mc
+15:36:15  step 18: stats wait
+15:36:18  captured builder-light-2-statistics-shard-mc (1044x780)
+15:36:19  step 20: pick a type
+15:36:19  types for shard:mc: , c:Classic/Nakne, c:Adventure, c:Lett MC, c:Touring
+15:36:21  captured builder-light-2-statistics-shard-mc-type (1044x780)
+15:36:22  step 22: open type list
+15:36:23  captured builder-light-2-statistics-shard-mc-type-list (1024x768)
+15:36:24  step 24: stats shard:boat
+15:36:28  step 25: stats wait
+15:36:30  captured builder-light-2-statistics-shard-boat (1044x780)
+15:36:31  step 27: stats make
+15:36:34  captured builder-light-2-statistics-car-make (1044x780)
+15:36:35  step 29: stats model
+15:36:35  model list: 
+15:36:37  step 30: open model list
+15:36:38  captured builder-light-2-statistics-model-list (1024x768)
+15:36:39  step 32: compare 1
+15:36:41  step 33: compare 2
+15:36:42  step 34: compare 3
+15:36:42  comparing 3 series: [{ volvo f:xc60 Volvo XC60} { volvo f:v70 Volvo V70} { volkswagen  Volkswagen}]
+15:36:44  captured builder-light-2-compare (1044x780)
+15:36:45  step 36: compare charts
+15:36:47  captured builder-light-2-compare-forms (1044x780)
+15:36:48  step 38: chart window
+15:36:51  captured builder-light-2-chart-window (760x500)
+15:36:52  step 40: table form in window
+15:36:54  captured builder-light-2-chart-window-table (760x500)
+15:36:55  step 42: save compare view
+15:36:55  saved: Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers
+15:36:56  step 43: apply compare view
+15:36:59  captured builder-light-2-compare-view (1044x780)
+15:37:00  step 45: end compare
+15:37:01  step 46: new charts
+15:37:03  captured builder-light-2-new-charts (1044x780)
+15:37:04  step 48: hover
+15:37:04  tip: "'06\nmedian 75k · middle half 63k–88k · most 51k–101k\n(click to show only this)"
+15:37:06  captured builder-light-2-hover (1044x780)
+15:37:07  step 50: click a year
+15:37:07  after clicking a year: 2010–2010
+15:37:09  captured builder-light-2-clicked-year (1044x780)
+15:37:10  step 52: click private
+15:37:12  step 53: scales
+15:37:14  captured builder-light-2-scales (1044x780)
+15:37:15  step 55: combine models
+15:37:15  combine V70 into XC60: before 276+270, after xc60 547, v70 0
+15:37:17  captured builder-light-2-combined (1044x780)
+15:37:18  step 57: split again
+15:37:20  step 58: care charts
+15:37:22  captured builder-light-2-care (1044x780)
+15:37:23  captured builder-light-2-register (1044x780)
+15:37:24  captured builder-light-2-own (1044x780)
+15:37:25  captured builder-light-2-xy (1044x780)
+15:37:26  step 63: drag on Statistics
+15:37:27  captured builder-light-2-stats-arrange (1044x780)
+15:37:28  captured builder-light-2-stats-moved (1044x780)
+15:37:29  captured builder-light-2-dashboard (1044x788)
+15:37:30  step 66: drag a tile
+15:37:30  dragged n:forsale to column 2
+15:37:31  captured builder-light-2-dashedit (1044x788)
+15:37:32  step 68: private sellers
+15:37:32  info line: 1 260 stored, collected 1 min ago · 26 left out: odd low prices, leasing/rent · 19 repeat ads merged · 1 reposts linked
+15:37:34  captured builder-light-2-statistics-private (1044x780)
+15:37:35  step 70: nine charts
+15:37:37  captured builder-light-2-statistics-9-charts (1044x780)
+15:37:38  step 72: other charts
+15:37:40  captured builder-light-2-statistics-more-charts (1044x780)
+15:37:41  step 74: type years
+15:37:43  step 75: save view
+15:37:43  saved view: Cars · used – private sellers · 2012–2018
+15:37:45  step 76: reset filter
+15:37:47  step 77: apply saved view
+15:37:50  captured builder-light-2-statistics-saved-view (1044x780)
+15:37:50  step 79: clean up
+15:37:52  step 80: page Tools
+15:37:54  captured builder-light-3-tools (1044x780)
+15:37:55  step 82: value
+15:37:56  captured builder-light-3-tools-value (1044x780)
+15:37:56  valuation: Volvo V70 2018 259910 km → list at 197246, sale 187384, 81 comparables, 3 other makes
+15:37:59  captured builder-light-3-tools-finder (1044x780)
+15:37:59  finder: 840 fit, top Volvo XC60 - Kampanje! at 69534 (-27 %)
+15:38:01  step 85: page Settings
+15:38:03  captured builder-light-4-settings (1044x780)
+15:38:04  step 87: section
+15:38:06  captured builder-light-4-settings-1 (1044x780)
+15:38:06  step 89: section
+15:38:08  captured builder-light-4-settings-2 (1044x780)
+15:38:09  step 91: section 0
+15:38:10  step 92: page Log
+15:38:12  captured builder-light-5-log (1044x780)
+15:38:13  step 94: theme dark
+15:38:14  step 95: page Overview
+15:38:17  captured builder-dark-0-overview (1044x780)
+15:38:17  step 97: page Collect
+15:38:20  captured builder-dark-1-collect (1044x780)
+15:38:20  step 99: jobs busy
+15:38:22  captured builder-dark-1-collect-busy (1044x780)
+15:38:22  step 101: page Statistics
+15:38:25  captured builder-dark-2-statistics (1044x780)
+15:38:26  step 103: stats shard:car
+15:38:29  step 104: stats wait
+15:38:32  captured builder-dark-2-statistics-shard-car (1044x780)
+15:38:33  step 106: pick a type
+15:38:33  types for shard:car: , c:Personbil, c:Personbil|b:Sedan, c:Personbil|b:Stasjonsvogn, c:Personbil|b:SUV/Offroad, c:Personbil|b:Kombi 5-dørs, c:Varebil, c:Varebil|b:Sedan, c:Varebil|b:Stasjonsvogn, c:Varebil|b:Kombi 5-dørs, c:Varebil|b:SUV/Offroad
+15:38:35  captured builder-dark-2-statistics-shard-car-type (1044x780)
+15:38:36  step 108: open type list
+15:38:37  captured builder-dark-2-statistics-shard-car-type-list (1024x768)
+15:38:38  step 110: stats shard:mc
+15:38:42  step 111: stats wait
+15:38:44  captured builder-dark-2-statistics-shard-mc (1044x780)
+15:38:45  step 113: pick a type
+15:38:45  types for shard:mc: , c:Classic/Nakne, c:Adventure, c:Lett MC, c:Touring
+15:38:47  captured builder-dark-2-statistics-shard-mc-type (1044x780)
+15:38:48  step 115: open type list
+15:38:50  captured builder-dark-2-statistics-shard-mc-type-list (1024x768)
+15:38:51  step 117: stats shard:boat
+15:38:54  step 118: stats wait
+15:38:57  captured builder-dark-2-statistics-shard-boat (1044x780)
+15:38:58  step 120: stats make
+15:39:00  captured builder-dark-2-statistics-car-make (1044x780)
+15:39:01  step 122: stats model
+15:39:01  model list: 
+15:39:03  step 123: open model list
+15:39:05  captured builder-dark-2-statistics-model-list (1024x768)
+15:39:06  step 125: compare 1
+15:39:07  step 126: compare 2
+15:39:09  step 127: compare 3
+15:39:09  comparing 3 series: [{ volvo f:xc60 Volvo XC60} { volvo f:v70 Volvo V70} { volkswagen  Volkswagen}]
+15:39:11  captured builder-dark-2-compare (1044x780)
+15:39:12  step 129: compare charts
+15:39:14  captured builder-dark-2-compare-forms (1044x780)
+15:39:15  step 131: chart window
+15:39:17  captured builder-dark-2-chart-window (760x500)
+15:39:18  step 133: table form in window
+15:39:20  captured builder-dark-2-chart-window-table (760x500)
+15:39:21  step 135: save compare view
+15:39:21  saved: Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers
+15:39:23  step 136: apply compare view
+15:39:25  captured builder-dark-2-compare-view (1044x780)
+15:39:26  step 138: end compare
+15:39:28  step 139: new charts
+15:39:30  captured builder-dark-2-new-charts (1044x780)
+15:39:31  step 141: hover
+15:39:31  tip: "'06\nmedian 75k · middle half 63k–88k · most 51k–101k\n(click to show only this)"
+15:39:32  captured builder-dark-2-hover (1044x780)
+15:39:33  step 143: click a year
+15:39:33  after clicking a year: 2010–2010
+15:39:35  captured builder-dark-2-clicked-year (1044x780)
+15:39:36  step 145: click private
+15:39:38  step 146: scales
+15:39:40  captured builder-dark-2-scales (1044x780)
+15:39:41  step 148: combine models
+15:39:41  combine V70 into XC60: before 276+270, after xc60 547, v70 0
+15:39:43  captured builder-dark-2-combined (1044x780)
+15:39:44  step 150: split again
+15:39:46  step 151: care charts
+15:39:48  captured builder-dark-2-care (1044x780)
+15:39:49  captured builder-dark-2-register (1044x780)
+15:39:50  captured builder-dark-2-own (1044x780)
+15:39:51  captured builder-dark-2-xy (1044x780)
+15:39:53  step 156: drag on Statistics
+15:39:53  captured builder-dark-2-stats-arrange (1044x780)
+15:39:54  captured builder-dark-2-stats-moved (1044x780)
+15:39:55  captured builder-dark-2-dashboard (1044x788)
+15:39:56  step 159: drag a tile
+15:39:56  dragged n:forsale to column 2
+15:39:57  captured builder-dark-2-dashedit (1044x788)
+15:39:58  step 161: private sellers
+15:39:58  info line: 1 260 stored, collected 4 min ago · 26 left out: odd low prices, leasing/rent · 19 repeat ads merged · 1 reposts linked
+15:40:00  captured builder-dark-2-statistics-private (1044x780)
+15:40:01  step 163: nine charts
+15:40:03  captured builder-dark-2-statistics-9-charts (1044x780)
+15:40:04  step 165: other charts
+15:40:06  captured builder-dark-2-statistics-more-charts (1044x780)
+15:40:07  step 167: type years
+15:40:10  step 168: save view
+15:40:10  saved view: Cars · used – private sellers · 2012–2018
+15:40:11  step 169: reset filter
+15:40:13  step 170: apply saved view
+15:40:16  captured builder-dark-2-statistics-saved-view (1044x780)
+15:40:17  step 172: clean up
+15:40:18  step 173: page Tools
+15:40:20  captured builder-dark-3-tools (1044x780)
+15:40:21  step 175: value
+15:40:22  captured builder-dark-3-tools-value (1044x780)
+15:40:22  valuation: VOLVO XC 60 D4 *** NY SERVICE *** 2012 124152 km → list at 152682, sale 145048, 72 comparables, 3 other makes
+15:40:25  captured builder-dark-3-tools-finder (1044x780)
+15:40:25  finder: 840 fit, top Volvo XC60 - Kampanje! at 69534 (-27 %)
+15:40:27  step 178: page Settings
+15:40:29  captured builder-dark-4-settings (1044x780)
+15:40:30  step 180: section
+15:40:32  captured builder-dark-4-settings-1 (1044x780)
+15:40:33  step 182: section
+15:40:34  captured builder-dark-4-settings-2 (1044x780)
+15:40:35  step 184: section 0
+15:40:36  step 185: page Log
+15:40:38  captured builder-dark-5-log (1044x780)
+15:40:39  step 187: text size 125%
+15:40:41  captured builder-dark-textsize-125 (1044x780)
+15:40:42  step 189: done
+15:40:42  walkthrough finished; caught errors: 0
+15:40:42  exit code 0

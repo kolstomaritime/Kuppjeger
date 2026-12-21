@@ -1,5 +1,78 @@
 [
   {
+    "ad_id": 466021516,
+    "ad_type": 26,
+    "canonical_url": "https://www.finn.no/mobility/item/466021516",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 60.18707,
+      "lon": 10.25347
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Hobby 380 TB DeLuxe/Kl.B/950KG/BatteriPK/Fukttest",
+    "flags": [],
+    "heading": "Hobby 380 TB DeLuxe/Kl.B/950KG/BatteriPK/Fukttest",
+    "id": "466021516",
+    "image": {
+      "aspect_ratio": 1.248269040553907,
+      "height": 1011,
+      "path": "item/466021516/c8bfbf9a-f82b-4a30-b4f5-30f4d23fea4e",
+      "url": "https://images.finncdn.no/dynamic/default/item/466021516/c8bfbf9a-f82b-4a30-b4f5-30f4d23fea4e",
+      "width": 1262
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/466021516/c8bfbf9a-f82b-4a30-b4f5-30f4d23fea4e",
+      "https://images.finncdn.no/dynamic/default/item/466021516/bd950d8e-027e-4ec1-bf7c-9bea96d38af3",
+      "https://images.finncdn.no/dynamic/default/item/466021516/7024d23e-5a47-40c5-9ad0-d35b163e8760",
+      "https://images.finncdn.no/dynamic/default/item/466021516/7e7e0a46-c5bb-486f-b800-cddade127eb0",
+      "https://images.finncdn.no/dynamic/default/item/466021516/ba13d81b-7ee7-41f7-b90d-cdef1704b891",
+      "https://images.finncdn.no/dynamic/default/item/466021516/6e2e4d34-27df-4515-9871-066dd435ae6a",
+      "https://images.finncdn.no/dynamic/default/item/466021516/7624b1c4-e7a2-4625-ba25-404ac802ef8f",
+      "https://images.finncdn.no/dynamic/default/item/466021516/87f910b1-5456-42f9-a721-74d1a8ab8ce7",
+      "https://images.finncdn.no/dynamic/default/item/466021516/df383913-d625-4b42-94e9-4966562307b8",
+      "https://images.finncdn.no/dynamic/default/item/466021516/b5c39c34-f85c-4e09-8cd0-69d7b0a9e926",
+      "https://images.finncdn.no/dynamic/default/item/466021516/82e707b9-457c-4b90-8feb-f359860d4e4f",
+      "https://images.finncdn.no/dynamic/default/item/466021516/fec3be4e-a79d-4dea-ac3b-24edab83ea78",
+      "https://images.finncdn.no/dynamic/default/item/466021516/67bd4630-74d3-476c-b56d-2fea8245eda1",
+      "https://images.finncdn.no/dynamic/default/item/466021516/ba1d9a99-c3ce-40be-9aa7-7fe146dbe50d",
+      "https://images.finncdn.no/dynamic/default/item/466021516/f5b623f1-0b71-4724-ae99-8f91c51697e7",
+      "https://images.finncdn.no/dynamic/default/item/466021516/3b59fbcf-3eb3-4d2c-ae64-53f6b3994961",
+      "https://images.finncdn.no/dynamic/default/item/466021516/bc76f6f7-fb43-487b-b1e5-e676613d1e18",
+      "https://images.finncdn.no/dynamic/default/item/466021516/dc0271f7-51ee-47dd-808e-4c2d41f78db1",
+      "https://images.finncdn.no/dynamic/default/item/466021516/dbe4e22a-ce0c-4a15-9284-de4854853e3c",
+      "https://images.finncdn.no/dynamic/default/item/466021516/1b317b78-45bb-408c-be20-56eb715c864f",
+      "https://images.finncdn.no/dynamic/default/item/466021516/3ec603ac-041a-4a6a-942c-d82310f6ef96",
+      "https://images.finncdn.no/dynamic/default/item/466021516/50200453-2c82-4169-9dca-a481539c7388",
+      "https://images.finncdn.no/dynamic/default/item/466021516/b489ddc7-f1c1-42af-9618-aa22eda4cf63",
+      "https://images.finncdn.no/dynamic/default/item/466021516/58ba03a6-7698-4d37-b960-c6f9d973de5e",
+      "https://images.finncdn.no/dynamic/default/item/466021516/ae560d87-b846-4748-91b8-d5c50bc8f046",
+      "https://images.finncdn.no/dynamic/default/item/466021516/86bcfac4-c0ba-49de-8d71-56faa5c549cf",
+      "https://images.finncdn.no/dynamic/default/item/466021516/6e4b87e1-62e7-4ae0-a1f3-3caa9a04b581",
+      "https://images.finncdn.no/dynamic/default/item/466021516/d2b315ac-045a-4438-8b42-79abfab0e3c1",
+      "https://images.finncdn.no/dynamic/default/item/466021516/be4444a7-9851-453a-90e7-54755e20c1a3",
+      "https://images.finncdn.no/dynamic/default/item/466021516/64c0e881-b248-4918-84f0-09a09badeddf"
+    ],
+    "labels": [],
+    "location": "Hønefoss",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Hobby",
+    "mileage_unit": "KILOMETER",
+    "model": "380 TB DeLuxe/Kl.B/950KG/BatteriPK/Fukttest",
+    "org_id": "533525486",
+    "organisation_name": "Ringerike Bil AS",
+    "price": {
+      "amount": 178645,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797864168000,
+    "type": "motor",
+    "year": 2011
+  },
+  {
     "ad_id": 483206567,
     "ad_type": 26,
     "association_memberships": [
@@ -63,58 +136,5 @@
     "timestamp": 1797861475000,
     "type": "motor",
     "year": 2020
-  },
-  {
-    "ad_id": 475896275,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/475896275",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.6947,
-      "lon": 8.063
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Knaus Royal 560",
-    "flags": [],
-    "heading": "Knaus Royal 560",
-    "id": "475896275",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 1280,
-      "path": "item/475896275/00c88fd5-6549-4dbe-a186-b80e50be3d99",
-      "url": "https://images.finncdn.no/dynamic/default/item/475896275/00c88fd5-6549-4dbe-a186-b80e50be3d99",
-      "width": 960
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/475896275/00c88fd5-6549-4dbe-a186-b80e50be3d99",
-      "https://images.finncdn.no/dynamic/default/item/475896275/9798073a-7844-4925-81e2-f6c61dee0edb",
-      "https://images.finncdn.no/dynamic/default/item/475896275/2fff7338-177c-4a9a-b2c2-ca77f129fd0f",
-      "https://images.finncdn.no/dynamic/default/item/475896275/3b7b00a6-5618-429b-879f-ab0c76559348",
-      "https://images.finncdn.no/dynamic/default/item/475896275/352ece9e-59a9-486b-9e7d-794c4e9a1b88",
-      "https://images.finncdn.no/dynamic/default/item/475896275/af7681ac-d633-4eb1-a9c5-7671cb1a1a16",
-      "https://images.finncdn.no/dynamic/default/item/475896275/8bd0ce4b-a84f-40d8-aeb5-d73eecb30a9c",
-      "https://images.finncdn.no/dynamic/default/item/475896275/39aa89bb-49ab-475c-87c0-7915c6682b68",
-      "https://images.finncdn.no/dynamic/default/item/475896275/487707c6-b8cc-4b18-91be-ab7a514c6de8",
-      "https://images.finncdn.no/dynamic/default/item/475896275/036c0285-5473-4cfd-8b8c-2d4bc10613bf",
-      "https://images.finncdn.no/dynamic/default/item/475896275/3321a2a0-57ad-4c8a-968d-9aebb6eaa4c2"
-    ],
-    "labels": [],
-    "location": "Rauland",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Knaus",
-    "mileage_unit": "KILOMETER",
-    "model": "Royal 560",
-    "org_id": "2037548007",
-    "price": {
-      "amount": 100000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797857612000,
-    "type": "motor",
-    "year": 2008
   }
 ]

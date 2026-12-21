@@ -1,83 +1,82 @@
 == boat: 12 ad pages
-  7  Bredde                                   306 cm
+  8  Bredde                                   355 cm
   8  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 11  Drivstoff                                Diesel
-  3  Dybde                                    100 cm
-  7  Farge                                    Hvit
- 12  Lengde i fot                             31 fot
- 12  Merke                                    Andre
- 10  Modell                                   Saltø
- 12  Modellår                                 1978
-  9  Motor inkludert                          Ja
- 11  Motorfabrikant                           Volvo Penta CAD 42A (98 mod)
-  9  Motorstørrelse                           230 hk
-  3  Registreringsnummer                      AAA999
-  5  Sitteplasser                             10
-  4  Soveplasser                              6
-  7  Topphastighet                            21 knop
- 12  Type                                     Cabincruiser
- 10  Type motor                               Innenbords
-  4  Vekt                                     4 500 kg
+ 12  Drivstoff                                Diesel
+  6  Dybde                                    192 cm
+  6  Farge                                    Blue sera
+ 12  Lengde i fot                             35 fot
+ 12  Merke                                    Hanse
+ 11  Modell                                   350
+ 12  Modellår                                 2007
+  8  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Yanmar 3YM30
+  9  Motorstørrelse                           29 hk
+  4  Registreringsnummer                      AAA999
+  6  Sitteplasser                             8
+  6  Soveplasser                              6
+  9  Topphastighet                            8 knop
+ 12  Type                                     Seilbåt/Motorseiler
+ 11  Type motor                               Innenbords
+  4  Vekt                                     6 200 kg
 == mc: 12 ad pages
-  5  Chassis nr.                              AA9AA999AAAA99999
- 11  Drivstoff                                Bensin
- 10  Effekt                                   39 hk
-  6  Eiere                                    3
- 11  Farge                                    Blå
-  7  Garanti                                  Fabrikksgaranti
-  7  Garantiens varighet                      27 måneder
-  8  Kilometerstand                           8 026 km
- 12  Merke                                    Yamaha
- 11  Modell                                   Yamaha yz 125
- 12  Modellår                                 2019
- 12  Omregistrering                           Fritatt ( avgifter )
-  5  Pris ekskl. omreg.                       60 000 kr
-  4  Registreringsnummer                      AA99999
- 12  Slagvolum                                125 cc
+  5  Chassis nr.                              AAAAA9999AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   94 hk
+  6  Eiere                                    1
+ 11  Farge                                    Hvit/Svart
+  8  Garanti                                  Bruktgaranti
+  6  Garantiens varighet                      12 måneder
+  9  Kilometerstand                           10 949 km
+ 12  Merke                                    Harley-Davidson
+ 11  Modell                                   Softail Fat Bob 114
+ 12  Modellår                                 2022
+ 12  Omregistrering                           Ikke oppgitt ( avgifter )
+  6  Pris ekskl. omreg.                       119 000 kr
+  5  Registreringsnummer                      AA9999
+ 12  Slagvolum                                1 868 cc
  12  Tilstand                                 Brukt
-  1  Tilstandsrapport                         Nei
- 12  Type                                     Cross/Enduro/Trial
- 10  Vekt                                     94 kg
+  3  Tilstandsrapport                         Nei
+ 12  Type                                     Cruiser
+ 11  Vekt                                     306 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       16.12.2015
+ 12  1. gang registrert                       13.12.2021
  12  Avgiftsklasse                            Personbil
-  7  Batterikapasitet                         59 kWh
+  2  Batterikapasitet                         14 kWh
  12  Bilen står i                             Norge
-  3  CO₂-utslipp                              42 g/km
- 12  Chassis nr.                              AAAAAAA9AAA999999
- 12  Drivstoff                                Hybrid bensin
-  1  Drivstofforbruk                          4,2 L / 100 km
- 11  Dører                                    5
- 12  Effekt                                   189 hk
-  3  Eiere                                    1
-  1  Energiforbruk                            15,7 kWh / 100 km
- 12  Farge                                    Svart
-  6  Fargebeskrivelse                         Scale silver met/bla
- 10  Garanti                                  Nybilgaranti
-  9  Garanti inntil                           100 000 km
-  8  Garantiens varighet                      36 måneder
+  5  CO₂-utslipp                              119 g/km
+ 12  Chassis nr.                              AAAAAAAA9AA999999
+ 12  Drivstoff                                El
+  2  Drivstofforbruk                          4,7 L / 100 km
+ 10  Dører                                    5
+ 12  Effekt                                   514 hk
+  7  Eiere                                    1
+  2  Energiforbruk                            16,9 kWh / 100 km
+ 12  Farge                                    Grå
+  3  Fargebeskrivelse                         Glacier Silver metallic
+  6  Garanti                                  Bruktbilgaranti
+  5  Garanti inntil                           150 000 km
+  5  Garantiens varighet                      12 måneder
  12  Girkasse                                 Automat
-  2  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  5  Interiørfarge                            GREY/SORT/SORT STOFF
- 11  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           138 000 km
-  9  Maksimal tilhengervekt                   1 500 kg
- 12  Merke                                    Mitsubishi
- 12  Modell                                   Outlander
- 12  Modellår                                 2016
-  7  Neste frist for EU-kontroll              08.01.2029
+  2  Interiørfarge                            Grått
+ 11  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           76 000 km
+ 10  Maksimal tilhengervekt                   1 600 kg
+ 12  Merke                                    Tesla
+ 12  Modell                                   Model Y
+ 12  Modellår                                 2021
+  7  Neste frist for EU-kontroll              08.12.2027
  12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       125 368 kr
- 12  Registreringsnummer                      AA99999
-  8  Rekkevidde                               429 km
+ 11  Pris ekskl. omreg.                       319 800 kr
+ 10  Registreringsnummer                      AA99999
+  6  Rekkevidde                               507 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         04.02.2026
-  4  Slagvolum                                2 L
-  7  Størrelse på bagasjerom                  385 L
-  6  Tilstandsrapport                         Nei
- 12  Vekt                                     1 845 kg
+  2  Sist EU-godkjent                         05.11.2025
+  6  Slagvolum                                1,3 L
+  5  Størrelse på bagasjerom                  520 L
+  1  Tilstandsrapport                         Nei
+ 11  Vekt                                     1 981 kg
  12  Årsavgift                                Les mer

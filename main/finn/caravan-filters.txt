@@ -3,7 +3,7 @@ caravan: 1186 hits
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=83
   - Akershus  name=location value=0.20003 hits=93
-  - Buskerud  name=location value=0.20007 hits=125
+  - Buskerud  name=location value=0.20007 hits=126
   - Finnmark  name=location value=0.20020 hits=32
   - Innlandet  name=location value=0.22034 hits=164
   - Møre og Romsdal  name=location value=0.20015 hits=84
@@ -15,12 +15,12 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Troms  name=location value=0.20019 hits=52
   - Trøndelag  name=location value=0.20016 hits=143
   - Vestfold  name=location value=0.20008 hits=12
-  - Vestland  name=location value=0.22046 hits=116
+  - Vestland  name=location value=0.22046 hits=115
   - Østfold  name=location value=0.20002 hits=88
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - ABI  name=make value=4306 hits=1
-  - Adria  name=make value=10 hits=240
+  - Adria  name=make value=10 hits=239
   - Andre  name=make value=570 hits=13
   - Atlas  name=make value=8268 hits=1
   - Basoglu  name=make value=8381 hits=1
@@ -35,7 +35,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Dethleffs  name=make value=130 hits=58
   - Fendt  name=make value=7980 hits=49
   - HeroCamper  name=make value=8369 hits=6
-  - Hobby  name=make value=230 hits=273
+  - Hobby  name=make value=230 hits=274
   - Husvogner  name=make value=8300 hits=1
   - Hymer  name=make value=250 hits=11
   - KABE  name=make value=7979 hits=205
@@ -70,8 +70,8 @@ FILTER "Totalvekt" name="weight" type=RANGE_FILTER
 FILTER "Lengde" name="length" type=RANGE_FILTER
 
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
-  - 1 - 2  name=no_of_sleepers value=1-2 hits=43
-  - 3 - 4  name=no_of_sleepers value=3-4 hits=647
+  - 1 - 2  name=no_of_sleepers value=1-2 hits=44
+  - 3 - 4  name=no_of_sleepers value=3-4 hits=646
   - 5 - 6  name=no_of_sleepers value=5-6 hits=248
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=179
 
@@ -87,8 +87,8 @@ FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STAND
   - Utlandet  name=caravanlocation value=2 hits=4
 
 FILTER "Tilstand" name="caravancondition" type=STANDARD_FILTER
-  - Brukt  name=caravancondition value=2 hits=733
-  - Ny  name=caravancondition value=1 hits=435
+  - Brukt  name=caravancondition value=2 hits=734
+  - Ny  name=caravancondition value=1 hits=434
 
 FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
   - Campingvogn  name=caravan_segment value=1 hits=1178
@@ -98,4 +98,4 @@ FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=21
+  - Nye i dag  name=published value=1 hits=20
