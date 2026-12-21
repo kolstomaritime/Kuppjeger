@@ -42,3 +42,10 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   `kolstomaritime/markedsloggen-app`.
 - `deploy/engine/test-update.sh` proves the update cycle with real containers (runs in the Engine test workflow;
   locally without Docker Hub: `MARKEDSLOGGEN_TEST_LOCAL=1`).
+- **Server operations (Phase 1)**: `deploy/engine/backup.sh` (nightly 03:30 → `/opt/markedsloggen/backups`, 7 daily + 4
+  weekly, each archive read back), `deploy/engine/watch.sh` (every 5 min → Home Assistant webhook in `engine.env` →
+  phone: engine down, update refused/rolled back/installed, FINN backoff, vegvesen key refused, category not scanned
+  for 48 h, disk < 10 GB, backup old/failed, daily report). The updater keeps `update.sh`, `backup.sh` and `watch.sh`
+  in `/opt/markedsloggen/bin` current; new systemd units need `install.sh` again (safe to re-run). Categories to
+  collect: `MARKEDSLOGGEN_CATEGORIES` in `engine.env`. Laptop copy of backups: `deploy/engine/get-backup.ps1`.
+  Tested by `deploy/engine/test-ops.sh` (fake engine + fake Home Assistant) in the Engine test workflow.

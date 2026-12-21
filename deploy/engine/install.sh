@@ -7,6 +7,10 @@
 # Safe to run again: it keeps the data, the settings and the API key.
 set -euo pipefail
 
+# Everything is inside { … } so bash reads the whole script before running it
+# (it updates the folder this file lives in).
+{
+
 BASE="${MARKEDSLOGGEN_BASE:-/opt/markedsloggen}"
 REPO="${MARKEDSLOGGEN_REPO:-https://github.com/kolstomaritime/Kuppjeger.git}"
 USER_NAME="${SUDO_USER:-$(id -un)}"
@@ -134,3 +138,5 @@ echo "   From the laptop or phone (Tailscale): http://192.168.10.12:8080/v1/stat
 echo "   Update log: $BASE/state/update.log"
 echo "   Backups:    $BASE/backups (every night 03:30, 7 days + 4 weeks)"
 echo "   Alerts:     every 5 minutes to Home Assistant – automation for HA:  cat $BASE/ha-automation.yaml"
+exit 0
+}
