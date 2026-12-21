@@ -122,17 +122,17 @@ What is already good: tiles for headline numbers; conclusion lines in plain word
 medians for prices; "3 or more per year" thresholds; table view per chart; compare colours that
 follow the group and pass the colour-blindness check; one filter row; fits with outlier trimming.
 
-To fix, most important first:
+To fix, most important first (1–4 done in 1.24.0, 21 Dec 2026):
 
-1. **Mix trap in "Median asking price … −7 % in the period"** (tile and chart, `charts2.go`
+1. **✅ Mix trap in "Median asking price … −7 % in the period"** (tile and chart, `charts2.go`
    `MedianStart/MedianNow`, `market_paint.go`). It compares the first and last day's raw median of
    whatever was listed. → Compare first vs last week, and for a make/model use year- and
    km-adjusted prices; say "about unchanged" inside the noise. Same for compare chips.
-2. **Area fill under zoomed line charts** ("Listings for sale" 634–685 looks like a big rise).
+2. **✅ Area fill under zoomed line charts** ("Listings for sale" 634–685 looks like a big rise).
    → No fill when the axis doesn't start at 0 (or start it at 0 for counts).
-3. **n not shown** for medians per model year, value kept by age, price spread, the value tool's
+3. **✅ n not shown** for medians per model year, value kept by age, price spread, the value tool's
    comparables in charts. → n in the hover box; fade bars with n < 20; hide n < 5.
-4. **"Time on FINN" is an average** (`stats.go`, `kdb.go` `AvgDays`). → Median days, and say
+4. **✅ "Time on FINN" is an average** (`stats.go`, `kdb.go` `AvgDays`). → Median days, and say
    "of listings that went".
 5. **Single-series charts in different colours** (purple price spread, green model years, purple
    value kept, purple dots). → All slot 1 blue; colour only when it means something.
