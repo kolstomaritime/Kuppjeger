@@ -39,11 +39,16 @@ if [ "${MARKEDSLOGGEN_TEST_LOCAL:-}" = 1 ]; then
 fi
 
 # "GitHub" with the code as it is now on branch main
+# (a fresh one-commit copy, so a shallow checkout like GitHub Actions' works too)
 git init -q --bare "$ORIGIN"
-git -C "$ROOT" push -q "$ORIGIN" HEAD:refs/heads/main --force
-git clone -q "$ORIGIN" "$WC"
+mkdir -p "$WC"
+git -C "$ROOT" archive HEAD | tar -x -C "$WC"
+git -C "$WC" init -q -b main
 git -C "$WC" config user.email test@example.com
 git -C "$WC" config user.name test
+git -C "$WC" add -A && git -C "$WC" commit -qm "code as pushed"
+git -C "$WC" remote add origin "$ORIGIN"
+git -C "$WC" push -q origin main
 
 # the server, set up as install.sh does it (without systemd)
 mkdir -p "$BASE"/{data,state,engine,bin}
