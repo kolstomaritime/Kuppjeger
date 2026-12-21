@@ -1,11 +1,11 @@
 read 10, err <nil>
-483198374 Harley-Davidson Forty-Eight: owners 0, price ex fee 0 (total 159000), condition report false, plate set false
-483196947 Harley-Davidson Road King: owners 0, price ex fee 89000 (total 89645), condition report false, plate set false
-483196143 Yamaha YZF-R1: owners 0, price ex fee 79000 (total 79645), condition report true, plate set true
-483196466 Harley-Davidson Fat Boy: owners 0, price ex fee 109000 (total 109645), condition report false, plate set false
-483193139 Honda GL 1800 GOLD WING: owners 0, price ex fee 0 (total 115900), condition report false, plate set true
-483181672 Kawasaki KZ 1000: owners 4, price ex fee 100005 (total 100650), condition report false, plate set true
-483194556 Ducati Multistrada 1200 S: owners 1, price ex fee 0 (total 139500), condition report false, plate set true
-483180663 Yamaha MT-09: owners 1, price ex fee 139900 (total 140545), condition report true, plate set true
-483191364 Honda VF 1100 C Magna: owners 0, price ex fee 0 (total 20000), condition report false, plate set true
-483197632 Harley-Davidson Softail Deluxe: owners 0, price ex fee 149000 (total 149645), condition report false, plate set false
+483206659 Kawasaki KZ 1000: owners 2, price ex fee 0 (total 169000), condition report false, plate set true
+483206301 Yamaha: owners 0, price ex fee 0 (total 22000), condition report false, plate set false
+483205911 Harley-Davidson Breakout: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
+483205016 Harley-Davidson Road King Special 114: owners 0, price ex fee 319000 (total 319645), condition report false, plate set false
+483208068 Kawasaki Z 500: owners 2, price ex fee 60000 (total 60645), condition report false, plate set true
+483205372 KTM 890 SMT: owners 2, price ex fee 128355 (total 129000), condition report false, plate set true
+483204251 Honda XL 600/600R: owners 6, price ex fee 0 (total 39000), condition report false, plate set true
+483207879 Yamaha Yamaha yz 125: owners 3, price ex fee 0 (total 37000), condition report false, plate set false
+483205961 KTM Exc 200: owners 0, price ex fee 0 (total 35000), condition report false, plate set false
+483207773 Kawasaki Z 900: owners 1, price ex fee 125000 (total 125645), condition report false, plate set true
