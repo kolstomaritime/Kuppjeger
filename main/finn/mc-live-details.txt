@@ -1,11 +1,11 @@
 read 10, err <nil>
+483198374 Harley-Davidson Forty-Eight: owners 0, price ex fee 0 (total 159000), condition report false, plate set false
+483196947 Harley-Davidson Road King: owners 0, price ex fee 89000 (total 89645), condition report false, plate set false
+483196143 Yamaha YZF-R1: owners 0, price ex fee 79000 (total 79645), condition report true, plate set true
+483196466 Harley-Davidson Fat Boy: owners 0, price ex fee 109000 (total 109645), condition report false, plate set false
+483193139 Honda GL 1800 GOLD WING: owners 0, price ex fee 0 (total 115900), condition report false, plate set true
 483181672 Kawasaki KZ 1000: owners 4, price ex fee 100005 (total 100650), condition report false, plate set true
+483194556 Ducati Multistrada 1200 S: owners 1, price ex fee 0 (total 139500), condition report false, plate set true
 483180663 Yamaha MT-09: owners 1, price ex fee 139900 (total 140545), condition report true, plate set true
 483191364 Honda VF 1100 C Magna: owners 0, price ex fee 0 (total 20000), condition report false, plate set true
-483196947 Harley-Davidson Road King: owners 0, price ex fee 89000 (total 89645), condition report false, plate set false
-483194556 Ducati Multistrada 1200 S: owners 1, price ex fee 0 (total 139500), condition report false, plate set true
-483193139 Honda GL 1800 GOLD WING: owners 0, price ex fee 0 (total 115900), condition report false, plate set true
-483196466 Harley-Davidson Fat Boy: owners 0, price ex fee 109000 (total 109645), condition report false, plate set false
-483196143 Yamaha YZF-R1: owners 0, price ex fee 79000 (total 79645), condition report true, plate set true
-483184072 Honda CR 125 R. Elsinore.: owners 0, price ex fee 0 (total 32000), condition report false, plate set false
-483176038 Suzuki RM250: owners 0, price ex fee 0 (total 34000), condition report false, plate set false
+483197632 Harley-Davidson Softail Deluxe: owners 0, price ex fee 149000 (total 149645), condition report false, plate set false

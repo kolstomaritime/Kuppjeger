@@ -1,84 +1,84 @@
 == boat: 12 ad pages
-  8  Bredde                                   253 cm
+  8  Bredde                                   320 cm
  10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 10  Drivstoff                                Bensin
+  9  Drivstoff                                Diesel
   4  Dybde                                    90 cm
   9  Farge                                    Hvit
   2  Lengde i cm                              507 cm
- 12  Lengde i fot                             27 fot
- 12  Merke                                    Nordkapp
-  9  Modell                                   Enduro 805
- 12  Modellår                                 2023
+ 12  Lengde i fot                             31 fot
+ 12  Merke                                    Grandezza
+  9  Modell                                   31 OC
+ 12  Modellår                                 2011
  10  Motor inkludert                          Ja
- 10  Motorfabrikant                           Mercury
- 10  Motorstørrelse                           300 hk
-  4  Registreringsnummer                      AA9999
-  8  Sitteplasser                             8
-  5  Soveplasser                              2
-  7  Topphastighet                            46 knop
- 12  Type                                     Skjærgårdsjeep/Landstedsbåt
- 10  Type motor                               Utenbords
-  7  Vekt                                     1 950 kg
+  9  Motorfabrikant                           Volvo Penta
+  9  Motorstørrelse                           330 hk
+  4  Registreringsnummer                      AAAAAAAAAAAAAAA
+  9  Sitteplasser                             8
+  5  Soveplasser                              6
+  7  Topphastighet                            34 knop
+ 12  Type                                     Cabincruiser
+  9  Type motor                               Innenbords
+  8  Vekt                                     4 800 kg
 == mc: 12 ad pages
-  9  Chassis nr.                              AAAAA999999999999
+  7  Chassis nr.                              AA9AA999999999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   65 hk
-  7  Eiere                                    3
- 11  Farge                                    Grønn
+ 12  Effekt                                   160 hk
+  4  Eiere                                    2
+ 12  Farge                                    Blå/sort
   8  Garanti                                  Bruktgaranti
   1  Garanti inntil                           6 000 km
-  7  Garantiens varighet                      3 måneder
- 12  Kilometerstand                           88 700 km
- 12  Merke                                    Harley-Davidson
- 12  Modell                                   Road King
- 12  Modellår                                 1994
+  6  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           44 223 km
+ 12  Merke                                    Suzuki
+ 12  Modell                                   K2 GSX-R 1000, Yoshimura titan, Öhlins, meget velholdt
+ 12  Modellår                                 2002
  12  Omregistrering                           645 kr ( avgifter )
-  8  Pris ekskl. omreg.                       89 000 kr
-  9  Registreringsnummer                      AA99999
- 12  Slagvolum                                1 338 cc
+  7  Pris ekskl. omreg.                       75 000 kr
+  6  Registreringsnummer                      AA9999
+ 12  Slagvolum                                988 cc
  12  Tilstand                                 Brukt
-  7  Tilstandsrapport                         Ja
- 12  Type                                     Touring
- 12  Vekt                                     330 kg
+  4  Tilstandsrapport                         Ja
+ 12  Type                                     Sport
+ 12  Vekt                                     195 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       23.04.2026
+ 12  1. gang registrert                       19.12.2023
  12  Avgiftsklasse                            Personbil
-  7  Batterikapasitet                         59 kWh
+  7  Batterikapasitet                         58 kWh
  12  Bilen står i                             Norge
-  3  CO₂-utslipp                              207 g/km
- 12  Chassis nr.                              AAAAA9AAAAA999999
+  6  CO₂-utslipp                              119 g/km
+ 10  Chassis nr.                              AAAAAAA99AA999999
  12  Drivstoff                                El
-  2  Drivstofforbruk                          7,8 L / 100 km
- 10  Dører                                    5
+  3  Drivstofforbruk                          4,5 L / 100 km
+ 11  Dører                                    5
  12  Effekt                                   204 hk
-  2  Eiere                                    9
- 12  Farge                                    Svart
-  9  Fargebeskrivelse                         Black magic perle
-  8  Garanti                                  Nybilgaranti
+  3  Eiere                                    3
+ 12  Farge                                    Blå
+  5  Fargebeskrivelse                         Costa azul/black
+  7  Garanti                                  Nybilgaranti
   7  Garanti inntil                           100 000 km
-  8  Garantiens varighet                      52 måneder
+  7  Garantiens varighet                      23 måneder
  12  Girkasse                                 Automat
-  3  Girkassebetegnelse                       MANUAL
+  2  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Bakhjulsdrift
-  6  Interiørfarge                            LOFT STOFF
- 11  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           10 300 km
-  9  Maksimal tilhengervekt                   1 000 kg
- 12  Merke                                    Skoda
- 12  Modell                                   Elroq
- 12  Modellår                                 2026
-  8  Neste frist for EU-kontroll              23.04.2030
+  4  Interiørfarge                            GREY/SORT/SORT STOFF
+ 12  Karosseri                                Kombi 5-dørs
+ 12  Kilometerstand                           45 500 km
+  7  Maksimal tilhengervekt                   1 100 kg
+ 12  Merke                                    Volkswagen
+ 12  Modell                                   ID.3
+ 12  Modellår                                 2024
+  8  Neste frist for EU-kontroll              19.12.2027
  12  Omregistrering                           7 505 kr ( avgifter )
- 12  Pris ekskl. omreg.                       352 395 kr
- 12  Registreringsnummer                      AA99999
-  8  Rekkevidde                               424 km
+ 12  Pris ekskl. omreg.                       252 395 kr
+ 11  Registreringsnummer                      AA99999
+  6  Rekkevidde                               424 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         23.11.2026
-  3  Slagvolum                                3 L
- 11  Størrelse på bagasjerom                  470 L
-  8  Tilstandsrapport                         Nei
- 12  Vekt                                     1 945 kg
+  2  Sist EU-godkjent                         30.03.2026
+  6  Slagvolum                                1,2 L
+  8  Størrelse på bagasjerom                  385 L
+  5  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 769 kg
  12  Årsavgift                                Les mer
