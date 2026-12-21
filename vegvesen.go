@@ -437,3 +437,14 @@ func vegvesenCalled() {
 		os.WriteFile(vv.path, b, 0o644)
 	}
 }
+
+// vegvesenSaveCount writes today's count now (on shutdown, so a restart keeps
+// counting against the daily limit).
+func vegvesenSaveCount() {
+	vv.Lock()
+	defer vv.Unlock()
+	if vv.path != "" && vv.day != "" {
+		b, _ := json.Marshal(map[string]any{"day": vv.day, "calls": vv.calls})
+		os.WriteFile(vv.path, b, 0o644)
+	}
+}

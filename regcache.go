@@ -216,7 +216,7 @@ func (k *KDB) RegisterLoop() {
 func (k *KDB) registerRound() time.Duration {
 	now := time.Now()
 	k.mu.Lock()
-	key, paused, until := strings.TrimSpace(k.Set.VegvesenKey), k.Set.Paused, k.regPauseUntil
+	key, paused, until := strings.TrimSpace(k.Set.VegvesenKey), k.Set.Paused || k.Hold, k.regPauseUntil
 	var shards []Shard
 	for _, s := range k.Cat.Shards {
 		if !s.hidden() && !k.Set.Off[s.ID] && (s.Market == "car" || s.Market == "mc") {
@@ -306,7 +306,7 @@ func (k *KDB) lookUpBatch(key, name string, db *MarketDB, c *regCache, todo []*M
 		if i%10 == 0 {
 			prog(i, len(todo))
 			k.mu.Lock()
-			stop := k.Set.Paused || k.Set.VegvesenKey == ""
+			stop := k.Set.Paused || k.Set.VegvesenKey == "" || k.Hold // Hold: an update or shutdown is waiting
 			k.mu.Unlock()
 			if stop {
 				return done, errors.New("stopped")

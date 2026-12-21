@@ -1,0 +1,24 @@
+# The engine's container on the home server. update.sh copies this file to
+# /opt/markedsloggen/engine/compose.yaml with each new version.
+name: markedsloggen-engine
+
+services:
+  engine:
+    image: markedsloggen-engine:current
+    container_name: markedsloggen-engine
+    restart: unless-stopped
+    user: "${MARKEDSLOGGEN_UID:-1000}:${MARKEDSLOGGEN_GID:-1000}"
+    env_file: ../engine.env
+    environment:
+      TZ: Europe/Oslo
+    volumes:
+      - ../data:/data
+    ports:
+      - "${MARKEDSLOGGEN_PORT:-8080}:8080"
+    # SIGTERM → the engine stops collecting at a safe point and saves
+    stop_grace_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
