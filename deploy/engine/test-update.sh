@@ -40,7 +40,7 @@ fi
 
 # "GitHub" with the code as it is now on branch main
 # (a fresh one-commit copy, so a shallow checkout like GitHub Actions' works too)
-git init -q --bare "$ORIGIN"
+git init -q --bare -b main "$ORIGIN"
 mkdir -p "$WC"
 git -C "$ROOT" archive HEAD | tar -x -C "$WC"
 git -C "$WC" init -q -b main
@@ -120,3 +120,5 @@ v5=$(head_of)
 pass "5 fixed: $v5 runs"
 
 echo "ALL UPDATE TESTS PASSED"
+echo "---- update.log (what the server would show)"
+cat "$BASE/state/update.log"

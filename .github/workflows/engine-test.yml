@@ -1,0 +1,59 @@
+name: Engine test
+
+# The headless engine for the home server (Linux): unit tests, the real
+# Docker image, and the whole update cycle (install → update → refused
+# broken version → rollback → fix) with real containers.
+
+on:
+  push:
+    branches: [main, next]
+    paths-ignore: ["updates/**", "download/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-test-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Unit tests (Linux, with the race detector for the engine)
+        run: |
+          go vet .
+          go test -count=1 ./...
+          go test -race -count=1 -run TestHeadless .
+
+      - name: Build the engine image (as the server does)
+        run: docker build -f deploy/engine/Dockerfile --build-arg VERSION=ci -t markedsloggen-engine:ci .
+
+      - name: The image starts and answers
+        run: |
+          mkdir -p /tmp/ml-data
+          docker run -d --name ml -p 18081:8080 -u "$(id -u):$(id -g)" \
+            -e MARKEDSLOGGEN_FINN_BASE=http://127.0.0.1:9 -v /tmp/ml-data:/data markedsloggen-engine:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18081/health; then break; fi
+            sleep 1
+          done
+          test "$(curl -fsS http://127.0.0.1:18081/health)" = "ok ci"
+          curl -fsS http://127.0.0.1:18081/v1/status | head -30
+          sleep 35
+          docker inspect --format '{{.State.Health.Status}}' ml
+          test "$(docker inspect --format '{{.State.Health.Status}}' ml)" = "healthy"
+          docker stop -t 120 ml
+          docker logs ml | tail -5
+          docker logs ml | grep -q "Collection stopped and saved"
+
+      - name: Update cycle (install, update, broken version, rollback, fix)
+        run: bash deploy/engine/test-update.sh
