@@ -67,7 +67,7 @@ systemctl daemon-reload
 
 if [ ! -f "$BASE/vault.env" ]; then
   echo "-- settings and the admin password"
-  ADMIN=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)
+  ADMIN=$(openssl rand -hex 16)   # 32 characters, 128 bits
   HASH=$(echo -n "$ADMIN" | argon2 "$(openssl rand -base64 32)" -e -id -k 65540 -t 3 -p 4)
   umask 077
   cat > "$BASE/vault.env" <<EOT
