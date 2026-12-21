@@ -657,8 +657,8 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 		}
 	}
 	avg := "–"
-	if v.AvgDays > 0 {
-		avg = fmt.Sprintf("%.1f days", v.AvgDays)
+	if v.MedianDays > 0 {
+		avg = fmt.Sprintf("%.1f days", v.MedianDays)
 	}
 
 	var kpis []kpi

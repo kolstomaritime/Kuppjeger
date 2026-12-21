@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"math/rand"
 	"net/http"
 	"net/http/httptest"
@@ -178,5 +179,40 @@ func TestSweepResume(t *testing.T) {
 	t.Logf("first try %d pages, resume %d pages, a whole pass %d pages", firstPages, resumed, pages)
 	if resumed > pages-60 {
 		t.Fatalf("resume read %d pages of %d – it started over", resumed, pages)
+	}
+}
+
+func TestViewSameCar(t *testing.T) {
+	day1 := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	db := &MarketDB{Path: "/mobility/search/car", Recs: map[string]*MarketRec{}}
+	docs := func(n int) []Doc {
+		var out []Doc
+		for i := 0; i < n; i++ {
+			year := 2014 + i%5
+			km := 60000 + (i*7919)%120000
+			price := 250000*math.Pow(0.9, float64(2018-year)) - 0.5*float64(km)
+			out = append(out, Doc{ID: fmt.Sprint(i), Heading: "Volvo V70", Make: "Volvo", Model: "V70", Year: year, Mileage: km, Price: math.Round(price), DealerSegment: "Privat"})
+		}
+		return out
+	}
+	db.merge(docs(40), 40, true, day1, 1)
+	db.merge(docs(60), 60, true, day1.AddDate(0, 0, 3), 1) // 20 new
+	now := day1.AddDate(0, 0, 10)
+	db.merge(docs(40), 40, true, now, 1) // the 20 new went after a week
+	v := db.View("", "", StatFilter{Segment: "all"}, 30, now)
+	if len(v.Same.Vals) != len(v.Days) || v.Same.Cars == 0 || v.Same.RefYear == 0 {
+		t.Fatalf("same car: %d vals for %d days, %d cars, ref %d", len(v.Same.Vals), len(v.Days), v.Same.Cars, v.Same.RefYear)
+	}
+	if len(v.MedianN) != len(v.Days) {
+		t.Fatalf("median n: %d for %d days", len(v.MedianN), len(v.Days))
+	}
+	if len(v.DaysOnMkt) == 0 || v.MedianDays != median(v.DaysOnMkt) {
+		t.Fatalf("days on FINN: median %v of %v", v.MedianDays, v.DaysOnMkt)
+	}
+	if !v.Same.ChangeOK || !v.Same.Steady {
+		t.Fatalf("prices did not change: %+v", v.Same)
+	}
+	if len(v.KmBandN) != len(v.KmBands) || len(v.AgeN) != len(v.KeptByAge) {
+		t.Fatalf("counts: km %d/%d age %d/%d", len(v.KmBandN), len(v.KmBands), len(v.AgeN), len(v.KeptByAge))
 	}
 }

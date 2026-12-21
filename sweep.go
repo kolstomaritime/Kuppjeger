@@ -585,6 +585,9 @@ type SweepView struct {
 	Mix        [3]float64     // for sale now: new, used from dealers, used from private sellers
 	MixMedian  [3]float64
 	KmBands    []float64 // median price per km band (NaN = too few)
+	KmBandN    []int     // listings behind each km band
+	AgeN       []int     // listings behind each age in KeptByAge
+	Same       SameCar   // the price of the same kind of car over the period (vehicles)
 	KmLabels   []string
 	Top        []GroupCount // most listed makes / models / variants in the selection, with median price
 	TopWhat    string
@@ -835,12 +838,22 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		}
 	}
 	v.DaysOnMkt = dom
-	if len(dom) > 0 {
-		s := 0.0
-		for _, d := range dom {
-			s += d
+	v.MedianDays = median(dom)
+	v.MedianN = make([]int, len(pts))
+	for i := range pts {
+		v.MedianN[i] = len(prices[i])
+	}
+	v.WeekChange, v.WeekSteady, v.WeekOK = weekChange(v.Median)
+	if vehicle {
+		// like with like: each listing against its own model, year and km
+		exp := expectedFor(ma, func(r *MarketRec, in *recInfo) bool {
+			return inSelection(r, in) && f.passes(r, in, vehicle) && (r.Gone == 0 || r.Gone >= start) && !in.New && in.DupOf == nil
+		})
+		var sel []*MarketRec
+		for r := range exp {
+			sel = append(sel, r)
 		}
-		v.AvgDays = s / float64(len(dom))
+		v.Same = sameCarIndex(sel, exp, pts)
 	}
 	if len(sold) > 0 {
 		v.SoldMedian = median(sold)
@@ -877,6 +890,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		v.HeatYears = append(v.HeatYears, yp.Year)
 	}
 	for i := range bands {
+		v.KmBandN = append(v.KmBandN, len(bands[i]))
 		if len(bands[i]) >= 3 {
 			v.KmBands = append(v.KmBands, median(bands[i]))
 		} else {
@@ -896,6 +910,7 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 			if base > 0 {
 				v.KeptByAge = append(v.KeptByAge, 0)
 				v.AgeLabels = append(v.AgeLabels, fmt.Sprint(age))
+				v.AgeN = append(v.AgeN, len(ps))
 			}
 			continue
 		}
@@ -905,9 +920,10 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 		}
 		v.KeptByAge = append(v.KeptByAge, m/base*100)
 		v.AgeLabels = append(v.AgeLabels, fmt.Sprint(age))
+		v.AgeN = append(v.AgeN, len(ps))
 	}
 	for len(v.KeptByAge) > 0 && v.KeptByAge[len(v.KeptByAge)-1] == 0 {
-		v.KeptByAge, v.AgeLabels = v.KeptByAge[:len(v.KeptByAge)-1], v.AgeLabels[:len(v.AgeLabels)-1]
+		v.KeptByAge, v.AgeLabels, v.AgeN = v.KeptByAge[:len(v.KeptByAge)-1], v.AgeLabels[:len(v.AgeLabels)-1], v.AgeN[:len(v.AgeN)-1]
 	}
 	for k, c := range top {
 		v.Top = append(v.Top, GroupCount{Name: topName.best(k), Count: c, Key: k, Median: median(topP[k])})

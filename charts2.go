@@ -46,6 +46,7 @@ type dsSeries struct {
 	Name  string
 	Color uint32
 	Vals  []float64 // NaN = no data
+	N     []int     // listings behind each value (nil = not counted)
 }
 
 // dataset is what one chart shows, independent of how it's drawn.
@@ -73,6 +74,20 @@ type dataset struct {
 	Click       func(label int, row int) // set by the page: what a click on a bar/slice/cell does
 	Insight     string                   // a plain-text conclusion, shown under the title
 	Diverge     bool                     // values are ± around zero: bars go up and down, zero is a value
+	FromZero    bool                     // a count: lines start their axis at 0 too
+}
+
+// n rules for medians: fewer than nTooFew shows nothing, fewer than nFew is faded
+const (
+	nTooFew = 5
+	nFew    = 20
+)
+
+func seriesN(s dsSeries, i int) int {
+	if s.N == nil || i >= len(s.N) {
+		return -1
+	}
+	return s.N[i]
 }
 
 func countFmt(f float64) string { return groupDigits(fmt.Sprintf("%.0f", f), false) }
@@ -119,7 +134,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 	v0 := ss[0].V
 	perSeries := func(single uint32, get func(v *SweepView) []float64) {
 		for i := range ss {
-			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, single), get(&ss[i].V)})
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, single), get(&ss[i].V), nil})
 		}
 	}
 	// union of categorical keys (years, ages) across series
@@ -145,7 +160,20 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 					vals[j] = nan
 				}
 			}
-			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), vals})
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), vals, nil})
+		}
+	}
+	// labelN gives each series the counts behind its labels
+	labelN := func(get func(v *SweepView) map[string]int) {
+		for si := range ds.Series {
+			if si >= len(ss) {
+				break
+			}
+			n := get(&ss[si].V)
+			ds.Series[si].N = make([]int, len(ds.Labels))
+			for i, l := range ds.Labels {
+				ds.Series[si].N[i] = n[l]
+			}
 		}
 	}
 	numOrder := func(a, b string) bool {
@@ -155,18 +183,45 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 	}
 	switch id {
 	case "active":
-		ds.Title, ds.Note, ds.Time, ds.Labels = "Listings for sale", "from each sweep", true, v0.Days
+		ds.Title, ds.Note, ds.Time, ds.Labels, ds.FromZero = "Listings for sale", "from each sweep", true, v0.Days, true
 		ds.Forms, ds.Empty = []string{fLine, fBars, fTable}, "No data yet – it builds up over time."
 		perSeries(t.Accent, func(v *SweepView) []float64 { return v.Active })
 	case "median":
-		ds.Title, ds.Note, ds.Time, ds.Labels, ds.Money, ds.Fmt = "Median asking price", "of listings for sale", true, v0.Days, true, shortKr
+		// like with like where the model allows: "the same kind of car"
+		ds.Time, ds.Labels, ds.Money, ds.Fmt = true, v0.Days, true, shortKr
 		ds.Forms, ds.Empty = []string{fLine, fBars, fTable}, "No data yet – it builds up over time."
-		perSeries(green, func(v *SweepView) []float64 { return v.Median })
+		sameAny := false
+		var raw []string
+		for i := range ss {
+			v := &ss[i].V
+			if v.Same.Cars > 0 {
+				sameAny = true
+				ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), v.Same.Vals, v.Same.N})
+			} else {
+				raw = append(raw, ss[i].Label)
+				ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), v.Median, v.MedianN})
+			}
+		}
+		switch {
+		case !sameAny:
+			ds.Title, ds.Note = "Median asking price", "of what is listed – the mix of cars changes"
+		case one:
+			ds.Title = "Price of the same kind of car"
+			ds.Note = fmt.Sprintf("adjusted to a %d with %s km · asking prices", v0.Same.RefYear, groupDigits(fmt.Sprint(v0.Same.RefKm), false))
+			if v0.Same.RefKm == 0 {
+				ds.Note = fmt.Sprintf("adjusted to a %d · asking prices", v0.Same.RefYear)
+			}
+		default:
+			ds.Title, ds.Note = "Price of the same kind of car", "each group adjusted to its typical model year and km · asking prices"
+			if len(raw) > 0 {
+				ds.Note += " · too few to adjust: " + strings.Join(raw, ", ") + " (plain median)"
+			}
+		}
 	case "newgone":
 		ds.Time, ds.Labels, ds.Forms, ds.Empty = true, v0.Days, []string{fBars, fLine, fTable}, "No data yet."
 		if one {
 			ds.Title, ds.Legend = "New and sold", true
-			ds.Series = []dsSeries{{"new", t.Accent, v0.New}, {"sold/removed", orange, v0.Gone}}
+			ds.Series = []dsSeries{{"new", t.Accent, v0.New, nil}, {"sold/removed", orange, v0.Gone, nil}}
 		} else {
 			ds.Title, ds.Note = "New listings", "per day"
 			perSeries(t.Accent, func(v *SweepView) []float64 { return v.New })
@@ -199,6 +254,13 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			}
 			return m
 		}, func(a, b string) bool { return yearOf(a) < yearOf(b) })
+		labelN(func(v *SweepView) map[string]int {
+			m := map[string]int{}
+			for _, y := range v.ByYear {
+				m[fmt.Sprintf("'%02d", y.Year%100)] = y.Count
+			}
+			return m
+		})
 	case "kept":
 		ds.Title, ds.Note = "Value kept by age, %", "used · age in years · 100 = youngest with data"
 		ds.Fmt = func(f float64) string { return fmt.Sprintf("%.0f", f) }
@@ -215,6 +277,15 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			}
 			return m
 		}, numOrder)
+		labelN(func(v *SweepView) map[string]int {
+			m := map[string]int{}
+			for i, l := range v.AgeLabels {
+				if i < len(v.AgeN) {
+					m[l] = v.AgeN[i]
+				}
+			}
+			return m
+		})
 	case "range":
 		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price range by model year", "bar = middle half of prices, line = most, mark = median", true, shortKr
 		ds.Forms, ds.Empty = []string{fBox, fLine, fTable}, "No model years in this data."
@@ -247,7 +318,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 				}
 			}
 			ds.Boxes = append(ds.Boxes, boxes)
-			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, purple), med})
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, purple), med, nil})
 		}
 	case "heat":
 		ds.Title, ds.Note, ds.Money, ds.Fmt = "Price map: model year × kilometres", "median price · stronger colour = dearer · grey = too few", true, shortKr
@@ -259,7 +330,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			ds.HeatRows = append(ds.HeatRows, fmt.Sprint(y))
 		}
 		ds.Heat = v0.Heat
-		ds.Series = []dsSeries{{ss[0].Label, col(0, t.Accent), nil}}
+		ds.Series = []dsSeries{{ss[0].Label, col(0, t.Accent), nil, nil}}
 	case "owners", "service", "condrep", "eu", "import", "ownedfor":
 		titles := map[string][2]string{
 			"owners":   {"Price by number of owners", "% above / below similar (same model and year)"},
@@ -305,7 +376,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			if c := ss[i].V.Care[id]; c != nil {
 				copy(vals, c.Rel)
 			}
-			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals})
+			ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals, nil})
 		}
 	case "km":
 		ds.Title, ds.Note, ds.Forms = "Price and kilometres", "each dot is a listing for sale", []string{fDots}
@@ -329,6 +400,9 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 			}
 			return out
 		})
+		for i := range ds.Series {
+			ds.Series[i].N = ss[i].V.KmBandN
+		}
 	case "register":
 		ds.Title, ds.Note = "Checked against Statens vegvesen", "listings for sale in the selection"
 		ds.Labels = append([]string(nil), regLabels[:]...)
@@ -362,7 +436,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 					ds.Keys = append(ds.Keys, "make:"+g.Key)
 				}
 			}
-			ds.Series = []dsSeries{{"for sale", t.Accent, vals}}
+			ds.Series = []dsSeries{{"for sale", t.Accent, vals, nil}}
 		} else {
 			ds.Title, ds.Note = "For sale now", "count · median price"
 			ds.Forms = []string{fHBars, fPie, fTable}
@@ -375,7 +449,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 					vals[j] = nan
 				}
 				vals[i] = float64(ss[i].V.ActiveNow)
-				ds.Series = append(ds.Series, dsSeries{ss[i].Label, ss[i].Color, vals})
+				ds.Series = append(ds.Series, dsSeries{ss[i].Label, ss[i].Color, vals, nil})
 			}
 		}
 	case "cheapest":
@@ -440,13 +514,13 @@ func insight(id string, ss []seriesView) string {
 				parts = append(parts, fmt.Sprintf("%sloses about %.0f%% a year", name, loss))
 			}
 		case "median":
-			if v.MedianStart > 0 && v.MedianNow > 0 {
-				ch := (v.MedianNow - v.MedianStart) / v.MedianStart * 100
-				if math.Abs(ch) < 0.5 {
-					parts = append(parts, name+"no change in the period")
-				} else {
-					parts = append(parts, fmt.Sprintf("%s%+.0f%% in the period", name, ch))
+			if p := sameCarWords(v); p != "" {
+				if name == "" {
+					name = "the same kind of car: "
 				}
+				parts = append(parts, name+p)
+			} else if v.WeekOK {
+				parts = append(parts, name+"what is listed: "+changeWords(v.WeekChange, v.WeekSteady, "since the first week"))
 			}
 		case "dom":
 			if len(v.DaysOnMkt) >= 5 {
@@ -602,7 +676,7 @@ func customDataset(ds *dataset, sp CustomStat, ss []seriesView, col func(int, ui
 				vals[idx[l]] = res.Vals[j]
 			}
 		}
-		ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals})
+		ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, t.Accent), vals, nil})
 	}
 	// a conclusion: the one number, or the highest and lowest
 	var parts []string
@@ -814,7 +888,17 @@ func slotTip(ds *dataset, i int) string {
 		} else {
 			name += ": "
 		}
-		lines = append(lines, name+ds.Fmt(s.Vals[i]))
+		line := name + ds.Fmt(s.Vals[i])
+		switch n := seriesN(s, i); {
+		case n < 0:
+		case n < nTooFew:
+			line = name + "too few"
+		case ds.Money:
+			line += fmt.Sprintf(" · median of %d", n)
+		default:
+			line += fmt.Sprintf(" · %d listings", n)
+		}
+		lines = append(lines, line)
 	}
 	if ds.Click != nil {
 		lines = append(lines, "(click to show only this)")
@@ -956,7 +1040,7 @@ func (d *drawCtx) render(ds *dataset, form string, x, y, w, h int) {
 
 func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 	lo, hi, _ := rawRange(ds)
-	ax := d.axis(lo, hi, false)
+	ax := d.axis(lo, hi, ds.FromZero)
 	d.gridAxis(x, y, w, h, ax, ds.Fmt)
 	d.xLabels(ds, x, y, w, h)
 	d.slotHovers(ds, x, y, w, h, false)
@@ -977,7 +1061,7 @@ func (d *drawCtx) lineForm(ds *dataset, x, y, w, h int) {
 			if len(seg) == 1 {
 				d.p.dot(int(seg[0].X), int(seg[0].Y), d.px(3), s.Color)
 			}
-			if len(ds.Series) == 1 {
+			if len(ds.Series) == 1 && ax.lo <= 0 { // a fill says "this much from zero": only when the axis starts there
 				d.p.area(seg, y+h, s.Color, 40)
 			}
 			d.p.lines(seg, s.Color, float32(2*d.a.scale))
@@ -1036,6 +1120,13 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 			if math.IsNaN(v) || v == 0 && !ds.Diverge || i >= n || v < 0 && ax.lo >= 0 {
 				continue
 			}
+			alpha := byte(230)
+			switch c := seriesN(s, i); {
+			case c >= 0 && c < nTooFew: // too few to show
+				continue
+			case c >= 0 && c < nFew: // few: faded
+				alpha = 110
+			}
 			base := y + h
 			if ax.lo < 0 {
 				base = ax.yOf(0, y, h)
@@ -1043,7 +1134,7 @@ func (d *drawCtx) barForm(ds *dataset, x, y, w, h int) {
 			top := ax.yOf(v, y, h)
 			bx := x + int(float64(i)*slotW+slotW*0.1+float64(si)*bw)
 			if v >= 0 {
-				d.p.rect(bx, top-1, max(1, int(bw)-1), max(2, base-top+1), s.Color, 230)
+				d.p.rect(bx, top-1, max(1, int(bw)-1), max(2, base-top+1), s.Color, alpha)
 				if showNums {
 					d.later(ds.Fmt(v), bx-d.px(20), top-d.px(18), int(bw)+d.px(40), d.px(18), d.t.Text, d.a.font, DT_CENTER|DT_SINGLELINE)
 				}

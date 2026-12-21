@@ -460,6 +460,23 @@ func (a *App) uiSteps() []uiStep {
 					add("capture", 1, func(a *App) {
 						captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-%s", prefix, theme, p, strings.ReplaceAll(key, ":", "-")))
 					})
+					if key == "shard:car" { // like with like: the price line follows the same kind of car
+						add("same car", 1, func(a *App) {
+							if len(a.canvas.series) == 0 {
+								uiNote("ERROR: no statistics shown for cars")
+								caughtErrors.Add(1)
+								return
+							}
+							ds := marketDataset("median", a.canvas.series, a.theme)
+							v := a.canvas.series[0].V
+							uiNote("same car: %q · %q · %q · %d cars", ds.Title, ds.Note, ds.Insight, v.Same.Cars)
+							if ds.Title != "Price of the same kind of car" || v.Same.Cars == 0 {
+								uiNote("ERROR: the price chart is not the same kind of car")
+								caughtErrors.Add(1)
+							}
+							captureWindow(a.hwnd, fmt.Sprintf("%s-%s-%d-statistics-samecar", prefix, theme, p))
+						})
+					}
 					if key == "shard:mc" || key == "shard:car" {
 						add("pick a type", 3, func(a *App) {
 							sendMsg(a.b.sc.typ, CB_SETCURSEL, 2, 0)

@@ -58,9 +58,15 @@ type FinderResult struct {
 // the used listings for sale, and gives each listing its expected price.
 // Families with fewer than 8 listings get none.
 func expectedPrices(ma *marketAnalysis) map[*MarketRec]float64 {
+	return expectedFor(ma, func(r *MarketRec, in *recInfo) bool { return r.Gone == 0 })
+}
+
+// expectedFor fits the model on the listings include lets in (e.g. all that
+// were for sale in a period) and gives each of them its expected price.
+func expectedFor(ma *marketAnalysis, include func(r *MarketRec, in *recInfo) bool) map[*MarketRec]float64 {
 	fams := map[string][]*MarketRec{}
 	for r, in := range ma.info {
-		if r.Gone == 0 && in.Excl == "" && !in.New && in.DupOf == nil && r.Price > 0 && r.Year > 1900 && in.Family != "" {
+		if include(r, in) && in.Excl == "" && !in.New && in.DupOf == nil && r.Price > 0 && r.Year > 1900 && in.Family != "" {
 			fams[in.MakeKey+"|"+in.Family] = append(fams[in.MakeKey+"|"+in.Family], r)
 		}
 	}

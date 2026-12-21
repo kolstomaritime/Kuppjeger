@@ -137,16 +137,17 @@ func (c *StatsCanvas) numberTiles(all bool) []numTile {
 	}
 	v0 := ss[0].V
 	medianSub := ""
-	if v0.MedianNow > 0 && v0.MedianStart > 0 {
-		ch := (v0.MedianNow - v0.MedianStart) / v0.MedianStart * 100
-		medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
-		if math.Abs(ch) < 0.5 {
-			medianSub = "unchanged in the period"
-		}
+	if v0.WeekOK { // this week against the first week of the period
+		medianSub = changeWords(v0.WeekChange, v0.WeekSteady, "since the first week")
 	}
+
 	soldSub := "needs two or more sweeps"
 	if v0.SoldMedian > 0 {
 		soldSub = fmt.Sprintf("median of %d that went", v0.GoneSum)
+	}
+	daysSub := "of listings that went"
+	if n := len(v0.DaysOnMkt); n > 0 {
+		daysSub = fmt.Sprintf("median of %d that went", n)
 	}
 	tiles := []numTile{
 		{"n:forsale", "For sale now", val(func(v *SweepView) string { return countFmt(float64(v.ActiveNow)) }), c.title},
@@ -154,14 +155,14 @@ func (c *StatsCanvas) numberTiles(all bool) []numTile {
 		{"n:gone", "Sold or removed", val(func(v *SweepView) string { return countFmt(float64(v.GoneSum)) }), "in the period"},
 		{"n:median", "Median asking price", val(func(v *SweepView) string { return money(v.MedianNow) }), medianSub},
 		{"n:days", "Time on FINN", val(func(v *SweepView) string {
-			if v.AvgDays <= 0 {
+			if v.MedianDays <= 0 {
 				return "–"
 			}
 			if multi {
-				return fmt.Sprintf("%.0f d", v.AvgDays)
+				return fmt.Sprintf("%.0f d", v.MedianDays)
 			}
-			return fmt.Sprintf("%.1f days", v.AvgDays)
-		}), "average before gone"},
+			return fmt.Sprintf("%.1f days", v.MedianDays)
+		}), daysSub},
 		{"n:sold", "Last price before gone", val(func(v *SweepView) string { return money(v.SoldMedian) }), soldSub},
 	}
 	if !all {

@@ -124,8 +124,8 @@ func TestStats(t *testing.T) {
 	if v.NewSum != 1 || v.GoneSum != 1 || v.DealsSum != 2 || v.ActiveNow != 8 {
 		t.Fatalf("stats %+v", v)
 	}
-	if v.AvgDays < 0.9 || v.AvgDays > 1.1 {
-		t.Fatalf("avg days %v", v.AvgDays)
+	if v.MedianDays < 0.9 || v.MedianDays > 1.1 {
+		t.Fatalf("median days %v", v.MedianDays)
 	}
 	last := len(v.Days) - 1
 	if v.Active[last] != 8 || math.IsNaN(v.Median[last]) {

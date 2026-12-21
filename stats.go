@@ -132,7 +132,11 @@ type StatsView struct {
 	DropsSum    int
 	MedianNow   float64
 	MedianStart float64
-	AvgDays     float64
+	MedianN     []int   // listings behind each Median value
+	WeekChange  float64 // raw median, last week against the first (−0.03 = 3 % lower)
+	WeekSteady  bool    // the change is inside the normal wobble
+	WeekOK      bool
+	MedianDays  float64 // median days on FINN of listings that went in the period
 	OneSearch   bool
 }
 
@@ -210,13 +214,7 @@ func (s *Store) buildStats(searchID string, days int, now time.Time) StatsView {
 		}
 	}
 	v.DaysOnMkt = dom
-	if len(dom) > 0 {
-		sum := 0.0
-		for _, d := range dom {
-			sum += d
-		}
-		v.AvgDays = sum / float64(len(dom))
-	}
+	v.MedianDays = median(dom)
 	if searchID != "" {
 		v.MedianNow = median(v.Prices)
 		for _, m := range v.Median {

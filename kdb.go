@@ -673,13 +673,7 @@ func (k *KDB) addSummary(id string, db *MarketDB, now time.Time, firstSweep bool
 		return prices[int(math.Min(float64(len(prices)-1), f*float64(len(prices))))]
 	}
 	s.Median, s.P25, s.P75 = median(prices), q(0.25), q(0.75)
-	if len(dom) > 0 {
-		sum := 0.0
-		for _, d := range dom {
-			sum += d
-		}
-		s.AvgDays = sum / float64(len(dom))
-	}
+	s.AvgDays = median(dom) // the median, despite the name (kept for the saved summaries)
 	list := k.Summaries(id)
 	if n := len(list); n > 0 && list[n-1].Day == today {
 		s.New += list[n-1].New // two sweeps in one day
