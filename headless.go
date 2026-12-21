@@ -42,6 +42,7 @@ type Headless struct {
 	out     io.Writer
 
 	stopping bool
+	cache    shardCache // categories loaded for the app API
 }
 
 const headlessRecentLines = 200
@@ -265,13 +266,14 @@ func (h *Headless) Handler() http.Handler {
 		enc.SetIndent("", "  ")
 		enc.Encode(h.Status())
 	})
+	h.appRoutes(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
 			return
 		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		fmt.Fprintf(w, "Markedsloggen engine %s\n\n/health     is it running\n/v1/status  what it is doing (JSON)\n", h.version)
+		fmt.Fprintf(w, "Markedsloggen engine %s\n\n/health          is it running\n/v1/status       what it is doing (JSON)\n/v1/app/status   for the phone app\n/v1/app/prices   ?market=car&n=8\n/v1/app/value    ?plate=AB12345&km=100000\n", h.version)
 	})
 	return mux
 }
