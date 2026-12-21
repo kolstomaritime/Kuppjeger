@@ -1,21 +1,21 @@
-boat: 4156 hits
+boat: 4157 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=817
-  - Akershus  name=location value=0.20003 hits=366
+  - Agder  name=location value=0.22042 hits=816
+  - Akershus  name=location value=0.20003 hits=365
   - Buskerud  name=location value=0.20007 hits=285
   - Finnmark  name=location value=0.20020 hits=56
   - Innlandet  name=location value=0.22034 hits=46
   - Møre og Romsdal  name=location value=0.20015 hits=172
   - Nordland  name=location value=0.20018 hits=151
-  - Oslo  name=location value=0.20061 hits=109
-  - Rogaland  name=location value=0.20012 hits=446
+  - Oslo  name=location value=0.20061 hits=110
+  - Rogaland  name=location value=0.20012 hits=447
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=163
   - Troms  name=location value=0.20019 hits=117
   - Trøndelag  name=location value=0.20016 hits=180
   - Vestfold  name=location value=0.20008 hits=228
-  - Vestland  name=location value=0.22046 hits=596
+  - Vestland  name=location value=0.22046 hits=597
   - Østfold  name=location value=0.20002 hits=383
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
@@ -24,16 +24,16 @@ FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Daycruiser  name=class value=2184 hits=545
   - Flybridge  name=class value=3524 hits=5
   - Gummibåt/Jolle  name=class value=2186 hits=95
-  - Pilothouse  name=class value=7962 hits=191
+  - Pilothouse  name=class value=7962 hits=190
   - RIB  name=class value=7343 hits=420
   - Seilbåt/Motorseiler  name=class value=2188 hits=185
-  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1251
+  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1250
   - Speedbåt  name=class value=7960 hits=19
-  - Trebåt/Snekke  name=class value=6922 hits=42
+  - Trebåt/Snekke  name=class value=6922 hits=44
   - Vannscooter  name=class value=2190 hits=121
   - Yacht  name=class value=7959 hits=24
   - Yrkesbåt/Sjark/Skøyte  name=class value=6921 hits=198
-  - Andre  name=class value=2258 hits=123
+  - Andre  name=class value=2258 hits=124
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - 59º North  name=make value=542 hits=2
@@ -133,7 +133,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Finnmaster  name=make value=7935 hits=25
   - Finnsport  name=make value=7723 hits=1
   - First  name=make value=6992 hits=1
-  - Fjord  name=make value=2595 hits=2
+  - Fjord  name=make value=2595 hits=3
   - Fjord Terne  name=make value=6994 hits=3
   - Fjordling  name=make value=6995 hits=2
   - Flem  name=make value=8061 hits=1
@@ -285,10 +285,10 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Rib Limited  name=make value=1000328 hits=1
   - Rinker  name=make value=7791 hits=2
   - Risør  name=make value=2932 hits=2
-  - Riva  name=make value=7692 hits=3
+  - Riva  name=make value=7692 hits=4
   - Rival  name=make value=7062 hits=12
   - Rivena Yachts  name=make value=1000431 hits=1
-  - River  name=make value=7128 hits=60
+  - River  name=make value=7128 hits=61
   - Riviera  name=make value=6710 hits=2
   - Rodman  name=make value=7868 hits=1
   - Row  name=make value=7885 hits=1
@@ -390,7 +390,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - XShore  name=make value=2000550 hits=2
   - Yam  name=make value=3894 hits=1
   - Yamaha  name=make value=7089 hits=15
-  - Yamarin  name=make value=3837 hits=178
+  - Yamarin  name=make value=3837 hits=177
   - ZAR  name=make value=1000496 hits=3
   - Zodiac  name=make value=2509 hits=18
   - Årø  name=make value=7132 hits=1
@@ -399,9 +399,9 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Andre  name=make value=3877 hits=164
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
-  - Brukt båt  name=sales_form value=120 hits=1797
+  - Brukt båt  name=sales_form value=120 hits=1799
   - Båt til leie  name=sales_form value=122 hits=33
-  - Båt ønskes  name=sales_form value=77 hits=133
+  - Båt ønskes  name=sales_form value=77 hits=132
   - Ny båt  name=sales_form value=121 hits=2193
 
 FILTER "Lengde" name="length_feet" type=RANGE_FILTER
@@ -413,28 +413,28 @@ FILTER "Årsmodell" name="year" type=RANGE_FILTER
 FILTER "Hestekrefter" name="motor_size" type=RANGE_FILTER
 
 FILTER "Motortype" name="motor_type" type=STANDARD_FILTER
-  - Innenbords  name=motor_type value=1 hits=1111
+  - Innenbords  name=motor_type value=1 hits=1113
   - Utenbords  name=motor_type value=2 hits=2356
   - Annet  name=motor_type value=3 hits=16
 
 FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
-  - Innenbords  name=motor_included value=1 hits=3406
-  - Nei  name=motor_included value=-1 hits=410
+  - Innenbords  name=motor_included value=1 hits=3407
+  - Nei  name=motor_included value=-1 hits=412
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3567
+  - Forhandler  name=dealer_segment value=0 hits=3568
   - Privat  name=dealer_segment value=1 hits=589
 
 FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_FILTER
-  - Norge  name=motor_ad_location value=1 hits=3862
+  - Norge  name=motor_ad_location value=1 hits=3864
   - Utlandet  name=motor_ad_location value=2 hits=128
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=52
+  - Nye i dag  name=published value=1 hits=54
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
-  - Bensin  name=fuel value=1 hits=2519
-  - Diesel  name=fuel value=2 hits=931
+  - Bensin  name=fuel value=1 hits=2520
+  - Diesel  name=fuel value=2 hits=932
   - El  name=fuel value=4 hits=20
   - Gass  name=fuel value=3 hits=1
   - Gass+bensin  name=fuel value=5 hits=1
@@ -448,7 +448,7 @@ FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
   - 7 eller flere senger  name=no_of_sleepers value=7+ hits=108
 
 FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
-  - 1 - 3  name=no_of_seats value=1-3 hits=197
+  - 1 - 3  name=no_of_seats value=1-3 hits=198
   - 4 - 6  name=no_of_seats value=4-6 hits=1284
   - 7 - 9  name=no_of_seats value=7-9 hits=925
   - 10 eller flere seter  name=no_of_seats value=10+ hits=589
@@ -456,8 +456,8 @@ FILTER "Sitteplasser" name="no_of_seats" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Byggemateriale" name="material" type=STANDARD_FILTER
-  - Aluminium  name=material value=4 hits=544
+  - Aluminium  name=material value=4 hits=543
   - Glassfiber  name=material value=2 hits=2492
-  - Plast  name=material value=1 hits=486
-  - Tre  name=material value=3 hits=41
+  - Plast  name=material value=1 hits=487
+  - Tre  name=material value=3 hits=42
   - Annet  name=material value=5 hits=101
