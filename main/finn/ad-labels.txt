@@ -1,82 +1,82 @@
 == boat: 12 ad pages
-  8  Bredde                                   355 cm
-  8  Byggemateriale                           Glassfiber
+  8  Bredde                                   240 cm
+  9  Byggemateriale                           Aluminium
  12  Båtens beliggenhet                       Norge
- 12  Drivstoff                                Diesel
-  6  Dybde                                    192 cm
-  6  Farge                                    Blue sera
- 12  Lengde i fot                             35 fot
- 12  Merke                                    Hanse
- 11  Modell                                   350
- 12  Modellår                                 2007
-  8  Motor inkludert                          Ja
- 12  Motorfabrikant                           Yanmar 3YM30
-  9  Motorstørrelse                           29 hk
-  4  Registreringsnummer                      AAA999
-  6  Sitteplasser                             8
-  6  Soveplasser                              6
-  9  Topphastighet                            8 knop
- 12  Type                                     Seilbåt/Motorseiler
- 11  Type motor                               Innenbords
-  4  Vekt                                     6 200 kg
-== mc: 12 ad pages
-  5  Chassis nr.                              AAAAA9999AA999999
  12  Drivstoff                                Bensin
- 11  Effekt                                   94 hk
-  6  Eiere                                    1
- 11  Farge                                    Hvit/Svart
-  8  Garanti                                  Bruktgaranti
-  6  Garantiens varighet                      12 måneder
-  9  Kilometerstand                           10 949 km
- 12  Merke                                    Harley-Davidson
- 11  Modell                                   Softail Fat Bob 114
- 12  Modellår                                 2022
- 12  Omregistrering                           Ikke oppgitt ( avgifter )
-  6  Pris ekskl. omreg.                       119 000 kr
-  5  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 868 cc
+  6  Dybde                                    192 cm
+  6  Farge                                    Grå og blå
+ 12  Lengde i fot                             22 fot
+ 12  Merke                                    Buster
+ 11  Modell                                   Magnum
+ 12  Modellår                                 2004
+  8  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Suzuki
+ 10  Motorstørrelse                           225 hk
+  4  Registreringsnummer                      AAA999
+  7  Sitteplasser                             8
+  6  Soveplasser                              6
+ 10  Topphastighet                            46 knop
+ 12  Type                                     Bowrider
+ 12  Type motor                               Utenbords
+  5  Vekt                                     928 kg
+== mc: 12 ad pages
+  5  Chassis nr.                              AA99A9999A9A99999
+ 12  Drivstoff                                Bensin
+ 12  Effekt                                   105 hk
+  6  Eiere                                    2
+ 12  Farge                                    Gul
+  8  Garanti                                  Fabrikksgaranti
+  6  Garantiens varighet                      10 måneder
+ 10  Kilometerstand                           2 778 km
+ 12  Merke                                    BMW
+ 12  Modell                                   F 900 GS
+ 12  Modellår                                 2024
+ 12  Omregistrering                           645 kr ( avgifter )
+  7  Pris ekskl. omreg.                       175 000 kr
+  7  Registreringsnummer                      AA9999
+ 12  Slagvolum                                895 cc
  12  Tilstand                                 Brukt
-  3  Tilstandsrapport                         Nei
- 12  Type                                     Cruiser
- 11  Vekt                                     306 kg
+  5  Tilstandsrapport                         Ja
+ 12  Type                                     Adventure
+ 12  Vekt                                     221 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       13.12.2021
+ 11  1. gang registrert                       22.05.2017
  12  Avgiftsklasse                            Personbil
-  2  Batterikapasitet                         14 kWh
+  5  Batterikapasitet                         13 kWh
  12  Bilen står i                             Norge
-  5  CO₂-utslipp                              119 g/km
- 12  Chassis nr.                              AAAAAAAA9AA999999
- 12  Drivstoff                                El
-  2  Drivstofforbruk                          4,7 L / 100 km
- 10  Dører                                    5
- 12  Effekt                                   514 hk
-  7  Eiere                                    1
-  2  Energiforbruk                            16,9 kWh / 100 km
- 12  Farge                                    Grå
-  3  Fargebeskrivelse                         Glacier Silver metallic
-  6  Garanti                                  Bruktbilgaranti
-  5  Garanti inntil                           150 000 km
-  5  Garantiens varighet                      12 måneder
+  4  CO₂-utslipp                              119 g/km
+ 12  Chassis nr.                              AAAAA9999AA999999
+ 12  Drivstoff                                Diesel
+  2  Drivstofforbruk                          6 L / 100 km
+ 12  Dører                                    4
+ 11  Effekt                                   190 hk
+  2  Eiere                                    4
+ 12  Farge                                    Blå
+  7  Fargebeskrivelse                         Mediterranblå metallic
+  7  Garanti                                  Bruktbilgaranti 50/50
+  7  Garanti inntil                           3 000 km
+  7  Garantiens varighet                      3 måneder
  12  Girkasse                                 Automat
+  5  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  2  Interiørfarge                            Grått
- 11  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           76 000 km
- 10  Maksimal tilhengervekt                   1 600 kg
- 12  Merke                                    Tesla
- 12  Modell                                   Model Y
- 12  Modellår                                 2021
-  7  Neste frist for EU-kontroll              08.12.2027
+  5  Interiørfarge                            Beige skinn
+ 12  Karosseri                                Sedan
+ 12  Kilometerstand                           149 700 km
+  8  Maksimal tilhengervekt                   2 000 kg
+ 12  Merke                                    BMW
+ 12  Modell                                   520d
+ 12  Modellår                                 2017
+  4  Neste frist for EU-kontroll              31.01.2027
  12  Omregistrering                           4 532 kr ( avgifter )
- 11  Pris ekskl. omreg.                       319 800 kr
- 10  Registreringsnummer                      AA99999
-  6  Rekkevidde                               507 km
+ 10  Pris ekskl. omreg.                       214 968 kr
+ 11  Registreringsnummer                      AA99999
+  6  Rekkevidde                               61 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         05.11.2025
-  6  Slagvolum                                1,3 L
-  5  Størrelse på bagasjerom                  520 L
-  1  Tilstandsrapport                         Nei
- 11  Vekt                                     1 981 kg
+  1  Sist EU-godkjent                         26.11.2026
+  8  Slagvolum                                2 L
+  7  Størrelse på bagasjerom                  490 L
+  2  Tilstandsrapport                         Ja
+ 10  Vekt                                     1 620 kg
  12  Årsavgift                                Les mer

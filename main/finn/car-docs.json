@@ -1,116 +1,65 @@
 [
   {
-    "ad_id": 483209202,
+    "ad_id": 483211598,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/483209202",
-    "chassis_number": "1FTEW1EG0GFB16502",
+    "association_memberships": [
+      "BRUKTBILGRUPPEN_CAR",
+      "NBF_CAR"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483211598",
+    "chassis_number": "WVWZZZ6RZFY140670",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.11809,
-      "lon": 10.3185
+      "lat": 59.4221,
+      "lon": 10.67614
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Ford F-150",
+    "facade_title": "Volkswagen Polo",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Ford F-150",
-    "id": "483209202",
+    "heading": "Volkswagen Polo",
+    "id": "483211598",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/483209202/34e57ca7-d6bf-4d10-80d3-e2b27ff84c0c",
-      "url": "https://images.finncdn.no/dynamic/default/item/483209202/34e57ca7-d6bf-4d10-80d3-e2b27ff84c0c",
-      "width": 1200
+      "aspect_ratio": 1.499531396438613,
+      "height": 1067,
+      "path": "item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
+      "url": "https://images.finncdn.no/dynamic/default/item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
+      "width": 1600
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483209202/34e57ca7-d6bf-4d10-80d3-e2b27ff84c0c"
+      "https://images.finncdn.no/dynamic/default/item/483211598/95a61d84-fba4-44e9-835b-9dc286ba9009",
+      "https://images.finncdn.no/dynamic/default/item/483211598/907eadc2-56bb-4bfa-81d0-f18d3924397f",
+      "https://images.finncdn.no/dynamic/default/item/483211598/18b0f290-d7f9-4a7e-b154-287562b982b8",
+      "https://images.finncdn.no/dynamic/default/item/483211598/466b80bf-e2eb-4889-8d48-a18c376e1993",
+      "https://images.finncdn.no/dynamic/default/item/483211598/7ffc2c9f-242a-473d-8adf-25dc836bc6f6",
+      "https://images.finncdn.no/dynamic/default/item/483211598/5ce771ed-98d8-4c94-ba4a-dc9e699dff41",
+      "https://images.finncdn.no/dynamic/default/item/483211598/91b3a3cd-8f8e-4aa8-a270-3bda1f0541ec",
+      "https://images.finncdn.no/dynamic/default/item/483211598/b511b32f-815e-462f-8ec6-b7becc859069",
+      "https://images.finncdn.no/dynamic/default/item/483211598/f444fdb9-c29f-4834-8bc5-bf7f81f8f854",
+      "https://images.finncdn.no/dynamic/default/item/483211598/48ea36ba-dab8-4473-88d4-82830f9dc3a8",
+      "https://images.finncdn.no/dynamic/default/item/483211598/9dbc8e04-eab6-4dc3-85fd-72e78c514b5c",
+      "https://images.finncdn.no/dynamic/default/item/483211598/51cbbb3f-c77d-4bfb-af91-6c58d07582d9",
+      "https://images.finncdn.no/dynamic/default/item/483211598/47c2feea-f9f6-417d-b18a-196a20dd9cd0",
+      "https://images.finncdn.no/dynamic/default/item/483211598/d4e10a07-ad0a-47e9-b4f3-33a2d5d6e3fa",
+      "https://images.finncdn.no/dynamic/default/item/483211598/3e895963-9711-4130-aed6-baef3dd98146",
+      "https://images.finncdn.no/dynamic/default/item/483211598/cf887ec5-1f9b-4274-b7a8-818eceaf02a0",
+      "https://images.finncdn.no/dynamic/default/item/483211598/0c97e2df-ba7d-4e10-92ba-accc928c3688",
+      "https://images.finncdn.no/dynamic/default/item/483211598/19acf5e0-f143-4a5b-8a35-8e91e956b0a8",
+      "https://images.finncdn.no/dynamic/default/item/483211598/844cd929-4498-4bf0-8f7a-8b281c678d05"
     ],
     "labels": [],
-    "location": "Hønefoss",
+    "location": "Moss",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Ford",
-    "mileage": 170862,
+    "make": "Volkswagen",
+    "mileage": 157700,
     "mileage_unit": "KILOMETER",
-    "model": "F-150",
-    "model_specification": "Platinum",
-    "org_id": "1973896979",
+    "model": "Polo",
+    "model_specification": "1,2TSI 110HK HIGHLINE // PANO TAK // NY R REIM // EU 28",
+    "org_id": "74011254",
+    "organisation_name": "Ernø Auto AS",
     "price": {
-      "amount": 381553,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 2,
-      "value": "Varebil"
-    },
-    "regno": "Ax95209",
-    "sales_form": 1,
-    "series": "F-Serie",
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797867086000,
-    "transmission": "Automat",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 2016
-  },
-  {
-    "ad_id": 466143931,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/466143931",
-    "chassis_number": "WBAFW11090DY46422",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.2738,
-      "lon": 11.0321
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "BMW 520d",
-    "flags": [],
-    "fuel": "Diesel",
-    "heading": "BMW 520d",
-    "id": "466143931",
-    "image": {
-      "aspect_ratio": 0.75,
-      "height": 1600,
-      "path": "item/466143931/e2897474-218e-4e9a-85df-27f4c9d52499",
-      "url": "https://images.finncdn.no/dynamic/default/item/466143931/e2897474-218e-4e9a-85df-27f4c9d52499",
-      "width": 1200
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/466143931/e2897474-218e-4e9a-85df-27f4c9d52499",
-      "https://images.finncdn.no/dynamic/default/item/466143931/1e45a2c7-7554-40d7-be30-9d0c7ad0e4ea",
-      "https://images.finncdn.no/dynamic/default/item/466143931/d354b4c2-0380-414d-b6d7-4832caf74478",
-      "https://images.finncdn.no/dynamic/default/item/466143931/3b3303fb-d805-425b-aa9a-b549032b0d1b",
-      "https://images.finncdn.no/dynamic/default/item/466143931/5504ceca-e7bb-49d9-aff0-ba7467dbaca0",
-      "https://images.finncdn.no/dynamic/default/item/466143931/723b156d-806e-42a8-a666-8564703de2b4",
-      "https://images.finncdn.no/dynamic/default/item/466143931/442713aa-1dcd-4770-9445-16af6d1c4ec6",
-      "https://images.finncdn.no/dynamic/default/item/466143931/097a89a2-5688-44dc-8833-29c5ef83db30",
-      "https://images.finncdn.no/dynamic/default/item/466143931/5297f112-0d94-49c7-b3bc-707ea596800d",
-      "https://images.finncdn.no/dynamic/default/item/466143931/f82025a7-e902-48f6-9ac3-d7180a4af47a",
-      "https://images.finncdn.no/dynamic/default/item/466143931/ae9aa73c-4506-4fd8-9ee2-6bb197d56c97",
-      "https://images.finncdn.no/dynamic/default/item/466143931/aa77b7c7-f675-42c5-94fa-4a4825e9f8df",
-      "https://images.finncdn.no/dynamic/default/item/466143931/86ee0acf-ae03-41bd-b268-95948751a9f2",
-      "https://images.finncdn.no/dynamic/default/item/466143931/435279c8-16b5-4aab-9fc2-e11284bdf7d9",
-      "https://images.finncdn.no/dynamic/default/item/466143931/b76fe488-8a27-4111-a87e-8b73f04b5c02",
-      "https://images.finncdn.no/dynamic/default/item/466143931/494259e7-9f63-4906-ad82-4dac961202a5",
-      "https://images.finncdn.no/dynamic/default/item/466143931/d6174a5c-475b-403f-9d7f-6413f01a384b",
-      "https://images.finncdn.no/dynamic/default/item/466143931/857e4212-d49c-4022-87d0-00f91914d14a"
-    ],
-    "labels": [],
-    "location": "Greåker",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "BMW",
-    "mileage": 225000,
-    "mileage_unit": "KILOMETER",
-    "model": "520d",
-    "model_specification": "184hk Sportsautomat EU-05/2028-HeadUp-Ny Service",
-    "org_id": "696860755",
-    "price": {
-      "amount": 110942,
+      "amount": 69700,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -118,14 +67,95 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "Bs82388",
+    "regno": "RK81899",
     "sales_form": 1,
-    "series": "5-Serie",
+    "series": "Polo-Serie",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797868085000,
+    "transmission": "Manuell",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2015
+  },
+  {
+    "ad_id": 463675705,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/463675705",
+    "chassis_number": "WAUZZZ8K1EA029738",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 62.38626,
+      "lon": 6.55477
+    },
+    "dealer_segment": "Privat",
+    "extras": [],
+    "facade_title": "Audi A4 allroad",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
+    "fuel": "Diesel",
+    "heading": "Audi A4 allroad",
+    "id": "463675705",
+    "image": {
+      "aspect_ratio": 1.3333333333333333,
+      "height": 1200,
+      "path": "item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
+      "url": "https://images.finncdn.no/dynamic/default/item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
+      "width": 1600
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/463675705/1530b10f-d8c2-4f7f-9657-1f31630f168f",
+      "https://images.finncdn.no/dynamic/default/item/463675705/cfd86573-416c-40fd-9da3-a539917504f8",
+      "https://images.finncdn.no/dynamic/default/item/463675705/3d847c2d-ae5d-41c5-bb9d-b550abf44998",
+      "https://images.finncdn.no/dynamic/default/item/463675705/b4ca785e-d6fb-40bb-b5be-257beae66a63",
+      "https://images.finncdn.no/dynamic/default/item/463675705/c363a89e-c47d-4aae-9b34-f90ff512c861",
+      "https://images.finncdn.no/dynamic/default/item/463675705/3937aeb0-a4fd-4b10-b039-2606d596286c",
+      "https://images.finncdn.no/dynamic/default/item/463675705/33a57c2f-4cd7-4bef-8661-b40056355a21",
+      "https://images.finncdn.no/dynamic/default/item/463675705/78d38f28-b424-446e-b06b-50448df9580c",
+      "https://images.finncdn.no/dynamic/default/item/463675705/0d000656-ea1f-473c-91d3-a1674ba2407d",
+      "https://images.finncdn.no/dynamic/default/item/463675705/acb625a6-3d06-4ded-9b65-57699407c3f4",
+      "https://images.finncdn.no/dynamic/default/item/463675705/e9105363-b9f4-4897-a55d-3c94216f65f6"
+    ],
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig bilhandel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Ikornnes",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "Audi",
+    "mileage": 284000,
+    "mileage_unit": "KILOMETER",
+    "model": "A4 allroad",
+    "model_specification": "2.0 TDI 177 hk quattro S tronic",
+    "org_id": "632099402",
+    "price": {
+      "amount": 61942,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "Ly75341",
+    "sales_form": 1,
+    "series": "A4-Serie",
     "service_documents": [],
-    "timestamp": 1797867061000,
+    "timestamp": 1797868083000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2012
+    "year": 2014
   }
 ]
