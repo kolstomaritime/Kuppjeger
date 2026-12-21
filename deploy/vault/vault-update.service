@@ -1,0 +1,9 @@
+[Unit]
+Description=Password vault: install new Vaultwarden releases (backup first, rollback if needed)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vault/bin/update.sh
+TimeoutStartSec=20min

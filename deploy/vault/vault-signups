@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# vault-signups on|off – open or close creating new accounts in the vault.
+# Off once your accounts exist (family members are then invited from an
+# organization in the web vault instead).
+set -euo pipefail
+BASE=/opt/vault
+[ "$(id -u)" -eq 0 ] || { echo "Use sudo: sudo vault-signups ${1:-off}"; exit 1; }
+case "${1:-}" in
+  on) v=true ;;
+  off) v=false ;;
+  *) echo "Usage: sudo vault-signups on|off"; exit 1 ;;
+esac
+sed -i "s/^SIGNUPS_ALLOWED=.*/SIGNUPS_ALLOWED=$v/" "$BASE/vault.env"
+cd "$BASE" && docker compose up -d >/dev/null
+echo "New accounts: $([ "$v" = true ] && echo open || echo closed)."

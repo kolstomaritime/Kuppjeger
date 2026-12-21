@@ -1,15 +1,28 @@
-# Fetches the newest Markedsloggen backup from the home server to this PC,
-# over Tailscale. Keeps the 4 newest copies in Documents\Markedsloggen backups.
+# Fetches the newest backup from the home server to this PC, over Tailscale.
+# Keeps the 4 newest copies in Documents\<Name> backups.
 #
-#   First time (once):   powershell -ExecutionPolicy Bypass -File get-backup.ps1 -Setup
-#                        (makes an SSH key so it can run without a password,
-#                         and adds a weekly task: Sundays 12:00, or at the next start)
-#   By hand any time:    powershell -ExecutionPolicy Bypass -File get-backup.ps1
-param([switch]$Setup)
+#   Markedsloggen (default):
+#     First time:  powershell -ExecutionPolicy Bypass -File get-backup.ps1 -Setup
+#     By hand:     powershell -ExecutionPolicy Bypass -File get-backup.ps1
+#   Password vault:
+#     powershell -ExecutionPolicy Bypass -File get-backup.ps1 -Setup -Vault
+#
+# -Setup makes an SSH key (so it runs without a password), puts it on the
+# server, and adds a weekly task (Sundays 12:00, or at the next start).
+param([switch]$Setup, [switch]$Vault)
 
-$Server = "kristian@192.168.10.12"
-$Remote = "/opt/markedsloggen/backups"
-$Dest   = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Markedsloggen backups"
+if ($Vault) {
+    $Name    = "Password vault"
+    $Server  = "kristian@192.168.10.13"
+    $Remote  = "~/vault-backups"
+    $Pattern = "vault-*.tgz"
+} else {
+    $Name    = "Markedsloggen"
+    $Server  = "kristian@192.168.10.12"
+    $Remote  = "/opt/markedsloggen/backups"
+    $Pattern = "markedsloggen-*.tgz"
+}
+$Dest   = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "$Name backups"
 $Keep   = 4
 $Key    = Join-Path $env:USERPROFILE ".ssh\id_ed25519"
 
@@ -21,15 +34,16 @@ if ($Setup) {
     Write-Host "Copying the key to the server (asks for your Debian password once)..."
     Get-Content "$Key.pub" | ssh $Server "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
     $self = $MyInvocation.MyCommand.Path
-    $action  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$self`""
+    $extra   = if ($Vault) { " -Vault" } else { "" }
+    $action  = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$self`"$extra"
     $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 12:00
     $set     = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable
-    Register-ScheduledTask -TaskName "Markedsloggen backup copy" -Action $action -Trigger $trigger -Settings $set -Force | Out-Null
-    Write-Host "Done: a weekly task 'Markedsloggen backup copy' fetches the newest backup."
+    Register-ScheduledTask -TaskName "$Name backup copy" -Action $action -Trigger $trigger -Settings $set -Force | Out-Null
+    Write-Host "Done: a weekly task '$Name backup copy' fetches the newest backup."
 }
 
 New-Item -ItemType Directory -Force $Dest | Out-Null
-$newest = (ssh -o BatchMode=yes -o ConnectTimeout=15 $Server "ls -1t $Remote/markedsloggen-*.tgz 2>/dev/null | head -n1").Trim()
+$newest = (ssh -o BatchMode=yes -o ConnectTimeout=15 $Server "ls -1t $Remote/$Pattern 2>/dev/null | head -n1").Trim()
 if (-not $newest) { Write-Host "No backup on the server yet (or the server is not reachable)."; exit 1 }
 $name = Split-Path $newest -Leaf
 $target = Join-Path $Dest $name
@@ -38,4 +52,4 @@ scp -o BatchMode=yes "${Server}:$newest" "$target.part"
 if ($LASTEXITCODE -ne 0) { Remove-Item "$target.part" -ErrorAction SilentlyContinue; Write-Host "Copy failed - try again later."; exit 1 }
 Move-Item -Force "$target.part" $target
 Write-Host "Fetched $name to $Dest"
-Get-ChildItem $Dest -Filter "markedsloggen-*.tgz" | Sort-Object Name -Descending | Select-Object -Skip $Keep | Remove-Item
+Get-ChildItem $Dest -Filter $Pattern | Sort-Object Name -Descending | Select-Object -Skip $Keep | Remove-Item

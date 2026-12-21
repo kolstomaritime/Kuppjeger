@@ -1,0 +1,11 @@
+[Unit]
+Description=Password vault: look for a new Vaultwarden release every 6 hours
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=6h
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

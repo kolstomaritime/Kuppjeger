@@ -1,0 +1,20 @@
+# Vaultwarden on the vault VM. Reached only through Tailscale
+# (tailscale serve → https://vault.<tailnet>.ts.net → 127.0.0.1:8080).
+# The version is in .env (VW_VERSION), set by update.sh.
+name: vault
+
+services:
+  vaultwarden:
+    image: ${VW_IMAGE:-vaultwarden/server}:${VW_VERSION}
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file: vault.env
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:${VW_PORT:-8080}:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

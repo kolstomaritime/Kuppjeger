@@ -1,0 +1,7 @@
+[Unit]
+Description=Password vault: nightly backup
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vault/bin/backup.sh
+Nice=10

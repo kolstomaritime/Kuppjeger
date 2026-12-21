@@ -1,0 +1,7 @@
+[Unit]
+Description=Password vault: watch it and send alerts to Home Assistant
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/vault/bin/watch.sh
