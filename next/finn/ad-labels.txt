@@ -1,84 +1,83 @@
 == boat: 12 ad pages
-  8  Bredde                                   253 cm
+  8  Bredde                                   320 cm
  10  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 10  Drivstoff                                Bensin
+  9  Drivstoff                                Diesel
   4  Dybde                                    90 cm
   9  Farge                                    Hvit
   2  Lengde i cm                              507 cm
- 12  Lengde i fot                             27 fot
- 12  Merke                                    Nordkapp
-  9  Modell                                   Enduro 805
- 12  Modellår                                 2023
+ 12  Lengde i fot                             31 fot
+ 12  Merke                                    Grandezza
+  9  Modell                                   31 OC
+ 12  Modellår                                 2011
  10  Motor inkludert                          Ja
- 10  Motorfabrikant                           Mercury
- 10  Motorstørrelse                           300 hk
-  4  Registreringsnummer                      AA9999
-  8  Sitteplasser                             8
-  5  Soveplasser                              2
-  7  Topphastighet                            46 knop
- 12  Type                                     Skjærgårdsjeep/Landstedsbåt
- 10  Type motor                               Utenbords
-  7  Vekt                                     1 950 kg
+  9  Motorfabrikant                           Volvo Penta
+  9  Motorstørrelse                           330 hk
+  4  Registreringsnummer                      AAAAAAAAAAAAAAA
+  9  Sitteplasser                             8
+  5  Soveplasser                              6
+  7  Topphastighet                            34 knop
+ 12  Type                                     Cabincruiser
+  9  Type motor                               Innenbords
+  8  Vekt                                     4 800 kg
 == mc: 12 ad pages
- 10  Chassis nr.                              AAAAA999999999999
+  6  Chassis nr.                              AAAAA999999999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   68 hk
-  8  Eiere                                    3
- 11  Farge                                    Svart
+ 12  Effekt                                   70 hk
+  4  Eiere                                    2
+ 11  Farge                                    Svart/Sølv
   8  Garanti                                  Bruktgaranti
   1  Garanti inntil                           6 000 km
-  7  Garantiens varighet                      3 måneder
- 12  Kilometerstand                           49 000 km
+  6  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           14 000 km
  12  Merke                                    Harley-Davidson
- 12  Modell                                   Fat Boy
- 12  Modellår                                 2003
- 12  Omregistrering                           645 kr ( avgifter )
-  8  Pris ekskl. omreg.                       109 000 kr
- 10  Registreringsnummer                      AA99999
- 12  Slagvolum                                1 449 cc
+ 12  Modell                                   Forty-Eight
+ 12  Modellår                                 2017
+ 12  Omregistrering                           Ikke oppgitt ( avgifter )
+  6  Pris ekskl. omreg.                       105 000 kr
+  6  Registreringsnummer                      AA9999
+ 12  Slagvolum                                1 202 cc
  12  Tilstand                                 Brukt
-  8  Tilstandsrapport                         Ja
+  4  Tilstandsrapport                         Ja
  12  Type                                     Cruiser
- 12  Vekt                                     320 kg
+ 12  Vekt                                     248 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 11  1. gang registrert                       22.02.2013
+ 12  1. gang registrert                       22.05.2018
  12  Avgiftsklasse                            Personbil
-  6  Batterikapasitet                         77 kWh
+  7  Batterikapasitet                         9 kWh
  12  Bilen står i                             Norge
-  5  CO₂-utslipp                              155 g/km
- 12  Chassis nr.                              AAAAAA99999999999
- 12  Drivstoff                                Bensin
+  7  CO₂-utslipp                              78 g/km
+ 12  Chassis nr.                              AAAAA9999AAA99999
+ 12  Drivstoff                                Diesel
  11  Dører                                    5
- 11  Effekt                                   160 hk
-  4  Eiere                                    5
-  1  Energiforbruk                            17 kWh / 100 km
+ 12  Effekt                                   190 hk
+  2  Eiere                                    1
  12  Farge                                    Hvit
-  6  Fargebeskrivelse                         Antikkhvit, offwhite
-  7  Garanti                                  Fabrikkgaranti
-  5  Garanti inntil                           300 000 km
-  6  Garantiens varighet                      60 måneder
+  4  Fargebeskrivelse                         Sailing Blue
+ 10  Garanti                                  Bruktbilgaranti
+  9  Garanti inntil                           200 000 km
+  8  Garantiens varighet                      12 måneder
  12  Girkasse                                 Automat
-  3  Girkassebetegnelse                       AUTOMATIC
+  1  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  2  Interiørfarge                            Sort skinn
- 11  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           172 483 km
- 10  Maksimal tilhengervekt                   1 800 kg
- 12  Merke                                    Mazda
- 12  Modell                                   CX-5
- 12  Modellår                                 2013
-  6  Neste frist for EU-kontroll              16.12.2028
- 12  Omregistrering                           1 942 kr ( avgifter )
- 10  Pris ekskl. omreg.                       87 058 kr
- 11  Registreringsnummer                      AA 99999
-  6  Rekkevidde                               614 km
+  4  Interiørfarge                            Lyst
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           187 646 km
+ 10  Maksimal tilhengervekt                   2 400 kg
+ 12  Merke                                    BMW
+ 12  Modell                                   X3
+ 12  Modellår                                 2018
+  9  Neste frist for EU-kontroll              31.03.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       244 468 kr
+ 10  Registreringsnummer                      AA99999
+  4  Rekkevidde                               506 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         16.12.2026
-  6  Slagvolum                                2 000 L
-  6  Størrelse på bagasjerom                  361 L
-  7  Tilstandsrapport                         Nei
- 11  Vekt                                     1 518 kg
+  6  Sist EU-godkjent                         11.03.2026
+  8  Slagvolum                                2 L
+  6  Størrelse på bagasjerom                  480 L
+  8  Tilstandsrapport                         Nei
+ 12  Vekt                                     1 750 kg
  12  Årsavgift                                Les mer

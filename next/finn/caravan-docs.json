@@ -1,5 +1,82 @@
 [
   {
+    "ad_id": 479497242,
+    "ad_type": 26,
+    "association_memberships": [
+      "NCB_MOBILE_HOME",
+      "NCB_CARAVAN"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/479497242",
+    "coordinates": {
+      "accuracy": 8,
+      "lat": 62.62514,
+      "lon": 7.08762
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Tabbert Rossini 490  - Køysenger - Truma - Gulvvarme - Flott familievogn",
+    "flags": [],
+    "heading": "Tabbert Rossini 490  - Køysenger - Truma - Gulvvarme - Flott familievogn",
+    "id": "479497242",
+    "image": {
+      "aspect_ratio": 1.4759259259259259,
+      "height": 2160,
+      "path": "item/479497242/a986820e-e3d4-48b2-b1d1-1204460dc0b6",
+      "url": "https://images.finncdn.no/dynamic/default/item/479497242/a986820e-e3d4-48b2-b1d1-1204460dc0b6",
+      "width": 3188
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/479497242/a986820e-e3d4-48b2-b1d1-1204460dc0b6",
+      "https://images.finncdn.no/dynamic/default/item/479497242/f167bc07-80b5-4fce-aa40-77617616ab7c",
+      "https://images.finncdn.no/dynamic/default/item/479497242/d4a68ce8-aea0-449e-afc5-b046664e0864",
+      "https://images.finncdn.no/dynamic/default/item/479497242/09db8ad5-4e10-4af3-a314-dcf083a6c90e",
+      "https://images.finncdn.no/dynamic/default/item/479497242/e703c428-3fd8-4ccf-b536-8cb36dd2ca67",
+      "https://images.finncdn.no/dynamic/default/item/479497242/8f909f71-f631-4b4c-8ff3-cc9650f4d652",
+      "https://images.finncdn.no/dynamic/default/item/479497242/2a3f9790-a254-48c4-8a91-d800edfdf73a",
+      "https://images.finncdn.no/dynamic/default/item/479497242/d4a6c97b-c92d-4baa-9936-4ed897711352",
+      "https://images.finncdn.no/dynamic/default/item/479497242/4bc949c9-c900-4011-aa12-8cdf0df6f347",
+      "https://images.finncdn.no/dynamic/default/item/479497242/d10ecfb9-081a-488d-85f0-c791b5f49813",
+      "https://images.finncdn.no/dynamic/default/item/479497242/2818ae3d-0d73-4399-aa7f-73d3e6aae632",
+      "https://images.finncdn.no/dynamic/default/item/479497242/75f99154-9109-42f1-970e-d2c27d2b4d54",
+      "https://images.finncdn.no/dynamic/default/item/479497242/f35208d3-7e79-4db7-bd41-4bf6bf369d89",
+      "https://images.finncdn.no/dynamic/default/item/479497242/e143bd91-8ff1-4bcf-895e-5aefef69243f",
+      "https://images.finncdn.no/dynamic/default/item/479497242/998e810e-0a29-4946-81a3-d899a9c2242a",
+      "https://images.finncdn.no/dynamic/default/item/479497242/df8fd185-4129-4f2d-b8bf-4e8757ec488b",
+      "https://images.finncdn.no/dynamic/default/item/479497242/6c087c17-7fc2-4a2a-92c1-e2c88d71d983",
+      "https://images.finncdn.no/dynamic/default/item/479497242/1c847dd9-2309-451e-ad9d-3b81adb11e46",
+      "https://images.finncdn.no/dynamic/default/item/479497242/d25fdd86-ac28-4512-9b83-530213393d4b",
+      "https://images.finncdn.no/dynamic/default/item/479497242/1e220c4f-c46a-4289-b0e2-8c6ffeaebade",
+      "https://images.finncdn.no/dynamic/default/item/479497242/47e87276-e9aa-492a-ae4c-031fc388e873",
+      "https://images.finncdn.no/dynamic/default/item/479497242/8726782b-11eb-41c6-b36e-2355042a0128",
+      "https://images.finncdn.no/dynamic/default/item/479497242/2d0249bd-ebd9-4a4e-93cb-102fcbff5750",
+      "https://images.finncdn.no/dynamic/default/item/479497242/39124602-a6b6-40ef-9c90-a6afb40723da",
+      "https://images.finncdn.no/dynamic/default/item/479497242/fc16e214-eac1-469b-ba21-87974a59cd08",
+      "https://images.finncdn.no/dynamic/default/item/479497242/b000ce12-e589-4885-975d-3d97ff03daed",
+      "https://images.finncdn.no/dynamic/default/item/479497242/5bc5b86b-b4dc-4b58-80dc-29c1bb5a9478",
+      "https://images.finncdn.no/dynamic/default/item/479497242/84cfa94d-81fc-4078-8548-ad30aae3a69d",
+      "https://images.finncdn.no/dynamic/default/item/479497242/96deef34-57b5-4685-bfc2-ebb94b326102",
+      "https://images.finncdn.no/dynamic/default/item/479497242/5a105b92-f528-45f4-a0aa-ff900dbdf66e"
+    ],
+    "labels": [],
+    "location": "Vestnes",
+    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
+    "make": "Tabbert",
+    "mileage_unit": "KILOMETER",
+    "model": "Rossini 490  - Køysenger - Truma - Gulvvarme - Flott familievogn",
+    "org_id": "16406615",
+    "organisation_name": "Løviknes Caravanimport AS",
+    "price": {
+      "amount": 379000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797851773000,
+    "type": "motor",
+    "year": 2023
+  },
+  {
     "ad_id": 476130420,
     "ad_type": 26,
     "association_memberships": [
@@ -22,12 +99,12 @@
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/476130420/71f7b91a-4b71-45e4-8f1d-58e8a06bdd49",
-      "url": "https://images.finncdn.no/dynamic/default/item/476130420/71f7b91a-4b71-45e4-8f1d-58e8a06bdd49",
+      "path": "item/476130420/938a412f-6c45-4075-90e7-ccd7325aca36",
+      "url": "https://images.finncdn.no/dynamic/default/item/476130420/938a412f-6c45-4075-90e7-ccd7325aca36",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/476130420/71f7b91a-4b71-45e4-8f1d-58e8a06bdd49",
+      "https://images.finncdn.no/dynamic/default/item/476130420/938a412f-6c45-4075-90e7-ccd7325aca36",
       "https://images.finncdn.no/dynamic/default/item/476130420/cee51a62-c357-40ab-b8be-e3d9cab898ce",
       "https://images.finncdn.no/dynamic/default/item/476130420/9e218586-077c-44aa-b7d0-f49d35aa0bb2",
       "https://images.finncdn.no/dynamic/default/item/476130420/51a46ce8-038c-4361-82d7-bfb2c9cac263",
@@ -67,7 +144,7 @@
     "org_id": "101080856",
     "organisation_name": "REFSNES MARINE AS",
     "price": {
-      "amount": 659000,
+      "amount": 584000,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -76,71 +153,5 @@
     "timestamp": 1797849404000,
     "type": "motor",
     "year": 2021
-  },
-  {
-    "ad_id": 476319915,
-    "ad_type": 26,
-    "canonical_url": "https://www.finn.no/mobility/item/476319915",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.82753,
-      "lon": 11.30328
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Polar 590",
-    "flags": [],
-    "heading": "Polar 590",
-    "id": "476319915",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 3024,
-      "path": "item/476319915/ad88c01b-201b-40bf-a35e-29a9b8a8281a",
-      "url": "https://images.finncdn.no/dynamic/default/item/476319915/ad88c01b-201b-40bf-a35e-29a9b8a8281a",
-      "width": 4032
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/476319915/ad88c01b-201b-40bf-a35e-29a9b8a8281a",
-      "https://images.finncdn.no/dynamic/default/item/476319915/4d8d2bdb-37b7-428b-83e2-de60ad7d88f1",
-      "https://images.finncdn.no/dynamic/default/item/476319915/29599a0e-0651-4c89-8592-537fc416c0cd",
-      "https://images.finncdn.no/dynamic/default/item/476319915/f3f33e59-92be-4b6f-9d5b-f14fa17009ca",
-      "https://images.finncdn.no/dynamic/default/item/476319915/41573ff6-cc46-4779-a1eb-5bf3175e724a",
-      "https://images.finncdn.no/dynamic/default/item/476319915/1890b8f6-ad11-4447-b461-175aef39c0cc",
-      "https://images.finncdn.no/dynamic/default/item/476319915/6ee57d24-8563-404a-85df-28fbdf5d8e88",
-      "https://images.finncdn.no/dynamic/default/item/476319915/531ad3e9-a600-4ac6-9fcd-0d6438c79471",
-      "https://images.finncdn.no/dynamic/default/item/476319915/cef71372-288d-4417-be46-29c465f25098",
-      "https://images.finncdn.no/dynamic/default/item/476319915/8db470c4-1b53-4268-9d4d-4e7354be14be",
-      "https://images.finncdn.no/dynamic/default/item/476319915/68b0058e-7db1-41a7-8a5f-13dc2ed9b2a5",
-      "https://images.finncdn.no/dynamic/default/item/476319915/55926ba2-60bf-4bae-b9a2-6ff772c18e96",
-      "https://images.finncdn.no/dynamic/default/item/476319915/7066aa3a-eab3-4e1c-b284-5463afd55e52",
-      "https://images.finncdn.no/dynamic/default/item/476319915/03ed4400-d1ab-4817-94fd-2f8d2cb23979",
-      "https://images.finncdn.no/dynamic/default/item/476319915/b1203ac4-5eda-422f-992a-1b8bcf77733d",
-      "https://images.finncdn.no/dynamic/default/item/476319915/770e6586-3fc0-4ad7-8cac-152d1bd81e7a",
-      "https://images.finncdn.no/dynamic/default/item/476319915/100e17a6-d383-4acc-afa1-cad0fc8dc92c",
-      "https://images.finncdn.no/dynamic/default/item/476319915/77f262bb-b6e2-43cd-b8ce-bcedb71f52a9",
-      "https://images.finncdn.no/dynamic/default/item/476319915/25b83a71-0572-4042-b9ad-79dc7974be99",
-      "https://images.finncdn.no/dynamic/default/item/476319915/121de125-393a-4d1c-b103-9750a8e2b230",
-      "https://images.finncdn.no/dynamic/default/item/476319915/3db6d16e-5be9-4376-8b00-a2ee648c07da",
-      "https://images.finncdn.no/dynamic/default/item/476319915/cf4800d0-038d-4f86-b67a-80eb09c709e2",
-      "https://images.finncdn.no/dynamic/default/item/476319915/d0543787-4541-488b-a7eb-e715bda8d55e",
-      "https://images.finncdn.no/dynamic/default/item/476319915/12ed81d0-9802-4d80-ba0b-85140526d0ba"
-    ],
-    "labels": [],
-    "location": "Løten",
-    "main_search_key": "SEARCH_ID_CAR_CARAVAN",
-    "make": "Polar",
-    "mileage_unit": "KILOMETER",
-    "model": "590",
-    "org_id": "1164522242",
-    "price": {
-      "amount": 120000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797843007000,
-    "type": "motor",
-    "year": 2006
   }
 ]

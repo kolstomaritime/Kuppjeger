@@ -1,8 +1,61 @@
 [
   {
-    "ad_id": 483196578,
+    "ad_id": 483199419,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/483196578",
+    "association_memberships": [
+      "NBAS",
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483199419",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.22437,
+      "lon": 9.59605
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Honda NC750X DCT",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Honda NC750X DCT",
+    "id": "483199419",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/483199419/037b1f9e-73cb-4d89-ad17-f436100c38a8",
+      "url": "https://images.finncdn.no/dynamic/default/item/483199419/037b1f9e-73cb-4d89-ad17-f436100c38a8",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483199419/037b1f9e-73cb-4d89-ad17-f436100c38a8",
+      "https://images.finncdn.no/dynamic/default/item/483199419/c7410989-7bce-46a4-a21a-1f05ae70a069",
+      "https://images.finncdn.no/dynamic/default/item/483199419/6719e039-e934-48c6-8349-9fa4b93fbd08",
+      "https://images.finncdn.no/dynamic/default/item/483199419/35a8b090-eed6-4570-8edc-abd9e75b18d4"
+    ],
+    "labels": [],
+    "location": "Skien",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Honda",
+    "mileage_unit": "KILOMETER",
+    "model": "NC750X DCT",
+    "org_id": "568560177",
+    "organisation_name": "CBP AS",
+    "price": {
+      "amount": 139990,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797853145000,
+    "type": "motor",
+    "volume": 750,
+    "year": 2027
+  },
+  {
+    "ad_id": 483199366,
+    "ad_type": 21,
+    "canonical_url": "https://www.finn.no/mobility/item/483199366",
     "coordinates": {
       "accuracy": 5,
       "lat": 60.8363,
@@ -10,112 +63,50 @@
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Honda NC750X DCT - ¤ 2027 modell ¤",
+    "facade_title": "Honda CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
     "flags": [],
-    "fuel": "Bensin",
-    "heading": "Honda NC750X DCT - ¤ 2027 modell ¤",
-    "id": "483196578",
+    "heading": "Honda CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
+    "id": "483199366",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
-      "url": "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
+      "path": "item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
+      "url": "https://images.finncdn.no/dynamic/default/item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483196578/fb86c398-5117-4f17-a5b3-265cf2af7c57",
-      "https://images.finncdn.no/dynamic/default/item/483196578/cc134dcd-4a50-4638-9e40-fad878d34115",
-      "https://images.finncdn.no/dynamic/default/item/483196578/d64086cb-1c49-43c6-a39b-be8a49f9708f",
-      "https://images.finncdn.no/dynamic/default/item/483196578/725a11f7-ebec-4581-808f-61e18faa2af0",
-      "https://images.finncdn.no/dynamic/default/item/483196578/73bc96f1-bc20-4abc-8951-25d4d79495b0",
-      "https://images.finncdn.no/dynamic/default/item/483196578/27e2e36e-1e12-4192-ad8b-6641d23bd3a4"
+      "https://images.finncdn.no/dynamic/default/item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
+      "https://images.finncdn.no/dynamic/default/item/483199366/41dc9456-6255-4686-b336-5bd68a31057c",
+      "https://images.finncdn.no/dynamic/default/item/483199366/0ce7393b-613b-4717-8e4e-27959746e294",
+      "https://images.finncdn.no/dynamic/default/item/483199366/b2beeaeb-cc26-42ab-b693-802241958119",
+      "https://images.finncdn.no/dynamic/default/item/483199366/9103c958-4115-462e-b995-5cc5a9f0a0d6",
+      "https://images.finncdn.no/dynamic/default/item/483199366/9d09c74e-f0c8-47ae-899e-fd6e7198c3cb",
+      "https://images.finncdn.no/dynamic/default/item/483199366/ec95e963-0228-47e7-9154-36c7e5b1ce68",
+      "https://images.finncdn.no/dynamic/default/item/483199366/8bcb8cce-7410-4eae-8f2b-fc9f053d6c92",
+      "https://images.finncdn.no/dynamic/default/item/483199366/b6d7be38-f2b3-4274-9346-660203fc2880",
+      "https://images.finncdn.no/dynamic/default/item/483199366/e0f91f16-864f-43be-a9e8-1ca38acd6fc7",
+      "https://images.finncdn.no/dynamic/default/item/483199366/a14926ac-ffbe-458b-ad26-b9011d254714",
+      "https://images.finncdn.no/dynamic/default/item/483199366/2a4f93d4-2aa3-4e19-87af-ad0831a6f151",
+      "https://images.finncdn.no/dynamic/default/item/483199366/5b3553dc-8c0d-47bd-abfe-8eb6bb4541c9"
     ],
     "labels": [],
     "location": "Furnes",
     "main_search_key": "SEARCH_ID_MC_USED",
     "make": "Honda",
     "mileage_unit": "KILOMETER",
-    "model": "NC750X DCT - ¤ 2027 modell ¤",
+    "model": "CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
     "org_id": "385405794",
     "organisation_name": "Mc Huset Nydal AS",
     "price": {
-      "amount": 139900,
+      "amount": 309900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797849496000,
+    "timestamp": 1797853095000,
     "type": "motor",
-    "volume": 745,
+    "volume": 1131,
     "year": 2027
-  },
-  {
-    "ad_id": 483196466,
-    "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/483196466",
-    "coordinates": {
-      "accuracy": 9,
-      "lat": 60.24718,
-      "lon": 11.01527
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Harley-Davidson Fat Boy",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Harley-Davidson Fat Boy",
-    "id": "483196466",
-    "image": {
-      "aspect_ratio": 1.3243243243243243,
-      "height": 1480,
-      "path": "item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
-      "url": "https://images.finncdn.no/dynamic/default/item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
-      "width": 1960
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483196466/43605ded-d608-4440-a9e1-a87ff01e80f4",
-      "https://images.finncdn.no/dynamic/default/item/483196466/f648d6af-0594-4809-950c-83bf29c1670b",
-      "https://images.finncdn.no/dynamic/default/item/483196466/8c974e8a-c7e8-4ff2-ab93-ade91779b897",
-      "https://images.finncdn.no/dynamic/default/item/483196466/86f03fa3-01b1-4c05-8a3a-ddb77bc1a2da",
-      "https://images.finncdn.no/dynamic/default/item/483196466/88c68643-caa9-4b66-b115-e5dd55fc088c",
-      "https://images.finncdn.no/dynamic/default/item/483196466/e4d789a0-4559-4a31-9286-4761adb1190a",
-      "https://images.finncdn.no/dynamic/default/item/483196466/148486b5-5076-4e40-87a8-b4f4929e0810",
-      "https://images.finncdn.no/dynamic/default/item/483196466/d776bfa0-c85b-49a8-911c-cfa6e974ab1a",
-      "https://images.finncdn.no/dynamic/default/item/483196466/28a5cce9-1a76-4dcb-bded-6bdd0ba2592a",
-      "https://images.finncdn.no/dynamic/default/item/483196466/54cc9708-bd71-4555-baac-6145e54bce90",
-      "https://images.finncdn.no/dynamic/default/item/483196466/b87ea983-99c2-4a7c-b234-2d48641c11f5",
-      "https://images.finncdn.no/dynamic/default/item/483196466/baccdf00-fdfe-4db5-b68d-0fc032a644fb",
-      "https://images.finncdn.no/dynamic/default/item/483196466/7d26dbda-c6b5-49b1-9083-f2c91109979e",
-      "https://images.finncdn.no/dynamic/default/item/483196466/63c7e5f1-55cc-46f1-8cc7-91a41e5b9f11",
-      "https://images.finncdn.no/dynamic/default/item/483196466/3c8327e0-8cef-41a0-9d4e-b69718064eb6",
-      "https://images.finncdn.no/dynamic/default/item/483196466/bc8d0e39-568b-4a39-8c96-9b9e5c03c38d",
-      "https://images.finncdn.no/dynamic/default/item/483196466/a1ed67c1-e1d2-4ae0-a747-3e77cd43c094",
-      "https://images.finncdn.no/dynamic/default/item/483196466/bc81aca6-dc0a-488e-a7d4-3e60b3af2a92"
-    ],
-    "labels": [],
-    "location": "Maura",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Harley-Davidson",
-    "mileage": 49000,
-    "mileage_unit": "KILOMETER",
-    "model": "Fat Boy",
-    "org_id": "1761705568",
-    "organisation_name": "NST Gardermoen Mc AS",
-    "price": {
-      "amount": 109645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797849339000,
-    "type": "motor",
-    "volume": 1449,
-    "warranty_duration": 3,
-    "year": 2003
   }
 ]
