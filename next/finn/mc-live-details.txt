@@ -1,11 +1,11 @@
 read 10, err <nil>
-483214136 Harley-Davidson Softail Night Train: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
-483212616 Honda Honda Nc750Xap Black Nha86: owners 0, price ex fee 85000 (total 85645), condition report false, plate set false
-483211223 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 359000), condition report false, plate set false
-483216680 INDIAN Scout Classic: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
 483215983 Yamaha WR 450F: owners 3, price ex fee 110000 (total 110645), condition report false, plate set true
-483216278 Harley-Davidson Dyna Wide Glide: owners 0, price ex fee 159000 (total 159645), condition report false, plate set false
-483217155 INDIAN 101 Scout: owners 0, price ex fee 265000 (total 265645), condition report false, plate set false
+483214829 INDIAN Sport Chief: owners 0, price ex fee 289000 (total 289645), condition report false, plate set false
+483216680 INDIAN Scout Classic: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
 483213148 Harley-Davidson Road Glide CVO: owners 0, price ex fee 229000 (total 229645), condition report false, plate set false
 483215322 Harley-Davidson Dyna Street Bob: owners 0, price ex fee 139000 (total 139645), condition report false, plate set false
-483214829 INDIAN Sport Chief: owners 0, price ex fee 289000 (total 289645), condition report false, plate set false
+483214136 Harley-Davidson Softail Night Train: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
+483217806 Harley-Davidson Dyna Street Bob: owners 0, price ex fee 169000 (total 169645), condition report false, plate set false
+483218169 Harley-Davidson Roadster: owners 0, price ex fee 159000 (total 159645), condition report false, plate set false
+483217155 INDIAN 101 Scout: owners 0, price ex fee 265000 (total 265645), condition report false, plate set false
+483216278 Harley-Davidson Dyna Wide Glide: owners 0, price ex fee 159000 (total 159645), condition report false, plate set false

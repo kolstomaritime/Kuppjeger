@@ -20,62 +20,62 @@
  12  Type motor                               Utenbords
   9  Vekt                                     850 kg
 == mc: 12 ad pages
-  3  Chassis nr.                              AAAAAA999AA999999
+  2  Chassis nr.                              AAAAAA999AA999999
  12  Drivstoff                                Bensin
- 11  Effekt                                   111 hk
-  3  Eiere                                    3
- 12  Farge                                    Blå
+ 11  Effekt                                   70 hk
+  2  Eiere                                    3
+ 12  Farge                                    sort matt
  10  Garanti                                  Bruktgaranti
- 10  Garantiens varighet                      36 måneder
- 11  Kilometerstand                           114 km
- 12  Merke                                    Yamaha
- 12  Modell                                   WR 450F
- 12  Modellår                                 2017
+ 10  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           18 794 km
+ 12  Merke                                    Harley-Davidson
+ 12  Modell                                   Roadster
+ 12  Modellår                                 2016
  12  Omregistrering                           645 kr ( avgifter )
- 11  Pris ekskl. omreg.                       110 000 kr
-  3  Registreringsnummer                      AA9999
- 12  Slagvolum                                449 cc
+ 12  Pris ekskl. omreg.                       159 000 kr
+  2  Registreringsnummer                      AA9999
+ 12  Slagvolum                                1 202 cc
  12  Tilstand                                 Brukt
-  1  Tilstandsrapport                         Ja
- 12  Type                                     Offroad/Motard
- 12  Vekt                                     123 kg
+ 12  Type                                     Cruiser
+ 12  Vekt                                     248 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       19.11.2020
+ 12  1. gang registrert                       21.01.2021
  12  Avgiftsklasse                            Personbil
-  2  Batterikapasitet                         38 kWh
+  5  Batterikapasitet                         18 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              142 g/km
- 12  Chassis nr.                              AAAA999AAAA999999
- 12  Drivstoff                                El
-  4  Drivstofforbruk                          4,3 L / 100 km
- 10  Dører                                    5
- 12  Effekt                                   136 hk
-  4  Eiere                                    2
-  1  Energiforbruk                            13,8 kWh / 100 km
- 12  Farge                                    Brun
-  4  Garanti                                  Bruktbilgaranti
-  3  Garanti inntil                           6 000 km
-  3  Garantiens varighet                      6 måneder
+  9  CO₂-utslipp                              26 g/km
+ 12  Chassis nr.                              AAAAAAAA99A999999
+ 12  Drivstoff                                Plug-in Bensin
+  4  Drivstofforbruk                          9,4 L / 100 km
+ 12  Dører                                    4
+ 12  Effekt                                   306 hk
+  7  Eiere                                    3
+  1  Energiforbruk                            18,6 kWh / 100 km
+ 12  Farge                                    Grå
+  6  Fargebeskrivelse                         Grå
+  5  Garanti                                  Bruktbilgaranti
+  4  Garanti inntil                           6 000 km
+  4  Garantiens varighet                      9 måneder
  12  Girkasse                                 Automat
- 12  Hjuldrift                                Forhjulsdrift
-  3  Interiørfarge                            Svart
- 11  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           80 900 km
- 10  Maksimal tilhengervekt                   900 kg
- 12  Merke                                    Hyundai
- 12  Modell                                   IONIQ
- 12  Modellår                                 2020
-  7  Neste frist for EU-kontroll              19.11.2028
- 12  Omregistrering                           Fritatt ( avgifter )
- 10  Pris ekskl. omreg.                       63 058 kr
- 10  Registreringsnummer                      AA99999
-  2  Rekkevidde                               311 km
+  5  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  1  Interiørfarge                            Sort skinn
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           53 531 km
+ 10  Maksimal tilhengervekt                   1 500 kg
+ 12  Merke                                    Toyota
+ 12  Modell                                   RAV4
+ 12  Modellår                                 2021
+  6  Neste frist for EU-kontroll              10.09.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       394 468 kr
+ 12  Registreringsnummer                      AA99999
+  5  Rekkevidde                               75 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         29.10.2026
-  8  Slagvolum                                1 L
-  5  Størrelse på bagasjerom                  350 L
-  1  Tilstandsrapport                         Ja
- 12  Vekt                                     1 420 kg
+  1  Sist EU-godkjent                         02.12.2025
+  9  Slagvolum                                2,5 L
+ 10  Størrelse på bagasjerom                  490 L
+ 12  Vekt                                     1 910 kg
  12  Årsavgift                                Les mer
