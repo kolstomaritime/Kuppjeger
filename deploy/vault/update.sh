@@ -62,7 +62,8 @@ if [ "$latest" = "$cur" ] || [ "$latest" = "$failed" ]; then
 fi
 
 log "New Vaultwarden version $latest found (running: ${cur:-none})"
-if ! docker pull -q "$IMAGE:$latest" >>"$LOG" 2>&1 && ! docker image inspect "$IMAGE:$latest" >/dev/null 2>&1; then
+# a release tag's image never changes, so one already here is used as it is
+if ! docker image inspect "$IMAGE:$latest" >/dev/null 2>&1 && ! docker pull -q "$IMAGE:$latest" >>"$LOG" 2>&1; then
   log "Update FAILED for $latest: the image could not be downloaded – $cur carries on"
   echo "$latest" > "$STATE/failed"
   exit 1

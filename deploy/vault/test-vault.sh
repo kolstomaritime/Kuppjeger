@@ -24,6 +24,8 @@ fail() {
   echo "---- update.log"; cat "$BASE/state/update.log" 2>/dev/null || true
   echo "---- watch.log"; cat "$BASE/state/watch.log" 2>/dev/null || true
   echo "---- sent"; cat "$W/sent.jsonl" 2>/dev/null || true
+  echo "---- images"; docker image ls ci-vw 2>&1 || true
+  echo "---- container"; docker ps -a 2>&1 || true
   exit 1
 }
 cleanup() {
