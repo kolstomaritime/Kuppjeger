@@ -1,134 +1,129 @@
 [
   {
-    "ad_id": 483061269,
+    "ad_id": 481390466,
     "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/483061269",
+    "canonical_url": "https://www.finn.no/mobility/item/481390466",
+    "chassis_number": "JS1EM11AZP7103333",
     "coordinates": {
       "accuracy": 5,
-      "lat": 58.1759,
-      "lon": 8.1296
+      "lat": 60.3258,
+      "lon": 10.1143
     },
-    "dealer_segment": "Forhandler",
+    "dealer_segment": "Privat",
     "extras": [],
-    "facade_title": "Honda NT1100 Electronic Suspension DCT - Bestill nå før sesongrushet starter og favorittene blir utsolgt!",
-    "flags": [],
+    "facade_title": "Suzuki GSX-8S",
+    "flags": [
+      "user_verified",
+      "smooth_trade"
+    ],
     "fuel": "Bensin",
-    "heading": "Honda NT1100 Electronic Suspension DCT - Bestill nå før sesongrushet starter og favorittene blir utsolgt!",
-    "id": "483061269",
+    "heading": "Suzuki GSX-8S",
+    "id": "481390466",
     "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/483061269/81638d01-1950-441d-9f1d-69d8c4721341",
-      "url": "https://images.finncdn.no/dynamic/default/item/483061269/81638d01-1950-441d-9f1d-69d8c4721341",
-      "width": -1
+      "aspect_ratio": 0.4492512479201331,
+      "height": 2404,
+      "path": "item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
+      "url": "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
+      "width": 1080
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483061269/81638d01-1950-441d-9f1d-69d8c4721341",
-      "https://images.finncdn.no/dynamic/default/item/483061269/857d9ed1-71bd-41b1-bb87-c9887ec03072",
-      "https://images.finncdn.no/dynamic/default/item/483061269/d5305729-e953-4d93-9d57-aa5629eb8acd",
-      "https://images.finncdn.no/dynamic/default/item/483061269/411a73a1-6137-4709-9b6d-5e18beee1e35"
+      "https://images.finncdn.no/dynamic/default/item/481390466/f8f3c6db-122d-42bc-95bf-1b05e0458f6c",
+      "https://images.finncdn.no/dynamic/default/item/481390466/4ce5a670-fd98-4793-ba67-0cba67ab8fad",
+      "https://images.finncdn.no/dynamic/default/item/481390466/71073589-ed1a-4e1c-b179-85a6f3b02b8c"
     ],
-    "labels": [],
-    "location": "Kristiansand S",
+    "labels": [
+      {
+        "id": "smidig_bilhandel",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      },
+      {
+        "id": "smooth_trade",
+        "text": "Smidig MC-handel",
+        "type": "PRIMARY"
+      }
+    ],
+    "location": "Hønefoss",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
+    "make": "Suzuki",
+    "mileage": 5477,
     "mileage_unit": "KILOMETER",
-    "model": "NT1100 Electronic Suspension DCT - Bestill nå før sesongrushet starter og favorittene blir utsolgt!",
-    "org_id": "636160774",
-    "organisation_name": "MOTOR TEKNIKK KRISTIANSAND AS",
+    "model": "GSX-8S",
+    "org_id": "486408557",
     "price": {
-      "amount": 294900,
+      "amount": 98145,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
+    "regno": "UW5623",
     "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797588201000,
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797840553000,
     "type": "motor",
-    "volume": 1100,
-    "warranty_duration": 60,
-    "year": 2027
+    "volume": 776,
+    "warranty_duration": 44,
+    "year": 2023
   },
   {
-    "ad_id": 483060930,
+    "ad_id": 483190534,
     "ad_type": 21,
     "association_memberships": [
       "NMCF_MC"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/483060930",
-    "chassis_number": "JH2RH09B5MK001635",
+    "canonical_url": "https://www.finn.no/mobility/item/483190534",
     "coordinates": {
       "accuracy": 5,
-      "lat": 59.55338,
-      "lon": 11.32688
+      "lat": 63.37659,
+      "lon": 10.3861
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Honda NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***",
+    "facade_title": "BMW R18 - 100 Year Edition KAMPANJE !",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "Honda NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***",
-    "id": "483060930",
+    "heading": "BMW R18 - 100 Year Edition KAMPANJE !",
+    "id": "483190534",
     "image": {
       "aspect_ratio": 1,
       "height": -1,
-      "path": "item/483060930/359c6442-91b7-4782-9733-3a938e406b0e",
-      "url": "https://images.finncdn.no/dynamic/default/item/483060930/359c6442-91b7-4782-9733-3a938e406b0e",
+      "path": "item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
+      "url": "https://images.finncdn.no/dynamic/default/item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
       "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483060930/359c6442-91b7-4782-9733-3a938e406b0e",
-      "https://images.finncdn.no/dynamic/default/item/483060930/56261cc6-16a9-42ff-8a49-810614f492c0",
-      "https://images.finncdn.no/dynamic/default/item/483060930/d32df26e-7904-4714-afdb-558724b0d84d",
-      "https://images.finncdn.no/dynamic/default/item/483060930/75e61570-0ba2-41a6-b223-7145fda32e08",
-      "https://images.finncdn.no/dynamic/default/item/483060930/fd5d706b-8316-49d9-9f9d-bfb64d868a7e",
-      "https://images.finncdn.no/dynamic/default/item/483060930/11e2386c-7b11-4262-9d42-458f13ec2c22",
-      "https://images.finncdn.no/dynamic/default/item/483060930/5c46ed77-3431-4e8c-b8ca-3881c7e77784",
-      "https://images.finncdn.no/dynamic/default/item/483060930/96481e24-54ae-4414-9cad-f452fa3f99f0",
-      "https://images.finncdn.no/dynamic/default/item/483060930/932f0a8d-0d82-49c8-8d49-195d1642770b",
-      "https://images.finncdn.no/dynamic/default/item/483060930/410b558f-fd30-42c6-8bf3-e8e7616284c8",
-      "https://images.finncdn.no/dynamic/default/item/483060930/a096d26d-ea71-475e-a972-eb8800d66cfd",
-      "https://images.finncdn.no/dynamic/default/item/483060930/782b8368-1ed0-4a67-9efe-89cc84a36b13",
-      "https://images.finncdn.no/dynamic/default/item/483060930/c6ea457a-3664-4050-9b8e-778617c6d0be",
-      "https://images.finncdn.no/dynamic/default/item/483060930/7f2b38c7-b9f9-42e0-93aa-01c4677a1bb1",
-      "https://images.finncdn.no/dynamic/default/item/483060930/a0b7a1fe-02ca-4497-9831-6af2a2c65d5a",
-      "https://images.finncdn.no/dynamic/default/item/483060930/bf7116d7-24ea-4725-9b29-e2f5b6c93170",
-      "https://images.finncdn.no/dynamic/default/item/483060930/99627b4b-be19-4b7e-b6bb-0a1b2bbcfc94",
-      "https://images.finncdn.no/dynamic/default/item/483060930/a6d8ac8c-03b6-4ee2-a885-128b1e3d8d3b",
-      "https://images.finncdn.no/dynamic/default/item/483060930/6c65b113-a5d0-4c71-8d49-800be880be44",
-      "https://images.finncdn.no/dynamic/default/item/483060930/44d6481b-a048-408a-ace0-e6a0b27c7d1d",
-      "https://images.finncdn.no/dynamic/default/item/483060930/f39cd0fc-e9ff-458b-8ab7-c64965f0449a",
-      "https://images.finncdn.no/dynamic/default/item/483060930/75f9ca1c-76ee-468b-9b30-00124fe99fed",
-      "https://images.finncdn.no/dynamic/default/item/483060930/1c6fe214-d4c9-44a6-becf-c405cacf1a1b",
-      "https://images.finncdn.no/dynamic/default/item/483060930/11a7327f-914d-4a18-9af0-fa901f7518bb",
-      "https://images.finncdn.no/dynamic/default/item/483060930/038ab713-7057-4cc9-aa20-2d8874b3d9ed",
-      "https://images.finncdn.no/dynamic/default/item/483060930/a8672ecf-3778-4996-87f3-6bc595e9db30",
-      "https://images.finncdn.no/dynamic/default/item/483060930/eadbca18-0dd4-42c7-bc88-abb824375971",
-      "https://images.finncdn.no/dynamic/default/item/483060930/853cc08a-b35e-4b29-98b4-ee5efaac3293",
-      "https://images.finncdn.no/dynamic/default/item/483060930/806f04bc-869e-4202-b952-9326064ecdca",
-      "https://images.finncdn.no/dynamic/default/item/483060930/12595597-9e2b-4022-b457-2b7437575e4e"
+      "https://images.finncdn.no/dynamic/default/item/483190534/ffc140dc-37aa-4033-a864-31e8cd6e27d1",
+      "https://images.finncdn.no/dynamic/default/item/483190534/70dd13c4-cad0-4bc8-b0ed-2acbb7a9b28d",
+      "https://images.finncdn.no/dynamic/default/item/483190534/9608f99a-0adf-47d8-b583-45e34a7907fd",
+      "https://images.finncdn.no/dynamic/default/item/483190534/5e6651ba-ec81-4051-bf89-dc5850a3faad",
+      "https://images.finncdn.no/dynamic/default/item/483190534/45ce8144-eaf3-4dc4-a139-33f6d9530b17",
+      "https://images.finncdn.no/dynamic/default/item/483190534/02f192a4-5cfe-4ea0-9e16-d264a67d8643",
+      "https://images.finncdn.no/dynamic/default/item/483190534/d60be49e-d2f1-4378-b6ca-19b128740b21",
+      "https://images.finncdn.no/dynamic/default/item/483190534/50fcb929-e6bf-4403-b951-5cf6983b2963",
+      "https://images.finncdn.no/dynamic/default/item/483190534/de413329-13c2-46f0-bf55-3c862ff35344",
+      "https://images.finncdn.no/dynamic/default/item/483190534/d5cd2dec-db3e-415c-9f96-1f48ac74aa4d",
+      "https://images.finncdn.no/dynamic/default/item/483190534/691d6478-54ff-45e5-b04c-76cb4ca559ed"
     ],
     "labels": [],
-    "location": "Mysen",
+    "location": "Tiller",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage": 18160,
+    "make": "BMW",
     "mileage_unit": "KILOMETER",
-    "model": "NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***",
-    "org_id": "6951426",
-    "organisation_name": "Kus Mc Østfold AS",
+    "model": "R18 - 100 Year Edition KAMPANJE !",
+    "org_id": "778426448",
+    "organisation_name": "MC Tuning AS",
     "price": {
-      "amount": 106000,
+      "amount": 269900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "NW8744",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797587761000,
+    "timestamp": 1797839103000,
     "type": "motor",
-    "volume": 745,
-    "warranty_duration": 3,
-    "year": 2022
+    "volume": 1800,
+    "warranty_duration": 60,
+    "year": 2024
   }
 ]

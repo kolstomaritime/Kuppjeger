@@ -1,66 +1,65 @@
-caravan: 1194 hits
+caravan: 1184 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=84
+  - Agder  name=location value=0.22042 hits=82
   - Akershus  name=location value=0.20003 hits=94
-  - Buskerud  name=location value=0.20007 hits=128
-  - Finnmark  name=location value=0.20020 hits=29
-  - Innlandet  name=location value=0.22034 hits=163
-  - Møre og Romsdal  name=location value=0.20015 hits=82
+  - Buskerud  name=location value=0.20007 hits=124
+  - Finnmark  name=location value=0.20020 hits=32
+  - Innlandet  name=location value=0.22034 hits=162
+  - Møre og Romsdal  name=location value=0.20015 hits=84
   - Nordland  name=location value=0.20018 hits=95
   - Oslo  name=location value=0.20061 hits=6
-  - Rogaland  name=location value=0.20012 hits=59
+  - Rogaland  name=location value=0.20012 hits=57
   - Svalbard  name=location value=0.20506 hits=0
-  - Telemark  name=location value=0.20009 hits=37
+  - Telemark  name=location value=0.20009 hits=35
   - Troms  name=location value=0.20019 hits=52
-  - Trøndelag  name=location value=0.20016 hits=142
-  - Vestfold  name=location value=0.20008 hits=11
-  - Vestland  name=location value=0.22046 hits=123
+  - Trøndelag  name=location value=0.20016 hits=143
+  - Vestfold  name=location value=0.20008 hits=12
+  - Vestland  name=location value=0.22046 hits=117
   - Østfold  name=location value=0.20002 hits=88
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - ABI  name=make value=4306 hits=1
-  - Adria  name=make value=10 hits=241
+  - Adria  name=make value=10 hits=240
   - Andre  name=make value=570 hits=13
   - Atlas  name=make value=8268 hits=1
   - Basoglu  name=make value=8381 hits=1
-  - Bjølseth  name=make value=30 hits=3
+  - Bjølseth  name=make value=30 hits=4
   - Bobl Campers  name=make value=4349 hits=1
-  - Bürstner  name=make value=50 hits=45
+  - Bürstner  name=make value=50 hits=43
   - Cabby  name=make value=60 hits=13
   - Camp-Let  name=make value=8365 hits=3
   - Carado  name=make value=8341 hits=1
   - Caravelair  name=make value=70 hits=16
   - Combi-Camp  name=make value=8367 hits=3
-  - Dethleffs  name=make value=130 hits=59
-  - Fendt  name=make value=7980 hits=48
-  - Ford  name=make value=190 hits=1
-  - HeroCamper  name=make value=8369 hits=7
-  - Hobby  name=make value=230 hits=274
+  - Dethleffs  name=make value=130 hits=58
+  - Fendt  name=make value=7980 hits=49
+  - HeroCamper  name=make value=8369 hits=6
+  - Hobby  name=make value=230 hits=272
   - Husvogner  name=make value=8300 hits=1
-  - Hymer  name=make value=250 hits=10
-  - KABE  name=make value=7979 hits=204
-  - Knaus  name=make value=270 hits=98
+  - Hymer  name=make value=250 hits=11
+  - KABE  name=make value=7979 hits=205
+  - Knaus  name=make value=270 hits=95
   - Lifestyle Camper  name=make value=8378 hits=1
   - LMC  name=make value=8364 hits=21
   - LMC/Münsterland  name=make value=290 hits=3
   - Mink  name=make value=8379 hits=2
   - Muflon  name=make value=8390 hits=1
-  - Polar  name=make value=390 hits=57
+  - Polar  name=make value=390 hits=56
   - Poletta  name=make value=8165 hits=1
   - Raidhoo Campers  name=make value=8377 hits=1
-  - Solifer  name=make value=460 hits=8
+  - Solifer  name=make value=460 hits=7
   - Sterckeman  name=make value=8336 hits=2
   - Sävsjö  name=make value=8083 hits=1
   - T@B  name=make value=8392 hits=5
-  - Tabbert  name=make value=500 hits=15
-  - Tec  name=make value=8308 hits=5
-  - Weinsberg  name=make value=530 hits=19
+  - Tabbert  name=make value=500 hits=14
+  - Tec  name=make value=8308 hits=4
+  - Weinsberg  name=make value=530 hits=20
   - Willerby  name=make value=8252 hits=2
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
-  - Leies ut  name=sales_form value=2 hits=19
-  - Til salgs  name=sales_form value=1 hits=1175
+  - Leies ut  name=sales_form value=2 hits=18
+  - Til salgs  name=sales_form value=1 hits=1166
 
 FILTER "Pris" name="price" type=RANGE_FILTER
 
@@ -71,32 +70,32 @@ FILTER "Totalvekt" name="weight" type=RANGE_FILTER
 FILTER "Lengde" name="length" type=RANGE_FILTER
 
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
-  - 1 - 2  name=no_of_sleepers value=1-2 hits=45
-  - 3 - 4  name=no_of_sleepers value=3-4 hits=644
-  - 5 - 6  name=no_of_sleepers value=5-6 hits=250
-  - 7 eller flere senger  name=no_of_sleepers value=7+ hits=181
+  - 1 - 2  name=no_of_sleepers value=1-2 hits=43
+  - 3 - 4  name=no_of_sleepers value=3-4 hits=646
+  - 5 - 6  name=no_of_sleepers value=5-6 hits=247
+  - 7 eller flere senger  name=no_of_sleepers value=7+ hits=179
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig handel  name=smooth_trade value=true hits=30
+  - Smidig handel  name=smooth_trade value=true hits=29
 
 FILTER "Annonsør" name="caravan_dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=caravan_dealer_segment value=2 hits=965
-  - Privat  name=caravan_dealer_segment value=3 hits=229
+  - Forhandler  name=caravan_dealer_segment value=2 hits=962
+  - Privat  name=caravan_dealer_segment value=3 hits=222
 
 FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STANDARD_FILTER
-  - Norge  name=caravanlocation value=1 hits=1070
+  - Norge  name=caravanlocation value=1 hits=1060
   - Utlandet  name=caravanlocation value=2 hits=4
 
 FILTER "Tilstand" name="caravancondition" type=STANDARD_FILTER
-  - Brukt  name=caravancondition value=2 hits=736
-  - Ny  name=caravancondition value=1 hits=437
+  - Brukt  name=caravancondition value=2 hits=730
+  - Ny  name=caravancondition value=1 hits=436
 
 FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
-  - Campingvogn  name=caravan_segment value=1 hits=1186
+  - Campingvogn  name=caravan_segment value=1 hits=1176
   - Husvogn  name=caravan_segment value=200 hits=5
   - Teltvogn  name=caravan_segment value=1945 hits=3
 
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=10
+  - Nye i dag  name=published value=1 hits=21

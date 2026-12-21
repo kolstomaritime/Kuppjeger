@@ -1,11 +1,11 @@
 read 10, err <nil>
-483059820 Honda CB 600 F Hornet *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 55000), condition report true, plate set true
-483052487 Husqvarna SM 510 R: owners 0, price ex fee 39000 (total 39645), condition report false, plate set true
-483060384 Yamaha Tracer 9 *** UTSTYRT * SERVICE/GARANTI ***: owners 1, price ex fee 0 (total 137000), condition report true, plate set true
-483048655 Honda MSX 125 Grom: owners 2, price ex fee 34500 (total 35145), condition report false, plate set true
-483056687 BMW K 100 RS - Caferacer - Svært velbygd!: owners 0, price ex fee 0 (total 149000), condition report false, plate set true
-483060078 Harley-Davidson XG 750 Street *** SERVICE/GARANTI/FRAKT ***: owners 0, price ex fee 0 (total 79000), condition report true, plate set true
-483059334 Yamaha Tenere 700 RALLY *** AKRAPOVIC * SERVICE/GARANTI/FRAKT ***: owners 1, price ex fee 0 (total 169000), condition report true, plate set true
-483039762 KTM 125 Duke: owners 0, price ex fee 0 (total 8000), condition report true, plate set true
-483058610 Yamaha Tricity 300: owners 1, price ex fee 78355 (total 79000), condition report true, plate set true
-483060930 Honda NC 750X *** UTSTYRT * SERVICE/GARANTI/FRAKT ***: owners 2, price ex fee 0 (total 106000), condition report true, plate set true
+483180663 Yamaha MT-09: owners 1, price ex fee 139900 (total 140545), condition report true, plate set true
+483176038 Suzuki RM250: owners 0, price ex fee 0 (total 34000), condition report false, plate set false
+483163062 Yamaha WR 125 X: owners 0, price ex fee 28000 (total 28645), condition report false, plate set true
+483184072 Honda CR 125 R. Elsinore.: owners 0, price ex fee 0 (total 32000), condition report false, plate set false
+483171987 Harley-Davidson FLSTF Fat Boy: owners 4, price ex fee 85000 (total 85645), condition report false, plate set true
+483160151 Honda Gold Wing F6C: owners 0, price ex fee 160000 (total 160645), condition report false, plate set true
+483174538 Suzuki GSX-S 125: owners 1, price ex fee 32500 (total 33145), condition report false, plate set true
+483163282 Yamaha YZF-R 125: owners 0, price ex fee 17000 (total 17645), condition report false, plate set true
+483160017 KTM EXC: owners 0, price ex fee 70000 (total 70645), condition report false, plate set false
+483181672 Kawasaki KZ 1000: owners 4, price ex fee 100005 (total 100650), condition report false, plate set true
