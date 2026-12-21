@@ -1,127 +1,126 @@
 [
   {
-    "ad_id": 477124597,
+    "ad_id": 483210019,
     "ad_type": 21,
     "association_memberships": [
-      "NBAS",
       "NMCF_MC"
     ],
-    "canonical_url": "https://www.finn.no/mobility/item/477124597",
-    "chassis_number": "VBKTS6409TM802840",
+    "canonical_url": "https://www.finn.no/mobility/item/483210019",
     "coordinates": {
-      "accuracy": 5,
-      "lat": 59.22437,
-      "lon": 9.59605
+      "accuracy": 9,
+      "lat": 60.24718,
+      "lon": 11.01527
     },
     "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "KTM 890 SMT",
+    "facade_title": "Harley-Davidson Seventy-Two",
     "flags": [],
     "fuel": "Bensin",
-    "heading": "KTM 890 SMT",
-    "id": "477124597",
+    "heading": "Harley-Davidson Seventy-Two",
+    "id": "483210019",
     "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/477124597/1814160c-e2ba-4370-beb2-548327164564",
-      "url": "https://images.finncdn.no/dynamic/default/item/477124597/1814160c-e2ba-4370-beb2-548327164564",
-      "width": -1
+      "aspect_ratio": 1.4848484848484849,
+      "height": 1320,
+      "path": "item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "url": "https://images.finncdn.no/dynamic/default/item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "width": 1960
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/477124597/1814160c-e2ba-4370-beb2-548327164564",
-      "https://images.finncdn.no/dynamic/default/item/477124597/24098bd3-e8ff-4d65-807a-4bc96f846b0e",
-      "https://images.finncdn.no/dynamic/default/item/477124597/bd794c7a-661d-402a-a1d6-4350054d1209",
-      "https://images.finncdn.no/dynamic/default/item/477124597/65d5bdc2-1465-464d-9de1-286f320aed3b"
+      "https://images.finncdn.no/dynamic/default/item/483210019/2865302f-e803-4e8e-bf08-a87c13028f4c",
+      "https://images.finncdn.no/dynamic/default/item/483210019/8beb93d9-6551-4cbd-a9b2-415ec9125d9e",
+      "https://images.finncdn.no/dynamic/default/item/483210019/db4468d2-e763-49c4-937d-e0c37467c39c",
+      "https://images.finncdn.no/dynamic/default/item/483210019/f9a1716c-70a1-4611-a5d1-4c17e95e4950",
+      "https://images.finncdn.no/dynamic/default/item/483210019/deb8faa1-8f8a-4ed9-a20f-2e23513035e6",
+      "https://images.finncdn.no/dynamic/default/item/483210019/79a1d190-77b2-4251-bad4-18808e4ffc2e",
+      "https://images.finncdn.no/dynamic/default/item/483210019/9e74533e-1be4-4989-8692-473977e4e6d6",
+      "https://images.finncdn.no/dynamic/default/item/483210019/fc539655-2c55-452a-833b-d73ed306af08",
+      "https://images.finncdn.no/dynamic/default/item/483210019/5681b564-f7af-4bfd-9fa9-ec188abf8a28",
+      "https://images.finncdn.no/dynamic/default/item/483210019/2c010640-a1e8-45b6-9a42-dadfdd155e5d",
+      "https://images.finncdn.no/dynamic/default/item/483210019/2c8467e9-9cff-4c46-a745-4e93e66294e1",
+      "https://images.finncdn.no/dynamic/default/item/483210019/543896a4-7749-4fa8-81d8-7d47eae40797"
     ],
     "labels": [],
-    "location": "Skien",
+    "location": "Maura",
     "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "KTM",
-    "mileage": 2994,
+    "make": "Harley-Davidson",
+    "mileage": 32000,
     "mileage_unit": "KILOMETER",
-    "model": "890 SMT",
-    "org_id": "568560177",
-    "organisation_name": "CBP AS",
+    "model": "Seventy-Two",
+    "org_id": "1761705568",
+    "organisation_name": "NST Gardermoen Mc AS",
     "price": {
-      "amount": 175000,
+      "amount": 119645,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
-    "regno": "XC6120",
-    "sales_form": 1,
-    "service_documents": [
-      "Service"
-    ],
-    "timestamp": 1797865048000,
-    "type": "motor",
-    "volume": 889,
-    "year": 2026
-  },
-  {
-    "ad_id": 477228892,
-    "ad_type": 21,
-    "association_memberships": [
-      "NBAS",
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/477228892",
-    "chassis_number": "VBKV79406RM990348",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.22437,
-      "lon": 9.59605
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "KTM 1290 Super Adventure S",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "KTM 1290 Super Adventure S",
-    "id": "477228892",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/477228892/3b905650-b5fd-4bc1-9ead-b1cb7a58a805",
-      "url": "https://images.finncdn.no/dynamic/default/item/477228892/3b905650-b5fd-4bc1-9ead-b1cb7a58a805",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/477228892/3b905650-b5fd-4bc1-9ead-b1cb7a58a805",
-      "https://images.finncdn.no/dynamic/default/item/477228892/832a3860-d44d-4dce-85d9-ef1fb62e2316",
-      "https://images.finncdn.no/dynamic/default/item/477228892/c5d3458e-8fec-4dbb-ba0f-9707281ab88b",
-      "https://images.finncdn.no/dynamic/default/item/477228892/c797bb02-b3cb-407f-8ce5-76ed447081ca",
-      "https://images.finncdn.no/dynamic/default/item/477228892/7c9ebde3-5a3c-4127-b747-5aef564a5f47",
-      "https://images.finncdn.no/dynamic/default/item/477228892/d269a4e4-c0a9-4fdd-905c-69dfd3bdeabc",
-      "https://images.finncdn.no/dynamic/default/item/477228892/04a7ed3a-6ae3-4909-ba74-711ff7cda7a1",
-      "https://images.finncdn.no/dynamic/default/item/477228892/643baab0-fe96-4777-bae1-38437cf7f9f5",
-      "https://images.finncdn.no/dynamic/default/item/477228892/be93e7a9-9050-40ad-b66c-c31d97af6156",
-      "https://images.finncdn.no/dynamic/default/item/477228892/653aa5ac-f418-44e6-b67d-f9aa4c6cdbf3",
-      "https://images.finncdn.no/dynamic/default/item/477228892/3bb62343-3863-4eed-a6fb-29b484c4adf2",
-      "https://images.finncdn.no/dynamic/default/item/477228892/92b89c22-430f-43e9-b06a-ce32f9482c8a",
-      "https://images.finncdn.no/dynamic/default/item/477228892/f33cab41-0dab-4922-a402-01ea53eaeb0e",
-      "https://images.finncdn.no/dynamic/default/item/477228892/44f39abc-af5a-44bc-b0c1-0cb44a18cbde",
-      "https://images.finncdn.no/dynamic/default/item/477228892/19042c40-2b4f-4a0e-bb01-efbfad3594a2"
-    ],
-    "labels": [],
-    "location": "Skien",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "KTM",
-    "mileage": 49947,
-    "mileage_unit": "KILOMETER",
-    "model": "1290 Super Adventure S",
-    "org_id": "568560177",
-    "organisation_name": "CBP AS",
-    "price": {
-      "amount": 229000,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "regno": "TR8106",
     "sales_form": 1,
     "service_documents": [],
-    "timestamp": 1797865041000,
+    "timestamp": 1797865677000,
     "type": "motor",
-    "volume": 1301,
-    "year": 2024
+    "volume": 1202,
+    "warranty_duration": 12,
+    "year": 2014
+  },
+  {
+    "ad_id": 483209879,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483209879",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 58.16187,
+      "lon": 7.99648
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "KTM 390 DUKE A2 på KJEMPETILBUD!!",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "KTM 390 DUKE A2 på KJEMPETILBUD!!",
+    "id": "483209879",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/483209879/5e257a85-0997-4083-8cdf-ca1c6f96fe94",
+      "url": "https://images.finncdn.no/dynamic/default/item/483209879/5e257a85-0997-4083-8cdf-ca1c6f96fe94",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483209879/5e257a85-0997-4083-8cdf-ca1c6f96fe94",
+      "https://images.finncdn.no/dynamic/default/item/483209879/3036fda0-d936-4b6a-8cd2-63a9c7827052",
+      "https://images.finncdn.no/dynamic/default/item/483209879/d46bbdc9-b371-423e-9e8c-42b79a9b0bb7",
+      "https://images.finncdn.no/dynamic/default/item/483209879/eb42e406-d869-4b89-82ff-3f0e67ca81ce",
+      "https://images.finncdn.no/dynamic/default/item/483209879/a5216462-e8c6-41fd-ac70-6fbd8affe654",
+      "https://images.finncdn.no/dynamic/default/item/483209879/da3decb6-912a-4210-acc4-da1c57327594",
+      "https://images.finncdn.no/dynamic/default/item/483209879/45d008c3-bfd5-48c5-9570-9bc466ea0729",
+      "https://images.finncdn.no/dynamic/default/item/483209879/11587a70-7b36-4c70-a5aa-7209186b7b15",
+      "https://images.finncdn.no/dynamic/default/item/483209879/53e9b43d-20ae-47d5-9fc1-910dd65c773c",
+      "https://images.finncdn.no/dynamic/default/item/483209879/311a0d66-3bdc-41ca-97d3-ab6871352b58",
+      "https://images.finncdn.no/dynamic/default/item/483209879/5d56fae3-5a1b-4e43-a4d0-fde45ff806dd",
+      "https://images.finncdn.no/dynamic/default/item/483209879/cded9b24-60d9-4788-8476-090863931244",
+      "https://images.finncdn.no/dynamic/default/item/483209879/05ddd1c8-b34f-4994-b7eb-0a578b75d84e"
+    ],
+    "labels": [],
+    "location": "Kristiansand S",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "KTM",
+    "mileage_unit": "KILOMETER",
+    "model": "390 DUKE A2 på KJEMPETILBUD!!",
+    "org_id": "770900802",
+    "organisation_name": "MOTORSYKLISTEN AS avd Kristiansand",
+    "price": {
+      "amount": 48900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797865457000,
+    "type": "motor",
+    "volume": 399,
+    "warranty_duration": 48,
+    "year": 2025
   }
 ]

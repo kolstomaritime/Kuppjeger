@@ -1,8 +1,8 @@
-2026-12-21 15:05  Markedsloggen 0.0.77 started – database in D:\a\Kuppjeger\Kuppjeger\ci-out\builder\kdb
-2026-12-21 15:07  Saved the statistics view “Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers”
-2026-12-21 15:07  Combined V70 into XC60
-2026-12-21 15:07  Split V70 out again
-2026-12-21 15:07  Saved the statistics view “Cars · used – private sellers · 2012–2018”
-2026-12-21 15:09  Saved the statistics view “Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers”
-2026-12-21 15:09  Combined V70 into XC60
-2026-12-21 15:09  Split V70 out again
+2026-12-21 15:14  Markedsloggen 0.0.78 started – database in D:\a\Kuppjeger\Kuppjeger\ci-out\builder\kdb
+2026-12-21 15:16  Saved the statistics view “Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers”
+2026-12-21 15:16  Combined V70 into XC60
+2026-12-21 15:16  Split V70 out again
+2026-12-21 15:16  Saved the statistics view “Cars · used – private sellers · 2012–2018”
+2026-12-21 15:18  Saved the statistics view “Cars · Volvo XC60 vs Volvo V70 vs Volkswagen · used – all sellers”
+2026-12-21 15:18  Combined V70 into XC60
+2026-12-21 15:18  Split V70 out again
