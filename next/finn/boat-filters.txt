@@ -9,25 +9,25 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Møre og Romsdal  name=location value=0.20015 hits=172
   - Nordland  name=location value=0.20018 hits=151
   - Oslo  name=location value=0.20061 hits=110
-  - Rogaland  name=location value=0.20012 hits=446
+  - Rogaland  name=location value=0.20012 hits=447
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=163
   - Troms  name=location value=0.20019 hits=116
   - Trøndelag  name=location value=0.20016 hits=180
   - Vestfold  name=location value=0.20008 hits=228
   - Vestland  name=location value=0.22046 hits=597
-  - Østfold  name=location value=0.20002 hits=383
+  - Østfold  name=location value=0.20002 hits=382
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Bowrider  name=class value=7961 hits=297
   - Cabincruiser  name=class value=6923 hits=639
   - Daycruiser  name=class value=2184 hits=545
   - Flybridge  name=class value=3524 hits=5
-  - Gummibåt/Jolle  name=class value=2186 hits=95
+  - Gummibåt/Jolle  name=class value=2186 hits=94
   - Pilothouse  name=class value=7962 hits=190
   - RIB  name=class value=7343 hits=420
   - Seilbåt/Motorseiler  name=class value=2188 hits=185
-  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1248
+  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1249
   - Speedbåt  name=class value=7960 hits=18
   - Trebåt/Snekke  name=class value=6922 hits=44
   - Vannscooter  name=class value=2190 hits=121
@@ -118,7 +118,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Drago  name=make value=8115 hits=6
   - Dragonfly  name=make value=6980 hits=1
   - Drake  name=make value=1000481 hits=1
-  - Dromedille  name=make value=2952 hits=2
+  - Dromedille  name=make value=2952 hits=1
   - Dufour  name=make value=6981 hits=11
   - Eikeli  name=make value=7940 hits=1
   - Elan  name=make value=6982 hits=5
@@ -170,7 +170,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Greenline  name=make value=1000425 hits=1
   - Grimsøy  name=make value=8105 hits=5
   - GRP  name=make value=7943 hits=1
-  - Halco  name=make value=2590 hits=1
+  - Halco  name=make value=2590 hits=2
   - Hallberg Rassy  name=make value=2625 hits=4
   - Hanse  name=make value=7598 hits=10
   - Hansvik  name=make value=2588 hits=15
@@ -417,7 +417,7 @@ FILTER "Motortype" name="motor_type" type=STANDARD_FILTER
   - Annet  name=motor_type value=3 hits=16
 
 FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
-  - Innenbords  name=motor_included value=1 hits=3405
+  - Innenbords  name=motor_included value=1 hits=3406
   - Nei  name=motor_included value=-1 hits=412
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
@@ -429,7 +429,7 @@ FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_F
   - Utlandet  name=motor_ad_location value=2 hits=128
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=53
+  - Nye i dag  name=published value=1 hits=55
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
   - Bensin  name=fuel value=1 hits=2517
@@ -456,7 +456,7 @@ FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Byggemateriale" name="material" type=STANDARD_FILTER
   - Aluminium  name=material value=4 hits=543
-  - Glassfiber  name=material value=2 hits=2489
+  - Glassfiber  name=material value=2 hits=2490
   - Plast  name=material value=1 hits=486
   - Tre  name=material value=3 hits=42
   - Annet  name=material value=5 hits=101

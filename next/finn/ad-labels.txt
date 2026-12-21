@@ -1,81 +1,83 @@
 == boat: 12 ad pages
-  9  Bredde                                   240 cm
+  9  Bredde                                   300 cm
  11  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
  12  Drivstoff                                Bensin
-  5  Dybde                                    192 cm
-  9  Farge                                    Hvit med blått skrog
- 12  Lengde i fot                             20 fot
- 12  Merke                                    Ibiza
- 11  Modell                                   Ibiza 20 Touring SE (Special Edition)
- 12  Modellår                                 2002
+  4  Dybde                                    192 cm
+  9  Farge                                    Hvit
+ 12  Lengde i fot                             16 fot
+ 12  Merke                                    Halco
+ 10  Modell                                   P8
+ 12  Modellår                                 1993
  11  Motor inkludert                          Ja
- 12  Motorfabrikant                           Yamaha
- 11  Motorstørrelse                           115 hk
-  4  Registreringsnummer                      AAA999
-  9  Sitteplasser                             6
-  8  Soveplasser                              2
- 11  Topphastighet                            34 knop
- 12  Type                                     Daycruiser
+ 12  Motorfabrikant                           Johnson
+ 11  Motorstørrelse                           50 hk
+  5  Registreringsnummer                      AA9999
+  9  Sitteplasser                             10
+  8  Soveplasser                              4
+ 11  Topphastighet                            40 knop
+ 12  Type                                     Skjærgårdsjeep/Landstedsbåt
  12  Type motor                               Utenbords
-  9  Vekt                                     850 kg
+  9  Vekt                                     3 000 kg
 == mc: 12 ad pages
-  2  Chassis nr.                              AAAAAA999AA999999
+  3  Chassis nr.                              AAAAA999999999999
  12  Drivstoff                                Bensin
- 11  Effekt                                   70 hk
-  2  Eiere                                    3
- 12  Farge                                    sort matt
- 10  Garanti                                  Bruktgaranti
- 10  Garantiens varighet                      12 måneder
- 12  Kilometerstand                           18 794 km
- 12  Merke                                    Harley-Davidson
- 12  Modell                                   Roadster
- 12  Modellår                                 2016
- 12  Omregistrering                           645 kr ( avgifter )
- 12  Pris ekskl. omreg.                       159 000 kr
-  2  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 202 cc
+ 11  Effekt                                   73 hk
+  3  Eiere                                    2
+ 12  Farge                                    Grå
+ 10  Garanti                                  Fabrikksgaranti
+  9  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           13 747 km
+ 12  Merke                                    Yamaha
+ 12  Modell                                   MT-07 *** SERVICE/GARANTI ***
+ 12  Modellår                                 2023
+ 12  Omregistrering                           Fritatt ( avgifter )
+ 11  Pris ekskl. omreg.                       159 000 kr
+  3  Registreringsnummer                      AA9999
+ 12  Slagvolum                                689 cc
  12  Tilstand                                 Brukt
- 12  Type                                     Cruiser
- 12  Vekt                                     248 kg
+  1  Tilstandsrapport                         Ja
+ 12  Type                                     Classic/Nakne
+ 12  Vekt                                     184 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       21.01.2021
+ 12  1. gang registrert                       27.07.2026
  12  Avgiftsklasse                            Personbil
-  5  Batterikapasitet                         18 kWh
+  4  Batterikapasitet                         9 kWh
  12  Bilen står i                             Norge
-  9  CO₂-utslipp                              26 g/km
- 12  Chassis nr.                              AAAAAAAA99A999999
- 12  Drivstoff                                Plug-in Bensin
-  4  Drivstofforbruk                          9,4 L / 100 km
- 12  Dører                                    4
- 12  Effekt                                   306 hk
-  7  Eiere                                    3
-  1  Energiforbruk                            18,6 kWh / 100 km
- 12  Farge                                    Grå
-  6  Fargebeskrivelse                         Grå
-  5  Garanti                                  Bruktbilgaranti
-  4  Garanti inntil                           6 000 km
-  4  Garantiens varighet                      9 måneder
+  6  CO₂-utslipp                              108 g/km
+ 12  Chassis nr.                              AAAAA9AA999999999
+ 12  Drivstoff                                El
+  6  Drivstofforbruk                          4,1 L / 100 km
+ 11  Dører                                    5
+ 12  Effekt                                   239 hk
+  9  Eiere                                    3
+  2  Energiforbruk                            11,4 kWh / 100 km
+ 12  Farge                                    Hvit
+  2  Fargebeskrivelse                         High-tech silver metallic
+  4  Garanti                                  Bruktbilgaranti
+  3  Garanti inntil                           100 000 km
+  3  Garantiens varighet                      60 måneder
  12  Girkasse                                 Automat
-  5  Girkassebetegnelse                       AUTOMATIC
+  1  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  1  Interiørfarge                            Sort skinn
- 12  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           53 531 km
- 10  Maksimal tilhengervekt                   1 500 kg
+  1  Hjuldriftnavn                            Dual Drive
+  1  Interiørfarge                            Skinn black
+ 11  Karosseri                                Kombi 5-dørs
+ 12  Kilometerstand                           6 000 km
+ 10  Maksimal tilhengervekt                   750 kg
  12  Merke                                    Toyota
- 12  Modell                                   RAV4
- 12  Modellår                                 2021
-  6  Neste frist for EU-kontroll              10.09.2028
- 12  Omregistrering                           4 532 kr ( avgifter )
- 11  Pris ekskl. omreg.                       394 468 kr
- 12  Registreringsnummer                      AA99999
-  5  Rekkevidde                               75 km
+ 12  Modell                                   Urban Cruiser
+ 12  Modellår                                 2026
+  9  Neste frist for EU-kontroll              11.08.2028
+ 12  Omregistrering                           7 505 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       351 995 kr
+ 11  Registreringsnummer                      AA99999
+  4  Rekkevidde                               395 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  1  Sist EU-godkjent                         02.12.2025
-  9  Slagvolum                                2,5 L
- 10  Størrelse på bagasjerom                  490 L
- 12  Vekt                                     1 910 kg
+  3  Sist EU-godkjent                         12.08.2026
+  8  Slagvolum                                1,6 L
+ 10  Størrelse på bagasjerom                  335 L
+ 12  Vekt                                     1 899 kg
  12  Årsavgift                                Les mer

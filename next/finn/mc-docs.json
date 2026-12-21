@@ -1,5 +1,86 @@
 [
   {
+    "ad_id": 459990948,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/459990948",
+    "chassis_number": "JYARM339000002317",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.55338,
+      "lon": 11.32688
+    },
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "Yamaha MT-07 *** SERVICE/GARANTI ***",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "Yamaha MT-07 *** SERVICE/GARANTI ***",
+    "id": "459990948",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/459990948/c7556802-1f29-425d-9fc8-ead311ad532c",
+      "url": "https://images.finncdn.no/dynamic/default/item/459990948/c7556802-1f29-425d-9fc8-ead311ad532c",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/459990948/c7556802-1f29-425d-9fc8-ead311ad532c",
+      "https://images.finncdn.no/dynamic/default/item/459990948/bb803de5-e35e-4b8f-9fae-8ee3f4bc2a60",
+      "https://images.finncdn.no/dynamic/default/item/459990948/75063741-06ba-49c7-879f-189e9aec41b5",
+      "https://images.finncdn.no/dynamic/default/item/459990948/7f726416-2ab7-4e35-a698-4efa101754c9",
+      "https://images.finncdn.no/dynamic/default/item/459990948/f93f3a01-7bb9-40ed-8b2d-544756c99101",
+      "https://images.finncdn.no/dynamic/default/item/459990948/287df63d-e9bc-4943-b47e-440782627fe3",
+      "https://images.finncdn.no/dynamic/default/item/459990948/48fe4eb2-baa3-4130-931a-a18cb047f7bd",
+      "https://images.finncdn.no/dynamic/default/item/459990948/5c4bfe64-d524-4688-b195-fa6340b258ac",
+      "https://images.finncdn.no/dynamic/default/item/459990948/f010d4cb-4f69-4394-9014-b3ad720ab3f5",
+      "https://images.finncdn.no/dynamic/default/item/459990948/82eaff0c-8326-4148-b149-6f6f24371700",
+      "https://images.finncdn.no/dynamic/default/item/459990948/184f490e-d2e7-4b5e-bc1c-607c6b93b848",
+      "https://images.finncdn.no/dynamic/default/item/459990948/c7c49c80-756c-43aa-9ead-34ae1478336f",
+      "https://images.finncdn.no/dynamic/default/item/459990948/2014b78e-5ccf-40eb-9df8-a2fd06f292b7",
+      "https://images.finncdn.no/dynamic/default/item/459990948/d8f5a73d-6b66-44ca-87e2-19e04cc97a93",
+      "https://images.finncdn.no/dynamic/default/item/459990948/a710bfd0-b287-4a71-b72c-20ce0c6adf14",
+      "https://images.finncdn.no/dynamic/default/item/459990948/1ee1acfb-2727-41dc-b52a-e97a2cde9d3a",
+      "https://images.finncdn.no/dynamic/default/item/459990948/1e02b0e0-f405-4a35-9dbf-acce6095dba1",
+      "https://images.finncdn.no/dynamic/default/item/459990948/ff134227-d202-411d-b20b-559c1e3673ff",
+      "https://images.finncdn.no/dynamic/default/item/459990948/57cc37cc-aea1-44c6-b672-a21db03e08e5",
+      "https://images.finncdn.no/dynamic/default/item/459990948/d52107e5-a8f3-4441-b79a-48a33c34c5d5",
+      "https://images.finncdn.no/dynamic/default/item/459990948/8dd46d26-e88b-4a12-ac4c-e486edbc19e6",
+      "https://images.finncdn.no/dynamic/default/item/459990948/0c6d1379-dbb5-41e9-9c9e-b154350ed4c1",
+      "https://images.finncdn.no/dynamic/default/item/459990948/84eac694-5127-474f-b289-c4ed9b6d5606",
+      "https://images.finncdn.no/dynamic/default/item/459990948/70debfde-1d50-4c95-8c96-4bbcc5035aa6",
+      "https://images.finncdn.no/dynamic/default/item/459990948/57b9512d-ddce-48b2-a4e7-d3c66f79d9a8",
+      "https://images.finncdn.no/dynamic/default/item/459990948/d5837792-136a-4366-9094-81ec9da32080",
+      "https://images.finncdn.no/dynamic/default/item/459990948/ce865911-afab-4bb0-893f-b97079559fbb",
+      "https://images.finncdn.no/dynamic/default/item/459990948/dadb2e5f-4d75-48cd-97d4-e3b5e547852e",
+      "https://images.finncdn.no/dynamic/default/item/459990948/8796772e-4c97-4ead-99e6-fd2fd251e12e",
+      "https://images.finncdn.no/dynamic/default/item/459990948/b6a9221c-094f-4075-815d-bfdbc131d64f"
+    ],
+    "labels": [],
+    "location": "Mysen",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "Yamaha",
+    "mileage": 13747,
+    "mileage_unit": "KILOMETER",
+    "model": "MT-07 *** SERVICE/GARANTI ***",
+    "org_id": "6951426",
+    "organisation_name": "Kus Mc Østfold AS",
+    "price": {
+      "amount": 104000,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "regno": "TJ9516",
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797878067000,
+    "type": "motor",
+    "volume": 689,
+    "year": 2023
+  },
+  {
     "ad_id": 483218169,
     "ad_type": 21,
     "association_memberships": [
@@ -61,72 +142,5 @@
     "volume": 1202,
     "warranty_duration": 12,
     "year": 2016
-  },
-  {
-    "ad_id": 483217806,
-    "ad_type": 21,
-    "association_memberships": [
-      "NMCF_MC"
-    ],
-    "canonical_url": "https://www.finn.no/mobility/item/483217806",
-    "coordinates": {
-      "accuracy": 9,
-      "lat": 60.24718,
-      "lon": 11.01527
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Harley-Davidson Dyna Street Bob",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Harley-Davidson Dyna Street Bob",
-    "id": "483217806",
-    "image": {
-      "aspect_ratio": 1.4848484848484849,
-      "height": 1320,
-      "path": "item/483217806/3cd548b1-1200-403a-9c37-65680320ecef",
-      "url": "https://images.finncdn.no/dynamic/default/item/483217806/3cd548b1-1200-403a-9c37-65680320ecef",
-      "width": 1960
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483217806/3cd548b1-1200-403a-9c37-65680320ecef",
-      "https://images.finncdn.no/dynamic/default/item/483217806/86acfcd6-5135-4523-a706-3ee6d1e886bd",
-      "https://images.finncdn.no/dynamic/default/item/483217806/b1da40e4-7d21-48bc-80f8-26b55826ed49",
-      "https://images.finncdn.no/dynamic/default/item/483217806/de6f8cd1-7e61-4396-8ca5-b5c027c942dd",
-      "https://images.finncdn.no/dynamic/default/item/483217806/762d8be0-5313-4cee-a13b-2e3bac747211",
-      "https://images.finncdn.no/dynamic/default/item/483217806/880033cc-56fc-4eaa-983a-00539e0dd4a1",
-      "https://images.finncdn.no/dynamic/default/item/483217806/ae68a71d-6bea-4f21-ae41-4ec401a9ae8d",
-      "https://images.finncdn.no/dynamic/default/item/483217806/536ee13b-a6d6-49fc-a80c-00dd3596bd12",
-      "https://images.finncdn.no/dynamic/default/item/483217806/a8b6b927-120d-4df5-a7c9-5ef2289d507b",
-      "https://images.finncdn.no/dynamic/default/item/483217806/14648594-2fd5-4baa-9a1e-19d3aa53dd72",
-      "https://images.finncdn.no/dynamic/default/item/483217806/e210bbf9-734e-4702-b4a9-42bf7186faed",
-      "https://images.finncdn.no/dynamic/default/item/483217806/ea655c98-baeb-4cab-81e1-dc7d2a032894",
-      "https://images.finncdn.no/dynamic/default/item/483217806/3e2ce6aa-9678-429e-a2ba-35bc1466e7e2",
-      "https://images.finncdn.no/dynamic/default/item/483217806/a92e1f04-1b61-4912-a72d-77e5c3e7cee9",
-      "https://images.finncdn.no/dynamic/default/item/483217806/8f42b6c7-987f-4a03-8481-7c0a4922ac67",
-      "https://images.finncdn.no/dynamic/default/item/483217806/69912350-5814-4a4f-b8d2-ebc1147b8dc2",
-      "https://images.finncdn.no/dynamic/default/item/483217806/9a0b7041-2fd2-48d9-b802-eb1bd496e70a"
-    ],
-    "labels": [],
-    "location": "Maura",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Harley-Davidson",
-    "mileage": 33189,
-    "mileage_unit": "KILOMETER",
-    "model": "Dyna Street Bob",
-    "org_id": "1761705568",
-    "organisation_name": "NST Gardermoen Mc AS",
-    "price": {
-      "amount": 169645,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797877002000,
-    "type": "motor",
-    "volume": 1690,
-    "warranty_duration": 12,
-    "year": 2014
   }
 ]

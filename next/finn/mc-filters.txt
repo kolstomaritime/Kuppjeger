@@ -1,11 +1,11 @@
-mc: 4100 hits
+mc: 4099 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=314
-  - Akershus  name=location value=0.20003 hits=427
+  - Akershus  name=location value=0.20003 hits=426
   - Buskerud  name=location value=0.20007 hits=169
   - Finnmark  name=location value=0.20020 hits=35
-  - Innlandet  name=location value=0.22034 hits=304
+  - Innlandet  name=location value=0.22034 hits=303
   - Møre og Romsdal  name=location value=0.20015 hits=142
   - Nordland  name=location value=0.20018 hits=88
   - Oslo  name=location value=0.20061 hits=509
@@ -16,7 +16,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Trøndelag  name=location value=0.20016 hits=289
   - Vestfold  name=location value=0.20008 hits=202
   - Vestland  name=location value=0.22046 hits=467
-  - Østfold  name=location value=0.20002 hits=500
+  - Østfold  name=location value=0.20002 hits=501
 
 FILTER "Merke" name="make" type=STANDARD_FILTER
   - AJP  name=make value=8411 hits=1
@@ -82,7 +82,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Talaria  name=make value=8519 hits=1
   - Tempo  name=make value=4330 hits=4
   - Ten7  name=make value=8502 hits=1
-  - Triumph  name=make value=1500 hits=319
+  - Triumph  name=make value=1500 hits=318
   - TRS Motorcycles  name=make value=8371 hits=1
   - TRXION  name=make value=4123 hits=4
   - V8 Choppers  name=make value=8397 hits=1
@@ -92,9 +92,9 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - VMoto  name=make value=3849 hits=2
   - VOGE  name=make value=8390 hits=46
   - X-PRO  name=make value=8404 hits=11
-  - Yamaha  name=make value=1502 hits=579
+  - Yamaha  name=make value=1502 hits=580
   - Zero  name=make value=8351 hits=4
-  - Andre  name=make value=2045 hits=21
+  - Andre  name=make value=2045 hits=20
 
 FILTER "Type" name="type" type=STANDARD_FILTER
   - Adventure  name=type value=20 hits=739
@@ -116,7 +116,7 @@ FILTER "Type" name="type" type=STANDARD_FILTER
   - Touring  name=type value=12 hits=584
   - Trehjuling  name=type value=1549 hits=14
   - Trike  name=type value=13 hits=2
-  - Veteran  name=type value=14 hits=29
+  - Veteran  name=type value=14 hits=28
   - Andre  name=type value=15 hits=61
 
 FILTER "Slagvolum" name="engine_volume" type=RANGE_FILTER
@@ -133,15 +133,15 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig MC-handel  name=smooth_trade value=true hits=341
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=dealer_segment value=0 hits=3290
+  - Forhandler  name=dealer_segment value=0 hits=3289
   - Privat  name=dealer_segment value=1 hits=810
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=116
+  - Nye i dag  name=published value=1 hits=117
 
 FILTER "Tilstand" name="mc_condition" type=STANDARD_FILTER
   - Brukt MC  name=mc_condition value=2 hits=2265
-  - Ny MC  name=mc_condition value=1 hits=1815
+  - Ny MC  name=mc_condition value=1 hits=1814
 
 FILTER "Drivstoff" name="engine_fuel" type=STANDARD_FILTER
   - Bensin  name=engine_fuel value=1 hits=3681
