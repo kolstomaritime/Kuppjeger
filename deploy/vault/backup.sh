@@ -35,10 +35,10 @@ if [ "$(sqlite3 "$tmp/vault/db.sqlite3" 'PRAGMA integrity_check;')" != "ok" ]; t
   exit 1
 fi
 for f in rsa_key.pem rsa_key.pub.pem rsa_key.der rsa_key.pub.der config.json; do
-  [ -e "$DATA/$f" ] && cp -a "$DATA/$f" "$tmp/vault/"
+  if [ -e "$DATA/$f" ]; then cp -a "$DATA/$f" "$tmp/vault/"; fi
 done
 for d in attachments sends; do
-  [ -d "$DATA/$d" ] && cp -a "$DATA/$d" "$tmp/vault/"
+  if [ -d "$DATA/$d" ]; then cp -a "$DATA/$d" "$tmp/vault/"; fi
 done
 
 stamp=$(date +%F-%H%M)
@@ -58,11 +58,15 @@ if [ -n "$owner" ] && id "$owner" >/dev/null 2>&1; then
   mkdir -p "$home/vault-backups"
   install -m 600 -o "$owner" "$BK/$name" "$home/vault-backups/$name"
   chown "$owner:" "$home/vault-backups" && chmod 700 "$home/vault-backups"
-  ls -1t "$home"/vault-backups/vault-*.tgz | tail -n +4 | xargs -r rm -f
+  ls -1t "$home"/vault-backups/vault-*.tgz | tail -n +4 | xargs -r rm -f || true
 fi
 
-# keep 14 nightly + 3 from before updates
-# shellcheck disable=SC2010 # our own file names
-ls -1t "$BK"/vault-*.tgz 2>/dev/null | grep -v -- '-pre-' | tail -n +15 | xargs -r rm -f
-ls -1t "$BK"/vault-*-pre-*.tgz 2>/dev/null | tail -n +4 | xargs -r rm -f
+# keep 14 nightly + 3 from before updates (newest first)
+nightly=0; pre=0
+while IFS= read -r f; do
+  case "$f" in
+    *-pre-*) pre=$((pre + 1)); if [ "$pre" -gt 3 ]; then rm -f "$f"; fi ;;
+    *) nightly=$((nightly + 1)); if [ "$nightly" -gt 14 ]; then rm -f "$f"; fi ;;
+  esac
+done < <(ls -1t "$BK"/vault-*.tgz 2>/dev/null || true)
 exit 0

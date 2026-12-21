@@ -104,7 +104,7 @@ if [ -n "$cur" ]; then
     mkdir -p "$BASE/data"
     tar -xzf "$backup" -C "$BASE/data" --strip-components=1
     for d in icon_cache tmp; do
-      [ -d "$BASE/data.failed-$latest/$d" ] && cp -a "$BASE/data.failed-$latest/$d" "$BASE/data/"
+      if [ -d "$BASE/data.failed-$latest/$d" ]; then cp -a "$BASE/data.failed-$latest/$d" "$BASE/data/"; fi
     done
     log "  restored the vault from $(basename "$backup") (the data the new version saw is kept in data.failed-$latest)"
   fi

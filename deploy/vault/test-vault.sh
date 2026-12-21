@@ -22,6 +22,7 @@ pass() { echo "PASS: $*"; }
 fail() {
   echo "FAIL: $*"
   echo "---- update.log"; cat "$BASE/state/update.log" 2>/dev/null || true
+  echo "---- backup.log"; cat "$BASE/state/backup.log" 2>/dev/null || true
   echo "---- watch.log"; cat "$BASE/state/watch.log" 2>/dev/null || true
   echo "---- sent"; cat "$W/sent.jsonl" 2>/dev/null || true
   echo "---- images"; docker image ls ci-vw 2>&1 || true
