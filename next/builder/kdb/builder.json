@@ -1,0 +1,101 @@
+{
+  "customStats": [
+    {
+      "id": "t1",
+      "name": "Value lost per 1 000 km by model year",
+      "measure": "perkm",
+      "split": "year"
+    },
+    {
+      "id": "t2",
+      "name": "Value lost per year by make",
+      "measure": "peryear",
+      "split": "make"
+    },
+    {
+      "id": "t3",
+      "name": "How far they are driven",
+      "measure": "kmyear",
+      "split": "seller"
+    },
+    {
+      "id": "t4",
+      "name": "Value lost per 1 000 km",
+      "measure": "perkm",
+      "split": "none"
+    },
+    {
+      "id": "t5",
+      "name": "Median asking price by number of owners",
+      "measure": "price",
+      "split": "owners"
+    },
+    {
+      "id": "t6",
+      "name": "Days on FINN before gone by kilometres",
+      "measure": "days",
+      "split": "kmband"
+    },
+    {
+      "id": "t7",
+      "name": "Price against kilometres",
+      "measure": "price",
+      "split": "x:km"
+    },
+    {
+      "id": "t8",
+      "name": "How many by horsepower",
+      "measure": "count",
+      "split": "x:hp"
+    },
+    {
+      "id": "t9",
+      "name": "Price against age",
+      "measure": "price",
+      "split": "x:age",
+      "xMax": 20
+    }
+  ],
+  "dashCur": "My dashboard",
+  "dashPlace": [
+    60,
+    60,
+    1044,
+    788,
+    0
+  ],
+  "dashOpen": true,
+  "paceMs": 2000,
+  "anyTime": true,
+  "fromHour": 22,
+  "toHour": 7,
+  "refreshHours": 24,
+  "paused": true,
+  "readDetails": true,
+  "off": {
+    "caravan": true
+  },
+  "statFilter": {
+    "segment": "used"
+  },
+  "chartsVehicle": [
+    "u:t1",
+    "u:t2",
+    "u:t3",
+    "u:t4",
+    "u:t5",
+    "u:t6"
+  ],
+  "forms": {
+    "kept": "",
+    "mix": "",
+    "year": ""
+  },
+  "modelMerges": {
+    "volvo": {}
+  },
+  "mergeNames": {
+    "volvo|v70": "V70",
+    "volvo|xc60": "XC60"
+  }
+}

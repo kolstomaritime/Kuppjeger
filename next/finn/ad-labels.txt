@@ -1,82 +1,81 @@
 == boat: 12 ad pages
-  7  Bredde                                   331 cm
-  8  Byggemateriale                           Plast
+  8  Bredde                                   300 cm
+  8  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
  11  Drivstoff                                Bensin
-  3  Dybde                                    113 cm
+  5  Dybde                                    85 cm
   7  Farge                                    Hvit
- 12  Lengde i fot                             8 fot
- 12  Merke                                    Pioner
- 10  Modell                                   235
- 12  Modellår                                 1900
-  9  Motor inkludert                          Ja
- 11  Motorfabrikant                           Yamaha
-  9  Motorstørrelse                           2.5 hk
+ 12  Lengde i fot                             25 fot
+ 12  Merke                                    Draco
+ 10  Modell                                   25 twincab
+ 12  Modellår                                 1981
+  8  Motor inkludert                          Ja
+ 11  Motorfabrikant                           Volvo Penta
+  8  Motorstørrelse                           230 hk
   4  Registreringsnummer                      AAA999
-  6  Sitteplasser                             10
-  4  Soveplasser                              4
-  7  Topphastighet                            34 knop
- 12  Type                                     Gummibåt/Jolle
- 10  Type motor                               Utenbords
-  4  Vekt                                     5 250 kg
+  5  Sitteplasser                             10
+  5  Soveplasser                              4
+  8  Topphastighet                            25 knop
+ 12  Type                                     Cabincruiser
+ 10  Type motor                               Innenbords
+  4  Vekt                                     4 500 kg
 == mc: 12 ad pages
-  6  Chassis nr.                              AA9AA999AAAA99999
- 11  Drivstoff                                Bensin
- 10  Effekt                                   45 hk
-  6  Eiere                                    2
- 11  Farge                                    Svart
+  6  Chassis nr.                              AAAAA9999AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   105 hk
+  7  Eiere                                    1
+ 11  Farge                                    Ikke Oppgitt
   8  Garanti                                  Fabrikksgaranti
-  7  Garantiens varighet                      27 måneder
-  9  Kilometerstand                           8 026 km
- 12  Merke                                    Kawasaki
- 11  Modell                                   Z 500
- 12  Modellår                                 2024
+  5  Garantiens varighet                      12 måneder
+  9  Kilometerstand                           2 994 km
+ 12  Merke                                    KTM
+ 11  Modell                                   890 SMT
+ 12  Modellår                                 2026
  12  Omregistrering                           645 kr ( avgifter )
-  6  Pris ekskl. omreg.                       60 000 kr
-  5  Registreringsnummer                      AA99999
- 12  Slagvolum                                451 cc
+  7  Pris ekskl. omreg.                       174 355 kr
+  6  Registreringsnummer                      AA9999
+ 12  Slagvolum                                889 cc
  12  Tilstand                                 Brukt
- 12  Type                                     Classic/Nakne
- 10  Vekt                                     173 kg
+  3  Tilstandsrapport                         Nei
+ 12  Type                                     Touring
+ 11  Vekt                                     206 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       29.06.2017
+ 12  1. gang registrert                       18.07.2014
  12  Avgiftsklasse                            Personbil
-  6  Batterikapasitet                         52 kWh
+  2  Batterikapasitet                         75 kWh
  12  Bilen står i                             Norge
-  4  CO₂-utslipp                              137 g/km
- 12  Chassis nr.                              AAAAAA9AAAA999999
- 12  Drivstoff                                Diesel
-  2  Drivstofforbruk                          6,5 L / 100 km
+  8  CO₂-utslipp                              216 g/km
+ 12  Chassis nr.                              AA9AAA99AAAA99999
+ 12  Drivstoff                                Bensin
  12  Dører                                    5
- 12  Effekt                                   190 hk
-  5  Eiere                                    2
-  1  Energiforbruk                            17,7 kWh / 100 km
- 12  Farge                                    Svart
-  7  Fargebeskrivelse                         Deep Black Pearl
-  8  Garanti                                  Bruktbilgaranti 50/50
-  7  Garanti inntil                           3 000 km
-  7  Garantiens varighet                      3 måneder
+ 12  Effekt                                   400 hk
+  2  Eiere                                    4
+  2  Energiforbruk                            18,6 kWh / 100 km
+ 12  Farge                                    Hvit
+  5  Fargebeskrivelse                         Black Sapphire Metallic
+  9  Garanti                                  Bruktbilgaranti
+  3  Garanti inntil                           100 000 km
+  8  Garantiens varighet                      6 måneder
  12  Girkasse                                 Automat
-  2  Girkassebetegnelse                       AUTOMATIC
+  1  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  5  Interiørfarge                            Svart skinn
- 12  Karosseri                                Stasjonsvogn
- 12  Kilometerstand                           156 000 km
-  9  Maksimal tilhengervekt                   2 200 kg
- 12  Merke                                    Volkswagen
- 12  Modell                                   Passat Alltrack
- 12  Modellår                                 2018
-  9  Neste frist for EU-kontroll              26.07.2027
- 12  Omregistrering                           4 532 kr ( avgifter )
- 12  Pris ekskl. omreg.                       194 468 kr
- 12  Registreringsnummer                      AA99999
-  6  Rekkevidde                               386 km
+  2  Interiørfarge                            Beluga Brown
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           132 000 km
+  7  Maksimal tilhengervekt                   2 400 kg
+ 12  Merke                                    Porsche
+ 12  Modell                                   Macan Turbo
+ 12  Modellår                                 2015
+  2  Neste frist for EU-kontroll              09.09.2027
+ 12  Omregistrering                           1 942 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       477 058 kr
+  4  Registreringsnummer                      AA99999
+  1  Rekkevidde                               485 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         25.07.2025
-  7  Slagvolum                                2 L
- 10  Størrelse på bagasjerom                  338 L
-  7  Tilstandsrapport                         Nei
- 12  Vekt                                     1 630 kg
+  1  Sist EU-godkjent                         07.07.2025
+  9  Slagvolum                                3,6 L
+  3  Størrelse på bagasjerom                  430 L
+ 12  Vekt                                     1 925 kg
  12  Årsavgift                                Les mer

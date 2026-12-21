@@ -1,9 +1,9 @@
 caravan: 1186 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=83
+  - Agder  name=location value=0.22042 hits=82
   - Akershus  name=location value=0.20003 hits=93
-  - Buskerud  name=location value=0.20007 hits=125
+  - Buskerud  name=location value=0.20007 hits=126
   - Finnmark  name=location value=0.20020 hits=32
   - Innlandet  name=location value=0.22034 hits=164
   - Møre og Romsdal  name=location value=0.20015 hits=84
@@ -35,11 +35,11 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Dethleffs  name=make value=130 hits=58
   - Fendt  name=make value=7980 hits=49
   - HeroCamper  name=make value=8369 hits=6
-  - Hobby  name=make value=230 hits=273
+  - Hobby  name=make value=230 hits=274
   - Husvogner  name=make value=8300 hits=1
   - Hymer  name=make value=250 hits=11
   - KABE  name=make value=7979 hits=205
-  - Knaus  name=make value=270 hits=94
+  - Knaus  name=make value=270 hits=93
   - Lifestyle Camper  name=make value=8378 hits=1
   - LMC  name=make value=8364 hits=21
   - LMC/Münsterland  name=make value=290 hits=3
@@ -70,17 +70,17 @@ FILTER "Totalvekt" name="weight" type=RANGE_FILTER
 FILTER "Lengde" name="length" type=RANGE_FILTER
 
 FILTER "Sengeplasser" name="no_of_sleepers" type=STANDARD_FILTER
-  - 1 - 2  name=no_of_sleepers value=1-2 hits=43
+  - 1 - 2  name=no_of_sleepers value=1-2 hits=44
   - 3 - 4  name=no_of_sleepers value=3-4 hits=647
   - 5 - 6  name=no_of_sleepers value=5-6 hits=248
-  - 7 eller flere senger  name=no_of_sleepers value=7+ hits=179
+  - 7 eller flere senger  name=no_of_sleepers value=7+ hits=178
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig handel  name=smooth_trade value=true hits=29
 
 FILTER "Annonsør" name="caravan_dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=caravan_dealer_segment value=2 hits=962
-  - Privat  name=caravan_dealer_segment value=3 hits=224
+  - Forhandler  name=caravan_dealer_segment value=2 hits=963
+  - Privat  name=caravan_dealer_segment value=3 hits=223
 
 FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STANDARD_FILTER
   - Norge  name=caravanlocation value=1 hits=1062
@@ -98,4 +98,4 @@ FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=21
+  - Nye i dag  name=published value=1 hits=20
