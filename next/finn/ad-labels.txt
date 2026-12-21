@@ -20,62 +20,62 @@
  12  Type motor                               Utenbords
   9  Vekt                                     850 kg
 == mc: 12 ad pages
-  3  Chassis nr.                              AAAAAA99AAA999999
+  3  Chassis nr.                              AAAAAA999AA999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   105 hk
-  3  Eiere                                    2
- 12  Farge                                    Sunset Red metallic
-  9  Garanti                                  Bruktgaranti
-  9  Garantiens varighet                      36 måneder
- 11  Kilometerstand                           2 331 km
- 12  Merke                                    INDIAN
- 12  Modell                                   Scout Classic
- 12  Modellår                                 2025
+ 11  Effekt                                   111 hk
+  3  Eiere                                    3
+ 12  Farge                                    Blå
+ 10  Garanti                                  Bruktgaranti
+ 10  Garantiens varighet                      36 måneder
+ 11  Kilometerstand                           114 km
+ 12  Merke                                    Yamaha
+ 12  Modell                                   WR 450F
+ 12  Modellår                                 2017
  12  Omregistrering                           645 kr ( avgifter )
- 10  Pris ekskl. omreg.                       239 000 kr
-  4  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 250 cc
+ 11  Pris ekskl. omreg.                       110 000 kr
+  3  Registreringsnummer                      AA9999
+ 12  Slagvolum                                449 cc
  12  Tilstand                                 Brukt
-  2  Tilstandsrapport                         Ja
- 12  Type                                     Cruiser
- 12  Vekt                                     252 kg
+  1  Tilstandsrapport                         Ja
+ 12  Type                                     Offroad/Motard
+ 12  Vekt                                     123 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       05.07.2018
+ 12  1. gang registrert                       19.11.2020
  12  Avgiftsklasse                            Personbil
-  3  Batterikapasitet                         28 kWh
+  2  Batterikapasitet                         38 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              164 g/km
+  7  CO₂-utslipp                              142 g/km
  12  Chassis nr.                              AAAA999AAAA999999
  12  Drivstoff                                El
-  3  Drivstofforbruk                          6,3 L / 100 km
- 11  Dører                                    5
- 12  Effekt                                   120 hk
-  8  Eiere                                    1
-  2  Energiforbruk                            18,8 kWh / 100 km
- 12  Farge                                    Hvit
-  4  Garanti                                  Bruktbilgaranti 6 mnd
-  4  Garanti inntil                           6 000 km
-  4  Garantiens varighet                      6 måneder
+  4  Drivstofforbruk                          4,3 L / 100 km
+ 10  Dører                                    5
+ 12  Effekt                                   136 hk
+  4  Eiere                                    2
+  1  Energiforbruk                            13,8 kWh / 100 km
+ 12  Farge                                    Brun
+  4  Garanti                                  Bruktbilgaranti
+  3  Garanti inntil                           6 000 km
+  3  Garantiens varighet                      6 måneder
  12  Girkasse                                 Automat
  12  Hjuldrift                                Forhjulsdrift
-  2  Interiørfarge                            Svart
+  3  Interiørfarge                            Svart
  11  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           51 747 km
- 10  Maksimal tilhengervekt                   1 800 kg
+ 12  Kilometerstand                           80 900 km
+ 10  Maksimal tilhengervekt                   900 kg
  12  Merke                                    Hyundai
  12  Modell                                   IONIQ
- 12  Modellår                                 2018
-  9  Neste frist for EU-kontroll              02.04.2028
- 12  Omregistrering                           4 532 kr ( avgifter )
- 11  Pris ekskl. omreg.                       134 468 kr
- 11  Registreringsnummer                      AA99999
-  2  Rekkevidde                               550 km
+ 12  Modellår                                 2020
+  7  Neste frist for EU-kontroll              19.11.2028
+ 12  Omregistrering                           Fritatt ( avgifter )
+ 10  Pris ekskl. omreg.                       63 058 kr
+ 10  Registreringsnummer                      AA99999
+  2  Rekkevidde                               311 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         17.03.2026
-  8  Slagvolum                                2 L
-  5  Størrelse på bagasjerom                  530 L
+  2  Sist EU-godkjent                         29.10.2026
+  8  Slagvolum                                1 L
+  5  Størrelse på bagasjerom                  350 L
   1  Tilstandsrapport                         Ja
- 11  Vekt                                     1 420 kg
+ 12  Vekt                                     1 420 kg
  12  Årsavgift                                Les mer
