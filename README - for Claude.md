@@ -30,3 +30,15 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   installed copies take updates from). Never publish without a clean run.
 - Data Builder = the same exe with `--databuilder` (or "databuilder" in the file name). Database in `C:\KuppjegerData`
   (kdb.go), one shard file per category; Kuppjeger reads vehicle shards for typical prices (engine.indexLoop).
+- **Headless engine (home server)**: on Linux this same code builds as the Markedsloggen engine (`main_engine.go`,
+  `headless.go`): the Data Builder's collection only (FINN scans, ad pages, Statens vegvesen) into the KDB format,
+  no Kuppjeger, no windows. Web port: `/health` and `/v1/status`. It runs in Docker on the Debian VM
+  (`192.168.10.12`, data in `/opt/markedsloggen/data`, settings/API key in `/opt/markedsloggen/engine.env`).
+  **Every push to `main` is deployed to the server automatically** within a few minutes by `deploy/engine/update.sh`
+  (systemd timer, every 2 min): build + tests while the old version keeps collecting → SIGTERM (the engine stops
+  collecting at a safe point; an unfinished scan carries on from its checkpoint) → new version → health check →
+  automatic rollback if it doesn't answer. A version whose tests fail is never installed. So: push to `next`, check
+  both CI runs (Windows test + Engine test), then `main`. Plan and server details: `docs/ENGINE-PLAN.md` in
+  `kolstomaritime/markedsloggen-app`.
+- `deploy/engine/test-update.sh` proves the update cycle with real containers (runs in the Engine test workflow;
+  locally without Docker Hub: `MARKEDSLOGGEN_TEST_LOCAL=1`).
