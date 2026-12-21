@@ -57,3 +57,11 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   unregistered. Kept in `<category>.outcome.jsonl` (the plate cache always holds the newest answer, so it can't be
   compared against). `valueOf` leaves withdrawn/unregistered out of the likely sale price; the desktop program does
   not load outcomes yet.
+- **Open statistics (Phase 5)**: `opendata.go` — SSB table 14700 (CPI, monthly, 2025=100; `VareTjenesteGrp=00`,
+  `KpiIndMnd`), SSB 12578 (average km a year per passenger car by fuel and age; `Kjoretoytype=15`,
+  `GjsnittKjorelengde`), OFV's monthly passenger-car owner changes read from its NTB newsroom release sentence
+  ("registrert N eierskifter av personbiler i <måned>"). Stored in `<data>/openstats.json`; figures typed by hand
+  in `<data>/ofv-owner-changes.json` win. Fetched when due (CPI/OFV daily, km weekly), failures keep old figures.
+  Used by `/v1/app/market` (monthly median first asking price, nominal + today's kroner; FINN share = sold FINN
+  cars by new-owner month / OFV owner changes) and by `/v1/app/value` (`normalKm`, `kmVsNormal`). If SSB replaces a
+  table again (as 03013 → 14700 in 2026), change the table/codes in `opendata.go`.

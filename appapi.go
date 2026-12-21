@@ -148,6 +148,12 @@ func (h *Headless) AppStatus(now time.Time) AppStatus {
 			break
 		}
 	}
+	for src, e := range st.OpenData.Errors {
+		if last := st.OpenData.Fetched[src]; e != "" && now.Sub(last) > 7*24*time.Hour {
+			names := map[string]string{"cpi": "SSB price index", "km": "SSB km driven", "ofv": "OFV owner changes"}
+			a.Warnings = append(a.Warnings, names[src]+" could not be updated: "+e)
+		}
+	}
 	if st.DiskFreeBytes >= 0 && st.DiskFreeBytes < 10<<30 {
 		a.Warnings = append(a.Warnings, fmt.Sprintf("Only %d GB free on the server.", st.DiskFreeBytes>>30))
 	}
@@ -235,7 +241,10 @@ type AppValue struct {
 	Per10kKm      int             `json:"per10kKm"` // kr per 10 000 km
 	PerYearPct    float64         `json:"perYearPct"`
 	OtherModels   []AppOtherModel `json:"otherModels"`
-	FromRegister  bool            `json:"fromRegister"` // make/model/year came from Statens vegvesen
+	FromRegister  bool            `json:"fromRegister"`         // make/model/year came from Statens vegvesen
+	NormalKm      int             `json:"normalKm,omitempty"`   // about how far such a car has been driven by now (SSB)
+	KmVsNormal    float64         `json:"kmVsNormal,omitempty"` // 0.14 = 14 % more than normal
+	KmBasis       string          `json:"kmBasis,omitempty"`    // "SSB 2025, passenger cars, diesel cars"
 	Error         string          `json:"error,omitempty"`
 }
 
@@ -323,6 +332,12 @@ func (h *Headless) Value(plate, make_, model string, year, km int, now time.Time
 	v.ComparableAds, v.GoneAds = best.N, best.NGone
 	v.YearFrom, v.YearTo = best.YearFrom, best.YearTo
 	v.Per10kKm, v.PerYearPct = int(math.Round(best.Per10k)), math.Round(best.PerYearPct*10)/10
+	if v.Market == "car" && q.Year > 0 {
+		if nk, basis, ok := loadOpenStats(h.k.Root).NormalKm(q.Year, q.Fuel, now); ok {
+			v.NormalKm, v.KmBasis = nk, basis
+			v.KmVsNormal = math.Round((float64(km)-float64(nk))/float64(nk)*100) / 100
+		}
+	}
 	for i, o := range best.Others {
 		if i == 5 {
 			break
@@ -330,6 +345,121 @@ func (h *Headless) Value(plate, make_, model string, year, km int, now time.Time
 		v.OtherModels = append(v.OtherModels, AppOtherModel{Name: o.Name, Median: int(math.Round(o.Median)), Count: o.N, Diff: math.Round(o.Diff*1000) / 1000})
 	}
 	return v
+}
+
+// ---------------------------------------------------------------- market over time
+
+type AppMarket struct {
+	Market    string           `json:"market"`
+	CPIMonth  string           `json:"cpiMonth"` // "today's kroner" = prices of this month (SSB)
+	Months    []AppMarketMonth `json:"months"`
+	FinnShare []AppFinnShare   `json:"finnShare"`
+	Notes     []string         `json:"notes"`
+}
+
+type AppMarketMonth struct {
+	Month       string  `json:"month"`       // "2026-11"
+	Median      float64 `json:"median"`      // typical first asking price of listings new that month
+	MedianToday float64 `json:"medianToday"` // the same in today's kroner (consumer price index)
+	Count       int     `json:"count"`
+}
+
+type AppFinnShare struct {
+	Month        string  `json:"month"`
+	FinnSold     int     `json:"finnSold"`     // FINN listings that got a new owner that month
+	OwnerChanges int     `json:"ownerChanges"` // all passenger-car owner changes (OFV)
+	Share        float64 `json:"share"`        // FinnSold / OwnerChanges
+	Partial      bool    `json:"partial"`      // the sold checks did not cover the whole month
+}
+
+func ym(t time.Time) string      { return t.Format("2006-01") }
+func cpiKey(month string) string { return strings.Replace(month, "-", "M", 1) }
+func monthStart(month string) time.Time {
+	t, _ := time.Parse("2006-01", month)
+	return t
+}
+
+// Market: the typical asking price of new listings month by month (also in
+// today's kroner), and FINN's share of used-car sales (cars only).
+func (h *Headless) Market(market string, now time.Time) (AppMarket, error) {
+	db, err := h.shard(market)
+	if err != nil {
+		return AppMarket{}, fmt.Errorf("no collected %s yet", market)
+	}
+	os_ := loadOpenStats(h.k.Root)
+	out := AppMarket{Market: market, Months: []AppMarketMonth{}, FinnShare: []AppFinnShare{}, Notes: []string{}}
+	latest, latestMonth := os_.cpiAt(cpiKey(ym(now)))
+	out.CPIMonth = latestMonth
+	from := ym(now.AddDate(-2, 0, 0))
+	ma := analyse(db)
+	prices := map[string][]float64{}
+	for r, in := range ma.info {
+		if in.Excl != "" || in.New || in.DupOf != nil || r.First == 0 {
+			continue
+		}
+		p := r.Price
+		if len(r.Hist) > 0 && r.Hist[0][1] > 0 {
+			p = float64(r.Hist[0][1]) // the price it was first listed at
+		}
+		m := ym(dayTime(r.First))
+		if p > 0 && m >= from {
+			prices[m] = append(prices[m], p)
+		}
+	}
+	months := make([]string, 0, len(prices))
+	for m := range prices {
+		months = append(months, m)
+	}
+	sort.Strings(months)
+	for _, m := range months {
+		v := prices[m]
+		if len(v) < 20 {
+			continue
+		}
+		med := median(v)
+		mm := AppMarketMonth{Month: m, Median: math.Round(med), Count: len(v)}
+		if idx, _ := os_.cpiAt(cpiKey(m)); idx > 0 && latest > 0 {
+			mm.MedianToday = math.Round(med * latest / idx)
+		}
+		out.Months = append(out.Months, mm)
+	}
+	if latest == 0 {
+		out.Notes = append(out.Notes, "No consumer price index yet – today's kroner come when SSB has been reached.")
+	}
+	if market == "car" {
+		sold := map[string]int{}
+		for _, r := range db.Recs {
+			if r.Out == outSold && r.OutDay > 0 {
+				sold[ym(dayTime(r.OutDay))]++
+			}
+		}
+		firstCheck := 0
+		st := outcomesFor(h.k.shardFile(market))
+		st.mu.Lock()
+		st.loadLocked()
+		for _, o := range st.m {
+			if o.L > 0 && (firstCheck == 0 || o.L < firstCheck) {
+				firstCheck = o.L
+			}
+		}
+		st.mu.Unlock()
+		var ms []string
+		for m := range os_.OwnerChanges {
+			ms = append(ms, m)
+		}
+		sort.Strings(ms)
+		for _, m := range ms {
+			oc := os_.OwnerChanges[m]
+			if sold[m] == 0 || oc == 0 {
+				continue
+			}
+			partial := firstCheck == 0 || !dayTime(firstCheck).Before(monthStart(m).AddDate(0, 0, -28))
+			out.FinnShare = append(out.FinnShare, AppFinnShare{Month: m, FinnSold: sold[m], OwnerChanges: oc,
+				Share: math.Round(float64(sold[m])/float64(oc)*1000) / 1000, Partial: partial})
+		}
+		out.Notes = append(out.Notes, "FINN's share counts only listings whose plate is known and that were followed up; it is a lower bound. Owner changes include trade-ins and transfers between companies.")
+	}
+	return out, nil
 }
 
 // ---------------------------------------------------------------- web
@@ -362,6 +492,18 @@ func (h *Headless) appRoutes(mux *http.ServeMux) {
 			return
 		}
 		writeJSON200(w, 200, map[string]any{"market": market, "models": p})
+	})
+	mux.HandleFunc("/v1/app/market", func(w http.ResponseWriter, r *http.Request) {
+		market := r.URL.Query().Get("market")
+		if market == "" {
+			market = "car"
+		}
+		m, err := h.Market(market, time.Now())
+		if err != nil {
+			writeJSON200(w, 404, map[string]string{"error": err.Error()})
+			return
+		}
+		writeJSON200(w, 200, m)
 	})
 	mux.HandleFunc("/v1/app/value", func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()

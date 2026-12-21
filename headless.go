@@ -157,6 +157,7 @@ func (h *Headless) Start() {
 	h.logf("Markedsloggen engine %s started (data in %s; Statens vegvesen key: %v; paused: %v)", h.version, h.k.Root, key, paused)
 	go h.k.Loop()
 	go h.k.RegisterLoop()
+	go h.OpenDataLoop()
 }
 
 // Shutdown stops collecting at a safe point and saves. It returns true when
@@ -215,6 +216,7 @@ type EngineStatus struct {
 	Categories    []ShardRow    `json:"categories"`
 	DataBytes     int64         `json:"dataBytes"`
 	DiskFreeBytes int64         `json:"diskFreeBytes"`
+	OpenData      OpenDataInfo  `json:"openData"`
 	RecentLog     []string      `json:"recentLog"`
 }
 
@@ -249,6 +251,7 @@ func (h *Headless) Status() EngineStatus {
 	s.Categories = k.Rows()
 	s.DataBytes = k.TotalBytes()
 	s.DiskFreeBytes = diskFree(k.Root)
+	s.OpenData = openDataInfo(loadOpenStats(k.Root))
 	s.RecentLog = h.recentLog(50)
 	return s
 }
