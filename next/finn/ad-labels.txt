@@ -1,82 +1,82 @@
 == boat: 12 ad pages
-  8  Bredde                                   355 cm
-  8  Byggemateriale                           Glassfiber
+  8  Bredde                                   240 cm
+  9  Byggemateriale                           Aluminium
  12  Båtens beliggenhet                       Norge
- 12  Drivstoff                                Diesel
-  6  Dybde                                    192 cm
-  6  Farge                                    Blue sera
- 12  Lengde i fot                             35 fot
- 12  Merke                                    Hanse
- 11  Modell                                   350
- 12  Modellår                                 2007
-  8  Motor inkludert                          Ja
- 12  Motorfabrikant                           Yanmar 3YM30
-  9  Motorstørrelse                           29 hk
-  4  Registreringsnummer                      AAA999
-  6  Sitteplasser                             8
-  6  Soveplasser                              6
-  9  Topphastighet                            8 knop
- 12  Type                                     Seilbåt/Motorseiler
- 11  Type motor                               Innenbords
-  4  Vekt                                     6 200 kg
-== mc: 12 ad pages
-  5  Chassis nr.                              AAAAA9999AA999999
  12  Drivstoff                                Bensin
- 11  Effekt                                   67 hk
-  6  Eiere                                    1
- 11  Farge                                    Sunset Red metallic
-  8  Garanti                                  Bruktgaranti
-  6  Garantiens varighet                      12 måneder
-  9  Kilometerstand                           32 000 km
- 12  Merke                                    Harley-Davidson
- 11  Modell                                   Seventy-Two
- 12  Modellår                                 2014
+  6  Dybde                                    192 cm
+  6  Farge                                    Grå og blå
+ 12  Lengde i fot                             22 fot
+ 12  Merke                                    Buster
+ 11  Modell                                   Magnum
+ 12  Modellår                                 2004
+  8  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Suzuki
+ 10  Motorstørrelse                           225 hk
+  4  Registreringsnummer                      AAA999
+  7  Sitteplasser                             8
+  6  Soveplasser                              6
+ 10  Topphastighet                            46 knop
+ 12  Type                                     Bowrider
+ 12  Type motor                               Utenbords
+  5  Vekt                                     928 kg
+== mc: 12 ad pages
+  5  Chassis nr.                              AA99A9999A9A99999
+ 12  Drivstoff                                Bensin
+ 12  Effekt                                   105 hk
+  6  Eiere                                    2
+ 12  Farge                                    Gul
+  8  Garanti                                  Fabrikksgaranti
+  6  Garantiens varighet                      10 måneder
+ 10  Kilometerstand                           2 778 km
+ 12  Merke                                    BMW
+ 12  Modell                                   F 900 GS
+ 12  Modellår                                 2024
  12  Omregistrering                           645 kr ( avgifter )
-  7  Pris ekskl. omreg.                       119 000 kr
-  5  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 202 cc
+  7  Pris ekskl. omreg.                       175 000 kr
+  7  Registreringsnummer                      AA9999
+ 12  Slagvolum                                895 cc
  12  Tilstand                                 Brukt
-  3  Tilstandsrapport                         Nei
- 12  Type                                     Cruiser
- 11  Vekt                                     248 kg
+  5  Tilstandsrapport                         Ja
+ 12  Type                                     Adventure
+ 12  Vekt                                     221 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       16.07.2026
+ 11  1. gang registrert                       10.02.2023
  12  Avgiftsklasse                            Personbil
-  4  Batterikapasitet                         79 kWh
+  5  Batterikapasitet                         45 kWh
  12  Bilen står i                             Norge
-  5  CO₂-utslipp                              159 g/km
- 12  Chassis nr.                              AAAAA9AA9AA999999
+  2  CO₂-utslipp                              109 g/km
+ 12  Chassis nr.                              AA9AAAAA9AA999999
  12  Drivstoff                                El
-  1  Drivstofforbruk                          6,1 L / 100 km
- 10  Dører                                    5
- 12  Effekt                                   340 hk
-  3  Eiere                                    1
- 12  Farge                                    Grå
-  4  Fargebeskrivelse                         Steel grey
-  9  Garanti                                  Nybilgaranti
-  7  Garanti inntil                           100 000 km
-  7  Garantiens varighet                      54 måneder
+  2  Drivstofforbruk                          4,9 L / 100 km
+ 12  Dører                                    5
+ 11  Effekt                                   204 hk
+  3  Eiere                                    4
+ 12  Farge                                    Blå
+  5  Fargebeskrivelse                         Metallisk
+  8  Garanti                                  Resterende 5-år (10 mnd / 100.000 km)
+  8  Garanti inntil                           100 000 km
+  8  Garantiens varighet                      10 måneder
  12  Girkasse                                 Automat
-  1  Girkassebetegnelse                       AUTOMATIC
+  4  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  6  Interiørfarge                            RS SUITE SKINN
+  2  Interiørfarge                            Skinn black
  12  Karosseri                                SUV/Offroad
- 12  Kilometerstand                           10 500 km
-  8  Maksimal tilhengervekt                   2 200 kg
- 12  Merke                                    Skoda
- 12  Modell                                   Enyaq Coupé
- 12  Modellår                                 2027
-  5  Neste frist for EU-kontroll              16.07.2030
- 12  Omregistrering                           7 505 kr ( avgifter )
- 11  Pris ekskl. omreg.                       651 495 kr
- 11  Registreringsnummer                      AA99999
-  6  Rekkevidde                               557 km
+ 12  Kilometerstand                           72 505 km
+  7  Maksimal tilhengervekt                   500 kg
+ 12  Merke                                    Subaru
+ 12  Modell                                   Solterra
+ 12  Modellår                                 2023
+  5  Neste frist for EU-kontroll              04.01.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 10  Pris ekskl. omreg.                       285 468 kr
+ 12  Registreringsnummer                      AA99999
+  7  Rekkevidde                               466 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  2  Sist EU-godkjent                         17.03.2025
-  6  Slagvolum                                2 L
-  4  Størrelse på bagasjerom                  570 L
-  1  Tilstandsrapport                         Nei
- 12  Vekt                                     2 245 kg
+  1  Sist EU-godkjent                         26.11.2026
+  5  Slagvolum                                1,6 L
+  8  Størrelse på bagasjerom                  367 L
+  3  Tilstandsrapport                         Nei
+ 10  Vekt                                     1 785 kg
  12  Årsavgift                                Les mer
