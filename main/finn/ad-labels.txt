@@ -1,84 +1,82 @@
 == boat: 12 ad pages
-  9  Bredde                                   240 cm
+  9  Bredde                                   424 cm
  11  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 12  Drivstoff                                Bensin
-  5  Dybde                                    192 cm
-  9  Farge                                    Hvit med blått skrog
- 12  Lengde i fot                             20 fot
- 12  Merke                                    Ibiza
- 11  Modell                                   Ibiza 20 Touring SE (Special Edition)
- 12  Modellår                                 2002
- 11  Motor inkludert                          Ja
- 12  Motorfabrikant                           Yamaha
- 11  Motorstørrelse                           115 hk
-  4  Registreringsnummer                      AAA999
-  9  Sitteplasser                             6
-  8  Soveplasser                              2
- 11  Topphastighet                            34 knop
- 12  Type                                     Daycruiser
- 12  Type motor                               Utenbords
-  9  Vekt                                     850 kg
-== mc: 12 ad pages
-  3  Chassis nr.                              AAAAAA99AAA999999
- 12  Drivstoff                                Bensin
- 12  Effekt                                   76 hk
-  3  Eiere                                    2
- 12  Farge                                    Svart matt
-  9  Garanti                                  Bruktgaranti
-  9  Garantiens varighet                      12 måneder
- 11  Kilometerstand                           55 000 km
- 12  Merke                                    Harley-Davidson
- 12  Modell                                   Dyna Street Bob
+ 12  Drivstoff                                Diesel
+  4  Dybde                                    186 cm
+  9  Farge                                    Hvit
+ 12  Lengde i fot                             44 fot
+ 12  Merke                                    Jeanneau
+ 10  Modell                                   Sun Odyssey 439
  12  Modellår                                 2012
+ 11  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Yanmar
+ 11  Motorstørrelse                           54 hk
+  6  Registreringsnummer                      AA9999
+  9  Sitteplasser                             10
+  8  Soveplasser                              10
+ 10  Topphastighet                            40 knop
+ 12  Type                                     Seilbåt/Motorseiler
+ 12  Type motor                               Innenbords
+  9  Vekt                                     9 880 kg
+== mc: 12 ad pages
+  4  Chassis nr.                              AA99A9999AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   85 hk
+  4  Eiere                                    2
+ 12  Farge                                    Burgundy Rød
+  9  Garanti                                  Bruktgaranti
+  8  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           28 317 km
+ 12  Merke                                    Harley-Davidson
+ 12  Modell                                   Softail Sport Glide 107
+ 12  Modellår                                 2019
  12  Omregistrering                           645 kr ( avgifter )
-  9  Pris ekskl. omreg.                       139 000 kr
+ 11  Pris ekskl. omreg.                       249 000 kr
   4  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 584 cc
+ 12  Slagvolum                                1 746 cc
  12  Tilstand                                 Brukt
-  2  Tilstandsrapport                         Ja
- 12  Type                                     Cruiser
- 12  Vekt                                     290 kg
+  1  Tilstandsrapport                         Ja
+ 12  Type                                     Touring
+ 12  Vekt                                     317 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       06.04.1965
+ 12  1. gang registrert                       01.08.2007
  12  Avgiftsklasse                            Personbil
-  3  Batterikapasitet                         75 kWh
+  2  Batterikapasitet                         12 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              182 g/km
- 12  Chassis nr.                              9999999999
- 12  Drivstoff                                Bensin
-  4  Drivstofforbruk                          6,4 L / 100 km
- 11  Dører                                    4
- 11  Effekt                                   156 hk
-  7  Eiere                                    4
-  1  Energiforbruk                            17,5 kWh / 100 km
- 12  Farge                                    Blå
-  3  Fargebeskrivelse                         Svart
-  4  Garanti                                  Nybilgaranti fra 1. gang reg.
-  4  Garanti inntil                           100 000 km
-  4  Garantiens varighet                      60 måneder
+ 10  CO₂-utslipp                              172 g/km
+ 12  Chassis nr.                              AA9AA999999999999
+ 12  Drivstoff                                Diesel
+  6  Drivstofforbruk                          6,5 L / 100 km
+ 11  Dører                                    5
+ 12  Effekt                                   126 hk
+  9  Eiere                                    5
+ 12  Farge                                    Grå
+  2  Fargebeskrivelse                         graphite grey metallic
+  3  Garanti                                  Bruktbilgaranti
+  2  Garanti inntil                           300 000 km
+  2  Garantiens varighet                      12 måneder
  12  Girkasse                                 Manuell
-  2  Girkassebetegnelse                       Automat
- 12  Hjuldrift                                Bakhjulsdrift
-  2  Hjuldriftnavn                            Fronthjul drevet
-  4  Interiørfarge                            Sort Skinn
- 12  Karosseri                                Sedan
- 12  Kilometerstand                           0 km
-  7  Maksimal tilhengervekt                   1 110 kg
- 12  Merke                                    Opel
- 12  Modell                                   Admiral
- 12  Modellår                                 1965
-  8  Neste frist for EU-kontroll              07.10.2028
- 12  Omregistrering                           Fritatt ( avgifter )
- 10  Pris ekskl. omreg.                       37 000 kr
- 11  Registreringsnummer                      A-99999
-  4  Rekkevidde                               533 km
+  2  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Forhjulsdrift
+  1  Interiørfarge                            Nappaskinn black
+ 12  Karosseri                                Stasjonsvogn
+ 12  Kilometerstand                           311 456 km
+ 11  Maksimal tilhengervekt                   1 800 kg
+ 12  Merke                                    Volvo
+ 12  Modell                                   V70
+ 12  Modellår                                 2007
+  9  Neste frist for EU-kontroll              21.04.2028
+ 12  Omregistrering                           1 942 kr ( avgifter )
+ 12  Pris ekskl. omreg.                       20 000 kr
+ 12  Registreringsnummer                      AA99999
+  3  Rekkevidde                               55 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         21.05.2026
-  8  Slagvolum                                2,6 L
-  6  Størrelse på bagasjerom                  460 L
-  2  Tilstandsrapport                         Ja
- 12  Vekt                                     1 370 kg
+  4  Sist EU-godkjent                         11.05.2026
+ 10  Slagvolum                                2,4 L
+  9  Størrelse på bagasjerom                  485 L
+  1  Tilstandsrapport                         Ja
+ 12  Vekt                                     1 578 kg
  12  Årsavgift                                Les mer

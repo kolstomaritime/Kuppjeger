@@ -1,59 +1,74 @@
 [
   {
-    "ad_id": 483215951,
+    "ad_id": 480804265,
     "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/483215951",
-    "chassis_number": "0273224612",
+    "canonical_url": "https://www.finn.no/mobility/item/480804265",
+    "chassis_number": "TMBLK9NS7J8083435",
     "coordinates": {
       "accuracy": 5,
-      "lat": 60.7399,
-      "lon": 5.15571
+      "lat": 60.8363,
+      "lon": 11.0237
     },
-    "dealer_segment": "Privat",
+    "dealer_segment": "Forhandler",
     "extras": [],
-    "facade_title": "Opel Admiral",
-    "flags": [],
-    "fuel": "Bensin",
-    "heading": "Opel Admiral",
-    "id": "483215951",
+    "facade_title": "Skoda Kodiaq",
+    "flags": [
+      "right_to_exchange"
+    ],
+    "fuel": "Diesel",
+    "heading": "Skoda Kodiaq",
+    "id": "480804265",
     "image": {
-      "aspect_ratio": 0.75,
-      "height": 4080,
-      "path": "item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
-      "url": "https://images.finncdn.no/dynamic/default/item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
-      "width": 3060
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/480804265/d9cfa675-db88-47d5-9aaf-6ece439c39df",
+      "url": "https://images.finncdn.no/dynamic/default/item/480804265/d9cfa675-db88-47d5-9aaf-6ece439c39df",
+      "width": -1
     },
     "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483215951/b46f781f-bd42-49a3-bfd9-875b5db2f6b2",
-      "https://images.finncdn.no/dynamic/default/item/483215951/2e1275ab-bd13-481a-9dba-1cd9ba65a3d9",
-      "https://images.finncdn.no/dynamic/default/item/483215951/727f0ac3-9e11-4647-ad35-f52a10ead89c",
-      "https://images.finncdn.no/dynamic/default/item/483215951/d154bf9d-d8b1-4f2f-9a8e-1fbc1844fd70",
-      "https://images.finncdn.no/dynamic/default/item/483215951/e5091f78-c921-4d94-9a0d-22c34de16e1f",
-      "https://images.finncdn.no/dynamic/default/item/483215951/58201625-5d92-493f-bd41-2c3c36c5a6c4",
-      "https://images.finncdn.no/dynamic/default/item/483215951/891d8c91-ce99-47ce-a8b9-bc94168839f6",
-      "https://images.finncdn.no/dynamic/default/item/483215951/4dee5fe6-4c12-4728-ab16-f3b34f20c443",
-      "https://images.finncdn.no/dynamic/default/item/483215951/e63f372d-618d-46b2-abb9-07b2d85d962f",
-      "https://images.finncdn.no/dynamic/default/item/483215951/b5902987-f176-495c-a3d8-181371219a98",
-      "https://images.finncdn.no/dynamic/default/item/483215951/a11b6777-b92e-4f5c-9ebe-a667151700ae",
-      "https://images.finncdn.no/dynamic/default/item/483215951/154161bc-3da8-43f8-8a4e-98a8b2819472",
-      "https://images.finncdn.no/dynamic/default/item/483215951/324df7ac-0a5a-4dca-85be-8e821bf52884",
-      "https://images.finncdn.no/dynamic/default/item/483215951/bdc19c6a-349a-48d1-8fd2-f702ec7c85c5",
-      "https://images.finncdn.no/dynamic/default/item/483215951/9d4f65de-3a98-434c-b746-2e0105aca2e9",
-      "https://images.finncdn.no/dynamic/default/item/483215951/ac4ec03a-7930-44ba-b27b-39d02f67550e",
-      "https://images.finncdn.no/dynamic/default/item/483215951/f31aac6a-421f-4d95-a971-feabe47b2578",
-      "https://images.finncdn.no/dynamic/default/item/483215951/004502f2-41e4-4a91-b174-e3bec771349b",
-      "https://images.finncdn.no/dynamic/default/item/483215951/c48fb4d0-5556-4d6a-8d2a-774af8cf944e",
-      "https://images.finncdn.no/dynamic/default/item/483215951/d67a4c33-304d-4204-9a2f-9611a34bdc40"
+      "https://images.finncdn.no/dynamic/default/item/480804265/d9cfa675-db88-47d5-9aaf-6ece439c39df",
+      "https://images.finncdn.no/dynamic/default/item/480804265/967bf90a-2aa1-4168-bbbc-639b818a5e1d",
+      "https://images.finncdn.no/dynamic/default/item/480804265/2f51bf98-6bb1-4454-a7da-9ec76c22c319",
+      "https://images.finncdn.no/dynamic/default/item/480804265/83711b61-2f95-4d0a-89cb-cc47d3e5dfbb",
+      "https://images.finncdn.no/dynamic/default/item/480804265/85b02e3d-e1a3-4f2e-801b-05ded3e8e75c",
+      "https://images.finncdn.no/dynamic/default/item/480804265/77d4757c-afef-4c17-a74d-0c2c0a83e245",
+      "https://images.finncdn.no/dynamic/default/item/480804265/a1020ebd-b3f9-4f5e-b99a-dd0f82c752cf",
+      "https://images.finncdn.no/dynamic/default/item/480804265/aa6bc4dc-e502-4439-940f-fc21fdb29e4a",
+      "https://images.finncdn.no/dynamic/default/item/480804265/01ff3487-8e4a-4bfb-aac1-ddd1d6baacec",
+      "https://images.finncdn.no/dynamic/default/item/480804265/1134eb03-5b2c-47c8-a453-684aad723ea7",
+      "https://images.finncdn.no/dynamic/default/item/480804265/2c40fa77-7c20-4b58-835d-7dc41d6b087b",
+      "https://images.finncdn.no/dynamic/default/item/480804265/0f2155a7-d4c7-4254-87b0-a9e6063bcc69",
+      "https://images.finncdn.no/dynamic/default/item/480804265/c4011265-a4fc-44e4-b8bc-8fa09a9a6302",
+      "https://images.finncdn.no/dynamic/default/item/480804265/e8d4dcc2-1433-45cd-8685-6833fe093016",
+      "https://images.finncdn.no/dynamic/default/item/480804265/e22b88ab-6435-48bc-b624-5b9c8b87dbf4",
+      "https://images.finncdn.no/dynamic/default/item/480804265/9fb304b1-80e1-4439-816a-f02326a74538",
+      "https://images.finncdn.no/dynamic/default/item/480804265/9d075765-d44a-40bb-bc9b-fda3781d27a8",
+      "https://images.finncdn.no/dynamic/default/item/480804265/4ffcd93c-aba9-4bb3-b0d1-3e665422f614",
+      "https://images.finncdn.no/dynamic/default/item/480804265/f3cadcdc-517c-4de4-a4af-afdad0d4d5a6",
+      "https://images.finncdn.no/dynamic/default/item/480804265/75ad5df1-da0c-4167-925f-c4d6899b94f7",
+      "https://images.finncdn.no/dynamic/default/item/480804265/e2c2de1c-23d0-43a0-89ec-70cc6588f731",
+      "https://images.finncdn.no/dynamic/default/item/480804265/71eaa191-9b74-4e91-b470-681eaeab32ec",
+      "https://images.finncdn.no/dynamic/default/item/480804265/ce35385b-e4f7-4106-91a8-b600f6d3835c",
+      "https://images.finncdn.no/dynamic/default/item/480804265/834ba5f5-ff3e-4dc3-bcb0-bc357968f68c",
+      "https://images.finncdn.no/dynamic/default/item/480804265/a9789162-aaa7-42cf-8ce8-bf32df5cfc5e",
+      "https://images.finncdn.no/dynamic/default/item/480804265/9ec5d042-7171-42b0-b863-e7a11eeeb878",
+      "https://images.finncdn.no/dynamic/default/item/480804265/9213d068-d6cf-4ca1-b025-86a835717014",
+      "https://images.finncdn.no/dynamic/default/item/480804265/2d977a3a-304e-4846-952c-c98d4bd0dade",
+      "https://images.finncdn.no/dynamic/default/item/480804265/3ad18e1f-0d9e-4e9a-b18f-81891fe9bc9b",
+      "https://images.finncdn.no/dynamic/default/item/480804265/9a243822-6104-4973-9511-dbd4f78f44dc"
     ],
     "labels": [],
-    "location": "Lindås",
+    "location": "Furnes",
     "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Opel",
+    "make": "Skoda",
+    "mileage": 89000,
     "mileage_unit": "KILOMETER",
-    "model": "Admiral",
-    "org_id": "2060076541",
+    "model": "Kodiaq",
+    "model_specification": "12 Mnd Garanti 2,0 190hk DSG 4x4 aut /Krok/ACC/ Webasto",
+    "org_id": "9280749",
+    "organisation_name": "TRYGGAUTO GALLERY AS",
     "price": {
-      "amount": 49000,
+      "amount": 239900,
       "currency_code": "NOK",
       "price_unit": "kr"
     },
@@ -61,94 +76,87 @@
       "id": 1,
       "value": "Personbil"
     },
-    "regno": "L-83569",
+    "regno": "HB83377",
     "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797874550000,
-    "transmission": "Manuell",
-    "type": "motor",
-    "used_car_of_the_year": [],
-    "year": 1965
-  },
-  {
-    "ad_id": 476439552,
-    "ad_type": 20,
-    "canonical_url": "https://www.finn.no/mobility/item/476439552",
-    "chassis_number": "JHMCU16809C208355",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 59.3778,
-      "lon": 5.30681
-    },
-    "dealer_segment": "Privat",
-    "extras": [],
-    "facade_title": "Honda Accord",
-    "flags": [
-      "user_verified",
-      "smooth_trade"
+    "series": "Kodiaq-Serie",
+    "service_documents": [
+      "Service"
     ],
-    "fuel": "Bensin",
-    "heading": "Honda Accord",
-    "id": "476439552",
-    "image": {
-      "aspect_ratio": 1.3333333333333333,
-      "height": 4284,
-      "path": "item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
-      "url": "https://images.finncdn.no/dynamic/default/item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
-      "width": 5712
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/476439552/33c72e17-ec14-4a59-b197-36e0bf7ada2e",
-      "https://images.finncdn.no/dynamic/default/item/476439552/d9513c75-659a-4658-8279-c699d84283af",
-      "https://images.finncdn.no/dynamic/default/item/476439552/e3e3cf84-ecad-4f0d-8947-0d867fb9ac4f",
-      "https://images.finncdn.no/dynamic/default/item/476439552/c0ddba66-e53d-4e61-aeab-68f8e949271a",
-      "https://images.finncdn.no/dynamic/default/item/476439552/73b716b2-97dd-4162-a1ca-9dd2cf505039",
-      "https://images.finncdn.no/dynamic/default/item/476439552/e4018c13-06ef-4f19-b1a4-c77e92665d48",
-      "https://images.finncdn.no/dynamic/default/item/476439552/d38621d1-7b77-46df-a58b-940409d07b58",
-      "https://images.finncdn.no/dynamic/default/item/476439552/c5ce6d2e-adc3-45a4-acff-b14ece520d78",
-      "https://images.finncdn.no/dynamic/default/item/476439552/73531a6f-f77a-4812-a6cc-8b21193adda8",
-      "https://images.finncdn.no/dynamic/default/item/476439552/caf182b6-c7ea-44f2-a05f-023d0cfdef01",
-      "https://images.finncdn.no/dynamic/default/item/476439552/b2a4ce15-3c9d-4c1a-953f-8799d11ce968",
-      "https://images.finncdn.no/dynamic/default/item/476439552/7f788801-c9e8-45c1-bb5d-f871a549395c",
-      "https://images.finncdn.no/dynamic/default/item/476439552/131a91e1-d47a-4051-9a6e-2aa577dc9d9c",
-      "https://images.finncdn.no/dynamic/default/item/476439552/55f89aa2-3e3f-4169-a5c5-202633022e16"
-    ],
-    "labels": [
-      {
-        "id": "smidig_bilhandel",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      },
-      {
-        "id": "smooth_trade",
-        "text": "Smidig bilhandel",
-        "type": "PRIMARY"
-      }
-    ],
-    "location": "Karmsund",
-    "main_search_key": "SEARCH_ID_CAR_USED",
-    "make": "Honda",
-    "mileage": 206000,
-    "mileage_unit": "KILOMETER",
-    "model": "Accord",
-    "model_specification": "2,0 Executive Navi Aut.",
-    "org_id": "1045487721",
-    "price": {
-      "amount": 38942,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "registration_class": {
-      "id": 1,
-      "value": "Personbil"
-    },
-    "regno": "SU67605",
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797874530000,
+    "timestamp": 1797880874000,
     "transmission": "Automat",
     "type": "motor",
     "used_car_of_the_year": [],
-    "year": 2009
+    "warranty_duration": 12,
+    "year": 2018
+  },
+  {
+    "ad_id": 483211031,
+    "ad_type": 20,
+    "canonical_url": "https://www.finn.no/mobility/item/483211031",
+    "chassis_number": "WBA5X7108LFH97964",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 62.3408,
+      "lon": 5.85191
+    },
+    "dealer_segment": "Privat",
+    "driving_range": 55,
+    "extras": [],
+    "facade_title": "BMW 330e",
+    "flags": [],
+    "fuel": "Plug-in Bensin",
+    "heading": "BMW 330e",
+    "id": "483211031",
+    "image": {
+      "aspect_ratio": 0.75,
+      "height": 1600,
+      "path": "item/483211031/3e1861a3-7261-49dd-b6ae-87d556d19fad",
+      "url": "https://images.finncdn.no/dynamic/default/item/483211031/3e1861a3-7261-49dd-b6ae-87d556d19fad",
+      "width": 1200
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483211031/3e1861a3-7261-49dd-b6ae-87d556d19fad",
+      "https://images.finncdn.no/dynamic/default/item/483211031/b018ddc4-b441-43f1-8b4b-4cddd0197ff2",
+      "https://images.finncdn.no/dynamic/default/item/483211031/d531c34b-ae3e-4e7e-b255-6ad322632914",
+      "https://images.finncdn.no/dynamic/default/item/483211031/3c0d79f7-7f62-4469-9b54-8f0dd4fc2a05",
+      "https://images.finncdn.no/dynamic/default/item/483211031/27b619e9-89cb-4070-b278-e5d2d13dd898",
+      "https://images.finncdn.no/dynamic/default/item/483211031/3ecce9c3-882c-4378-9992-95510fb26857",
+      "https://images.finncdn.no/dynamic/default/item/483211031/51219a92-bcf6-4972-92c2-003969c59377",
+      "https://images.finncdn.no/dynamic/default/item/483211031/fd9286c3-8019-4f94-ba34-1bf8fdb34746",
+      "https://images.finncdn.no/dynamic/default/item/483211031/800c09d7-84b6-47d2-947e-a78a5106bf06",
+      "https://images.finncdn.no/dynamic/default/item/483211031/c56edefe-9f68-4f77-ac4f-1509acb44edc",
+      "https://images.finncdn.no/dynamic/default/item/483211031/febb41bd-e4b1-4538-8037-9a75b7b9f3dd",
+      "https://images.finncdn.no/dynamic/default/item/483211031/cd843655-76ec-441c-a217-4e7345dfc9c3",
+      "https://images.finncdn.no/dynamic/default/item/483211031/a667c5cc-f662-4708-8cbc-ef016b1ca5c6"
+    ],
+    "labels": [],
+    "location": "Ulsteinvik",
+    "main_search_key": "SEARCH_ID_CAR_USED",
+    "make": "BMW",
+    "mileage": 75311,
+    "mileage_unit": "KILOMETER",
+    "model": "330e",
+    "model_specification": "aut",
+    "org_id": "1816837199",
+    "price": {
+      "amount": 299532,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "registration_class": {
+      "id": 1,
+      "value": "Personbil"
+    },
+    "regno": "RL44671",
+    "sales_form": 1,
+    "series": "3-Serie",
+    "service_documents": [
+      "Service"
+    ],
+    "timestamp": 1797880829000,
+    "transmission": "Automat",
+    "type": "motor",
+    "used_car_of_the_year": [],
+    "year": 2019
   }
 ]

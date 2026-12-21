@@ -8,8 +8,8 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Innlandet  name=location value=0.22034 hits=164
   - Møre og Romsdal  name=location value=0.20015 hits=84
   - Nordland  name=location value=0.20018 hits=95
-  - Oslo  name=location value=0.20061 hits=6
-  - Rogaland  name=location value=0.20012 hits=57
+  - Oslo  name=location value=0.20061 hits=5
+  - Rogaland  name=location value=0.20012 hits=58
   - Svalbard  name=location value=0.20506 hits=0
   - Telemark  name=location value=0.20009 hits=34
   - Troms  name=location value=0.20019 hits=52
@@ -30,12 +30,12 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Cabby  name=make value=60 hits=14
   - Camp-Let  name=make value=8365 hits=3
   - Carado  name=make value=8341 hits=1
-  - Caravelair  name=make value=70 hits=16
+  - Caravelair  name=make value=70 hits=15
   - Combi-Camp  name=make value=8367 hits=3
   - Dethleffs  name=make value=130 hits=58
   - Fendt  name=make value=7980 hits=49
   - HeroCamper  name=make value=8369 hits=6
-  - Hobby  name=make value=230 hits=274
+  - Hobby  name=make value=230 hits=275
   - Husvogner  name=make value=8300 hits=1
   - Hymer  name=make value=250 hits=11
   - KABE  name=make value=7979 hits=205
@@ -79,8 +79,8 @@ FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
   - Smidig handel  name=smooth_trade value=true hits=29
 
 FILTER "Annonsør" name="caravan_dealer_segment" type=STANDARD_FILTER
-  - Forhandler  name=caravan_dealer_segment value=2 hits=962
-  - Privat  name=caravan_dealer_segment value=3 hits=223
+  - Forhandler  name=caravan_dealer_segment value=2 hits=963
+  - Privat  name=caravan_dealer_segment value=3 hits=222
 
 FILTER "Campingvognens nåværende plassering" name="caravanlocation" type=STANDARD_FILTER
   - Norge  name=caravanlocation value=1 hits=1061
@@ -98,4 +98,4 @@ FILTER "Kjøretøygruppe" name="caravan_segment" type=STANDARD_FILTER
 FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=17
+  - Nye i dag  name=published value=1 hits=18
