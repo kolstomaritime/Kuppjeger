@@ -22,61 +22,60 @@
 == mc: 12 ad pages
   3  Chassis nr.                              AAAAAA99AAA999999
  12  Drivstoff                                Bensin
- 12  Effekt                                   76 hk
+ 12  Effekt                                   105 hk
   3  Eiere                                    2
- 12  Farge                                    Svart matt
+ 12  Farge                                    Sunset Red metallic
   9  Garanti                                  Bruktgaranti
-  9  Garantiens varighet                      12 måneder
- 11  Kilometerstand                           55 000 km
- 12  Merke                                    Harley-Davidson
- 12  Modell                                   Dyna Street Bob
- 12  Modellår                                 2012
+  9  Garantiens varighet                      36 måneder
+ 11  Kilometerstand                           2 331 km
+ 12  Merke                                    INDIAN
+ 12  Modell                                   Scout Classic
+ 12  Modellår                                 2025
  12  Omregistrering                           645 kr ( avgifter )
-  9  Pris ekskl. omreg.                       139 000 kr
+ 10  Pris ekskl. omreg.                       239 000 kr
   4  Registreringsnummer                      AA9999
- 12  Slagvolum                                1 584 cc
+ 12  Slagvolum                                1 250 cc
  12  Tilstand                                 Brukt
   2  Tilstandsrapport                         Ja
  12  Type                                     Cruiser
- 12  Vekt                                     290 kg
+ 12  Vekt                                     252 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       30.10.2018
+ 12  1. gang registrert                       05.07.2018
  12  Avgiftsklasse                            Personbil
-  4  Batterikapasitet                         39 kWh
+  3  Batterikapasitet                         28 kWh
  12  Bilen står i                             Norge
-  7  CO₂-utslipp                              155 g/km
- 12  Chassis nr.                              AA9AA9AA9AA999999
- 12  Drivstoff                                Bensin
-  4  Drivstofforbruk                          5,6 L / 100 km
- 12  Dører                                    5
- 12  Effekt                                   150 hk
-  7  Eiere                                    2
-  2  Energiforbruk                            16,9 kWh / 100 km
- 12  Farge                                    Grå
-  1  Fargebeskrivelse                         Metallic
-  2  Garanti                                  Bruktbilgaranti 50/50
-  2  Garanti inntil                           3 000 km
-  2  Garantiens varighet                      3 måneder
+  7  CO₂-utslipp                              164 g/km
+ 12  Chassis nr.                              AAAA999AAAA999999
+ 12  Drivstoff                                El
+  3  Drivstofforbruk                          6,3 L / 100 km
+ 11  Dører                                    5
+ 12  Effekt                                   120 hk
+  8  Eiere                                    1
+  2  Energiforbruk                            18,8 kWh / 100 km
+ 12  Farge                                    Hvit
+  4  Garanti                                  Bruktbilgaranti 6 mnd
+  4  Garanti inntil                           6 000 km
+  4  Garantiens varighet                      6 måneder
  12  Girkasse                                 Automat
- 12  Hjuldrift                                Firehjulsdrift
+ 12  Hjuldrift                                Forhjulsdrift
   2  Interiørfarge                            Svart
- 12  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           142 800 km
-  8  Maksimal tilhengervekt                   1 400 kg
- 12  Merke                                    Subaru
- 12  Modell                                   XV
+ 11  Karosseri                                Kombi 5-dørs
+ 12  Kilometerstand                           51 747 km
+ 10  Maksimal tilhengervekt                   1 800 kg
+ 12  Merke                                    Hyundai
+ 12  Modell                                   IONIQ
  12  Modellår                                 2018
- 10  Neste frist for EU-kontroll              10.04.2028
+  9  Neste frist for EU-kontroll              02.04.2028
  12  Omregistrering                           4 532 kr ( avgifter )
- 10  Pris ekskl. omreg.                       174 468 kr
+ 11  Pris ekskl. omreg.                       134 468 kr
  11  Registreringsnummer                      AA99999
-  5  Rekkevidde                               278 km
+  2  Rekkevidde                               550 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  5  Sist EU-godkjent                         13.04.2026
-  7  Slagvolum                                2 000 L
-  7  Størrelse på bagasjerom                  549 L
-  2  Tilstandsrapport                         Ja
- 12  Vekt                                     1 439 kg
+  3  Sist EU-godkjent                         17.03.2026
+  8  Slagvolum                                2 L
+  5  Størrelse på bagasjerom                  530 L
+  1  Tilstandsrapport                         Ja
+ 11  Vekt                                     1 420 kg
  12  Årsavgift                                Les mer

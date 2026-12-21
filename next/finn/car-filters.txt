@@ -1,22 +1,22 @@
-car: 77823 hits
+car: 77814 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
-  - Agder  name=location value=0.22042 hits=4808
+  - Agder  name=location value=0.22042 hits=4812
   - Akershus  name=location value=0.20003 hits=11415
-  - Buskerud  name=location value=0.20007 hits=7429
+  - Buskerud  name=location value=0.20007 hits=7428
   - Finnmark  name=location value=0.20020 hits=572
-  - Innlandet  name=location value=0.22034 hits=6418
-  - Møre og Romsdal  name=location value=0.20015 hits=3130
+  - Innlandet  name=location value=0.22034 hits=6410
+  - Møre og Romsdal  name=location value=0.20015 hits=3129
   - Nordland  name=location value=0.20018 hits=2198
-  - Oslo  name=location value=0.20061 hits=4417
-  - Rogaland  name=location value=0.20012 hits=8076
+  - Oslo  name=location value=0.20061 hits=4416
+  - Rogaland  name=location value=0.20012 hits=8078
   - Svalbard  name=location value=0.20506 hits=1
-  - Telemark  name=location value=0.20009 hits=3776
-  - Troms  name=location value=0.20019 hits=1713
-  - Trøndelag  name=location value=0.20016 hits=6710
-  - Vestfold  name=location value=0.20008 hits=3649
-  - Vestland  name=location value=0.22046 hits=6668
-  - Østfold  name=location value=0.20002 hits=6774
+  - Telemark  name=location value=0.20009 hits=3779
+  - Troms  name=location value=0.20019 hits=1711
+  - Trøndelag  name=location value=0.20016 hits=6707
+  - Vestfold  name=location value=0.20008 hits=3647
+  - Vestland  name=location value=0.22046 hits=6665
+  - Østfold  name=location value=0.20002 hits=6777
   - Utlandet  name=location value=0.20534 hits=68
 
 FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
@@ -62,11 +62,11 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - DB7  name=variant value=1.6733.8318 hits=1
     - DBS  name=variant value=1.6733.2000654 hits=2
     - DBS Superleggera  name=variant value=1.6733.2000521 hits=1
-  - Audi  name=variant value=0.744 hits=4148
+  - Audi  name=variant value=0.744 hits=4147
     - 80-Serie  name=variant value=1.744.2493 hits=7
     - A1-Serie  name=variant value=1.744.2490 hits=141
     - A2-Serie  name=variant value=1.744.4174 hits=8
-    - A3-Serie  name=variant value=1.744.2482 hits=537
+    - A3-Serie  name=variant value=1.744.2482 hits=536
     - A4-Serie  name=variant value=1.744.2486 hits=575
     - A5-Serie  name=variant value=1.744.2485 hits=138
     - A6-Serie  name=variant value=1.744.2492 hits=568
@@ -92,18 +92,18 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Mulsanne  name=variant value=1.7166.7167 hits=1
     - Turbo R  name=variant value=1.7166.2001199 hits=1
     - Andre  name=variant value=1.7166.7169 hits=1
-  - BMW  name=variant value=0.749 hits=6335
+  - BMW  name=variant value=0.749 hits=6334
     - 1-Serie  name=variant value=1.749.7967 hits=306
     - 2-Serie  name=variant value=1.749.2000283 hits=278
-    - 3-Serie  name=variant value=1.749.2132 hits=980
-    - 4-Serie  name=variant value=1.749.2000265 hits=136
+    - 3-Serie  name=variant value=1.749.2132 hits=979
+    - 4-Serie  name=variant value=1.749.2000265 hits=135
     - 5-Serie  name=variant value=1.749.2131 hits=976
     - 6-Serie  name=variant value=1.749.3004 hits=46
     - 7-Serie  name=variant value=1.749.2130 hits=89
     - 8-Serie  name=variant value=1.749.2129 hits=13
-    - i3-serie  name=variant value=1.749.2465 hits=333
+    - i3-serie  name=variant value=1.749.2465 hits=335
     - iX-Serie  name=variant value=1.749.4167 hits=791
-    - X-Serie  name=variant value=1.749.2466 hits=1856
+    - X-Serie  name=variant value=1.749.2466 hits=1855
     - Z-Serie  name=variant value=1.749.2464 hits=22
     …
   - Buddy  name=variant value=0.8066 hits=1
@@ -147,8 +147,8 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
   - Changan  name=variant value=0.1696 hits=20
     - Deepal S05  name=variant value=1.1696.1697 hits=10
     - Deepal S07  name=variant value=1.1696.2326 hits=10
-  - Chevrolet  name=variant value=0.753 hits=462
-    - Silverado-Serie  name=variant value=1.753.4149 hits=140
+  - Chevrolet  name=variant value=0.753 hits=460
+    - Silverado-Serie  name=variant value=1.753.4149 hits=139
     - 3100  name=variant value=1.753.2001505 hits=1
     - Alero  name=variant value=1.753.3736 hits=1
     - Astro  name=variant value=1.753.901 hits=1
@@ -159,7 +159,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Blazer  name=variant value=1.753.904 hits=7
     - C10  name=variant value=1.753.2000263 hits=5
     - C30  name=variant value=1.753.2001521 hits=1
-    - Camaro  name=variant value=1.753.905 hits=47
+    - Camaro  name=variant value=1.753.905 hits=46
     …
   - Chrysler  name=variant value=0.754 hits=28
     - 300  name=variant value=1.754.2001596 hits=1
@@ -175,10 +175,10 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Sebring  name=variant value=1.754.7173 hits=2
     - Stratus  name=variant value=1.754.926 hits=3
     …
-  - Citroen  name=variant value=0.757 hits=1269
+  - Citroen  name=variant value=0.757 hits=1270
     - Berlingo-Serie  name=variant value=1.757.2575 hits=312
     - C3-Serie  name=variant value=1.757.2530 hits=122
-    - C4-Serie  name=variant value=1.757.2520 hits=426
+    - C4-Serie  name=variant value=1.757.2520 hits=427
     - C5-Serie  name=variant value=1.757.2518 hits=133
     - DS-Serie  name=variant value=1.757.2542 hits=51
     - Jumper-Serie  name=variant value=1.757.2522 hits=23
@@ -284,9 +284,9 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
   - Ford  name=variant value=0.767 hits=5140
     - C-MAX-Serie  name=variant value=1.767.2670 hits=68
     - F-Serie  name=variant value=1.767.7160 hits=171
-    - Ka-Serie  name=variant value=1.767.2668 hits=10
+    - Ka-Serie  name=variant value=1.767.2668 hits=9
     - Tourneo Custom-Serie  name=variant value=1.767.2664 hits=21
-    - Transit Custom-Serie  name=variant value=1.767.2667 hits=393
+    - Transit Custom-Serie  name=variant value=1.767.2667 hits=394
     - Transit-Serie  name=variant value=1.767.2665 hits=266
     - 5-Window  name=variant value=1.767.672 hits=2
     - A  name=variant value=1.767.2001849 hits=1
@@ -312,8 +312,8 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Minx  name=variant value=1.200746.2000868 hits=1
   - HiPhi  name=variant value=0.8116 hits=1
     - X  name=variant value=1.8116.2000627 hits=1
-  - Honda  name=variant value=0.771 hits=470
-    - Accord  name=variant value=1.771.1087 hits=21
+  - Honda  name=variant value=0.771 hits=471
+    - Accord  name=variant value=1.771.1087 hits=22
     - Acty  name=variant value=1.771.3706 hits=1
     - Civic  name=variant value=1.771.1088 hits=69
     - CR-V  name=variant value=1.771.3027 hits=258
@@ -337,7 +337,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - H3  name=variant value=1.7672.8180 hits=6
     - Andre  name=variant value=1.7672.7673 hits=1
   - Hyundai  name=variant value=0.772 hits=1675
-    - H1-Serie  name=variant value=1.772.2672 hits=13
+    - H1-Serie  name=variant value=1.772.2672 hits=12
     - i20-Serie  name=variant value=1.772.2671 hits=69
     - ix-Serie  name=variant value=1.772.3533 hits=102
     - Accent  name=variant value=1.772.1095 hits=1
@@ -403,7 +403,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Musso Grand  name=variant value=1.2000649.2000650 hits=37
     - Rexton  name=variant value=1.2000649.2000651 hits=35
     - Torres EVX  name=variant value=1.2000649.2000658 hits=17
-  - Kia  name=variant value=0.777 hits=1498
+  - Kia  name=variant value=0.777 hits=1497
     - Ceed-Serie  name=variant value=1.777.2677 hits=125
     - Niro-Serie  name=variant value=1.777.2679 hits=240
     - Carens  name=variant value=1.777.7566 hits=13
@@ -433,11 +433,11 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Thema  name=variant value=1.780.1132 hits=1
     - Thesis  name=variant value=1.780.2000052 hits=1
     - Andre  name=variant value=1.780.2089 hits=1
-  - Land Rover  name=variant value=0.781 hits=808
+  - Land Rover  name=variant value=0.781 hits=807
     - Defender-Serie  name=variant value=1.781.6742 hits=126
     - Discovery-Serie  name=variant value=1.781.2680 hits=262
     - Freelander-Serie  name=variant value=1.781.2683 hits=8
-    - Range Rover-Serie  name=variant value=1.781.2682 hits=411
+    - Range Rover-Serie  name=variant value=1.781.2682 hits=410
     - Serie III  name=variant value=1.781.2002271 hits=1
   - Leapmotor  name=variant value=0.2176 hits=53
     - C10  name=variant value=1.2176.3068 hits=53
@@ -504,7 +504,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - T90 EV  name=variant value=1.8096.2000603 hits=26
   - Maybach  name=variant value=0.8082 hits=2
     - 57  name=variant value=1.8082.2000203 hits=2
-  - Mazda  name=variant value=0.784 hits=1378
+  - Mazda  name=variant value=0.784 hits=1377
     - 323-Serie  name=variant value=1.784.2695 hits=3
     - 2  name=variant value=1.784.8063 hits=42
     - 3  name=variant value=1.784.7795 hits=105
@@ -525,12 +525,12 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - 750S  name=variant value=1.8087.2000664 hits=2
     - Artura  name=variant value=1.8087.2000608 hits=7
     - MP4-12C  name=variant value=1.8087.2002379 hits=1
-  - Mercedes-Benz  name=variant value=0.785 hits=6836
+  - Mercedes-Benz  name=variant value=0.785 hits=6835
     - 190-Serie  name=variant value=1.785.2462 hits=5
     - A-Klasse  name=variant value=1.785.3777 hits=286
     - AMG GT-Klasse  name=variant value=1.785.2000369 hits=30
     - B-Klasse  name=variant value=1.785.1024 hits=200
-    - C-Klasse  name=variant value=1.785.3776 hits=692
+    - C-Klasse  name=variant value=1.785.3776 hits=691
     - Citan-Klasse  name=variant value=1.785.2000230 hits=102
     - CL-Klasse  name=variant value=1.785.7112 hits=12
     - CLA-Klasse  name=variant value=1.785.2000250 hits=190
@@ -597,7 +597,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - EL8  name=variant value=1.8109.536 hits=1
     - ES8  name=variant value=1.8109.2000568 hits=29
     - ET7  name=variant value=1.8109.8405 hits=8
-  - Nissan  name=variant value=0.792 hits=2008
+  - Nissan  name=variant value=0.792 hits=2006
     - Micra-Serie  name=variant value=1.792.2737 hits=49
     - NV-Serie  name=variant value=1.792.4131 hits=83
     - Patrol-Serie  name=variant value=1.792.2739 hits=9
@@ -622,7 +622,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - F-35  name=variant value=1.794.2003092 hits=1
     - Ninety-Eight  name=variant value=1.794.2003095 hits=1
     - Andre  name=variant value=1.794.2103 hits=3
-  - Opel  name=variant value=0.795 hits=1413
+  - Opel  name=variant value=0.795 hits=1415
     - Ampera-Serie  name=variant value=1.795.2749 hits=29
     - Astra-Serie  name=variant value=1.795.2744 hits=181
     - Combo-Serie  name=variant value=1.795.2748 hits=135
@@ -631,17 +631,17 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Grandland-Serie  name=variant value=1.795.2743 hits=114
     - Mokka-Serie  name=variant value=1.795.2741 hits=270
     - Movano-Serie  name=variant value=1.795.2742 hits=11
-    - Vivaro-Serie  name=variant value=1.795.2740 hits=158
+    - Vivaro-Serie  name=variant value=1.795.2740 hits=160
     - Zafira-Serie  name=variant value=1.795.2745 hits=42
     - ADAM  name=variant value=1.795.2000248 hits=5
-    - Agila  name=variant value=1.795.6750 hits=4
+    - Admiral  name=variant value=1.795.2003100 hits=1
     …
   - Overland  name=variant value=0.200784 hits=1
     - Whippet  name=variant value=1.200784.2000937 hits=1
   - Pembleton  name=variant value=0.4493 hits=1
     - T24  name=variant value=1.4493.4494 hits=1
-  - Peugeot  name=variant value=0.796 hits=2733
-    - 2008-Serie  name=variant value=1.796.2754 hits=273
+  - Peugeot  name=variant value=0.796 hits=2730
+    - 2008-Serie  name=variant value=1.796.2754 hits=272
     - 206-Serie  name=variant value=1.796.2755 hits=20
     - 207-Serie  name=variant value=1.796.3384 hits=55
     - 208-Serie  name=variant value=1.796.2759 hits=206
@@ -652,7 +652,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - 5008-Serie  name=variant value=1.796.2760 hits=339
     - 508-Serie  name=variant value=1.796.2762 hits=145
     - Boxer-Serie  name=variant value=1.796.2756 hits=8
-    - Expert-Serie  name=variant value=1.796.2761 hits=239
+    - Expert-Serie  name=variant value=1.796.2761 hits=238
     …
   - Plymouth  name=variant value=0.797 hits=7
     - Barracuda  name=variant value=1.797.2003192 hits=2
@@ -689,12 +689,12 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
   - RAM  name=variant value=0.8100 hits=55
     - 1500  name=variant value=1.8100.2000606 hits=54
     - 2500  name=variant value=1.8100.8354 hits=1
-  - Renault  name=variant value=0.804 hits=777
+  - Renault  name=variant value=0.804 hits=776
     - Clio-Serie  name=variant value=1.804.2773 hits=44
     - Grand Scenic-Serie  name=variant value=1.804.2775 hits=8
     - Kangoo-Serie  name=variant value=1.804.3720 hits=62
     - Laguna-Serie  name=variant value=1.804.2778 hits=1
-    - Master-Serie  name=variant value=1.804.2777 hits=28
+    - Master-Serie  name=variant value=1.804.2777 hits=27
     - Megane-Serie  name=variant value=1.804.2772 hits=158
     - Modus-Serie  name=variant value=1.804.2774 hits=1
     - Scenic-Serie  name=variant value=1.804.2776 hits=85
@@ -740,7 +740,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Fun  name=variant value=1.200804.2000966 hits=1
   - Seres  name=variant value=0.8108 hits=82
     - 5  name=variant value=1.8108.2000636 hits=82
-  - Skoda  name=variant value=0.808 hits=2652
+  - Skoda  name=variant value=0.808 hits=2651
     - Citigo-Serie  name=variant value=1.808.2790 hits=53
     - Enyaq-Serie  name=variant value=1.808.3545 hits=518
     - Karoq-Serie  name=variant value=1.808.2791 hits=56
@@ -748,7 +748,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Octavia-Serie  name=variant value=1.808.2788 hits=865
     - Rapid-Serie  name=variant value=1.808.3546 hits=42
     - Roomster-Serie  name=variant value=1.808.2789 hits=11
-    - Superb-Serie  name=variant value=1.808.2794 hits=475
+    - Superb-Serie  name=variant value=1.808.2794 hits=474
     - Yeti-Serie  name=variant value=1.808.2792 hits=72
     - Elroq  name=variant value=1.808.729 hits=57
     - Epiq  name=variant value=1.808.3617 hits=9
@@ -788,7 +788,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Outback  name=variant value=1.810.7141 hits=156
     - Solterra  name=variant value=1.810.2000590 hits=105
     …
-  - Suzuki  name=variant value=0.811 hits=1126
+  - Suzuki  name=variant value=0.811 hits=1125
     - SX4-Serie  name=variant value=1.811.3547 hits=234
     - Wagon R-Serie  name=variant value=1.811.2799 hits=2
     - Across  name=variant value=1.811.8375 hits=241
@@ -796,7 +796,7 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - Baleno  name=variant value=1.811.1373 hits=3
     - Carry  name=variant value=1.811.2003478 hits=1
     - eVitara  name=variant value=1.811.1351 hits=78
-    - Grand Vitara  name=variant value=1.811.3757 hits=38
+    - Grand Vitara  name=variant value=1.811.3757 hits=37
     - Ignis  name=variant value=1.811.6748 hits=42
     - Jimny  name=variant value=1.811.7142 hits=7
     - Kizashi  name=variant value=1.811.2000146 hits=7
@@ -804,21 +804,21 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     …
   - Swipp  name=variant value=0.8117 hits=4
     - Andre  name=variant value=1.8117.2000630 hits=4
-  - Tesla  name=variant value=0.8078 hits=2236
+  - Tesla  name=variant value=0.8078 hits=2238
     - Cybertruck  name=variant value=1.8078.751 hits=2
     - Model 3  name=variant value=1.8078.2000501 hits=717
     - Model S  name=variant value=1.8078.2000138 hits=220
-    - Model X  name=variant value=1.8078.2000379 hits=245
-    - Model Y  name=variant value=1.8078.2000555 hits=1049
+    - Model X  name=variant value=1.8078.2000379 hits=246
+    - Model Y  name=variant value=1.8078.2000555 hits=1050
     - Roadster  name=variant value=1.8078.2000137 hits=3
   - Toyota  name=variant value=0.813 hits=8690
-    - Avensis-Serie  name=variant value=1.813.2815 hits=341
+    - Avensis-Serie  name=variant value=1.813.2815 hits=340
     - Aygo-Serie  name=variant value=1.813.2817 hits=50
     - Carina-Serie  name=variant value=1.813.2819 hits=3
     - Dyna-Serie  name=variant value=1.813.2816 hits=5
     - HiAce-Serie  name=variant value=1.813.2823 hits=217
-    - Prius-Serie  name=variant value=1.813.2821 hits=264
-    - Proace-Serie  name=variant value=1.813.2825 hits=667
+    - Prius-Serie  name=variant value=1.813.2821 hits=263
+    - Proace-Serie  name=variant value=1.813.2825 hits=668
     - Verso-Serie  name=variant value=1.813.2820 hits=72
     - Yaris-Serie  name=variant value=1.813.2818 hits=1509
     - 4-Runner  name=variant value=1.813.1385 hits=4
@@ -829,26 +829,26 @@ FILTER "Merke og Modell" name="variant" type=STANDARD_FILTER
     - 2000  name=variant value=1.814.2003516 hits=1
   - Vauxhall  name=variant value=0.200827 hits=1
     - Victor  name=variant value=1.200827.2001039 hits=1
-  - Volkswagen  name=variant value=0.817 hits=9402
-    - Beetle-Serie  name=variant value=1.817.2836 hits=63
-    - Caddy-Serie  name=variant value=1.817.2829 hits=1000
+  - Volkswagen  name=variant value=0.817 hits=9406
+    - Beetle-Serie  name=variant value=1.817.2836 hits=64
+    - Caddy-Serie  name=variant value=1.817.2829 hits=1001
     - Caravelle-Serie  name=variant value=1.817.2831 hits=226
     - Crafter-Serie  name=variant value=1.817.2837 hits=186
     - Golf-Serie  name=variant value=1.817.1433 hits=1660
     - LT-Serie  name=variant value=1.817.2828 hits=1
     - Passat-Serie  name=variant value=1.817.2835 hits=833
-    - Polo-Serie  name=variant value=1.817.2832 hits=403
+    - Polo-Serie  name=variant value=1.817.2832 hits=402
     - Tiguan-Serie  name=variant value=1.817.2834 hits=545
-    - Touran-Serie  name=variant value=1.817.2830 hits=261
-    - Transporter-Serie  name=variant value=1.817.2833 hits=1038
+    - Touran-Serie  name=variant value=1.817.2830 hits=262
+    - Transporter-Serie  name=variant value=1.817.2833 hits=1039
     - Up!-Serie  name=variant value=1.817.2827 hits=178
     …
-  - Volvo  name=variant value=0.818 hits=6006
+  - Volvo  name=variant value=0.818 hits=6003
     - P1800-Serie  name=variant value=1.818.2840 hits=2
     - PV-Serie  name=variant value=1.818.2842 hits=4
     - S60-Serie  name=variant value=1.818.2841 hits=111
     - V40-Serie  name=variant value=1.818.2844 hits=366
-    - V60-Serie  name=variant value=1.818.2843 hits=765
+    - V60-Serie  name=variant value=1.818.2843 hits=764
     - V90-Serie  name=variant value=1.818.2839 hits=469
     - 140  name=variant value=1.818.2003614 hits=2
     - 142  name=variant value=1.818.1450 hits=4
@@ -892,91 +892,91 @@ FILTER "Årsmodell" name="year" type=RANGE_FILTER
 FILTER "Kilometerstand" name="mileage" type=RANGE_FILTER
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
-  - Bensin  name=fuel value=1 hits=11877
-  - Diesel  name=fuel value=2 hits=29289
-  - El  name=fuel value=4 hits=23287
+  - Bensin  name=fuel value=1 hits=11869
+  - Diesel  name=fuel value=2 hits=29282
+  - El  name=fuel value=4 hits=23294
   - Etanol (FFV, E85)  name=fuel value=2441 hits=1
   - Gass (CNG)  name=fuel value=3 hits=2
   - Gass+bensin  name=fuel value=5 hits=10
   - Hybrid bensin  name=fuel value=6 hits=6653
   - Hybrid diesel  name=fuel value=8 hits=395
   - Hydrogen  name=fuel value=9 hits=17
-  - Plug-in Bensin  name=fuel value=1352 hits=5859
+  - Plug-in Bensin  name=fuel value=1352 hits=5858
   - Plug-in Diesel  name=fuel value=1356 hits=409
 
 FILTER "Karosseri" name="body_type" type=STANDARD_FILTER
   - Cabriolet  name=body_type value=7 hits=724
-  - Coupe  name=body_type value=6 hits=1760
-  - Flerbruksbil  name=body_type value=5 hits=2597
+  - Coupe  name=body_type value=6 hits=1759
+  - Flerbruksbil  name=body_type value=5 hits=2600
   - Kasse  name=body_type value=10 hits=6640
-  - Kombi 3-dørs  name=body_type value=1 hits=632
-  - Kombi 5-dørs  name=body_type value=2 hits=11783
-  - Pickup  name=body_type value=8 hits=2574
+  - Kombi 3-dørs  name=body_type value=1 hits=630
+  - Kombi 5-dørs  name=body_type value=2 hits=11781
+  - Pickup  name=body_type value=8 hits=2575
   - Sedan  name=body_type value=3 hits=4682
-  - Stasjonsvogn  name=body_type value=4 hits=11087
-  - SUV/Offroad  name=body_type value=9 hits=30920
+  - Stasjonsvogn  name=body_type value=4 hits=11083
+  - SUV/Offroad  name=body_type value=9 hits=30916
   - Annet  name=body_type value=11 hits=2615
 
 FILTER "Girkasse" name="transmission" type=STANDARD_FILTER
-  - Automat  name=transmission value=2 hits=63820
-  - Manuell  name=transmission value=1 hits=13929
+  - Automat  name=transmission value=2 hits=63819
+  - Manuell  name=transmission value=1 hits=13921
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
-  - Annet bilutsalg  name=dealer_segment value=2 hits=37548
-  - Merkeforhandler  name=dealer_segment value=1 hits=26424
-  - Privat  name=dealer_segment value=3 hits=13851
+  - Annet bilutsalg  name=dealer_segment value=2 hits=37556
+  - Merkeforhandler  name=dealer_segment value=1 hits=26423
+  - Privat  name=dealer_segment value=3 hits=13835
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
-  - Bruktbil til salgs  name=sales_form value=1 hits=75844
+  - Bruktbil til salgs  name=sales_form value=1 hits=75838
   - Nybil til salgs  name=sales_form value=2 hits=427
-  - Leasing  name=sales_form value=5 hits=836
-  - Auksjon  name=sales_form value=7 hits=716
+  - Leasing  name=sales_form value=5 hits=834
+  - Auksjon  name=sales_form value=7 hits=715
 
 FILTER "Betaling og eierskifte" name="smooth_trade" type=STANDARD_FILTER
-  - Smidig bilhandel  name=smooth_trade value=true hits=5999
+  - Smidig bilhandel  name=smooth_trade value=true hits=5997
 
 FILTER "Hjuldrift" name="wheel_drive" type=STANDARD_FILTER
-  - Bakhjulsdrift  name=wheel_drive value=1 hits=7910
-  - Firehjulsdrift  name=wheel_drive value=2 hits=43628
-  - Forhjulsdrift  name=wheel_drive value=3 hits=26263
+  - Bakhjulsdrift  name=wheel_drive value=1 hits=7912
+  - Firehjulsdrift  name=wheel_drive value=2 hits=43625
+  - Forhjulsdrift  name=wheel_drive value=3 hits=26255
 
 FILTER "Hestekrefter" name="engine_effect" type=RANGE_FILTER
 
 FILTER "Utstyr" name="car_equipment" type=STANDARD_FILTER
   - Apple CarPlay  name=car_equipment value=1588 hits=8665
-  - Bluetooth  name=car_equipment value=70 hits=38914
-  - Cruisekontroll  name=car_equipment value=11 hits=34776
-  - Hengerfeste  name=car_equipment value=23 hits=33535
-  - Klimaanlegg  name=car_equipment value=9 hits=37726
-  - Kupévarmer  name=car_equipment value=73 hits=5950
-  - Motorvarmer  name=car_equipment value=35 hits=9261
-  - Parkeringsensor bak  name=car_equipment value=49 hits=30608
+  - Bluetooth  name=car_equipment value=70 hits=38910
+  - Cruisekontroll  name=car_equipment value=11 hits=34778
+  - Hengerfeste  name=car_equipment value=23 hits=33531
+  - Klimaanlegg  name=car_equipment value=9 hits=37718
+  - Kupévarmer  name=car_equipment value=73 hits=5956
+  - Motorvarmer  name=car_equipment value=35 hits=9258
+  - Parkeringsensor bak  name=car_equipment value=49 hits=30612
   - Ryggekamera  name=car_equipment value=67 hits=36151
-  - Skinn- og semiskinninteriør  name=car_equipment value=12 hits=29549
-  - Soltak/glasstak  name=car_equipment value=1 hits=6547
+  - Skinn- og semiskinninteriør  name=car_equipment value=12 hits=29546
+  - Soltak/glasstak  name=car_equipment value=1 hits=6545
 
 FILTER "Tillat tilhengervekt" name="max_trailer_weight" type=RANGE_FILTER
 
 FILTER "Farge" name="exterior_colour" type=STANDARD_FILTER
-  - Beige  name=exterior_colour value=1 hits=556
-  - Blå  name=exterior_colour value=2 hits=7292
+  - Beige  name=exterior_colour value=1 hits=555
+  - Blå  name=exterior_colour value=2 hits=7295
   - Bronse  name=exterior_colour value=3 hits=49
-  - Brun  name=exterior_colour value=4 hits=1757
-  - Grå  name=exterior_colour value=6 hits=20697
-  - Grønn  name=exterior_colour value=5 hits=1404
+  - Brun  name=exterior_colour value=4 hits=1756
+  - Grå  name=exterior_colour value=6 hits=20699
+  - Grønn  name=exterior_colour value=5 hits=1402
   - Gul  name=exterior_colour value=7 hits=396
   - Gull  name=exterior_colour value=8 hits=76
-  - Hvit  name=exterior_colour value=9 hits=13844
+  - Hvit  name=exterior_colour value=9 hits=13845
   - Lilla  name=exterior_colour value=10 hits=110
   - Oransje  name=exterior_colour value=11 hits=469
   - Rosa  name=exterior_colour value=12 hits=16
-  - Rød  name=exterior_colour value=13 hits=4473
-  - Svart  name=exterior_colour value=14 hits=20020
-  - Sølv  name=exterior_colour value=15 hits=6566
+  - Rød  name=exterior_colour value=13 hits=4472
+  - Svart  name=exterior_colour value=14 hits=20011
+  - Sølv  name=exterior_colour value=15 hits=6565
   - Turkis  name=exterior_colour value=16 hits=31
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=2109
+  - Nye i dag  name=published value=1 hits=2146
 
 FILTER "Antall seter" name="seats" type=RANGE_FILTER
 
@@ -984,20 +984,20 @@ FILTER "Avgiftsklasse" name="registration_class" type=STANDARD_FILTER
   - Kombinertbil  name=registration_class value=3 hits=15
   - Lett lastebil  name=registration_class value=5 hits=66
   - Minibuss  name=registration_class value=4 hits=30
-  - Personbil  name=registration_class value=1 hits=67191
+  - Personbil  name=registration_class value=1 hits=67182
   - Varebil  name=registration_class value=2 hits=10491
   - Annet  name=registration_class value=6 hits=26
 
 FILTER "Garanti og forsikringer" name="warranty_insurance" type=STANDARD_FILTER
   - Bytterett  name=warranty_insurance value=42 hits=11127
-  - Garanti  name=warranty_insurance value=1 hits=49371
+  - Garanti  name=warranty_insurance value=1 hits=49374
   - Programbil  name=warranty_insurance value=41 hits=4429
 
 FILTER "Bilens tilstand" name="car_condition" type=STANDARD_FILTER
-  - Service  name=car_condition value=1 hits=32979
+  - Service  name=car_condition value=1 hits=32975
   - Testrapport  name=car_condition value=3 hits=142
-  - Tilstandsrapport  name=car_condition value=2 hits=10106
+  - Tilstandsrapport  name=car_condition value=2 hits=10108
 
 FILTER "Hjulsett" name="wheel_sets" type=STANDARD_FILTER
   - Ett hjulsett  name=wheel_sets value=1 hits=2553
-  - To eller flere hjulsett  name=wheel_sets value=2 hits=46629
+  - To eller flere hjulsett  name=wheel_sets value=2 hits=46619

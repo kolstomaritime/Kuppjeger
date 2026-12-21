@@ -1,11 +1,11 @@
 read 10, err <nil>
-483211223 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 359000), condition report false, plate set false
-483210765 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 319000), condition report false, plate set false
 483213148 Harley-Davidson Road Glide CVO: owners 0, price ex fee 229000 (total 229645), condition report false, plate set false
-483214136 Harley-Davidson Softail Night Train: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
-483212616 Honda Honda Nc750Xap Black Nha86: owners 0, price ex fee 85000 (total 85645), condition report false, plate set false
 483211220 Honda CB 125F: owners 0, price ex fee 11000 (total 11645), condition report false, plate set true
-483210019 Harley-Davidson Seventy-Two: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
+483212616 Honda Honda Nc750Xap Black Nha86: owners 0, price ex fee 85000 (total 85645), condition report false, plate set false
 483215322 Harley-Davidson Dyna Street Bob: owners 0, price ex fee 139000 (total 139645), condition report false, plate set false
-483209410 Harley-Davidson Street Glide: owners 0, price ex fee 0 (total 149000), condition report false, plate set false
+483214136 Harley-Davidson Softail Night Train: owners 0, price ex fee 119000 (total 119645), condition report false, plate set false
+483211223 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 359000), condition report false, plate set false
 483214829 INDIAN Sport Chief: owners 0, price ex fee 289000 (total 289645), condition report false, plate set false
+483210765 Harley-Davidson Softail Fat Bob 114: owners 0, price ex fee 0 (total 319000), condition report false, plate set false
+483216278 Harley-Davidson Dyna Wide Glide: owners 0, price ex fee 159000 (total 159645), condition report false, plate set false
+483216680 INDIAN Scout Classic: owners 0, price ex fee 239000 (total 239645), condition report false, plate set false
