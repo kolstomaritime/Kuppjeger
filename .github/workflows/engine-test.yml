@@ -57,3 +57,6 @@ jobs:
 
       - name: Update cycle (install, update, broken version, rollback, fix)
         run: bash deploy/engine/test-update.sh
+
+      - name: Backups and phone alerts (fake engine + fake Home Assistant)
+        run: bash deploy/engine/test-ops.sh

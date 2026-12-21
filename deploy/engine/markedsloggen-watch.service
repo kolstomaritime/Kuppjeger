@@ -1,0 +1,8 @@
+[Unit]
+Description=Markedsloggen: watch the engine and send alerts to Home Assistant
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+ExecStart=/opt/markedsloggen/bin/watch.sh

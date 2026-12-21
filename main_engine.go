@@ -51,6 +51,9 @@ func main() {
 	case "0", "false", "no":
 		h.setPaused(false)
 	}
+	if c := os.Getenv("MARKEDSLOGGEN_CATEGORIES"); strings.TrimSpace(c) != "" {
+		h.setCategories(c)
+	}
 	srv := &http.Server{Addr: *listen, Handler: h.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {

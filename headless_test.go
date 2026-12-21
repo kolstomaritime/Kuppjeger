@@ -196,3 +196,43 @@ func TestHeadlessWeb(t *testing.T) {
 		t.Fatalf("status: %+v", st)
 	}
 }
+
+func TestHeadlessCategories(t *testing.T) {
+	root := t.TempDir()
+	out := &syncBuf{}
+	h, err := newHeadless(root, "", out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h.k.mu.Lock()
+	h.k.Cat.Shards = []*Shard{{ID: "car", Market: "car"}, {ID: "mc", Market: "mc"}, {ID: "boat", Market: "boat"}}
+	h.k.Set.Off["boat"] = true // as in the settings brought over from the laptop
+	h.k.mu.Unlock()
+
+	h.setCategories("car, MC,boat,torget")
+	h.k.mu.Lock()
+	off := map[string]bool{"car": h.k.Set.Off["car"], "mc": h.k.Set.Off["mc"], "boat": h.k.Set.Off["boat"]}
+	h.k.mu.Unlock()
+	if off["car"] || off["mc"] || off["boat"] {
+		t.Fatalf("all three should be on: %v", off)
+	}
+	if !strings.Contains(out.String(), "Categories on: car, mc, boat") || !strings.Contains(out.String(), "ignored): torget") {
+		t.Fatalf("log:\n%s", out)
+	}
+
+	h.setCategories("car")
+	h.k.mu.Lock()
+	mcOff, boatOff := h.k.Set.Off["mc"], h.k.Set.Off["boat"]
+	h.k.mu.Unlock()
+	if !mcOff || !boatOff {
+		t.Fatal("mc and boat should be off when only car is listed")
+	}
+	// it is kept: a restart without the setting keeps what was set
+	h2, err := newHeadless(root, "", &syncBuf{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !h2.k.Set.Off["boat"] || h2.k.Set.Off["car"] {
+		t.Fatalf("not saved: %v", h2.k.Set.Off)
+	}
+}

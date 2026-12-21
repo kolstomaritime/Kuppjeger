@@ -120,16 +120,18 @@ if healthy "$short"; then
   echo "$new" > "$STATE/deployed"
   rm -f "$STATE/failed"
   log "Version $short is running"
-  # the updater updates itself (checked before it is put in place)
-  if ! cmp -s deploy/engine/update.sh "$BASE/bin/update.sh" 2>/dev/null; then
-    if bash -n deploy/engine/update.sh; then
-      mkdir -p "$BASE/bin"
-      cp deploy/engine/update.sh "$BASE/bin/update.sh.new"
-      chmod +x "$BASE/bin/update.sh.new"
-      mv -f "$BASE/bin/update.sh.new" "$BASE/bin/update.sh"
-      log "  updater script updated"
+  # the server scripts update themselves (each checked before it is put in place)
+  for sh in update backup watch; do
+    if [ -f "deploy/engine/$sh.sh" ] && ! cmp -s "deploy/engine/$sh.sh" "$BASE/bin/$sh.sh" 2>/dev/null; then
+      if bash -n "deploy/engine/$sh.sh"; then
+        mkdir -p "$BASE/bin"
+        cp "deploy/engine/$sh.sh" "$BASE/bin/$sh.sh.new"
+        chmod +x "$BASE/bin/$sh.sh.new"
+        mv -f "$BASE/bin/$sh.sh.new" "$BASE/bin/$sh.sh"
+        log "  $sh.sh updated"
+      fi
     fi
-  fi
+  done
   # tidy: keep only current and previous
   for t in $(docker image ls "$IMAGE" --format '{{.Tag}}'); do
     case "$t" in current|previous|"$short") ;; *) docker image rm -f "$IMAGE:$t" >/dev/null 2>&1 || true ;; esac

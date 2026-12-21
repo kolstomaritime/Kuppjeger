@@ -1,0 +1,9 @@
+[Unit]
+Description=Markedsloggen: nightly backup of the market database
+
+[Service]
+Type=oneshot
+User=__USER__
+ExecStart=/opt/markedsloggen/bin/backup.sh
+Nice=10
+IOSchedulingClass=idle

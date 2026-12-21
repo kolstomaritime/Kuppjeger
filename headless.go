@@ -22,6 +22,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -104,6 +105,45 @@ func (h *Headless) setPaused(p bool) {
 	h.k.Set.Paused = p
 	h.k.Save()
 	h.k.mu.Unlock()
+}
+
+// setCategories turns on exactly the categories listed (FINN category ids
+// such as "car,mc,boat") and every other one off. From
+// MARKEDSLOGGEN_CATEGORIES in engine.env, applied at every start.
+func (h *Headless) setCategories(list string) {
+	want := map[string]bool{}
+	for _, f := range strings.FieldsFunc(list, func(r rune) bool { return r == ',' || r == ' ' || r == ';' }) {
+		want[strings.ToLower(f)] = true
+	}
+	if len(want) == 0 {
+		return
+	}
+	k := h.k
+	k.mu.Lock()
+	var on, unknown []string
+	known := map[string]bool{}
+	for _, s := range k.Cat.Shards {
+		if s.hidden() {
+			continue
+		}
+		known[s.ID] = true
+		k.Set.Off[s.ID] = !want[s.ID]
+		if want[s.ID] {
+			on = append(on, s.ID)
+		}
+	}
+	for id := range want {
+		if !known[id] {
+			unknown = append(unknown, id)
+		}
+	}
+	k.Save()
+	k.mu.Unlock()
+	sort.Strings(unknown)
+	h.logf("Categories on: %s", strings.Join(on, ", "))
+	if len(unknown) > 0 {
+		h.logf("Not FINN categories here (ignored): %s", strings.Join(unknown, ", "))
+	}
 }
 
 // Start begins collecting: FINN scans and ad pages in one loop, register
