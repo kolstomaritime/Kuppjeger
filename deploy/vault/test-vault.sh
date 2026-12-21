@@ -31,6 +31,7 @@ fail() {
 cleanup() {
   [ -d "$BASE" ] && (cd "$BASE" && docker compose down -t 5 >/dev/null 2>&1) || true
   for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null || true; done
+  docker image rm -f ci-dead:latest >/dev/null 2>&1 || true
   docker image ls ci-vw --format '{{.Repository}}:{{.Tag}}' | xargs -r docker image rm -f >/dev/null 2>&1 || true
   rm -rf "$W"
 }
@@ -47,12 +48,12 @@ else
 fi
 [ -n "$NEW" ] && [ -n "$OLD" ] || { echo "Could not find two Vaultwarden releases"; exit 1; }
 echo "testing $OLD → $NEW"
-for t in "$OLD" "$NEW"; do
-  docker pull -q "vaultwarden/server:$t" >/dev/null
-  docker tag "vaultwarden/server:$t" "ci-vw:$t"
-done
+for t in "$OLD" "$NEW"; do docker pull -q "vaultwarden/server:$t" >/dev/null; done
 # a release that starts but never answers
-printf 'FROM busybox\nCMD ["sh","-c","sleep 3600"]\n' | docker build -q -t ci-vw:9.9.10 - >/dev/null
+printf 'FROM busybox\nCMD ["sh","-c","sleep 3600"]\n' | docker build -q -t ci-dead:latest - >/dev/null
+# "publish" a release: update.sh removes the vault's other images after a good
+# update (as on the server), so each one is made available just before its step
+stage() { docker tag "$1" "ci-vw:$2"; }
 
 # the vault, set up as install.sh does it (without Tailscale)
 mkdir -p "$BASE"/{data,backups,state,bin} "$W/rel"
@@ -87,6 +88,7 @@ sent() { wc -l < "$W/sent.jsonl" | tr -d ' '; }
 sleep 1
 
 # 1 ── first install
+stage "vaultwarden/server:$OLD" "$OLD"
 release "$OLD"
 "$BASE/bin/update.sh" >/dev/null || fail "first install"
 [ "$(running)" = "ci-vw:$OLD" ] && alive || fail "$OLD not running"
@@ -96,6 +98,7 @@ sqlite3 "$BASE/data/db.sqlite3" "CREATE TABLE ci_marker(x); INSERT INTO ci_marke
 pass "1 first install: $OLD runs"
 
 # 2 ── update
+stage "vaultwarden/server:$NEW" "$NEW"
 release "$NEW"
 "$BASE/bin/update.sh" >/dev/null || fail "update to $NEW"
 [ "$(running)" = "ci-vw:$NEW" ] && alive || fail "$NEW not running"
@@ -116,6 +119,7 @@ pass "3 missing release: refused, $NEW carries on"
 
 # 4 ── a release that never answers: rollback with the data from just before
 sqlite3 "$BASE/data/db.sqlite3" "INSERT INTO ci_marker VALUES(43);"
+stage ci-dead:latest 9.9.10
 release "9.9.10"
 if VAULT_HEALTH_WAIT=20 "$BASE/bin/update.sh" >/dev/null 2>&1; then fail "a dead release was accepted"; fi
 [ "$(running)" = "ci-vw:$NEW" ] && alive || fail "not rolled back to $NEW"
