@@ -199,7 +199,7 @@ func marketDataset(id string, ss []seriesView, t *Theme) dataset {
 				ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), v.Same.Vals, v.Same.N})
 			} else {
 				raw = append(raw, ss[i].Label)
-				ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), v.Median, v.MedianN})
+				ds.Series = append(ds.Series, dsSeries{ss[i].Label, col(i, green), maskFew(v.Median, v.MedianN), v.MedianN})
 			}
 		}
 		switch {
@@ -514,11 +514,13 @@ func insight(id string, ss []seriesView) string {
 				parts = append(parts, fmt.Sprintf("%sloses about %.0f%% a year", name, loss))
 			}
 		case "median":
-			if p := sameCarWords(v); p != "" {
-				if name == "" {
-					name = "the same kind of car: "
+			if v.Same.Cars > 0 { // the chart shows the same kind of car: so do the words
+				if p := sameCarWords(v); p != "" {
+					if name == "" {
+						name = "the same kind of car: "
+					}
+					parts = append(parts, name+p)
 				}
-				parts = append(parts, name+p)
 			} else if v.WeekOK {
 				parts = append(parts, name+"what is listed: "+changeWords(v.WeekChange, v.WeekSteady, "since the first week"))
 			}

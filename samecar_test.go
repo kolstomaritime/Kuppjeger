@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"testing"
+	"time"
 )
 
 // carsFor builds n listings for sale over days 1..days, each priced at its
@@ -101,7 +102,7 @@ func TestSameCarShortPeriod(t *testing.T) {
 		return 1
 	})
 	s := sameCarIndex(recs, exp, days(7))
-	ch, _, ok := weekChange(s.Vals)
+	ch, _, ok := weekChange(s.Vals, 1)
 	if !ok || math.Abs(ch-(-0.02)) > 0.004 {
 		t.Fatalf("7 days: change %.4f ok %v", ch, ok)
 	}
@@ -112,7 +113,11 @@ func TestSameCarWords(t *testing.T) {
 	for d := 1; d <= 30; d++ {
 		v.Days = append(v.Days, fmt.Sprintf("2026-12-%02d", d))
 	}
-	v.Same = SameCar{Cars: 1234, Change: -0.021, ChangeOK: true}
+	full := make([]float64, 30)
+	for i := range full {
+		full[i] = 100
+	}
+	v.Same = SameCar{Cars: 1234, Change: -0.021, ChangeOK: true, Vals: full}
 	if got := sameCarWords(v); got != "−2 % in 30 days (about 1\u00a0200 cars)" {
 		t.Fatalf("%q", got)
 	}
@@ -120,11 +125,66 @@ func TestSameCarWords(t *testing.T) {
 	if got := sameCarWords(v); got != "about unchanged in 30 days (about 1\u00a0200 cars)" {
 		t.Fatalf("%q", got)
 	}
-	v.Same = SameCar{Cars: 42, Change: 0.03, ChangeOK: true}
+	v.Same = SameCar{Cars: 42, Change: 0.03, ChangeOK: true, Vals: full}
 	if got := sameCarWords(v); got != "+3 % in 30 days (42 cars)" {
 		t.Fatalf("%q", got)
 	}
 	if got := changeWords(-0.03, false, "since the first week"); got != "−3 % since the first week" {
 		t.Fatalf("%q", got)
+	}
+}
+
+// review #1: a young database must not claim the whole chosen period
+func TestSameCarWordsYoungData(t *testing.T) {
+	v := &SweepView{}
+	v.Same = SameCar{Cars: 40, Change: -0.05, ChangeOK: true}
+	for d := 0; d < 90; d++ {
+		v.Days = append(v.Days, time.Date(2026, 9, 23, 0, 0, 0, 0, time.UTC).AddDate(0, 0, d).Format(dayFmt))
+		x := math.NaN()
+		if d >= 79 {
+			x = 100
+		}
+		v.Same.Vals = append(v.Same.Vals, x)
+	}
+	if got := sameCarWords(v); got != "−5 % in 11 days (40 cars)" {
+		t.Fatalf("%q", got)
+	}
+}
+
+// review #2: sampled series – a week is 7 days, and two samples say nothing
+func TestWeekChangeSampled(t *testing.T) {
+	if _, _, ok := weekChange([]float64{100, 95}, 7); ok {
+		t.Fatal("two samples gave a verdict")
+	}
+	var vals []float64 // a year sampled weekly, 5 % lower for the last 10 weeks
+	for i := 0; i < 52; i++ {
+		x := 100.0
+		if i >= 42 {
+			x = 95
+		}
+		vals = append(vals, x)
+	}
+	ch, steady, ok := weekChange(vals, 7)
+	if !ok || steady || math.Abs(ch-(-0.05)) > 0.001 {
+		t.Fatalf("weekly samples: %.3f steady %v ok %v", ch, steady, ok)
+	}
+}
+
+// review #5: nothing for sale on the last day → no same-car line
+func TestSameCarNoneForSaleNow(t *testing.T) {
+	recs, exp := carsFor(30, 10, 2016, 100000, 200000, func(int) float64 { return 1 })
+	for _, r := range recs {
+		r.Gone = 9
+	}
+	if s := sameCarIndex(recs, exp, days(10)); s.Cars != 0 {
+		t.Fatalf("sold out, yet %d cars and ref %.0f", s.Cars, s.RefPrice)
+	}
+}
+
+// review #4: a line must not jump to a value from fewer than 5 listings
+func TestMaskFew(t *testing.T) {
+	got := maskFew([]float64{100, 200, 300}, []int{3, 5, 40})
+	if !math.IsNaN(got[0]) || got[1] != 200 || got[2] != 300 {
+		t.Fatalf("%v", got)
 	}
 }

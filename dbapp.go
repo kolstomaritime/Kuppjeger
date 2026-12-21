@@ -1109,7 +1109,7 @@ func (a *App) refreshBuilderStats(force bool) {
 		f := a.readStatFilter()
 		charts := a.currentCharts(vehicle)
 		if f.Type != "" { // a type this category doesn't have (left from another category or view)
-			probe := db.View("", "", StatFilter{Segment: f.Segment, ShowExcluded: f.ShowExcluded, KeepDuplicates: f.KeepDuplicates}, days, now)
+			probe := db.View("", "", StatFilter{Segment: f.Segment, ShowExcluded: f.ShowExcluded, KeepDuplicates: f.KeepDuplicates, NoSameCar: true}, days, now)
 			found := false
 			for _, g := range probe.Types {
 				found = found || g.Key == f.Type
@@ -1199,7 +1199,7 @@ func (a *App) refreshBuilderStats(force bool) {
 			{"Sold or removed", groupDigits(fmt.Sprint(v.GoneSum), false), "in the period"},
 			{"Categories", fmt.Sprint(len(sel)), ""},
 			{"Stored listings", groupDigits(fmt.Sprint(recNow), false), "everything ever seen"},
-			{"Time on FINN", avg, "average before gone"},
+			{"Time on FINN", avg, "typical days before gone, across categories"},
 		}
 		top := func(score func(r ShardRow) float64, keep func(r ShardRow) bool, n int, asc bool) ([]float64, []string) {
 			list := []ShardRow{}
@@ -1238,7 +1238,7 @@ func (a *App) refreshBuilderStats(force bool) {
 			{title: "Listings stored", note: "the database growing over time", draw: k.line(records, k.purple, false)},
 			{title: "New and sold per day", draw: k.bars(v.New, v.Gone, k.accent, k.orange), legend: [][2]any{{"new", k.accent}, {"sold/removed", k.orange}}},
 			{title: "Biggest categories", note: "listings for sale now", draw: k.labelled(bigV, bigL, k.accent, num, "Nothing collected yet.")},
-			{title: "Quickest to sell", note: "average days on FINN", draw: k.labelled(fastV, fastL, k.green, func(f float64) string { return fmt.Sprintf("%.1f", f) }, "Needs at least two collections per category.")},
+			{title: "Quickest to sell", note: "median days on FINN", draw: k.labelled(fastV, fastL, k.green, func(f float64) string { return fmt.Sprintf("%.1f", f) }, "Needs at least two collections per category.")},
 			{title: "Most new listings", note: "last 7 days", draw: k.labelled(newV, newL, k.orange, num, "Needs at least two collections per category.")},
 		}
 		return kp, ch

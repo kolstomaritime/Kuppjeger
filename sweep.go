@@ -843,8 +843,8 @@ func (db *MarketDB) View(make_, model string, f StatFilter, days int, now time.T
 	for i := range pts {
 		v.MedianN[i] = len(prices[i])
 	}
-	v.WeekChange, v.WeekSteady, v.WeekOK = weekChange(v.Median)
-	if vehicle {
+	v.WeekChange, v.WeekSteady, v.WeekOK = weekChange(v.Median, step)
+	if vehicle && !f.NoSameCar {
 		// like with like: each listing against its own model, year and km
 		exp := expectedFor(ma, func(r *MarketRec, in *recInfo) bool {
 			return inSelection(r, in) && f.passes(r, in, vehicle) && (r.Gone == 0 || r.Gone >= start) && !in.New && in.DupOf == nil

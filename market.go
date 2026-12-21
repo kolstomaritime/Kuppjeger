@@ -20,6 +20,7 @@ import (
 
 // StatFilter is what the user has chosen on the statistics page.
 type StatFilter struct {
+	NoSameCar      bool         `json:"-"`                 // skip the same-car line (a quick look, e.g. which types exist)
 	Segment        string       `json:"segment,omitempty"` // used (default), private, dealer, new, all
 	Type           string       `json:"type,omitempty"`    // "c:<class>" or "c:<class>|b:<body>" ("" = all types)
 	YearFrom       int          `json:"yearFrom,omitempty"`

@@ -216,6 +216,7 @@ func (s *Store) buildStats(searchID string, days int, now time.Time) StatsView {
 	v.DaysOnMkt = dom
 	v.MedianDays = median(dom)
 	if searchID != "" {
+		v.WeekChange, v.WeekSteady, v.WeekOK = weekChange(v.Median, 1)
 		v.MedianNow = median(v.Prices)
 		for _, m := range v.Median {
 			if !math.IsNaN(m) {

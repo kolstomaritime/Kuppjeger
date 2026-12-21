@@ -647,13 +647,8 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 	medianSub, medianVal := "", "–"
 	if v.MedianNow > 0 {
 		medianVal = kr(v.MedianNow)
-		if v.MedianStart > 0 {
-			ch := (v.MedianNow - v.MedianStart) / v.MedianStart * 100
-			if math.Abs(ch) < 0.5 {
-				medianSub = "unchanged in the period"
-			} else {
-				medianSub = fmt.Sprintf("%+.0f%% in the period", ch)
-			}
+		if v.WeekOK { // this week against the first week, like the market page
+			medianSub = changeWords(v.WeekChange, v.WeekSteady, "since the first week")
 		}
 	}
 	avg := "–"
@@ -676,7 +671,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{"New listings", groupDigits(fmt.Sprint(v.NewSum), false), "in the period"},
 			{"Sold or removed", groupDigits(fmt.Sprint(v.GoneSum), false), "in the period"},
 			{"Median asking price", medianVal, medianSub},
-			{"Time on FINN", avg, "average before gone"},
+			{"Time on FINN", avg, "median before gone"},
 			{"Last price before gone", soldVal, soldSub},
 		}
 		var yv []float64
@@ -735,7 +730,7 @@ func (c *StatsCanvas) paint(hdc uintptr, W, H int) {
 			{"New listings", fmt.Sprint(v.NewSum), "in the period"},
 			{"Sold or removed", fmt.Sprint(v.GoneSum), "in the period"},
 			{"Median price", medianVal, medianSub},
-			{"Time on FINN", avg, "average before gone"},
+			{"Time on FINN", avg, "median before gone"},
 			{"Good buys found", fmt.Sprint(v.DealsSum), fmt.Sprintf("+ %d price cuts", v.DropsSum)},
 		}
 		if !v.OneSearch {
