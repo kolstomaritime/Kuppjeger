@@ -49,3 +49,11 @@ that watches FINN.no searches and flags good buys, price cuts and sold listings.
   in `/opt/markedsloggen/bin` current; new systemd units need `install.sh` again (safe to re-run). Categories to
   collect: `MARKEDSLOGGEN_CATEGORIES` in `engine.env`. Laptop copy of backups: `deploy/engine/get-backup.ps1`.
   Tested by `deploy/engine/test-ops.sh` (fake engine + fake Home Assistant) in the Engine test workflow.
+- **App API (Phase 2)**: `appapi.go` — `/v1/app/status`, `/v1/app/prices`, `/v1/app/value` (plate via Statens vegvesen →
+  `valueOf`). v1 fields are only ever added. Used by the Flutter app `kolstomaritime/markedsloggen-app`.
+- **Sold or withdrawn (Phase 3)**: `outcome.go` — gone car/MC listings are looked up again 3/14/28 days after they
+  went (register loop, only when no new plates wait, 5 000 lookups/day kept for new listings). New owner since the
+  listing → sold (`OutDay` = new owner's date); unchanged at 28 days → withdrawn; not in the register twice →
+  unregistered. Kept in `<category>.outcome.jsonl` (the plate cache always holds the newest answer, so it can't be
+  compared against). `valueOf` leaves withdrawn/unregistered out of the likely sale price; the desktop program does
+  not load outcomes yet.

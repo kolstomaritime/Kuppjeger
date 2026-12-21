@@ -24,36 +24,50 @@ import (
 )
 
 // shardCache keeps loaded categories in memory until their file changes.
+// A loaded category is never changed afterwards (requests may be reading it):
+// a newer one replaces it.
 type shardCache struct {
 	mu sync.Mutex
 	m  map[string]cachedShard
 }
 
 type cachedShard struct {
-	mod  time.Time
-	size int64
-	db   *MarketDB
+	stamp, outStamp string
+	loaded          time.Time
+	db              *MarketDB
 }
 
-func (h *Headless) shard(id string) (*MarketDB, error) {
-	p := h.k.shardFile(id)
+func fileStamp(p string) string {
 	st, err := os.Stat(p)
 	if err != nil {
-		return nil, err
+		return ""
 	}
+	return fmt.Sprintf("%d|%d", st.ModTime().UnixNano(), st.Size())
+}
+
+// shard gives a category with what became of its gone listings marked
+// (outcome.go). New outcomes alone reload it at most every 10 minutes.
+func (h *Headless) shard(id string) (*MarketDB, error) {
+	p := h.k.shardFile(id)
+	stamp := fileStamp(p)
+	if stamp == "" {
+		return nil, fmt.Errorf("no %s file", id)
+	}
+	outStamp := fileStamp(outcomePath(p))
 	h.cache.mu.Lock()
 	defer h.cache.mu.Unlock()
 	if h.cache.m == nil {
 		h.cache.m = map[string]cachedShard{}
 	}
-	if c, ok := h.cache.m[id]; ok && c.mod.Equal(st.ModTime()) && c.size == st.Size() {
+	if c, ok := h.cache.m[id]; ok && c.stamp == stamp && (c.outStamp == outStamp || time.Since(c.loaded) < 10*time.Minute) {
 		return c.db, nil
 	}
 	db, err := loadMarketDBFile(p)
 	if err != nil {
 		return nil, err
 	}
-	h.cache.m[id] = cachedShard{mod: st.ModTime(), size: st.Size(), db: db}
+	outcomesFor(p).applyTo(db)
+	h.cache.m[id] = cachedShard{stamp: stamp, outStamp: outStamp, loaded: time.Now(), db: db}
 	return db, nil
 }
 
@@ -73,14 +87,15 @@ type AppStatus struct {
 }
 
 type AppCategory struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	Active    int       `json:"active"`
-	NewToday  int       `json:"newToday"`
-	New7      int       `json:"new7"`
-	Gone7     int       `json:"gone7"`
-	Median    float64   `json:"medianPrice"`
-	LastSweep time.Time `json:"lastSweep"`
+	ID        string        `json:"id"`
+	Name      string        `json:"name"`
+	Active    int           `json:"active"`
+	NewToday  int           `json:"newToday"`
+	New7      int           `json:"new7"`
+	Gone7     int           `json:"gone7"`
+	Median    float64       `json:"medianPrice"`
+	LastSweep time.Time     `json:"lastSweep"`
+	Outcomes  *OutcomeStats `json:"outcomes,omitempty"` // sold or withdrawn (cars and MC)
 }
 
 func (h *Headless) AppStatus(now time.Time) AppStatus {
@@ -98,6 +113,10 @@ func (h *Headless) AppStatus(now time.Time) AppStatus {
 				if r.First == today && r.Gone == 0 {
 					ac.NewToday++
 				}
+			}
+			if c.Market == "car" || c.Market == "mc" {
+				oc := outcomeStats(db, today)
+				ac.Outcomes = &oc
 			}
 		}
 		a.AdsTotal += ac.Active

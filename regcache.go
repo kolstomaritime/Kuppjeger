@@ -232,6 +232,25 @@ func (k *KDB) registerRound() time.Duration {
 	case vegvesenCallsLeft() == 0:
 		return 15 * time.Minute
 	}
+	pauseFor := func(err error) time.Duration {
+		pause := 10 * time.Minute
+		var st vvStatus
+		if errors.As(err, &st) {
+			switch st.code {
+			case 401, 403:
+				pause = time.Hour
+			case 429:
+				pause = 30 * time.Minute
+			}
+		}
+		if err.Error() == "stopped" {
+			pause = time.Minute
+		}
+		k.mu.Lock()
+		k.regPauseUntil = time.Now().Add(pause)
+		k.mu.Unlock()
+		return pause
+	}
 	// the category with most plates waiting first (not counted yet = first)
 	sort.SliceStable(shards, func(i, j int) bool { return waitingPlates(shards[i]) > waitingPlates(shards[j]) })
 	for _, sh := range shards {
@@ -266,25 +285,18 @@ func (k *KDB) registerRound() time.Duration {
 		}
 		if err != nil {
 			k.logf("Register check for %s paused: %v", sh.Name, err)
-			pause := 10 * time.Minute
-			var st vvStatus
-			if errors.As(err, &st) {
-				switch st.code {
-				case 401, 403:
-					pause = time.Hour
-				case 429:
-					pause = 30 * time.Minute
-				}
-			}
-			if err.Error() == "stopped" {
-				pause = time.Minute
-			}
-			k.mu.Lock()
-			k.regPauseUntil = time.Now().Add(pause)
-			k.mu.Unlock()
-			return pause
+			return pauseFor(err)
 		}
 		return 2 * time.Second // next batch soon
+	}
+	// no new plates waiting: follow up listings that have gone (sold or withdrawn?)
+	n, err := k.followUpRound(key, shards)
+	if err != nil {
+		k.logf("Sold-or-withdrawn checks paused: %v", err)
+		return pauseFor(err)
+	}
+	if n > 0 {
+		return 2 * time.Second
 	}
 	return 5 * time.Minute // nothing waiting
 }

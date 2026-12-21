@@ -72,18 +72,22 @@ type MarketRec struct {
 	Warranty string  `json:"wa,omitempty"`
 
 	// from Statens vegvesen's register (see vegvesen.go)
-	VVDay      int     `json:"vd,omitempty"` // day looked up (0 = not yet)
-	VVMake     string  `json:"vm,omitempty"`
-	VVModel    string  `json:"vo,omitempty"` // "handelsbetegnelse"
-	FirstRegNO int     `json:"fn,omitempty"` // first registered in Norway
-	OwnerSince int     `json:"os,omitempty"` // registered on the current owner
-	VVKW       float64 `json:"vk,omitempty"` // engine power from the register, kW
-	VVKg       int     `json:"vw,omitempty"` // kerb weight from the register, kg
-	VVFuel     string  `json:"vf,omitempty"` // fuel from the register
-	AdKg       int     `json:"aw,omitempty"` // weight the ad gives, kg
-	Engine     string  `json:"em,omitempty"` // boats: engine make and model ("Volvo Penta MD2B")
-	Material   string  `json:"bm,omitempty"` // boats: hull material
-	NoEngine   bool    `json:"ne,omitempty"` // boats: the price is without an engine
+	VVDay      int    `json:"vd,omitempty"` // day looked up (0 = not yet)
+	VVMake     string `json:"vm,omitempty"`
+	VVModel    string `json:"vo,omitempty"` // "handelsbetegnelse"
+	FirstRegNO int    `json:"fn,omitempty"` // first registered in Norway
+	OwnerSince int    `json:"os,omitempty"` // registered on the current owner
+
+	// what became of it after it went (outcome.go; not stored in the category file)
+	Out      string  `json:"-"`            // "sold", "withdrawn", "unregistered", "" = not known
+	OutDay   int     `json:"-"`            // sold: the day the new owner was registered
+	VVKW     float64 `json:"vk,omitempty"` // engine power from the register, kW
+	VVKg     int     `json:"vw,omitempty"` // kerb weight from the register, kg
+	VVFuel   string  `json:"vf,omitempty"` // fuel from the register
+	AdKg     int     `json:"aw,omitempty"` // weight the ad gives, kg
+	Engine   string  `json:"em,omitempty"` // boats: engine make and model ("Volvo Penta MD2B")
+	Material string  `json:"bm,omitempty"` // boats: hull material
+	NoEngine bool    `json:"ne,omitempty"` // boats: the price is without an engine
 }
 
 // saleOf reads FINN's sales form for a listing ("" when FINN doesn't say).

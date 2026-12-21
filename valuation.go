@@ -170,7 +170,7 @@ func valueOf(db *MarketDB, q ValueQuery, now time.Time) ValueResult {
 	for _, r := range comps {
 		if r.Gone == 0 {
 			sale = append(sale, r)
-		} else {
+		} else if r.Out != outWithdrawn && r.Out != outUnregistered { // only ones that may have sold (outcome.go)
 			gone = append(gone, r)
 		}
 	}
