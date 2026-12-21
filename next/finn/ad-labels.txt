@@ -1,0 +1,82 @@
+== boat: 12 ad pages
+  8  Bredde                                   355 cm
+  8  Byggemateriale                           Glassfiber
+ 12  Båtens beliggenhet                       Norge
+ 12  Drivstoff                                Diesel
+  6  Dybde                                    192 cm
+  6  Farge                                    Blue sera
+ 12  Lengde i fot                             35 fot
+ 12  Merke                                    Hanse
+ 11  Modell                                   350
+ 12  Modellår                                 2007
+  8  Motor inkludert                          Ja
+ 12  Motorfabrikant                           Yanmar 3YM30
+  9  Motorstørrelse                           29 hk
+  4  Registreringsnummer                      AAA999
+  6  Sitteplasser                             8
+  6  Soveplasser                              6
+  9  Topphastighet                            8 knop
+ 12  Type                                     Seilbåt/Motorseiler
+ 11  Type motor                               Innenbords
+  4  Vekt                                     6 200 kg
+== mc: 12 ad pages
+  5  Chassis nr.                              AAAAA9999AA999999
+ 12  Drivstoff                                Bensin
+ 11  Effekt                                   67 hk
+  6  Eiere                                    1
+ 11  Farge                                    Sunset Red metallic
+  8  Garanti                                  Bruktgaranti
+  6  Garantiens varighet                      12 måneder
+  9  Kilometerstand                           32 000 km
+ 12  Merke                                    Harley-Davidson
+ 11  Modell                                   Seventy-Two
+ 12  Modellår                                 2014
+ 12  Omregistrering                           645 kr ( avgifter )
+  7  Pris ekskl. omreg.                       119 000 kr
+  5  Registreringsnummer                      AA9999
+ 12  Slagvolum                                1 202 cc
+ 12  Tilstand                                 Brukt
+  3  Tilstandsrapport                         Nei
+ 12  Type                                     Cruiser
+ 11  Vekt                                     248 kg
+ 12  Årsavgift                                Les mer
+== car: 12 ad pages
+ 12  1. gang registrert                       16.07.2026
+ 12  Avgiftsklasse                            Personbil
+  4  Batterikapasitet                         79 kWh
+ 12  Bilen står i                             Norge
+  5  CO₂-utslipp                              159 g/km
+ 12  Chassis nr.                              AAAAA9AA9AA999999
+ 12  Drivstoff                                El
+  1  Drivstofforbruk                          6,1 L / 100 km
+ 10  Dører                                    5
+ 12  Effekt                                   340 hk
+  3  Eiere                                    1
+ 12  Farge                                    Grå
+  4  Fargebeskrivelse                         Steel grey
+  9  Garanti                                  Nybilgaranti
+  7  Garanti inntil                           100 000 km
+  7  Garantiens varighet                      54 måneder
+ 12  Girkasse                                 Automat
+  1  Girkassebetegnelse                       AUTOMATIC
+ 12  Hjuldrift                                Firehjulsdrift
+  6  Interiørfarge                            RS SUITE SKINN
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           10 500 km
+  8  Maksimal tilhengervekt                   2 200 kg
+ 12  Merke                                    Skoda
+ 12  Modell                                   Enyaq Coupé
+ 12  Modellår                                 2027
+  5  Neste frist for EU-kontroll              16.07.2030
+ 12  Omregistrering                           7 505 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       651 495 kr
+ 11  Registreringsnummer                      AA99999
+  6  Rekkevidde                               557 km
+ 12  Salgsform                                Bruktbil til salgs
+ 12  Seter                                    5
+  2  Sist EU-godkjent                         17.03.2025
+  6  Slagvolum                                2 L
+  4  Størrelse på bagasjerom                  570 L
+  1  Tilstandsrapport                         Nei
+ 12  Vekt                                     2 245 kg
+ 12  Årsavgift                                Les mer
