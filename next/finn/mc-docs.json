@@ -1,5 +1,66 @@
 [
   {
+    "ad_id": 483199687,
+    "ad_type": 21,
+    "association_memberships": [
+      "NMCF_MC"
+    ],
+    "canonical_url": "https://www.finn.no/mobility/item/483199687",
+    "coordinates": {
+      "accuracy": 5,
+      "lat": 59.27027,
+      "lon": 11.15036
+    },
+    "dealer_group_id": "555bc473-10cd-36c4-8577-ccb77e694f48",
+    "dealer_segment": "Forhandler",
+    "extras": [],
+    "facade_title": "CFMOTO 675 NK // NY farge for året- Forhåndsbestill nå! //",
+    "flags": [],
+    "fuel": "Bensin",
+    "heading": "CFMOTO 675 NK // NY farge for året- Forhåndsbestill nå! //",
+    "id": "483199687",
+    "image": {
+      "aspect_ratio": 1,
+      "height": -1,
+      "path": "item/483199687/79ba5ea7-337b-4863-aa87-522d197c9fe6",
+      "url": "https://images.finncdn.no/dynamic/default/item/483199687/79ba5ea7-337b-4863-aa87-522d197c9fe6",
+      "width": -1
+    },
+    "image_urls": [
+      "https://images.finncdn.no/dynamic/default/item/483199687/79ba5ea7-337b-4863-aa87-522d197c9fe6",
+      "https://images.finncdn.no/dynamic/default/item/483199687/d4fc7aa4-eb36-4859-abd0-f4d142570a74",
+      "https://images.finncdn.no/dynamic/default/item/483199687/1b9a29ef-060e-4eab-ac92-0b16ba77674b",
+      "https://images.finncdn.no/dynamic/default/item/483199687/633b71ef-edc8-4cc9-8aab-2a6ca069e2cc",
+      "https://images.finncdn.no/dynamic/default/item/483199687/f8613c9e-e7c1-4aa1-9cef-90b5fc1e232e",
+      "https://images.finncdn.no/dynamic/default/item/483199687/60994e85-2679-4418-b016-4c4f73bc75d0",
+      "https://images.finncdn.no/dynamic/default/item/483199687/4cf616de-486b-492e-9ca1-b28c9eed654e",
+      "https://images.finncdn.no/dynamic/default/item/483199687/12b2b978-21ee-4e11-a9f5-12b3b7bb908a",
+      "https://images.finncdn.no/dynamic/default/item/483199687/100fd371-ab4c-4816-a8f6-1fb60fc0e1b8",
+      "https://images.finncdn.no/dynamic/default/item/483199687/eca2becb-ed35-48e0-a234-36ba7325bca4",
+      "https://images.finncdn.no/dynamic/default/item/483199687/e7b74dd3-5cbb-4ad8-9d4b-37ed4ccef6f9"
+    ],
+    "labels": [],
+    "location": "Borgenhaugen",
+    "main_search_key": "SEARCH_ID_MC_USED",
+    "make": "CFMOTO",
+    "mileage_unit": "KILOMETER",
+    "model": "675 NK // NY farge for året- Forhåndsbestill nå! //",
+    "org_id": "1025650339",
+    "organisation_name": "AGM - ALF GRAARUD MOTOR AS",
+    "price": {
+      "amount": 119900,
+      "currency_code": "NOK",
+      "price_unit": "kr"
+    },
+    "sales_form": 1,
+    "service_documents": [],
+    "timestamp": 1797853479000,
+    "type": "motor",
+    "volume": 675,
+    "warranty_duration": 60,
+    "year": 2027
+  },
+  {
     "ad_id": 483199419,
     "ad_type": 21,
     "association_memberships": [
@@ -50,63 +111,6 @@
     "timestamp": 1797853145000,
     "type": "motor",
     "volume": 750,
-    "year": 2027
-  },
-  {
-    "ad_id": 483199366,
-    "ad_type": 21,
-    "canonical_url": "https://www.finn.no/mobility/item/483199366",
-    "coordinates": {
-      "accuracy": 5,
-      "lat": 60.8363,
-      "lon": 11.0237
-    },
-    "dealer_segment": "Forhandler",
-    "extras": [],
-    "facade_title": "Honda CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
-    "flags": [],
-    "heading": "Honda CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
-    "id": "483199366",
-    "image": {
-      "aspect_ratio": 1,
-      "height": -1,
-      "path": "item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
-      "url": "https://images.finncdn.no/dynamic/default/item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
-      "width": -1
-    },
-    "image_urls": [
-      "https://images.finncdn.no/dynamic/default/item/483199366/a35d5919-862e-4abb-a06f-68d7d88f77ee",
-      "https://images.finncdn.no/dynamic/default/item/483199366/41dc9456-6255-4686-b336-5bd68a31057c",
-      "https://images.finncdn.no/dynamic/default/item/483199366/0ce7393b-613b-4717-8e4e-27959746e294",
-      "https://images.finncdn.no/dynamic/default/item/483199366/b2beeaeb-cc26-42ab-b693-802241958119",
-      "https://images.finncdn.no/dynamic/default/item/483199366/9103c958-4115-462e-b995-5cc5a9f0a0d6",
-      "https://images.finncdn.no/dynamic/default/item/483199366/9d09c74e-f0c8-47ae-899e-fd6e7198c3cb",
-      "https://images.finncdn.no/dynamic/default/item/483199366/ec95e963-0228-47e7-9154-36c7e5b1ce68",
-      "https://images.finncdn.no/dynamic/default/item/483199366/8bcb8cce-7410-4eae-8f2b-fc9f053d6c92",
-      "https://images.finncdn.no/dynamic/default/item/483199366/b6d7be38-f2b3-4274-9346-660203fc2880",
-      "https://images.finncdn.no/dynamic/default/item/483199366/e0f91f16-864f-43be-a9e8-1ca38acd6fc7",
-      "https://images.finncdn.no/dynamic/default/item/483199366/a14926ac-ffbe-458b-ad26-b9011d254714",
-      "https://images.finncdn.no/dynamic/default/item/483199366/2a4f93d4-2aa3-4e19-87af-ad0831a6f151",
-      "https://images.finncdn.no/dynamic/default/item/483199366/5b3553dc-8c0d-47bd-abfe-8eb6bb4541c9"
-    ],
-    "labels": [],
-    "location": "Furnes",
-    "main_search_key": "SEARCH_ID_MC_USED",
-    "make": "Honda",
-    "mileage_unit": "KILOMETER",
-    "model": "CRF1150 Africa Twin DCT - ¤ 2027 modell ¤",
-    "org_id": "385405794",
-    "organisation_name": "Mc Huset Nydal AS",
-    "price": {
-      "amount": 309900,
-      "currency_code": "NOK",
-      "price_unit": "kr"
-    },
-    "sales_form": 1,
-    "service_documents": [],
-    "timestamp": 1797853095000,
-    "type": "motor",
-    "volume": 1131,
     "year": 2027
   }
 ]

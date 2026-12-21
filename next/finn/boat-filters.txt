@@ -1,4 +1,4 @@
-boat: 4160 hits
+boat: 4159 hits
 
 FILTER "Område" name="location" type=STANDARD_FILTER
   - Agder  name=location value=0.22042 hits=814
@@ -15,7 +15,7 @@ FILTER "Område" name="location" type=STANDARD_FILTER
   - Troms  name=location value=0.20019 hits=117
   - Trøndelag  name=location value=0.20016 hits=179
   - Vestfold  name=location value=0.20008 hits=228
-  - Vestland  name=location value=0.22046 hits=602
+  - Vestland  name=location value=0.22046 hits=601
   - Østfold  name=location value=0.20002 hits=386
 
 FILTER "Båttype" name="class" type=STANDARD_FILTER
@@ -27,7 +27,7 @@ FILTER "Båttype" name="class" type=STANDARD_FILTER
   - Pilothouse  name=class value=7962 hits=191
   - RIB  name=class value=7343 hits=419
   - Seilbåt/Motorseiler  name=class value=2188 hits=184
-  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1257
+  - Skjærgårdsjeep/Landstedsbåt  name=class value=3827 hits=1256
   - Speedbåt  name=class value=7960 hits=19
   - Trebåt/Snekke  name=class value=6922 hits=41
   - Vannscooter  name=class value=2190 hits=121
@@ -185,7 +185,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Hero  name=make value=2975 hits=1
   - Herva  name=make value=2946 hits=3
   - Highfield  name=make value=1000467 hits=67
-  - Hobby  name=make value=7011 hits=83
+  - Hobby  name=make value=7011 hits=82
   - Hobiecat  name=make value=7012 hits=1
   - Honda  name=make value=8102 hits=1
   - HR  name=make value=7777 hits=65
@@ -397,7 +397,7 @@ FILTER "Merke" name="make" type=STANDARD_FILTER
   - Andre  name=make value=3877 hits=165
 
 FILTER "Salgsform" name="sales_form" type=STANDARD_FILTER
-  - Brukt båt  name=sales_form value=120 hits=1799
+  - Brukt båt  name=sales_form value=120 hits=1798
   - Båt til leie  name=sales_form value=122 hits=33
   - Båt ønskes  name=sales_form value=77 hits=134
   - Ny båt  name=sales_form value=121 hits=2194
@@ -412,26 +412,26 @@ FILTER "Hestekrefter" name="motor_size" type=RANGE_FILTER
 
 FILTER "Motortype" name="motor_type" type=STANDARD_FILTER
   - Innenbords  name=motor_type value=1 hits=1111
-  - Utenbords  name=motor_type value=2 hits=2360
+  - Utenbords  name=motor_type value=2 hits=2359
   - Annet  name=motor_type value=3 hits=16
 
 FILTER "Motor inkludert" name="motor_included" type=STANDARD_FILTER
-  - Innenbords  name=motor_included value=1 hits=3413
+  - Innenbords  name=motor_included value=1 hits=3412
   - Nei  name=motor_included value=-1 hits=410
 
 FILTER "Annonsør" name="dealer_segment" type=STANDARD_FILTER
   - Forhandler  name=dealer_segment value=0 hits=3569
-  - Privat  name=dealer_segment value=1 hits=591
+  - Privat  name=dealer_segment value=1 hits=590
 
 FILTER "Båtens nåværende plassering" name="motor_ad_location" type=STANDARD_FILTER
-  - Norge  name=motor_ad_location value=1 hits=3865
+  - Norge  name=motor_ad_location value=1 hits=3864
   - Utlandet  name=motor_ad_location value=2 hits=128
 
 FILTER "Publisert" name="published" type=STANDARD_FILTER
-  - Nye i dag  name=published value=1 hits=40
+  - Nye i dag  name=published value=1 hits=44
 
 FILTER "Drivstoff" name="fuel" type=STANDARD_FILTER
-  - Bensin  name=fuel value=1 hits=2521
+  - Bensin  name=fuel value=1 hits=2520
   - Diesel  name=fuel value=2 hits=932
   - El  name=fuel value=4 hits=20
   - Gass  name=fuel value=3 hits=1
@@ -455,7 +455,7 @@ FILTER "Bredde" name="width" type=RANGE_FILTER
 
 FILTER "Byggemateriale" name="material" type=STANDARD_FILTER
   - Aluminium  name=material value=4 hits=545
-  - Glassfiber  name=material value=2 hits=2493
+  - Glassfiber  name=material value=2 hits=2492
   - Plast  name=material value=1 hits=489
   - Tre  name=material value=3 hits=41
   - Annet  name=material value=5 hits=101

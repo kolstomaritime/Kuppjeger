@@ -1,6 +1,6 @@
 wrote rsrc_windows_amd64.syso 315952 bytes of resources
-total 9368
-drwxr-xr-x 1 runneradmin 197121       0 Dec 21 11:45 .
-drwxr-xr-x 1 runneradmin 197121       0 Dec 21 11:44 ..
--rwxr-xr-x 1 runneradmin 197121 9259520 Dec 21 11:45 Kuppjeger.exe
--rw-r--r-- 1 runneradmin 197121  313398 Dec 21 11:44 Kuppjeger.ico
+total 9388
+drwxr-xr-x 1 runneradmin 197121       0 Dec 21 11:54 .
+drwxr-xr-x 1 runneradmin 197121       0 Dec 21 11:54 ..
+-rwxr-xr-x 1 runneradmin 197121 9277952 Dec 21 11:54 Kuppjeger.exe
+-rw-r--r-- 1 runneradmin 197121  313398 Dec 21 11:54 Kuppjeger.ico
