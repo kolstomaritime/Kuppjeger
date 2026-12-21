@@ -1,83 +1,79 @@
 == boat: 12 ad pages
-  9  Bredde                                   300 cm
+  9  Bredde                                   424 cm
  11  Byggemateriale                           Glassfiber
  12  Båtens beliggenhet                       Norge
- 12  Drivstoff                                Bensin
-  4  Dybde                                    192 cm
+ 12  Drivstoff                                Diesel
+  4  Dybde                                    186 cm
   9  Farge                                    Hvit
- 12  Lengde i fot                             16 fot
- 12  Merke                                    Halco
- 10  Modell                                   P8
- 12  Modellår                                 1993
+ 12  Lengde i fot                             44 fot
+ 12  Merke                                    Jeanneau
+ 10  Modell                                   Sun Odyssey 439
+ 12  Modellår                                 2012
  11  Motor inkludert                          Ja
- 12  Motorfabrikant                           Johnson
- 11  Motorstørrelse                           50 hk
-  5  Registreringsnummer                      AA9999
+ 12  Motorfabrikant                           Yanmar
+ 11  Motorstørrelse                           54 hk
+  6  Registreringsnummer                      AA9999
   9  Sitteplasser                             10
-  8  Soveplasser                              4
- 11  Topphastighet                            40 knop
- 12  Type                                     Skjærgårdsjeep/Landstedsbåt
- 12  Type motor                               Utenbords
-  9  Vekt                                     3 000 kg
+  8  Soveplasser                              10
+ 10  Topphastighet                            40 knop
+ 12  Type                                     Seilbåt/Motorseiler
+ 12  Type motor                               Innenbords
+  9  Vekt                                     9 880 kg
 == mc: 12 ad pages
-  3  Chassis nr.                              AAAAA999999999999
+  4  Chassis nr.                              AAAA9999999999999
  12  Drivstoff                                Bensin
- 11  Effekt                                   73 hk
-  3  Eiere                                    2
- 12  Farge                                    Grå
- 10  Garanti                                  Fabrikksgaranti
-  9  Garantiens varighet                      12 måneder
- 12  Kilometerstand                           13 747 km
- 12  Merke                                    Yamaha
- 12  Modell                                   MT-07 *** SERVICE/GARANTI ***
- 12  Modellår                                 2023
- 12  Omregistrering                           Fritatt ( avgifter )
- 11  Pris ekskl. omreg.                       159 000 kr
-  3  Registreringsnummer                      AA9999
- 12  Slagvolum                                689 cc
+ 11  Effekt                                   23 hk
+  4  Eiere                                    4
+ 12  Farge                                    Hvit
+  9  Garanti                                  Bruktgaranti
+  8  Garantiens varighet                      12 måneder
+ 12  Kilometerstand                           20 000 km
+ 12  Merke                                    Piaggio
+ 12  Modell                                   MP3 300 LT
+ 12  Modellår                                 2015
+ 12  Omregistrering                           645 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       49 000 kr
+  4  Registreringsnummer                      AA9999
+ 12  Slagvolum                                278 cc
  12  Tilstand                                 Brukt
-  1  Tilstandsrapport                         Ja
- 12  Type                                     Classic/Nakne
- 12  Vekt                                     184 kg
+  2  Tilstandsrapport                         Nei
+ 12  Type                                     Trehjuling
+ 12  Vekt                                     256 kg
  12  Årsavgift                                Les mer
 == car: 12 ad pages
- 12  1. gang registrert                       27.07.2026
+ 12  1. gang registrert                       15.06.2017
  12  Avgiftsklasse                            Personbil
-  4  Batterikapasitet                         9 kWh
+  6  Batterikapasitet                         98 kWh
  12  Bilen står i                             Norge
-  6  CO₂-utslipp                              108 g/km
- 12  Chassis nr.                              AAAAA9AA999999999
- 12  Drivstoff                                El
-  6  Drivstofforbruk                          4,1 L / 100 km
- 11  Dører                                    5
- 12  Effekt                                   239 hk
-  9  Eiere                                    3
-  2  Energiforbruk                            11,4 kWh / 100 km
- 12  Farge                                    Hvit
-  2  Fargebeskrivelse                         High-tech silver metallic
-  4  Garanti                                  Bruktbilgaranti
-  3  Garanti inntil                           100 000 km
-  3  Garantiens varighet                      60 måneder
+  8  CO₂-utslipp                              139 g/km
+ 12  Chassis nr.                              AAAAA9AA9A9999999
+ 12  Drivstoff                                Diesel
+  4  Drivstofforbruk                          4,3 L / 100 km
+ 12  Dører                                    4
+ 12  Effekt                                   190 hk
+  3  Eiere                                    1
+ 12  Farge                                    Grå
+  8  Fargebeskrivelse                         Business Grey Metallic
+  4  Garanti                                  Batterigaranti
+  4  Garanti inntil                           160 000 km
+  4  Garantiens varighet                      61 måneder
  12  Girkasse                                 Automat
-  1  Girkassebetegnelse                       AUTOMATIC
+  8  Girkassebetegnelse                       AUTOMATIC
  12  Hjuldrift                                Firehjulsdrift
-  1  Hjuldriftnavn                            Dual Drive
-  1  Interiørfarge                            Skinn black
- 11  Karosseri                                Kombi 5-dørs
- 12  Kilometerstand                           6 000 km
- 10  Maksimal tilhengervekt                   750 kg
- 12  Merke                                    Toyota
- 12  Modell                                   Urban Cruiser
- 12  Modellår                                 2026
-  9  Neste frist for EU-kontroll              11.08.2028
- 12  Omregistrering                           7 505 kr ( avgifter )
- 12  Pris ekskl. omreg.                       351 995 kr
- 11  Registreringsnummer                      AA99999
-  4  Rekkevidde                               395 km
+ 12  Karosseri                                SUV/Offroad
+ 12  Kilometerstand                           181 635 km
+ 12  Maksimal tilhengervekt                   2 500 kg
+ 12  Merke                                    Skoda
+ 12  Modell                                   Kodiaq
+ 12  Modellår                                 2017
+  4  Neste frist for EU-kontroll              06.05.2028
+ 12  Omregistrering                           4 532 kr ( avgifter )
+ 11  Pris ekskl. omreg.                       210 368 kr
+ 12  Registreringsnummer                      AA99999
+  5  Rekkevidde                               550 km
  12  Salgsform                                Bruktbil til salgs
  12  Seter                                    5
-  3  Sist EU-godkjent                         12.08.2026
-  8  Slagvolum                                1,6 L
- 10  Størrelse på bagasjerom                  335 L
- 12  Vekt                                     1 899 kg
+  9  Slagvolum                                2 L
+ 11  Størrelse på bagasjerom                  835 L
+ 12  Vekt                                     1 677 kg
  12  Årsavgift                                Les mer
