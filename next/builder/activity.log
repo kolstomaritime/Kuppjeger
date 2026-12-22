@@ -1,23 +1,23 @@
-2026-12-21 19:57:44  start data builder 0.0.91 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
-2026-12-21 19:57:45  categories [] on=false
-2026-12-21 19:57:45  open tab Overview
-2026-12-21 19:57:47  appearance: theme=light accent=000000 text=100% density=normal
-2026-12-21 19:57:49  open tab Overview
-2026-12-21 19:57:52  open tab Collect
-2026-12-21 19:58:01  open tab Settings
-2026-12-21 19:58:02  open tab Collect
-2026-12-21 19:58:03  open tab Statistics
-2026-12-21 20:00:00  open tab Tools
-2026-12-21 20:00:09  open tab Settings
-2026-12-21 20:00:21  open tab Log
-2026-12-21 20:00:24  appearance: theme=dark accent=000000 text=100% density=normal
-2026-12-21 20:00:25  open tab Overview
-2026-12-21 20:00:28  open tab Collect
-2026-12-21 20:00:38  open tab Settings
-2026-12-21 20:00:39  open tab Collect
-2026-12-21 20:00:40  open tab Statistics
-2026-12-21 20:02:36  open tab Tools
-2026-12-21 20:02:45  open tab Settings
-2026-12-21 20:02:57  open tab Log
-2026-12-21 20:03:00  appearance: theme=dark accent=000000 text=125% density=roomy
-2026-12-21 20:03:00  open tab Overview
+2026-12-22 07:27:04  start data builder 0.0.93 (args [--ui-test D:\a\Kuppjeger\Kuppjeger\ci-out\builder])
+2026-12-22 07:27:05  categories [] on=false
+2026-12-22 07:27:05  open tab Overview
+2026-12-22 07:27:07  appearance: theme=light accent=000000 text=100% density=normal
+2026-12-22 07:27:09  open tab Overview
+2026-12-22 07:27:12  open tab Collect
+2026-12-22 07:27:21  open tab Settings
+2026-12-22 07:27:22  open tab Collect
+2026-12-22 07:27:23  open tab Statistics
+2026-12-22 07:29:20  open tab Tools
+2026-12-22 07:29:29  open tab Settings
+2026-12-22 07:29:41  open tab Log
+2026-12-22 07:29:44  appearance: theme=dark accent=000000 text=100% density=normal
+2026-12-22 07:29:45  open tab Overview
+2026-12-22 07:29:48  open tab Collect
+2026-12-22 07:29:58  open tab Settings
+2026-12-22 07:29:59  open tab Collect
+2026-12-22 07:30:00  open tab Statistics
+2026-12-22 07:31:56  open tab Tools
+2026-12-22 07:32:05  open tab Settings
+2026-12-22 07:32:17  open tab Log
+2026-12-22 07:32:20  appearance: theme=dark accent=000000 text=125% density=roomy
+2026-12-22 07:32:20  open tab Overview
